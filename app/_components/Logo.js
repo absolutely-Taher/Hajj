@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import logo from "../../public/logo.svg";
+import Link from "next/link";
 
 function Logo({ classes = "" }) {
   // let width, height; { size = "md" }
@@ -24,14 +25,16 @@ function Logo({ classes = "" }) {
   // }
 
   return (
-    <Image
-      alt="Logo of the app"
-      src={logo}
-      // width={width}
-      // height={height}
-      // sizes="100vh"
-      className={`max-w-full h-auto w-[48px] ${classes}`}
-    />
+    <Link href="/">
+      <Image
+        alt="Logo of the app"
+        src={logo}
+        // width={width}
+        // height={height}
+        // sizes="100vh"
+        className={`max-w-full h-auto w-[48px] ${classes}`}
+      />
+    </Link>
   );
 }
 

@@ -3,6 +3,7 @@ import Sidebar from "../_components/Sidebar";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faChartLine,
+  faCircleUser,
   faMoneyBillTransfer,
   faUserPlus,
   faUsers,
@@ -35,6 +36,11 @@ const links = [
     href: "/admin/workers",
     label: "الموظفين",
     icon: <FontAwesomeIcon icon={faUserTie} />,
+  },
+  {
+    href: "/supplyer/profile",
+    label: "الحساب",
+    icon: <FontAwesomeIcon icon={faCircleUser} />,
   },
 ];
 
