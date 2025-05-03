@@ -1,12 +1,37 @@
 "use client";
 
 import Image from "next/image";
+import logo from "../../public/logo.svg";
 
-function Logo({ size }) {
+function Logo({ classes = "" }) {
+  // let width, height; { size = "md" }
+  // switch (size) {
+  //   case "sm":
+  //     width = 64;
+  //     height = 64;
+  //     break;
+  //   case "md":
+  //     width = 128;
+  //     height = 128;
+  //     break;
+  //   case "lg":
+  //     width = 200;
+  //     height = 200;
+  //     break;
+  //   default:
+  //     width = 128;
+  //     height = 128;
+  // }
+
   return (
-    <figure className="relative">
-      <Image src="logo.svg" width={100} height={100} alt="شعار الموقع" />
-    </figure>
+    <Image
+      alt="Logo of the app"
+      src={logo}
+      // width={width}
+      // height={height}
+      // sizes="100vh"
+      className={`max-w-full h-auto w-[48px] ${classes}`}
+    />
   );
 }
 

@@ -1,0 +1,53 @@
+import Sidebar from "../_components/Sidebar";
+
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faChartLine,
+  faMoneyBillTransfer,
+  faUserPlus,
+  faUsers,
+  faUserTie,
+} from "@fortawesome/free-solid-svg-icons";
+import Header from "../_components/Header";
+
+const links = [
+  {
+    href: "/admin",
+    label: "لوحة التحكم",
+    icon: <FontAwesomeIcon icon={faChartLine} />,
+  },
+  {
+    href: "/admin/new-users",
+    label: "المستخدمين الجدد",
+    icon: <FontAwesomeIcon icon={faUserPlus} />,
+  },
+  {
+    href: "/admin/users",
+    label: "المستخدمين",
+    icon: <FontAwesomeIcon icon={faUsers} />,
+  },
+  {
+    href: "/admin/bills",
+    label: "الفواتير والمعاملات",
+    icon: <FontAwesomeIcon icon={faMoneyBillTransfer} />,
+  },
+  {
+    href: "/admin/workers",
+    label: "الموظفين",
+    icon: <FontAwesomeIcon icon={faUserTie} />,
+  },
+];
+
+export default function Layout({ children }) {
+  return (
+    <div className="grid grid-cols-[1fr_auto] grid-rows-[auto_1fr] h-screen">
+      <Header />
+
+      <Sidebar links={links} />
+
+      <div className=" transition-shadow shadow-main-mobile lg:shadow-main">
+        <main className="main-container mx-auto">{children}</main>
+      </div>
+    </div>
+  );
+}

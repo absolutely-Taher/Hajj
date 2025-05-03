@@ -1,0 +1,41 @@
+import Sidebar from "../_components/Sidebar";
+
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faCircleCheck,
+  faCircleUser,
+  faHandHoldingDollar,
+} from "@fortawesome/free-solid-svg-icons";
+import Header from "../_components/Header";
+
+const links = [
+  {
+    href: "/charity",
+    label: "التبرعات الواردة",
+    icon: <FontAwesomeIcon icon={faHandHoldingDollar} />,
+  },
+  {
+    href: "/charity/deals",
+    label: "المعاملات",
+    icon: <FontAwesomeIcon icon={faCircleCheck} />,
+  },
+  {
+    href: "/charity/profile",
+    label: "الحساب",
+    icon: <FontAwesomeIcon icon={faCircleUser} />,
+  },
+];
+
+export default function Layout({ children }) {
+  return (
+    <div className="grid grid-cols-[1fr_auto] grid-rows-[auto_1fr] h-screen">
+      <Header />
+
+      <Sidebar links={links} />
+
+      <div className=" transition-shadow shadow-main-mobile lg:shadow-main">
+        <main className="main-container mx-auto">{children}</main>
+      </div>
+    </div>
+  );
+}
