@@ -1,3 +1,11 @@
+import NewUserList from "@/app/_components/NewUserList";
+
 export default function Page() {
-  return <div className="">New Users</div>;
+  return (
+    <>
+      <div>Filters & Sorters</div>
+
+      <NewUserList />
+    </>
+  );
 }

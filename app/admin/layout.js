@@ -51,8 +51,8 @@ export default function Layout({ children }) {
 
       <Sidebar links={links} />
 
-      <div className=" transition-shadow shadow-main-mobile lg:shadow-main">
-        <main className="main-container mx-auto">{children}</main>
+      <div className="rtl overflow-y-scroll transition-shadow shadow-main-mobile xl:shadow-maiLn">
+        <main className="main-container mx-auto pb-8">{children}</main>
       </div>
     </div>
   );

@@ -1,5 +1,11 @@
-import Link from "next/link";
+import IncomingDonationsList from "../_components/IncomingDonationsList";
 
 export default function Page() {
-  return <div className="">Incoming Donations</div>;
+  return (
+    <>
+      <div>Filters & Sorters</div>
+
+      <IncomingDonationsList />
+    </>
+  );
 }
