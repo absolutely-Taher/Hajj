@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 
 import defaultImage from "@/public/default-image.svg";
@@ -15,7 +17,7 @@ function NewUserListItem({ request }) {
           alt={`صورة ال${request.type}`}
           // width={350}
           // height={350}
-          className="lg:w-[350px] lg:p-1 max-w-full h-auto"
+          className="lg:w-[350px] rounded-lg lg:p-1 max-w-full h-auto"
         />
 
         <section className="flex flex-col flex-1">

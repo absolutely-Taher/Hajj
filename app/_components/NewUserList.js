@@ -1,3 +1,5 @@
+"use client";
+
 import NewUserListItem from "./NewUserListItem";
 
 const data = [

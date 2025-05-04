@@ -95,3 +95,40 @@ body {
   writing-mode: vertical-rl;
   text-orientation: mixed;
 }
+
+table.user-table {
+  /* border-collapse: separate;
+  border-spacing: 4px; */
+  border: 1px solid #ddd;
+  border-radius: 12px;
+
+  tbody {
+    tr:nth-child(even) {
+      background-color: var(--color-grey-200);
+    }
+
+    tr:hover {
+      background-color: var(--color-grey-400);
+    }
+
+    tr > :first-child {
+      border-left: 1px solid var(--color-primary-400);
+    }
+
+    tr > :nth-child(5) {
+      font-size: 14px;
+    }
+  }
+
+  thead tr {
+    background-color: var(--color-primary-400);
+    color: white;
+  }
+
+  th,
+  td {
+    padding: 0.5rem;
+    text-align: center;
+    /* background-color: #eee; */
+  }
+}
