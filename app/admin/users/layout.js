@@ -38,7 +38,7 @@ export default function Layout({ children }) {
       <UsersTabs links={links} />
 
       <div className="relative">
-        <h2 className="absolute left-0 -top-13.5 bg-amber-300 py-2 px-4 rounded-lg text-center text-sm font-bold">
+        <h2 className="absolute right-0 -bottom-13.5 bg-amber-300 py-2 px-4 rounded-lg text-center text-sm font-bold">
           <FontAwesomeIcon icon={faTriangleExclamation} className="ml-3" />
           هذه معلومات غير دقيقة, هي فقط للاختبار
         </h2>

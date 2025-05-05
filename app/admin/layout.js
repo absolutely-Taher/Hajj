@@ -38,7 +38,7 @@ const links = [
     icon: <FontAwesomeIcon icon={faUserTie} />,
   },
   {
-    href: "/supplyer/profile",
+    href: "/admin/profile",
     label: "الحساب",
     icon: <FontAwesomeIcon icon={faCircleUser} />,
   },
@@ -51,7 +51,7 @@ export default function Layout({ children }) {
 
       <Sidebar links={links} />
 
-      <div className="rtl overflow-y-scroll transition-shadow shadow-main-mobile xl:shadow-maiLn">
+      <div className="rtl overflow-y-auto transition-shadow shadow-main-mobile xl:shadow-maiLn">
         <main className="main-container mx-auto pb-8">{children}</main>
       </div>
     </div>

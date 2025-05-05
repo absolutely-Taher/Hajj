@@ -4,7 +4,7 @@ function UserTable({ users }) {
   const keys = Object.keys(users[0]).slice(1, 5);
 
   return (
-    <table className="user-table w-full">
+    <table className="user-table w-full min-w-[960px] overflow-x-auto">
       <thead>
         <tr>
           <th>رقم</th>
