@@ -8,6 +8,8 @@ const users = [
     dateJoined: "تاريخ_الانضمام",
     description: "الوصف",
     rating: "التقييم",
+    companyName: "اسم الشركة",
+    phone: "رقم الهاتف",
     image: "الصورة",
   },
   {
@@ -18,6 +20,8 @@ const users = [
     description:
       "توفير عبوات مياه زمزم المعبأة وتوزيعها على الحجاج والمعتمرين.",
     rating: 4.8,
+    companyName: "شركة زمزم للمياه",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -27,6 +31,8 @@ const users = [
     dateJoined: "2023-04-10",
     description: "تجهيز وجبات غذائية ساخنة وتوزيعها في عرفات ومنى.",
     rating: 4.6,
+    companyName: "مؤسسة الحرمين للتموين",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -36,6 +42,8 @@ const users = [
     dateJoined: "2021-07-01",
     description: "توفير معدات إسعافات أولية ومواد تعقيم لحملات الحج.",
     rating: 4.3,
+    companyName: "مركز العناية الطبية",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -45,6 +53,8 @@ const users = [
     rating: 4.7,
     dateJoined: "2022-08-20",
     description: "توريد خيام مكيفة ومفروشة لاستخدامها في منى وعرفات.",
+    companyName: "مؤسسة خيام السلام",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -54,6 +64,8 @@ const users = [
     dateJoined: "2023-05-05",
     description: "توفير حافلات مكيفة لنقل الحجاج بين المشاعر المقدسة.",
     rating: 4.5,
+    companyName: "شركة الراشد للنقل",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -64,6 +76,8 @@ const users = [
     description:
       "تغليف الوجبات والسلال الغذائية وتوزيعها بشكل منظم على الحجاج.",
     rating: 4.2,
+    companyName: "شركة التغليف الحديثة",
+    phone: "0599999999",
     image: null,
   },
 ];

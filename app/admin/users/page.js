@@ -7,6 +7,8 @@ const users = [
     numberOfPeople: "عدد الأشخاص",
     dateJoined: "تاريخ الانضمام",
     description: "الوصف",
+    companyName: "اسم الشركة",
+    phone: "رقم الهاتف",
     image: "الصورة",
   },
   {
@@ -16,6 +18,8 @@ const users = [
     dateJoined: "2023-11-01",
     description:
       "توفير الوجبات الساخنة والمياه للحجاج في المشاعر المقدسة خلال موسم الحج.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -25,6 +29,8 @@ const users = [
     dateJoined: "2024-02-15",
     description:
       "خدمات نقل ومرافقة للحجاج والمعتمرين من المطار إلى أماكن الإقامة والمشاعر.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -33,6 +39,8 @@ const users = [
     numberOfPeople: 280,
     dateJoined: "2022-05-10",
     description: "توفير سلال غذائية وعبوات ماء في عرفات ومزدلفة ومنى.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -41,6 +49,8 @@ const users = [
     numberOfPeople: 400,
     dateJoined: "2023-03-20",
     description: "توزيع وجبات إفطار وسحور على المعتمرين داخل الحرم وفي محيطه.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -49,6 +59,8 @@ const users = [
     numberOfPeople: 150,
     dateJoined: "2021-07-01",
     description: "خدمات طبية وإسعافية أولية للحجاج والمعتمرين داخل المشاعر.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -57,6 +69,8 @@ const users = [
     numberOfPeople: 320,
     dateJoined: "2023-06-18",
     description: "توزيع عبوات ماء ووجبات خفيفة على الحجاج أثناء تنقلاتهم.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -65,6 +79,8 @@ const users = [
     numberOfPeople: 275,
     dateJoined: "2024-01-10",
     description: "تنظيم حملات توعوية وإرشادية للحجاج بلغات متعددة في مكة.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -73,6 +89,8 @@ const users = [
     numberOfPeople: 200,
     dateJoined: "2022-08-25",
     description: "توفير وجبات جاهزة وأكياس نوم للحجاج المتأخرين في السكن.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -81,6 +99,8 @@ const users = [
     numberOfPeople: 370,
     dateJoined: "2023-04-11",
     description: "توزيع مستلزمات شخصية وملابس إحرام للمحتاجين من الحجاج.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -89,6 +109,8 @@ const users = [
     numberOfPeople: 180,
     dateJoined: "2024-05-01",
     description: "توفير باقات اتصال وإنترنت مجاناً لتيسير التواصل للحجاج.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
 ];

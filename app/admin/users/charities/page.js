@@ -4,9 +4,11 @@ const users = [
   {
     id: "المعرف",
     name: "الاسم",
-    location: "مكة المكرمة",
+    location: "الموقع",
     dateJoined: "تاريخ الانضمام",
     description: "الوصف",
+    companyName: "اسم الشركة",
+    phone: "رقم الهاتف",
     image: "الصورة",
   },
   {
@@ -15,6 +17,8 @@ const users = [
     location: "مكة المكرمة",
     dateJoined: "2021-12-10",
     description: "تقديم الدعم المالي والعيني للحجاج من ذوي الدخل المحدود.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -23,6 +27,8 @@ const users = [
     location: "منى",
     dateJoined: "2022-06-15",
     description: "توزيع مياه الشرب الباردة في المشاعر المقدسة طوال موسم الحج.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -31,6 +37,8 @@ const users = [
     location: "المدينة المنورة",
     dateJoined: "2023-03-01",
     description: "توفير سلال غذائية ووجبات للحجاج والمعتمرين المحتاجين.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -39,6 +47,8 @@ const users = [
     location: "عرفات",
     dateJoined: "2022-07-20",
     description: "تقديم مساعدات طبية وإسعافية في مواقع الحجيج.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -47,6 +57,8 @@ const users = [
     location: "مزدلفة",
     dateJoined: "2023-05-10",
     description: "توزيع وجبات ساخنة وكسوة للحجاج في أماكن التجمع.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -56,6 +68,8 @@ const users = [
     dateJoined: "2024-02-05",
     description:
       "جمع فائض الطعام وتوزيعه بشكل صحي على المحتاجين خلال موسم العمرة.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -64,6 +78,8 @@ const users = [
     location: "منى",
     dateJoined: "2022-11-11",
     description: "توزيع المصاحف والمطبوعات الإرشادية بلغات متعددة على الحجاج.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -72,6 +88,8 @@ const users = [
     location: "المدينة المنورة",
     dateJoined: "2023-08-14",
     description: "توفير وسائل نقل مجانية للحجاج كبار السن داخل المدينة.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
 ];

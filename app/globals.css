@@ -18,7 +18,7 @@
   --color-primary-500: rgba(15, 96, 49, 1);
   --color-primary-400: rgba(38, 154, 96, 1);
   --color-primary-300: rgba(166, 221, 189, 1);
-  --color-primary-200: rgba(201, 224, 211, 0.69);
+  --color-primary-200: rgba(201, 224, 211, 1);
 
   --color-secondary-800: rgba(53, 37, 5, 1);
   --color-secondary-700: rgba(85, 68, 37, 1);
@@ -131,4 +131,8 @@ table.user-table {
     text-align: center;
     /* background-color: #eee; */
   }
+}
+
+.deal-direction {
+  @apply flex justify-between relative after:content-[''] after:absolute after:top-1/2 after:-translate-y-1/2 after:left-14 lg:after:left-21 after:right-12 lg:after:right-20 after:h-1 lg:after:h-2 after:bg-primary-400 before:content-[''] before:absolute before:top-1/2 before:-translate-y-1/2 before:left-9 lg:before:left-15 before:border-10 lg:before:border-18 before:border-r-primary-400 before:border-transparent;
 }

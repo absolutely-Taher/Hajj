@@ -7,6 +7,8 @@ const users = [
     location: "الموقع",
     dateJoined: "تاريخ الانضمام",
     description: "الوصف",
+    companyName: "اسم الشركة",
+    phone: "رقم الهاتف",
     image: "الصورة",
   },
   {
@@ -15,6 +17,8 @@ const users = [
     location: "منى",
     dateJoined: "2022-06-01",
     description: "تحضير وتوزيع وجبات غذائية ساخنة للحجاج طوال أيام التشريق.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -24,6 +28,8 @@ const users = [
     dateJoined: "2023-03-18",
     description:
       "تحضير وجبات جاهزة وتوزيعها على حملات الحج بالتنسيق مع الجمعيات الخيرية.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -32,6 +38,8 @@ const users = [
     location: "عرفات",
     dateJoined: "2021-07-10",
     description: "تقديم وجبات الإفطار والسحور خلال موسم العمرة في رمضان.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -40,6 +48,8 @@ const users = [
     location: "مزدلفة",
     dateJoined: "2022-08-22",
     description: "توزيع وجبات خفيفة ووجبات طوارئ للحجاج المتأخرين.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -48,6 +58,8 @@ const users = [
     location: "المدينة المنورة",
     dateJoined: "2023-04-05",
     description: "تحضير وجبات غذائية يومية وتوزيعها عند المسجد النبوي.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
   {
@@ -56,6 +68,8 @@ const users = [
     location: "مكة المكرمة",
     dateJoined: "2024-01-01",
     description: "إعداد سلال غذائية ووجبات ساخنة بالتعاون مع حملات الحج.",
+    companyName: "شركة الحمد للخدمات الغذائية",
+    phone: "0599999999",
     image: null,
   },
 ];

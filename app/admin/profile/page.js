@@ -1,3 +1,5 @@
+"use client";
+
 import { faPenToSquare, faUpload } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 

@@ -3,6 +3,9 @@
 import Image from "next/image";
 
 import defaultImage from "@/public/default-image.svg";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faEye } from "@fortawesome/free-solid-svg-icons";
+import Link from "next/link";
 
 function NewUserListItem({ request }) {
   return (
@@ -11,7 +14,10 @@ function NewUserListItem({ request }) {
         طلب من {request.type}
       </h2>
 
-      <button className="flex flex-col lg:flex-row flex-1 gap-4 shadow-lg rounded-lg p-4 bg-grey-200 hover:bg-grey-400 cursor-pointer">
+      <Link
+        href={`/admin/new-users/${request.id}`}
+        className="flex flex-col lg:flex-row flex-1 gap-4 shadow-lg rounded-lg p-4 bg-grey-200 hover:bg-grey-400 cursor-pointer"
+      >
         <Image
           src={request.image || defaultImage}
           alt={`صورة ال${request.type}`}
@@ -34,11 +40,14 @@ function NewUserListItem({ request }) {
             {request.description}
           </p>
 
-          <p className="bg-primary-400 py-2 px-4 text-white rounded-lg hover:bg-primary-500">
-            تفقد الهوية
+          <p className="bg-primary-400 py-2 px-4 flex items-center justify-center gap-2 text-white rounded-lg hover:bg-primary-500">
+            <span>تفقد الهوية</span>
+            <span>
+              <FontAwesomeIcon icon={faEye} />
+            </span>
           </p>
         </section>
-      </button>
+      </Link>
     </li>
   );
 }
