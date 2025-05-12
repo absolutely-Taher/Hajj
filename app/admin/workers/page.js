@@ -1,9 +1,6 @@
-import {
-  faArrowUpRightFromSquare,
-  faPen,
-  faPlus,
-  faTrash,
-} from "@fortawesome/free-solid-svg-icons";
+import Button from "@/app/_components/Button";
+import WorkerCard from "@/app/_components/WorkerCard";
+import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const data = [
@@ -312,16 +309,15 @@ const data = [
 export default function Page() {
   return (
     <div className="flex flex-col gap-4 items-end">
-      <button className="flex gap-3 items-center px-4 py-2 rounded-xl bg-primary-400 text-white">
+      <Button>
         <span>
           <FontAwesomeIcon icon={faPlus} />
         </span>
         <span>إضافة موظف</span>
-      </button>
+      </Button>
 
-      <ul className="flex flex-col gap-6 w-full">
-        {data.map((worker) => (
-          <li
+      <>
+        {/* <li
             key={worker.id}
             className="w-full flex flex-col md:flex-row gap-3 bg-grey-300 p-4 rounded-xl"
           >
@@ -376,7 +372,12 @@ export default function Page() {
                 </span>
               </button>
             </div>
-          </li>
+          </li> */}
+      </>
+
+      <ul className="flex flex-col gap-6 w-full">
+        {data.map((worker) => (
+          <WorkerCard key={worker.id} worker={worker} />
         ))}
       </ul>
     </div>

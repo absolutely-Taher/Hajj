@@ -52,7 +52,7 @@ export default function Layout({ children }) {
       <Sidebar links={links} />
 
       <div className="rtl overflow-y-auto transition-shadow shadow-main-mobile xl:shadow-maiLn">
-        <main className="main-container mx-auto pb-8">{children}</main>
+        <main className="main-container pb-8">{children}</main>
       </div>
     </div>
   );

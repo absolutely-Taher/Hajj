@@ -22,7 +22,7 @@ function Sidebar({ links }) {
           return (
             <li
               key={index}
-              className={`w-full transition-colors duration-200 relative ${
+              className={`w-full transition-colors duration-200 relative rounded-lg ${
                 isActive ? "bg-primary-400 text-white" : "hover:bg-primary-200"
               }`}
             >

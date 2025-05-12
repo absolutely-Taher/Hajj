@@ -7,18 +7,25 @@ function Input({
   placeholder = "",
   label,
   classes,
+  disabled = false,
 }) {
   return (
     <div>
-      <label htmlFor={id || name} className="mb-1 text-sm text-gray-700">
-        {label}
-      </label>
+      {label && (
+        <label htmlFor={id || name} className="mb-1 text-sm text-gray-700">
+          {label}
+        </label>
+      )}
       <input
         type={type}
         name={name}
         placeholder={placeholder}
         id={id || name}
-        className={`py-2 px-3 bg-white rounded-lg focus:outline-1 ${classes}`}
+        value={value}
+        onChange={onChange}
+        className={`py-2 px-3 rounded-lg border-1 border-gray-300 focus:outline-none focus:border-primary-400 ${
+          disabled ? "bg-gray-100 cursor-not-allowed" : "bg-white"
+        } ${classes}`}
       />
     </div>
   );

@@ -16,9 +16,13 @@ function Button({
     secondary: "bg-gray-100 hover:bg-gray-200 text-gray-900",
     secondary_border:
       "bg-transparent hover:bg-gray-200 text-gray-700 hover:text-black border border-gray-300",
-    danger: "bg-red-500 hover:bg-red-600 text-white",
+    danger: "bg-red-500 hover:bg-red-700 text-white",
     danger_border:
       "bg-transparent hover:bg-red-600 text-red-500 hover:text-white border border-red-500",
+    warning: "bg-yellow-500 hover:bg-yellow-600 text-white",
+    warning_border:
+      "bg-transparent hover:bg-yellow-600 text-yellow-500 hover:text-white border border-yellow-500",
+    custom: "",
   };
 
   const _rounded = {
