@@ -3,7 +3,7 @@
 import Image from "next/image";
 import avatar from "../../public/default-user.svg";
 
-function Avatar({ classes = "" }) {
+function Avatar({ classes = "", custom = false }) {
   return (
     <Image
       alt="Logo of the app"
@@ -11,7 +11,7 @@ function Avatar({ classes = "" }) {
       // width={width}
       // height={height}
       // sizes="100vh"
-      className={`max-w-full h-auto w-[32px] ${classes}`}
+      className={`max-w-full h-auto {!custom && 'w-[32px]'} ${classes}`}
     />
   );
 }

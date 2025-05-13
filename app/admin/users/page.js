@@ -34,7 +34,7 @@ const users = [
     image: null,
   },
   {
-    id: 1,
+    id: 3,
     name: "شركة زمزم للمياه",
     type: "مياه",
     dateJoined: "2022-03-15",
@@ -46,7 +46,7 @@ const users = [
     image: null,
   },
   {
-    id: 2,
+    id: 4,
     name: "مؤسسة الحرمين للتموين",
     type: "أطعمة",
     dateJoined: "2023-04-10",
@@ -57,7 +57,7 @@ const users = [
     image: null,
   },
   {
-    id: 1,
+    id: 5,
     name: "مركز نور الغذائي",
     location: "منى",
     dateJoined: "2022-06-01",
@@ -67,7 +67,7 @@ const users = [
     image: null,
   },
   {
-    id: 2,
+    id: 6,
     name: "مطبخ البركة المركزي",
     location: "مكة المكرمة",
     dateJoined: "2023-03-18",
@@ -78,7 +78,7 @@ const users = [
     image: null,
   },
   {
-    id: 3,
+    id: 7,
     name: "مركز زمزم للتموين",
     location: "عرفات",
     dateJoined: "2021-07-10",
@@ -88,7 +88,7 @@ const users = [
     image: null,
   },
   {
-    id: 4,
+    id: 8,
     name: "مركز ضيافة الحجيج",
     location: "مزدلفة",
     dateJoined: "2022-08-22",
@@ -98,7 +98,7 @@ const users = [
     image: null,
   },
   {
-    id: 5,
+    id: 9,
     name: "مركز المائدة الخيرية",
     location: "المدينة المنورة",
     dateJoined: "2023-04-05",
@@ -108,7 +108,7 @@ const users = [
     image: null,
   },
   {
-    id: 6,
+    id: 10,
     name: "مركز طعام الرحمن",
     location: "مكة المكرمة",
     dateJoined: "2024-01-01",
@@ -118,7 +118,7 @@ const users = [
     image: null,
   },
   {
-    id: 1,
+    id: 11,
     name: "جمعية الإحسان الخيرية",
     location: "مكة المكرمة",
     dateJoined: "2021-12-10",
@@ -128,7 +128,7 @@ const users = [
     image: null,
   },
   {
-    id: 2,
+    id: 12,
     name: "مؤسسة سقيا الحاج",
     location: "منى",
     dateJoined: "2022-06-15",
@@ -138,7 +138,7 @@ const users = [
     image: null,
   },
   {
-    id: 3,
+    id: 13,
     name: "جمعية العون والإغاثة",
     location: "المدينة المنورة",
     dateJoined: "2023-03-01",
@@ -153,6 +153,7 @@ export default function Page() {
   return (
     <>
       <h2>Filters</h2>
+
       <UserTable users={users} />
     </>
   );

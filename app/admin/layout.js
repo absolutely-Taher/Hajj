@@ -1,6 +1,5 @@
 import Sidebar from "../_components/Sidebar";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faChartLine,
   faCircleUser,
@@ -9,6 +8,7 @@ import {
   faUsers,
   faUserTie,
 } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Header from "../_components/Header";
 
 const links = [

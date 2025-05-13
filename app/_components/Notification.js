@@ -3,8 +3,13 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 function Notification() {
   return (
-    <button className="w-6 h-6 text-sm transition-all duration-300 ease-in-out mr-1 rounded-full shadow-button hover:bg-secondary-500 text-secondary-800 flex items-center justify-center cursor-pointer sm:text-xl sm:w-10 sm:h-10">
+    <button
+      aria-label="الإشعارات"
+      className="w-8 h-8 flex justify-center items-center bg-primary-500 hover:bg-primary-400 text-amber-100 rounded-full
+                  cursor-pointer transition-all duration-300 relative"
+    >
       <FontAwesomeIcon icon={faBell} />
+      <span className="absolute top-0 right-0 w-2.5 h-2.5 bg-red-500 rounded-full"></span>
     </button>
   );
 }

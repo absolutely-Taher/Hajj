@@ -6,18 +6,19 @@ import Button from "./Button";
 import Modal from "./Modal";
 import Avatar from "./Avatar";
 import { useState } from "react";
+import Link from "next/link";
 
-function UserTableRaw({ user, index, labels }) {
-  const keys = Object.keys(user);
+function UserTableRaw({ user, index }) {
+  // const keys = Object.keys(user); {, labels}
 
-  const [openDetails, setOpenDetails] = useState(false);
+  // const [openDetails, setOpenDetails] = useState(false);
 
-  function onOpenDetails() {
-    setOpenDetails(true);
-  }
-  function onCloseDetails() {
-    setOpenDetails(false);
-  }
+  // function onOpenDetails() {
+  //   setOpenDetails(true);
+  // }
+  // function onCloseDetails() {
+  //   setOpenDetails(false);
+  // }
 
   return (
     <>
@@ -28,16 +29,19 @@ function UserTableRaw({ user, index, labels }) {
         <td>{user.phone}</td>
         <td>{user.dateJoined}</td>
         <td className="flex justify-center">
-          <Button onClick={onOpenDetails}>
-            <span>المزيد</span>
-            <span className="text-sm">
-              <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
-            </span>
-          </Button>
+          <Link href={`/admin/users/${user.id}`}>
+            <Button>
+              <span>المزيد</span>
+              <span className="text-sm">
+                <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+              </span>
+            </Button>
+          </Link>
         </td>
       </tr>
 
-      <Modal isOpen={openDetails} onClose={onCloseDetails}>
+      <>
+        {/* <Modal isOpen={openDetails} onClose={onCloseDetails}>
         <Modal.Header>تفاصيل المستخدم</Modal.Header>
 
         <Modal.Body className="">
@@ -99,7 +103,7 @@ function UserTableRaw({ user, index, labels }) {
                 <p>{user.phone}</p>
               </div> */}
 
-              {keys.map((key, index) => {
+        {/*{keys.map((key, index) => {
                 if (
                   key === "id" ||
                   key === "image" ||
@@ -127,7 +131,8 @@ function UserTableRaw({ user, index, labels }) {
             <Button onClick={onCloseDetails}>حسنا</Button>
           </div>
         </Modal.Footer>
-      </Modal>
+      </Modal> */}
+      </>
     </>
   );
 }

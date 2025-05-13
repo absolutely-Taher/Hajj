@@ -3,8 +3,6 @@
 import UserTableRaw from "./UserTableRaw";
 
 function UserTable({ users }) {
-  // const keys = Object.keys(users[0]).slice(1, 5);
-
   return (
     <table className="user-table w-full min-w-[960px] overflow-x-auto">
       <thead>
@@ -28,7 +26,6 @@ function UserTable({ users }) {
             key={user.id}
             user={user}
             index={index}
-            // keys={keys}
             labels={users[0]}
           />
         ))}

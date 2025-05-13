@@ -7,147 +7,163 @@ export default async function Page({ params }) {
 
   return (
     <>
-      <div class="bg-white shadow-md rounded-xl p-6 mb-8">
-        <div class="flex justify-between items-center mb-6">
-          <div class="flex items-center space-x-4 reverse-space-x">
-            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
-              <i data-feather="users" class="text-green-600 w-8 h-8"></i>
-            </div>
+      <div className="bg-white rounded-xl shadow-lg min-w-[320px] flex flex-col md:flex-row">
+        {/* Side Panel */}
+        <div className="w-full md:w-64 bg-green-50 p-6 flex flex-col items-center">
+          <Avatar classes="w-[100px]" />
+
+          <h2 className="mt-4 font-bold text-xl text-primary-400 text-center">
+            (سالم الدوسري)
+          </h2>
+          <p className="text-gray-600 text-sm text-center">(ضيوف الرحمن)</p>
+
+          <div className="border-t border-green-200 w-full my-4"></div>
+
+          <div className="w-full mt-2">
+            <p className="text-gray-500 text-sm">تم تقديمه:</p>
+            <p className="text-primary-400 font-medium">(05-05-2025)</p>
+          </div>
+
+          <div className="w-full mt-4">
+            <p className="text-gray-500 text-sm">رقم الطلب:</p>
+            <p className="text-primary-400 font-medium">(#ORG-2025-063)</p>
+          </div>
+
+          <RequestDetailsButtons />
+        </div>
+
+        {/* Main Content */}
+        <div className="flex-1 p-6">
+          {/* <div className="flex flex-col md:flex-row md:items-center justify-between">
             <div>
-              <h1 class="text-2xl font-bold text-gray-800">
-                المعاملة بين فهد العتيبي
+              <h1 className="text-2xl font-bold text-primary-400">
+                طلب من حملة/شركة/جمعية/مورد
               </h1>
-              <p class="text-gray-500">شركة إغاثة</p>
+              <div className="inline-block bg-green-100 text-primary-400 text-xs font-medium px-3 py-1 rounded-full mt-1">
+                قيد المعالجة
+              </div>
             </div>
-          </div>
-          <div class="text-left">
-            <span class="text-sm text-gray-500 block">التاريخ</span>
-            <span class="text-lg font-semibold text-gray-700">
-              15 مارس 2025
-            </span>
-          </div>
-        </div>
+            <div className="mt-4 md:mt-0">
+              <div className="flex space-x-3">
+                <Button>موافقة</Button>
+                <Button type="danger">رفض</Button>
+              </div>
+            </div>
+          </div> */}
 
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 border-t border-gray-100 pt-6">
-          <div>
-            <span class="text-sm text-gray-500 block mb-1">
-              القيمة الإجمالية
-            </span>
-            <span class="text-lg font-bold text-gray-800">$2.5M</span>
-          </div>
-          <div>
-            <span class="text-sm text-gray-500 block mb-1">الربح</span>
-            <span class="text-lg font-bold text-green-600">$175K (15%)</span>
-          </div>
-          <div>
-            <span class="text-sm text-gray-500 block mb-1">الحالة</span>
-            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">
-              مكتملة
-            </span>
-          </div>
-          <div>
-            <span class="text-sm text-gray-500 block mb-1">آخر تحديث</span>
-            <span class="text-gray-700">28 أبريل 2025</span>
-          </div>
-        </div>
-      </div>
+          <div className="mt-8">
+            <h2 className="text-lg font-semibold text-gray-800">
+              معلومات الحملة/الجمعية/المورد/الشركة
+            </h2>
 
-      <div class="bg-white shadow-md rounded-xl p-6 mb-8">
-        <h2 class="text-xl font-semibold text-gray-800 mb-4">وصف المعاملة</h2>
-        <p class="text-gray-600 leading-relaxed">
-          وصف العرض اللي نفذته شركة الإغاثة. تفاصيل دقيقة عن طبيعة المعاملة
-          والخدمات المقدمة والأهداف المحققة.
-        </p>
-      </div>
+            <div className="mt-4 space-y-3">
+              <div className="flex">
+                <span className="w-32 text-gray-500">الاسم التجاري:</span>
+                <span className="text-gray-800">ضيوف الرحمن</span>
+              </div>
 
-      <div class="bg-white shadow-md rounded-xl p-6 mb-8">
-        <h2 class="text-xl font-semibold text-gray-800 mb-4">
-          الأطراف المشاركة
-        </h2>
-        <div class="grid md:grid-cols-2 gap-6">
-          <div>
-            <div class="flex items-center space-x-4 reverse-space-x mb-4">
-              <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                <i data-feather="user" class="text-blue-600 w-6 h-6"></i>
+              <div className="flex">
+                <span className="w-32 text-gray-500">الموقع الالكتروني:</span>
+                <span className="text-gray-800">www.greenfieldcorp.com</span>
               </div>
-              <div>
-                <span class="block font-semibold text-gray-800">
-                  فهد العتيبي
-                </span>
-                <span class="text-sm text-gray-500">المالك</span>
-              </div>
-            </div>
-            <div class="bg-gray-50 p-4 rounded-lg">
-              <div class="flex justify-between mb-2">
-                <span class="text-sm text-gray-500">البريد الإلكتروني</span>
-                <span class="text-gray-700">fahad@example.com</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-sm text-gray-500">رقم الهاتف</span>
-                <span class="text-gray-700">+966 55 123 4567</span>
-              </div>
-            </div>
-          </div>
-          <div>
-            <div class="flex items-center space-x-4 reverse-space-x mb-4">
-              <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
-                <i data-feather="home" class="text-purple-600 w-6 h-6"></i>
-              </div>
-              <div>
-                <span class="block font-semibold text-gray-800">
-                  شركة إغاثة
-                </span>
-                <span class="text-sm text-gray-500">الطرف الثاني</span>
-              </div>
-            </div>
-            <div class="bg-gray-50 p-4 rounded-lg">
-              <div class="flex justify-between mb-2">
-                <span class="text-sm text-gray-500">البريد الإلكتروني</span>
-                <span class="text-gray-700">info@eghatha.com</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-sm text-gray-500">رقم السجل التجاري</span>
-                <span class="text-gray-700">1234567890</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
 
-      <div class="bg-white shadow-md rounded-xl p-6 mb-8">
-        <h2 class="text-xl font-semibold text-gray-800 mb-4">
-          التفاصيل المالية
-        </h2>
-        <div class="grid md:grid-cols-3 gap-4">
-          <div>
-            <span class="text-sm text-gray-500 block mb-2">
-              القيمة الإجمالية
-            </span>
-            <span class="text-lg font-bold text-gray-800">$2,500,000</span>
+              {/* <div className="flex">
+                  <span className="w-32 text-gray-500">Size:</span>
+                  <span className="text-gray-800">100-249 employees</span>
+                </div> */}
+
+              <div className="flex">
+                <span className="w-32 text-gray-500">سنة التأسيس:</span>
+                <span className="text-gray-800">2018</span>
+              </div>
+
+              {/* <div className="flex">
+                  <span className="w-32 text-gray-500">Industry:</span>
+                  <span className="text-gray-800">Agriculture Technology</span>
+                </div> */}
+
+              <div className="flex">
+                <span className="w-32 text-gray-500">الموقع:</span>
+                <span className="text-gray-800">الرياض</span>
+              </div>
+            </div>
           </div>
+
+          <div className="border-t border-gray-200 my-6"></div>
+
           <div>
-            <span class="text-sm text-gray-500 block mb-2">صافي الربح</span>
-            <span class="text-lg font-bold text-green-600">$175,000</span>
+            <h2 className="text-lg font-semibold text-gray-800">
+              الاتصال الأساسي
+            </h2>
+
+            <div className="mt-4 space-y-3">
+              <div className="flex">
+                <span className="w-32 text-gray-500">الاسم:</span>
+                <span className="text-gray-800">سالم الدوسري</span>
+              </div>
+
+              <div className="flex">
+                <span className="w-32 text-gray-500">المنصب:</span>
+                <span className="text-gray-800">مدير الموارد البشرية</span>
+              </div>
+
+              <div className="flex">
+                <span className="w-32 text-gray-500">البريد الإلكتروني:</span>
+                <span className="text-gray-800">m.chen@greenfieldcorp.com</span>
+              </div>
+
+              <div className="flex">
+                <span className="w-32 text-gray-500">الهاتف:</span>
+                <span className="text-gray-800">(555) 234-5678</span>
+              </div>
+            </div>
           </div>
+
+          <div className="border-t border-gray-200 my-6"></div>
+
           <div>
-            <span class="text-sm text-gray-500 block mb-2">نسبة الربح</span>
-            <span class="text-lg font-bold text-gray-800">15%</span>
+            <h2 className="text-lg font-semibold text-gray-800">
+              ملاحظات إضافية
+            </h2>
+
+            <div className="mt-4 space-y-3">
+              {/* <div className="flex">
+                  <span className="w-32 text-gray-500">Purpose:</span>
+                  <span className="text-gray-800">
+                    API Integration for Agricultural Data Analytics
+                  </span>
+                </div> */}
+
+              {/* <div className="flex">
+                  <span className="w-32 text-gray-500">Users:</span>
+                  <span className="text-gray-800">15-20 initial users</span>
+                </div> */}
+
+              <div className="flex flex-col">
+                {/* <span className="w-32 text-gray-500">ملاحظات إضافية:</span> */}
+                <p className="text-gray-800 mt-2">
+                  هنا معلومات إضافية عن الطلب يود المرسل الإعلام بها
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="flex justify-between items-center">
-        <button class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition-colors flex items-center space-x-2 reverse-space-x">
-          <i data-feather="download" class="w-5 h-5"></i>
-          <span>تحميل الفاتورة</span>
-        </button>
-        <a
-          href="#"
-          class="text-gray-500 hover:text-gray-700 flex items-center space-x-2 reverse-space-x"
-        >
-          <i data-feather="arrow-right" class="w-5 h-5"></i>
-          <span>العودة للقائمة</span>
-        </a>
+      {/* Admin Notes Section */}
+      <div className="bg-white rounded-xl shadow-lg mt-6 p-6 min-w-[320px]">
+        <h2 className="text-lg font-semibold text-gray-800">ملاحظات الإدارة</h2>
+
+        <div className="mt-4">
+          <textarea
+            className="w-full border border-gray-300 rounded-md p-3 h-32 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+            placeholder="أضف ملاحظات عن هذا الطلب..."
+          ></textarea>
+        </div>
+
+        <div className="mt-3">
+          <Button>حفظ الملاحظات</Button>
+        </div>
       </div>
     </>
   );

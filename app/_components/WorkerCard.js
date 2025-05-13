@@ -9,6 +9,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Button from "./Button";
+import Link from "next/link";
 
 export default function WorkerCard({ worker }) {
   return (
@@ -76,10 +77,12 @@ export default function WorkerCard({ worker }) {
           <FontAwesomeIcon icon={faPencil} />
           <span>تعديل</span>
         </Button>
-        <Button>
-          <FontAwesomeIcon icon={faEye} />
-          <span>تفاصيل</span>
-        </Button>
+        <Link href={`/admin/workers/${worker.id}`}>
+          <Button>
+            <FontAwesomeIcon icon={faEye} />
+            <span>تفاصيل</span>
+          </Button>
+        </Link>
       </div>
     </li>
   );

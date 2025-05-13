@@ -11,6 +11,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Modal from "./Modal";
 import { useState } from "react";
 import Button from "./Button";
+import Link from "next/link";
 
 function DealsListItem({ deal }) {
   const [openDetails, setOpenDetails] = useState(false);
@@ -104,7 +105,9 @@ function DealsListItem({ deal }) {
       {/* Footer */}
       <div className="text-xs text-gray-500 text-right border-t border-gray-100 pt-3 flex justify-between items-center">
         <span>Last updated: April 28, 2025</span>
-        <Button>عرض التفاصيل</Button>
+        <Link href={`/admin/bills/${deal.id}`}>
+          <Button>عرض التفاصيل</Button>
+        </Link>
       </div>
     </div>
   );

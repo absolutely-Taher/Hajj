@@ -12,7 +12,7 @@ function Button({
   const color = {
     regular: "bg-primary-400 hover:bg-primary-500 text-white",
     regular_border:
-      "bg-transparent hover:bg-primary-500 text-primary-500 hover:text-white border border-primary-400",
+      "bg-transparent hover:bg-primary-400 text-primary-500 hover:text-white border border-primary-400",
     secondary: "bg-gray-100 hover:bg-gray-200 text-gray-900",
     secondary_border:
       "bg-transparent hover:bg-gray-200 text-gray-700 hover:text-black border border-gray-300",
@@ -22,24 +22,32 @@ function Button({
     warning: "bg-yellow-500 hover:bg-yellow-600 text-white",
     warning_border:
       "bg-transparent hover:bg-yellow-600 text-yellow-500 hover:text-white border border-yellow-500",
+    gray: "bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200",
+    gray_border:
+      "bg-transparent hover:bg-gray-200 text-gray-700 hover:text-white border border-gray-700",
+    blue: "bg-blue-500 text-white rounded-lg hover:bg-blue-700",
+    blue_border:
+      "bg-transparent hover:bg-blue-500 text-blue-700 hover:text-white border border-blue-700",
     custom: "",
   };
 
   const _rounded = {
     md: "rounded-md",
     full: "rounded-full",
+    custom: "",
   };
 
   const _size = {
     md: "py-1 px-2 md:py-2 md:px-4",
     lg: "py-2 px-4 md:py-3 md:px-6",
+    custom: "",
   };
 
   return (
     <button
       onClick={onClick}
       disabled={disabled}
-      className={`${color[type]} ${_size[size]} ${_rounded[rounded]} flex justify-center items-center gap-2 cursor-pointer ${classes}`}
+      className={`${color[type]} ${_size[size]} ${_rounded[rounded]} flex justify-center items-center gap-2 cursor-pointer transition duration-100 ${classes}`}
     >
       {children}
     </button>
