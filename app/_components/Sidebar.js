@@ -9,6 +9,9 @@ import { usePathname } from "next/navigation";
 function Sidebar({ links }) {
   const pathname = usePathname();
 
+  const root = pathname.split("/")[1];
+  console.log(root);
+
   return (
     <nav className="row-span-2 col-start-2 xl:w-[280px] transition-shadow shadow-sidebar-mobile lg:shadow-sidebar flex flex-col items-center gap-6 text-primary-500">
       <Logo classes="sm:w-[64px] md:w-[120px] lg:w-[190px]" />
@@ -17,7 +20,7 @@ function Sidebar({ links }) {
         {links.map((link, index) => {
           const isActive =
             pathname === link.href ||
-            (pathname.startsWith(link.href) && link.href !== "/admin");
+            (pathname.startsWith(link.href) && link.href !== "/" + root);
 
           return (
             <li

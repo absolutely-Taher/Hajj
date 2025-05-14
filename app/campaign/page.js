@@ -123,7 +123,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="mb-6">
+        {/* <section className="mb-6">
           <h3 className="flex gap-2 items-center font-semibold mb-3 text-gray-800">
             <FontAwesomeIcon icon={faList} />
             التصنيفات
@@ -135,7 +135,7 @@ export default function Page() {
             <CustomCheckbox id="category-dessert" label="حلويات" />
             <CustomCheckbox id="category-drinks" label="مشروبات" />
           </div>
-        </section>
+        </section> */}
 
         <section className="mb-6">
           <h3 className="flex gap-2 items-center font-semibold mb-3 text-gray-800">

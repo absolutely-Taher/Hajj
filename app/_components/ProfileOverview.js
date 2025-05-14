@@ -8,10 +8,10 @@ import {
   faTwitter,
 } from "@fortawesome/free-brands-svg-icons";
 
-export default function ProfileLeftSide({ user }) {
+export default function ProfileOverview({ user }) {
   return (
     <div className="flex flex-col items-center flex-1/3 bg-white rounded-xl shadow-md p-6 w-full lg:w-auto lg:self-start">
-      <div className="w-36 h-36 rounded-full border-1 border-primary overflow-hidden mb-2">
+      <div className="w-36 h-36 rounded-full border-1 overflow-hidden mb-2">
         <Avatar classes="w-full h-full" />
       </div>
 

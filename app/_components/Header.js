@@ -11,6 +11,9 @@ const pages = {
   "admin/bills": "الفواتير والمعاملات",
   "admin/workers": "العمال",
   "admin/profile": "الحساب",
+  charity: "التبرعات الواردة",
+  "charity/deals": "المعاملات",
+  "charity/profile": "معلومات الحساب",
 };
 
 function Header() {

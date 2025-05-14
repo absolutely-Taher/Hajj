@@ -1,5 +1,5 @@
-import ProfileLeftSide from "@/app/_components/ProfileRightSide";
-import ProfileRightSide from "@/app/_components/ProfileLeftSide";
+import ProfileDetails from "@/app/_components/ProfileDetails";
+import ProfileOverview from "@/app/_components/ProfileOverview";
 
 export default function Page() {
   // const res = await fetch("https://igatha.up.railway.app/api/v1/user/all");
@@ -11,8 +11,8 @@ export default function Page() {
 
   return (
     <div className="flex flex-col-reverse lg:flex-row gap-6">
-      <ProfileLeftSide /> {/* user={user} */}
-      <ProfileRightSide /> {/* user={user} */}
+      <ProfileDetails /> {/* user={user} */}
+      <ProfileOverview /> {/* user={user} */}
     </div>
   );
   // return (

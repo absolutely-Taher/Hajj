@@ -6,7 +6,7 @@ import Input from "./Input";
 import Button from "./Button";
 import { useState } from "react";
 
-export default function ProfileRightSide({ user }) {
+export default function ProfileDetails({ user }) {
   const [isEditing, setIsEditing] = useState(false);
   const [name, setName] = useState("فهد سريع");
   const [email, setEmail] = useState("fahad@gmail.com");
