@@ -51,6 +51,8 @@ const links = [
 ];
 
 export default function Layout({ children }) {
+  const x = 0;
+
   return (
     <div className="grid grid-cols-[1fr_auto] grid-rows-[auto_1fr] h-screen">
       <Header />

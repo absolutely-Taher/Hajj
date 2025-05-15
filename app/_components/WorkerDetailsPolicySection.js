@@ -1,22 +1,12 @@
-"use client";
-
 import {
   faCheck,
   faFloppyDisk,
   faShield,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useState } from "react";
 import Button from "./Button";
 
 export default function WorkerDetailsPolicySection() {
-  const [policy1, setPolicy1] = useState(true);
-  const [policy2, setPolicy2] = useState(true);
-  const [policy3, setPolicy3] = useState(false);
-  const [policy4, setPolicy4] = useState(false);
-  const [policy5, setPolicy5] = useState(false);
-  const [policy6, setPolicy6] = useState(false);
-
   return (
     <section className="bg-white p-6 rounded-xl shadow-sm mb-6">
       <div className="flex justify-between items-center mb-4">
