@@ -1,19 +1,19 @@
 "use client";
 
-import { useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCreditCard,
-  faPlus,
-  faTrash,
   faPencil,
-  faCcVisa,
-  faCcMastercard,
-  faCcApplePay,
-  faCcPaypal,
+  faPlus,
+  // faCcVisa,
+  // faCcMastercard,
+  // faCcApplePay,
+  // faCcPaypal,
   faShieldAlt,
   faStar,
+  faTrash,
 } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useState } from "react";
 
 export default function Page() {
   const [paymentMethods, setPaymentMethods] = useState([
