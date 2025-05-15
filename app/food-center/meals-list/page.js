@@ -16,6 +16,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import Button from "../../_components/Button";
+import ImageSlider from "@/app/_components/ImageSlider";
 
 // Sample data for meals
 const mealsList = [
@@ -68,7 +69,7 @@ const mealsList = [
   {
     id: 5,
     name: "وجبة غداء - كبسة لحم",
-    images: ["/default-image.svg", "/kabsa.svg", "/meat-dish.svg"],
+    images: ["/default-image.svg", "/default-image.svg", "/default-image.svg"],
     date: "2023-04-05",
     description: "كبسة لحم تقليدية مع الأرز والبهارات العربية والمكسرات",
     price: 42.5,
@@ -468,48 +469,7 @@ export default function Page() {
                 className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100"
               >
                 {/* Meal Image with carousel */}
-                <div className="relative h-48 w-full overflow-hidden">
-                  <Image
-                    src={meal.images[0]} // Display the first image
-                    alt={meal.name}
-                    className="object-cover hover:scale-105 transition-transform duration-300"
-                    fill
-                  />
-                  {meal.discount > 0 && (
-                    <div className="absolute top-2 right-2">
-                      <span className="px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-700">
-                        خصم {meal.discount}%
-                      </span>
-                    </div>
-                  )}
-                  {/* <div className="absolute top-2 left-2">
-                    <span className="px-2 py-1 rounded-full text-xs font-medium bg-primary-100 text-primary-700">
-                      {meal.tags.includes("إفطار")
-                        ? "إفطار"
-                        : meal.tags.includes("غداء")
-                        ? "غداء"
-                        : meal.tags.includes("عشاء")
-                        ? "عشاء"
-                        : meal.tags.includes("سحور")
-                        ? "سحور"
-                        : "وجبة"}
-                    </span>
-                  </div> */}
-                  {meal.images.length > 1 && (
-                    <div className="absolute bottom-2 left-0 right-0 flex justify-center">
-                      <div className="flex gap-1">
-                        {meal.images.map((_, index) => (
-                          <span
-                            key={index}
-                            className={`w-2 h-2 rounded-full ${
-                              index === 0 ? "bg-white" : "bg-white/50"
-                            }`}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
+                <ImageSlider images={meal.images} />
 
                 {/* Meal Info */}
                 <div className="p-4">
@@ -575,7 +535,7 @@ export default function Page() {
                         size="sm"
                         classes="bg-primary-50 text-primary-600 hover:bg-primary-100"
                       >
-                        عرض التفاصيل
+                        كيف تظهر للحملة
                       </Button>
                     </Link>
 

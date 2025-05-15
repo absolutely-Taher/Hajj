@@ -410,7 +410,7 @@ export default function Page() {
               return (
                 <li
                   key={request.id}
-                  className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100"
+                  className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 border border-gray-100"
                 >
                   <div className="p-4">
                     <div className="flex items-start lg:items-center flex-col lg:flex-row gap-4">

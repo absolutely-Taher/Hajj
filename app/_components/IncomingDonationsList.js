@@ -1,8 +1,8 @@
 "use client";
 
+import image from "@/public/default-user.svg";
 import { useMemo } from "react";
 import IncomingDonationsListItem from "./IncomingDonationsListItem";
-import image from "@/public/default-user.svg";
 
 const data = [
   {
@@ -237,7 +237,7 @@ function IncomingDonationsList({
     }
 
     return result;
-  }, [data, searchTerm, filters, sortBy]);
+  }, [searchTerm, filters, sortBy]);
 
   return (
     <div className="mb-4">

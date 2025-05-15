@@ -52,7 +52,7 @@ function Header() {
 
   return (
     <header className="sticky top-0 z-50 rtl transition-all bg-white/70 backdrop-blur-lg duration-300">
-      <div className="main-container py-3 flex justify-between items-center">
+      <div className="p-3 flex justify-between items-center">
         {/* Right: Page Title & Breadcrumb */}
         <section className="flex items-center">
           <h2 className="font-bold text-primary-500 text-xl md:text-2xl flex items-center gap-1">

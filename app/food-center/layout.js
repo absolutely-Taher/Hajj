@@ -11,6 +11,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Header from "../_components/Header";
+import { Suspense } from "react";
 
 const links = [
   {
@@ -59,9 +60,11 @@ export default function Layout({ children }) {
 
       <Sidebar links={links} />
 
-      <div className="rtl transition-shadow shadow-main-mobile lg:shadow-main overflow-auto">
-        <main className="main-container mx-auto">{children}</main>
-      </div>
+      <Suspense fallback={<div>Loading...</div>}>
+        <div className="rtl transition-shadow shadow-main-mobile lg:shadow-main overflow-auto">
+          <main className="main-container mx-auto">{children}</main>
+        </div>
+      </Suspense>
     </div>
   );
 }
