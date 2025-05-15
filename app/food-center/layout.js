@@ -7,7 +7,6 @@ import {
   faCircleUser,
   faDolly,
   faFileMedical,
-  faHandHoldingDollar,
   faTableList,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -45,11 +44,6 @@ const links = [
     icon: <FontAwesomeIcon icon={faBoxesStacked} />,
   },
   {
-    href: "/food-center/charities",
-    label: "الجمعيات الخيرية",
-    icon: <FontAwesomeIcon icon={faHandHoldingDollar} />,
-  },
-  {
     href: "/food-center/profile",
     label: "الحساب",
     icon: <FontAwesomeIcon icon={faCircleUser} />,
@@ -63,7 +57,7 @@ export default function Layout({ children }) {
 
       <Sidebar links={links} />
 
-      <div className="rtl transition-shadow shadow-main-mobile lg:shadow-main">
+      <div className="rtl transition-shadow shadow-main-mobile lg:shadow-main overflow-auto">
         <main className="main-container mx-auto">{children}</main>
       </div>
     </div>

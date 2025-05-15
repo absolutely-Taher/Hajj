@@ -1,16 +1,15 @@
 "use client";
 
-import Link from "next/link";
-import Logo from "./Logo";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faRightFromBracket } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Logo from "./Logo";
 
 function Sidebar({ links }) {
   const pathname = usePathname();
 
   const root = pathname.split("/")[1];
-  console.log(root);
 
   return (
     <nav className="row-span-2 col-start-2 xl:w-[280px] transition-shadow shadow-sidebar-mobile lg:shadow-sidebar flex flex-col items-center gap-6 text-primary-500">
@@ -55,7 +54,7 @@ function Sidebar({ links }) {
         })}
       </ul>
 
-      <button className="mb-6 w-full flex justify-end items-center gap-4 p-4 hover:bg-red-500 hover:text-white transition-colors duration-200 cursor-pointer">
+      <button className="mb-6 rounded-lg w-full flex justify-end items-center gap-4 p-4 hover:bg-red-500 hover:text-white transition-colors duration-200 cursor-pointer">
         <span className="hidden font-bold md:block lg:text-2xl">
           تسجيل خروج
         </span>

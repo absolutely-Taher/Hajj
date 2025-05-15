@@ -11,7 +11,7 @@ import Header from "../_components/Header";
 const links = [
   {
     href: "/charity",
-    label: "التبرعات الواردة",
+    label: "التبرعات المتاحة",
     icon: <FontAwesomeIcon icon={faHandHoldingDollar} />,
   },
   {

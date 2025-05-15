@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import IncomingDonationsListItem from "./IncomingDonationsListItem";
 import image from "@/public/default-user.svg";
 
@@ -166,14 +167,97 @@ const data = [
   },
 ];
 
-function IncomingDonationsList() {
+function IncomingDonationsList({
+  searchTerm = "",
+  filters = {},
+  sortBy = "date-new",
+}) {
+  const filteredData = useMemo(() => {
+    let result = [...data];
+
+    // Apply search filter (name && description)
+    if (searchTerm) {
+      const searchLower = searchTerm.toLowerCase();
+      result = result.filter(
+        (donation) =>
+          donation.name.toLowerCase().includes(searchLower) ||
+          donation.description.toLowerCase().includes(searchLower)
+      );
+    }
+
+    // Apply rating filter
+    if (filters.rating) {
+      result = result.filter((donation) => donation.rating >= filters.rating);
+    }
+
+    // Apply date range filter
+    if (filters.dateRange && filters.dateRange !== "all") {
+      const now = new Date();
+      let startDate = new Date();
+
+      switch (filters.dateRange) {
+        case "today":
+          startDate.setHours(0, 0, 0, 0);
+          break;
+        case "week":
+          startDate.setDate(now.getDate() - 7);
+          break;
+        case "month":
+          startDate.setMonth(now.getMonth() - 1);
+          break;
+        case "year":
+          startDate.setFullYear(now.getFullYear() - 1);
+          break;
+        default:
+          break;
+      }
+
+      result = result.filter((donation) => {
+        const donationDate = new Date(donation.date);
+        return donationDate >= startDate;
+      });
+    }
+
+    // Apply sorting
+    switch (sortBy) {
+      case "date-new":
+        result.sort((a, b) => new Date(b.date) - new Date(a.date));
+        break;
+      case "date-old":
+        result.sort((a, b) => new Date(a.date) - new Date(b.date));
+        break;
+      case "rating-high":
+        result.sort((a, b) => b.rating - a.rating);
+        break;
+      case "rating-low":
+        result.sort((a, b) => a.rating - b.rating);
+        break;
+      default:
+        break;
+    }
+
+    return result;
+  }, [data, searchTerm, filters, sortBy]);
+
   return (
-    //
-    <ul className="donations-listt grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-8 xl:grid-cols-3 mt-4">
-      {data.map((donation) => (
-        <IncomingDonationsListItem key={donation.id} donation={donation} />
-      ))}
-    </ul>
+    <div className="mb-4">
+      {filteredData.length === 0 ? (
+        <div className="bg-white rounded-lg p-8 text-center shadow-sm">
+          <p className="text-lg text-secondary-800">
+            لا توجد تبرعات تطابق معايير البحث
+          </p>
+          <p className="text-sm text-gray-500 mt-2">
+            يرجى تغيير معايير البحث أو الفلترة وإعادة المحاولة
+          </p>
+        </div>
+      ) : (
+        <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-6 xl:grid-cols-3">
+          {filteredData.map((donation) => (
+            <IncomingDonationsListItem key={donation.id} donation={donation} />
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
 

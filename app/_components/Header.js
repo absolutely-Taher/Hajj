@@ -1,6 +1,14 @@
 "use client";
 
+import {
+  faChevronLeft,
+  faSignOut,
+  faUser,
+} from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import Avatar from "./Avatar";
 import Notification from "./Notification";
 
@@ -11,30 +19,113 @@ const pages = {
   "admin/bills": "الفواتير والمعاملات",
   "admin/workers": "العمال",
   "admin/profile": "الحساب",
-  charity: "التبرعات الواردة",
+  charity: "التبرعات المتاحة",
   "charity/deals": "المعاملات",
   "charity/profile": "معلومات الحساب",
+  "food-center": "لوحة التحكم",
+  "food-center/requests": "الطلبات",
+  "food-center/supplies": "الموارد",
+  "food-center/meals-list": "قائمة العروض",
+  "food-center/deals": "المعاملات",
+  "food-center/leftovers": "الفائض",
+  "food-center/profile": "ملومات الحساب",
+  supplyer: "لوحة التحكم",
+  "supplyer/requests": "الطلبات",
+  "supplyer/supplies-list": "قائمة العروض",
+  "supplyer/deals": "المعاملات",
+  "supplyer/leftovers": "الفائض",
+  "supplyer/profile": "ملومات الحساب",
 };
 
 function Header() {
   const pathname = usePathname();
-
   const pageName = pathname.split("/").slice(1, 3).join("/");
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+
+  const toggleProfileMenu = () => {
+    setProfileMenuOpen(!profileMenuOpen);
+  };
+
+  const closeProfileMenu = () => {
+    setProfileMenuOpen(false);
+  };
 
   return (
-    <header className="row-start-1 p-2 flex justify-between items-center gap-4 md:px-4">
-      <section className="flex items-center gap-1">
-        <Notification />
+    <header className="sticky top-0 z-50 rtl transition-all bg-white/70 backdrop-blur-lg duration-300">
+      <div className="main-container py-3 flex justify-between items-center">
+        {/* Right: Page Title & Breadcrumb */}
+        <section className="flex items-center">
+          <h2 className="font-bold text-primary-500 text-xl md:text-2xl flex items-center gap-1">
+            {pages[pageName]}
+            {pathname !== "/admin" &&
+              pathname !== "/charity" &&
+              pathname !== "/food-center" &&
+              pathname !== "/supplyer" && (
+                <span className="flex items-center text-gray-400 text-sm font-normal">
+                  <FontAwesomeIcon
+                    icon={faChevronLeft}
+                    className="rotate-180 mx-2"
+                  />
+                  <Link
+                    href={`/${pageName.split("/")[0]}`}
+                    className="hover:text-primary-400 transition-colors"
+                  >
+                    {pages[pageName.split("/")[0]]}
+                  </Link>
+                </span>
+              )}
+          </h2>
+        </section>
 
-        <Avatar classes="sm:w-[48px] md:ww-[64px]" />
+        {/* Left: User Actions */}
+        <section className="flex items-center gap-3">
+          {/* Notifications */}
+          <Notification />
 
-        <span className="text-sm sm:text-[16px]">اسم المستخدم</span>
-      </section>
-      <section>
-        <h2 className="font-bold text-primary-500 sm:text-xl md:text-2xl">
-          {pages[pageName]}
-        </h2>
-      </section>
+          {/* Profile */}
+          <div className="relative">
+            <button
+              onClick={toggleProfileMenu}
+              className={`flex cursor-pointer items-center gap-2 py-1 px-2 rounded-full transition-all duration-300 ${
+                profileMenuOpen ? "bg-gray-200" : "hover:bg-gray-100"
+              }`}
+            >
+              <Avatar classes="w-8 h-8 rounded-full border-2 border-primary-300" />
+              <span className="text-sm font-medium hidden md:inline">
+                اسم المستخدم
+              </span>
+            </button>
+
+            {/* Profile Dropdown Menu */}
+            {profileMenuOpen && (
+              <>
+                <div
+                  className="fixed inset-0 z-40"
+                  onClick={closeProfileMenu}
+                ></div>
+                <div className="absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-lg z-50 py-1 animate-fadeIn">
+                  <Link
+                    href={`/${pageName.split("/")[0]}/profile`}
+                    className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary-500 transition-colors"
+                    onClick={closeProfileMenu}
+                  >
+                    <FontAwesomeIcon icon={faUser} />
+                    <span>الملف الشخصي</span>
+                  </Link>
+                  <hr className="my-1 border-gray-200" />
+                  <button
+                    className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
+                    onClick={closeProfileMenu}
+                  >
+                    <FontAwesomeIcon icon={faSignOut} />
+                    <span>تسجيل الخروج</span>
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        </section>
+      </div>
     </header>
   );
 }

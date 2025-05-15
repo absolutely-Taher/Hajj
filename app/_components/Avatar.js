@@ -11,7 +11,7 @@ function Avatar({ classes = "", custom = false }) {
       // width={width}
       // height={height}
       // sizes="100vh"
-      className={`max-w-full h-auto {!custom && 'w-[32px]'} ${classes}`}
+      className={`max-w-full h-auto ${!custom && "w-[32px]"} ${classes}`}
     />
   );
 }
