@@ -1,22 +1,25 @@
 "use client";
 
-import { useState } from "react";
-import Tag from "./Tag";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCalendarAlt,
   faClock,
   faEnvelope,
   faLocationDot,
   faPhone,
-  faUser,
   faUserGroup,
 } from "@fortawesome/free-solid-svg-icons";
-import Button from "./Button";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import Button from "./Button";
+import Tag from "./Tag";
 
 export default function RequestDetails({ requestDetails }) {
   const [activeTab, setActiveTab] = useState("details");
+
+  const pathname = usePathname();
+  const seller = pathname.split("/")[1];
 
   return (
     <>
@@ -30,7 +33,7 @@ export default function RequestDetails({ requestDetails }) {
             onClick={() => setActiveTab("details")}
             className={`py-3 px-1 border-b-2 font-medium text-sm ${
               activeTab === "details"
-                ? "border-primary-500 text-primary-500"
+                ? "border-primary-500 cursor-pointer text-primary-500"
                 : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
             }`}
             aria-current={activeTab === "details" ? "page" : undefined}
@@ -39,15 +42,15 @@ export default function RequestDetails({ requestDetails }) {
           </button>
 
           <button
-            onClick={() => setActiveTab("campaign")}
+            onClick={() => setActiveTab(seller)}
             className={`py-3 px-1 border-b-2 font-medium text-sm ${
-              activeTab === "campaign"
-                ? "border-primary-500 text-primary-500"
+              activeTab === seller
+                ? "border-primary-500 cursor-pointer text-primary-500"
                 : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
             }`}
-            aria-current={activeTab === "campaign" ? "page" : undefined}
+            aria-current={activeTab === seller ? "page" : undefined}
           >
-            معلومات الحملة
+            معلومات {seller === "supplyer" ? "مركز الإعاشة" : "الحملة"}
           </button>
         </nav>
       </div>
@@ -57,12 +60,12 @@ export default function RequestDetails({ requestDetails }) {
         {/* Left column - Meal details */}
         <section
           className={`lg:col-span-2 ${
-            activeTab === "campaign" ? "hidden lg:block" : ""
+            activeTab === seller ? "hidden lg:block" : ""
           }`}
         >
           <article className="bg-white rounded-lg shadow-sm p-6 mb-6">
             <h2 className="text-xl font-bold text-secondary-800 mb-4">
-              تفاصيل الوجبة
+              تفاصيل {seller === "supplyer" ? "الإمداد" : "الوجبة"}
             </h2>
 
             <div className="flex flex-col md:flex-row gap-6">
@@ -105,7 +108,8 @@ export default function RequestDetails({ requestDetails }) {
                   <div>
                     <span className="text-sm text-gray-500 block">الكمية:</span>
                     <span className="font-semibold text-secondary-800">
-                      {requestDetails.quantity} وجبة
+                      {requestDetails.quantity}{" "}
+                      {seller === "supplyer" ? "صندوق" : "وجبة"}
                     </span>
                   </div>
 
@@ -179,18 +183,18 @@ export default function RequestDetails({ requestDetails }) {
           </article>
         </section>
 
-        {/* Right column - Campaign details */}
+        {/* Right column - Buyer details */}
         <section className={activeTab === "details" ? "hidden lg:block" : ""}>
           <article className="bg-white rounded-lg shadow-sm p-6">
             <div className="flex items-center gap-4 mb-6">
-              <div className="relative w-16 h-16 rounded-full overflow-hidden">
+              <figure className="relative w-16 h-16 rounded-full overflow-hidden">
                 <Image
                   src={requestDetails.campaign.logo}
                   alt={requestDetails.campaign.name}
                   fill
                   className="object-cover"
                 />
-              </div>
+              </figure>
 
               <div>
                 <h2 className="text-xl font-bold text-secondary-800">
@@ -209,19 +213,6 @@ export default function RequestDetails({ requestDetails }) {
             </div>
 
             <div className="space-y-4">
-              <div>
-                <h3 className="text-md font-medium text-gray-500 mb-1">
-                  المسؤول:
-                </h3>
-                <p className="font-semibold text-secondary-800 flex items-center">
-                  <FontAwesomeIcon
-                    icon={faUser}
-                    className="ml-2 text-primary-400"
-                  />
-                  {requestDetails.campaign.contactPerson}
-                </p>
-              </div>
-
               <div>
                 <h3 className="text-md font-medium text-gray-500 mb-1">
                   رقم الهاتف:
@@ -258,18 +249,20 @@ export default function RequestDetails({ requestDetails }) {
                 </p>
               </div>
 
-              <div>
-                <h3 className="text-md font-medium text-gray-500 mb-1">
-                  عدد الحجاج:
-                </h3>
-                <p className="font-semibold text-secondary-800 flex items-center">
-                  <FontAwesomeIcon
-                    icon={faUserGroup}
-                    className="ml-2 text-primary-400"
-                  />
-                  {requestDetails.campaign.pilgrims} حاج
-                </p>
-              </div>
+              {seller === "food-center" && (
+                <div>
+                  <h3 className="text-md font-medium text-gray-500 mb-1">
+                    عدد الحجاج:
+                  </h3>
+                  <p className="font-semibold text-secondary-800 flex items-center">
+                    <FontAwesomeIcon
+                      icon={faUserGroup}
+                      className="ml-2 text-primary-400"
+                    />
+                    {requestDetails.campaign.pilgrims} حاج
+                  </p>
+                </div>
+              )}
 
               <div>
                 <h3 className="text-md font-medium text-gray-500 mb-1">

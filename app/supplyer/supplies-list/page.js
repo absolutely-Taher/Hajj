@@ -1,7 +1,9 @@
 "use client";
 
+import ImageSlider from "@/app/_components/ImageSlider";
 import {
   faArrowRightArrowLeft,
+  faBoxesPacking,
   faCalendarDay,
   faChevronDown,
   faCoins,
@@ -10,72 +12,30 @@ import {
   faPlus,
   faSearch,
   faTrash,
+  faWarehouse,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import Button from "../../_components/Button";
-import ImageSlider from "@/app/_components/ImageSlider";
 
-// Sample data for meals
-const mealsList = [
+// Sample data for supplies
+const suppliesList = [
   {
     id: 1,
-    name: "وجبة إفطار عربية",
+    name: "أدوات مطبخ متعددة الاستخدام",
     images: ["/default-image.svg", "/default-image.svg", "/default-image.svg"],
-    date: "2023-04-15",
+    availableUntil: "2025-06-30",
     description:
-      "وجبة إفطار عربية تقليدية تتضمن فول، حمص، جبنة، زيتون، وخبز عربي",
-    price: 25.99,
-    discount: 10, // 10% discount
-    maxOrders: 200,
-    tags: ["حلال", "نباتي", "إفطار", "تقليدي", "عربي"],
-  },
-  {
-    id: 2,
-    name: "وجبة غداء - دجاج مشوي",
-    images: ["/default-image.svg", "/default-image.svg"],
-    date: "2023-04-12",
-    description: "صدور دجاج مشوية مع الأرز البسمتي والخضروات المشكلة",
-    price: 35.5,
-    discount: 0, // no discount
-    maxOrders: 150,
-    tags: ["حلال", "غني بالبروتين", "غداء", "مشوي", "دجاج"],
-  },
-  {
-    id: 3,
-    name: "وجبة عشاء خفيفة",
-    images: ["/default-image.svg", "/default-image.svg"],
-    date: "2023-04-10",
-    description: "وجبة خفيفة تتكون من شوربة عدس، سلطة خضراء، وساندويش جبنة",
-    price: 18.75,
+      "مجموعة أدوات مطبخ متعددة الاستخدام، تشمل سكاكين، ملاعق، شوك، وأدوات تقطيع عالية الجودة",
+    pricePerUnit: 120.5,
     discount: 15, // 15% discount
-    maxOrders: 120,
-    tags: ["حلال", "منخفض السعرات", "عشاء", "خفيف", "صحي"],
-  },
-  {
-    id: 4,
-    name: "وجبة سحور صحية",
-    images: ["/default-image.svg", "/default-image.svg"],
-    date: "2023-04-08",
-    description:
-      "وجبة سحور صحية غنية بالبروتين والألياف لتمد الجسم بالطاقة لفترة طويلة",
-    price: 22.99,
-    discount: 5, // 5% discount
-    maxOrders: 100,
-    tags: ["حلال", "صحي", "سحور", "غني بالألياف", "مغذي"],
-  },
-  {
-    id: 5,
-    name: "وجبة غداء - كبسة لحم",
-    images: ["/default-image.svg", "/default-image.svg", "/default-image.svg"],
-    date: "2023-04-05",
-    description: "كبسة لحم تقليدية مع الأرز والبهارات العربية والمكسرات",
-    price: 42.5,
-    discount: 8, // 8% discount
-    maxOrders: 80,
-    tags: ["حلال", "تقليدي", "غداء", "لحم", "حار", "غني بالبروتين"],
+    availableQuantity: 50,
+    minOrderQuantity: 5,
+    unit: "مجموعة",
+    location: "المستودع الرئيسي - الرياض",
+    category: "أدوات مطبخ",
+    tags: ["مطبخ", "عالي الجودة", "ستانلس ستيل", "متعدد الاستخدام"],
   },
 ];
 
@@ -86,49 +46,54 @@ export default function Page() {
   const [sortBy, setSortBy] = useState("date-new");
   const [priceRangeFilter, setPriceRangeFilter] = useState({
     min: 0,
-    max: 100,
+    max: 500,
   });
 
-  // Filter and sort the meals
-  const filteredMeals = mealsList
-    .filter((meal) => {
+  // Filter and sort the supplies
+  const filteredSupplies = suppliesList
+    .filter((supply) => {
       // Apply search filter
       if (searchTerm) {
         const searchLower = searchTerm.toLowerCase();
         return (
-          meal.name.toLowerCase().includes(searchLower) ||
-          meal.description.toLowerCase().includes(searchLower) ||
-          meal.tags.some((tag) => tag.toLowerCase().includes(searchLower))
+          supply.name.toLowerCase().includes(searchLower) ||
+          supply.description.toLowerCase().includes(searchLower) ||
+          supply.category.toLowerCase().includes(searchLower) ||
+          supply.tags.some((tag) => tag.toLowerCase().includes(searchLower))
         );
       }
       return true;
     })
-    .filter((meal) => {
-      // Apply category filter based on tags
+    .filter((supply) => {
+      // Apply category filter
       if (categoryFilter === "all") return true;
-      return meal.tags.includes(categoryFilter);
+      return (
+        supply.category === categoryFilter ||
+        supply.tags.includes(categoryFilter)
+      );
     })
-    .filter((meal) => {
+    .filter((supply) => {
       // Apply price range filter
       return (
-        meal.price >= priceRangeFilter.min && meal.price <= priceRangeFilter.max
+        supply.pricePerUnit >= priceRangeFilter.min &&
+        supply.pricePerUnit <= priceRangeFilter.max
       );
     })
     .sort((a, b) => {
       // Apply sorting
       switch (sortBy) {
         case "date-new":
-          return new Date(b.date) - new Date(a.date);
+          return new Date(b.availableUntil) - new Date(a.availableUntil);
         case "date-old":
-          return new Date(a.date) - new Date(b.date);
+          return new Date(a.availableUntil) - new Date(b.availableUntil);
         case "price-low":
-          return a.price - b.price;
+          return a.pricePerUnit - b.pricePerUnit;
         case "price-high":
-          return b.price - a.price;
+          return b.pricePerUnit - a.pricePerUnit;
         case "discount-high":
           return b.discount - a.discount;
-        case "max-orders-high":
-          return b.maxOrders - a.maxOrders;
+        case "quantity-high":
+          return b.availableQuantity - a.availableQuantity;
         default:
           return 0;
       }
@@ -165,11 +130,21 @@ export default function Page() {
     setCategoryFilter("all");
     setSortBy("date-new");
     setSearchTerm("");
-    setPriceRangeFilter({ min: 0, max: 100 });
+    setPriceRangeFilter({ min: 0, max: 500 });
   };
 
   return (
     <div className="rtl mb-8 mt-3">
+      {/* Page Title */}
+      <div className="mb-6">
+        <h1 className="text-2xl font-bold text-secondary-800">
+          إدارة التوريدات
+        </h1>
+        <p className="text-gray-600">
+          إدارة وعرض جميع التوريدات المتاحة من قبلك
+        </p>
+      </div>
+
       {/* Filters Header */}
       <div className="bg-white rounded-lg shadow-sm p-4 mb-6">
         {/* Search Bar */}
@@ -179,21 +154,21 @@ export default function Page() {
             type="text"
             value={searchTerm}
             onChange={handleSearchChange}
-            placeholder="ابحث عن اسم الوجبة، المكونات، أو الفئة..."
+            placeholder="ابحث عن اسم التوريد، الوصف، الفئة..."
             className="flex-1 px-4 py-2 bg-transparent outline-none text-secondary-800"
           />
         </div>
 
         {/* Filter Controls */}
         <div className="flex flex-wrap gap-2">
-          {/* Category/Tags Filter */}
+          {/* Category Filter */}
           <div className="relative">
             <button
               onClick={() => toggleFilterMenu("category")}
               className="flex items-center gap-1 bg-gray-200 hover:bg-gray-300 cursor-pointer transition-colors px-3 py-2 rounded-md text-sm"
             >
               <FontAwesomeIcon icon={faFilter} />
-              <span>الوسوم</span>
+              <span>الفئة</span>
               <FontAwesomeIcon
                 icon={faChevronDown}
                 className={`transition-transform ${
@@ -206,16 +181,14 @@ export default function Page() {
               <div className="absolute top-full right-0 mt-1 z-30 bg-white shadow-md rounded-lg p-3 min-w-44 border border-gray-200">
                 <div className="space-y-2">
                   {[
-                    { id: "all", label: "جميع الوسوم" },
-                    { id: "إفطار", label: "إفطار" },
-                    { id: "غداء", label: "غداء" },
-                    { id: "عشاء", label: "عشاء" },
-                    { id: "سحور", label: "سحور" },
-                    { id: "حلال", label: "حلال" },
-                    { id: "نباتي", label: "نباتي" },
-                    { id: "صحي", label: "صحي" },
-                    { id: "حار", label: "حار" },
-                    { id: "غني بالبروتين", label: "غني بالبروتين" },
+                    { id: "all", label: "جميع الفئات" },
+                    { id: "أدوات مطبخ", label: "أدوات مطبخ" },
+                    { id: "معدات تنظيف", label: "معدات تنظيف" },
+                    { id: "مواد غذائية", label: "مواد غذائية" },
+                    { id: "أثاث", label: "أثاث" },
+                    { id: "مستلزمات طبية", label: "مستلزمات طبية" },
+                    { id: "قرطاسية", label: "قرطاسية" },
+                    { id: "إلكترونيات", label: "إلكترونيات" },
                   ].map((category) => (
                     <div key={category.id} className="flex items-center">
                       <button
@@ -272,7 +245,7 @@ export default function Page() {
                     <input
                       type="range"
                       min="0"
-                      max="100"
+                      max="500"
                       value={priceRangeFilter.min}
                       onChange={(e) =>
                         setPriceRangeFilter({
@@ -290,7 +263,7 @@ export default function Page() {
                     <input
                       type="range"
                       min="0"
-                      max="100"
+                      max="500"
                       value={priceRangeFilter.max}
                       onChange={(e) =>
                         setPriceRangeFilter({
@@ -335,14 +308,14 @@ export default function Page() {
               <div className="absolute top-full right-0 mt-1 z-30 bg-white shadow-md rounded-lg p-3 min-w-56 border border-gray-200">
                 <div className="space-y-2">
                   {[
-                    { id: "date-new", label: "تاريخ الإضافة: الأحدث" },
-                    { id: "date-old", label: "تاريخ الإضافة: الأقدم" },
+                    { id: "date-new", label: "تاريخ الصلاحية: الأبعد" },
+                    { id: "date-old", label: "تاريخ الصلاحية: الأقرب" },
                     { id: "price-low", label: "السعر: من الأقل" },
                     { id: "price-high", label: "السعر: من الأعلى" },
                     { id: "discount-high", label: "الخصم: من الأعلى" },
                     {
-                      id: "max-orders-high",
-                      label: "الطلبات المتاحة: من الأعلى",
+                      id: "quantity-high",
+                      label: "الكمية المتاحة: من الأعلى",
                     },
                   ].map((sort) => (
                     <div key={sort.id} className="flex items-center">
@@ -397,7 +370,7 @@ export default function Page() {
         {/* Active Filters Display */}
         {(categoryFilter !== "all" ||
           priceRangeFilter.min > 0 ||
-          priceRangeFilter.max < 100) && (
+          priceRangeFilter.max < 500) && (
           <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t border-gray-200">
             <div className="text-sm text-gray-500">الفلاتر النشطة:</div>
 
@@ -413,13 +386,13 @@ export default function Page() {
               </div>
             )}
 
-            {(priceRangeFilter.min > 0 || priceRangeFilter.max < 100) && (
+            {(priceRangeFilter.min > 0 || priceRangeFilter.max < 500) && (
               <div className="flex items-center gap-1 bg-primary-100 text-primary-500 text-xs px-2 py-1 rounded-full">
                 <span>
                   السعر: {priceRangeFilter.min} - {priceRangeFilter.max} ر.س
                 </span>
                 <button
-                  onClick={() => setPriceRangeFilter({ min: 0, max: 100 })}
+                  onClick={() => setPriceRangeFilter({ min: 0, max: 500 })}
                   className="hover:text-primary-600"
                 >
                   <FontAwesomeIcon icon={faChevronDown} />
@@ -431,31 +404,31 @@ export default function Page() {
       </div>
 
       <Link
-        href="/food-center/meals-list/add"
+        href="/supplyer/supplies/add"
         className="flex justify-end items-center mb-6"
       >
         <Button type="regular" size="md">
           <FontAwesomeIcon icon={faPlus} />
-          <span>إضافة وجبة جديدة</span>
+          <span>إضافة توريد جديد</span>
         </Button>
       </Link>
 
-      {/* Meals Grid */}
+      {/* Supplies Grid */}
       <div className="mb-4">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-bold text-secondary-800">
-            الوجبات المتاحة
+            التوريدات المتاحة
           </h2>
           <span className="text-sm text-gray-500">
-            إجمالي: {filteredMeals.length}{" "}
-            {filteredMeals.length === 1 ? "وجبة" : "وجبات"}
+            إجمالي: {filteredSupplies.length}{" "}
+            {filteredSupplies.length === 1 ? "توريد" : "توريدات"}
           </span>
         </div>
 
-        {filteredMeals.length === 0 ? (
+        {filteredSupplies.length === 0 ? (
           <div className="bg-white rounded-lg p-8 text-center shadow-sm">
             <p className="text-lg text-secondary-800">
-              لا توجد وجبات تطابق معايير البحث
+              لا توجد توريدات تطابق معايير البحث
             </p>
             <p className="text-sm text-gray-500 mt-2">
               يرجى تغيير معايير البحث أو الفلترة وإعادة المحاولة
@@ -463,61 +436,87 @@ export default function Page() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filteredMeals.map((meal) => (
+            {filteredSupplies.map((supply) => (
               <div
-                key={meal.id}
+                key={supply.id}
                 className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100"
               >
-                {/* Meal Image with carousel */}
-                <ImageSlider images={meal.images} />
+                {/* Supply Image with carousel */}
+                <ImageSlider images={supply.images} />
 
-                {/* Meal Info */}
+                {/* Supply Info */}
                 <div className="p-4">
                   <h3 className="font-bold text-lg text-secondary-800 mb-2">
-                    {meal.name}
+                    {supply.name}
                   </h3>
 
                   <p className="text-sm text-gray-600 mb-3 line-clamp-2">
-                    {meal.description}
+                    {supply.description}
                   </p>
 
                   {/* Price and discount */}
                   <div className="flex justify-between items-center mb-3">
                     <div className="flex items-center gap-2">
-                      {meal.discount > 0 ? (
+                      {supply.discount > 0 ? (
                         <>
                           <span className="font-bold text-primary-500 text-lg">
-                            {(meal.price * (1 - meal.discount / 100)).toFixed(
-                              2
-                            )}{" "}
+                            {(
+                              supply.pricePerUnit *
+                              (1 - supply.discount / 100)
+                            ).toFixed(2)}{" "}
                             ر.س
                           </span>
                           <span className="text-gray-500 text-sm line-through">
-                            {meal.price.toFixed(2)} ر.س
+                            {supply.pricePerUnit.toFixed(2)} ر.س
                           </span>
                         </>
                       ) : (
                         <span className="font-bold text-primary-500 text-lg">
-                          {meal.price.toFixed(2)} ر.س
+                          {supply.pricePerUnit.toFixed(2)} ر.س
                         </span>
                       )}
+                      <span className="text-xs text-gray-500">
+                        / {supply.unit}
+                      </span>
                     </div>
-                    <div className="text-sm text-gray-600">
-                      متاح: {meal.maxOrders} طلب
+                    <div className="text-sm text-gray-600 flex items-center gap-1">
+                      <FontAwesomeIcon
+                        icon={faBoxesPacking}
+                        className="text-primary-400"
+                      />
+                      <span>متاح: {supply.availableQuantity}</span>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1 mb-3">
-                    <FontAwesomeIcon
-                      icon={faCalendarDay}
-                      className="text-primary-400"
-                    />
-                    <span className="text-sm text-gray-700">{meal.date}</span>
+                  {/* Location and Date */}
+                  <div className="flex flex-col gap-1 mb-3 text-sm">
+                    <div className="flex items-center gap-1">
+                      <FontAwesomeIcon
+                        icon={faCalendarDay}
+                        className="text-primary-400"
+                      />
+                      <span className="text-gray-700">
+                        متاح حتى: {supply.availableUntil}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <FontAwesomeIcon
+                        icon={faWarehouse}
+                        className="text-primary-400"
+                      />
+                      <span className="text-gray-700">{supply.location}</span>
+                    </div>
                   </div>
 
-                  {/* Tags */}
+                  {/* Category and Tags */}
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="px-2 py-0.5 bg-primary-100 text-primary-600 rounded-full text-xs">
+                      {supply.category}
+                    </span>
+                  </div>
+
                   <div className="flex flex-wrap gap-1 mb-4">
-                    {meal.tags.map((tag, index) => (
+                    {supply.tags.map((tag, index) => (
                       <span
                         key={index}
                         className="px-2 py-0.5 bg-gray-100 text-gray-700 rounded-full text-xs"
@@ -529,18 +528,18 @@ export default function Page() {
 
                   {/* Action Buttons */}
                   <div className="flex justify-between items-center pt-3 border-t border-gray-100">
-                    <Link href={`/food-center/meals-list/${meal.id}`}>
+                    <Link href={`/supplyer/supplies/${supply.id}`}>
                       <Button
                         type="custom"
                         size="sm"
                         classes="bg-primary-50 text-primary-600 hover:bg-primary-100"
                       >
-                        كيف تظهر للحملة
+                        عرض التفاصيل
                       </Button>
                     </Link>
 
                     <div className="flex gap-2">
-                      <Link href={`/food-center/meals-list/edit/${meal.id}`}>
+                      <Link href={`/supplyer/supplies/edit/${supply.id}`}>
                         <Button
                           type="custom"
                           size="sm"
