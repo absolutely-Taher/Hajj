@@ -42,7 +42,7 @@ export default function ImageSlider({ images, discount = 0, name }) {
   }, [images.length, showNextImage]);
 
   return (
-    <div className="bg-white rounded-lg shadow-sm p-6 mb-6">
+    <div className="bg-white rounded-lg shadow-sm p-6 mmb-6">
       <div className="relative overflow-hidden rounded-lg aspect-video mb-4">
         {images.map((image, index) => (
           <figure

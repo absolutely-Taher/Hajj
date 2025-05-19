@@ -3,7 +3,7 @@
 import {
   faArrowRightArrowLeft,
   faBan,
-  faBox,
+  faBoxesPacking,
   faCalendarDay,
   faCheckCircle,
   faChevronDown,
@@ -12,8 +12,10 @@ import {
   faEye,
   faFilter,
   faLocationDot,
-  faNoteSticky,
+  faMoneyBill,
   faSearch,
+  faTemperatureLow,
+  faWarehouse,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -22,72 +24,71 @@ import Link from "next/link";
 import { useState } from "react";
 import Button from "../../_components/Button";
 
-// Sample data for meal requests
+// Sample data for supply requests
 const supplyRequests = [
   {
     id: 1,
-    foodCenter: "إسم المورد",
+    foodCenter: "مركز إعاشة المشاعر المقدسة",
     foodCenterLogo: "/default-user.svg",
-    supplyName: "وجبة إفطار عربية",
-    quantity: 250,
-    servingDate: "2023-06-15",
-    servingTime: "18:30",
-    location: "منى - مخيم 42",
+    supplyName: "أرز بسمتي فاخر",
+    quantity: 500, // in KG
+    unit: "كجم",
+    requestedDeliveryDate: "2024-06-15",
+    requestedDeliveryTime: "08:30",
+    location: "منى - مستودع 42",
     status: "pending",
-    specialRequirements: "هنا يضع مركز الإعاشة ملاحظات خاصة بالطلب",
-    requestDate: "2023-05-28",
+    storageNotes: "يجب التسليم في مستودع مبرد",
+    requestDate: "2024-05-28",
+    pricePerUnit: 12.99,
+    totalPrice: 6495,
   },
   {
     id: 2,
-    foodCenter: "إسم المورد",
+    foodCenter: "مركز إعاشة الحرم المكي",
     foodCenterLogo: "/default-user.svg",
-    supplyName: "وجبة غداء - دجاج مشوي",
-    quantity: 500,
-    servingDate: "2023-06-16",
-    servingTime: "13:00",
-    location: "عرفات - منطقة B",
+    supplyName: "زيت زيتون بكر ممتاز",
+    quantity: 200, // in Liters
+    unit: "لتر",
+    requestedDeliveryDate: "2024-06-16",
+    requestedDeliveryTime: "09:00",
+    location: "مكة المكرمة - مستودع الحرم",
     status: "approved",
-    specialRequirements: "هنا يضع مركز الإعاشة ملاحظات خاصة بالطلب",
-    requestDate: "2023-05-20",
+    storageNotes: "يجب الحفظ بعيداً عن أشعة الشمس المباشرة",
+    requestDate: "2024-05-20",
+    pricePerUnit: 45.5,
+    totalPrice: 9100,
   },
   {
     id: 3,
-    foodCenter: "إسم المورد",
+    foodCenter: "مركز إعاشة عرفات",
     foodCenterLogo: "/default-user.svg",
-    supplyName: "وجبة عشاء خفيفة",
-    quantity: 180,
-    servingDate: "2023-06-18",
-    servingTime: "03:00",
-    location: "المدينة المنورة - الحرم",
+    supplyName: "دقيق القمح الفاخر",
+    quantity: 1000, // in KG
+    unit: "كجم",
+    requestedDeliveryDate: "2024-06-18",
+    requestedDeliveryTime: "07:00",
+    location: "عرفات - المستودع المركزي",
     status: "rejected",
-    specialRequirements: "هنا يضع مركز الإعاشة ملاحظات خاصة بالطلب",
-    requestDate: "2023-05-15",
+    storageNotes: "يجب التخزين في مكان جاف",
+    requestDate: "2024-05-15",
+    pricePerUnit: 8.75,
+    totalPrice: 8750,
   },
   {
     id: 4,
-    foodCenter: "إسم المورد",
+    foodCenter: "مركز إعاشة مزدلفة",
     foodCenterLogo: "/default-user.svg",
-    supplyName: "وجبة سحور صحية",
-    quantity: 320,
-    servingDate: "2023-06-20",
-    servingTime: "20:30",
-    location: "مزدلفة - قطاع 3",
+    supplyName: "لحم بقري مجمد",
+    quantity: 300, // in KG
+    unit: "كجم",
+    requestedDeliveryDate: "2024-06-20",
+    requestedDeliveryTime: "06:30",
+    location: "مزدلفة - ثلاجات التخزين المركزية",
     status: "pending",
-    specialRequirements: "هنا يضع مركز الإعاشة ملاحظات خاصة بالطلب",
-    requestDate: "2023-05-30",
-  },
-  {
-    id: 5,
-    foodCenter: "إسم المورد",
-    foodCenterLogo: "/default-user.svg",
-    supplyName: "وجبة غداء - كبسة لحم",
-    quantity: 400,
-    servingDate: "2023-06-17",
-    servingTime: "12:30",
-    location: "مكة المكرمة - منطقة الحجون",
-    status: "pending",
-    specialRequirements: "",
-    requestDate: "2023-05-25",
+    storageNotes: "يجب الحفظ في درجة حرارة -18 درجة مئوية",
+    requestDate: "2024-05-30",
+    pricePerUnit: 85.99,
+    totalPrice: 25797,
   },
 ];
 
@@ -97,7 +98,7 @@ export default function Page() {
   const [statusFilter, setStatusFilter] = useState("all");
   const [sortBy, setSortBy] = useState("date-new");
 
-  // Filter and sort the meal requests
+  // Filter and sort the supply requests
   const filteredRequests = supplyRequests
     .filter((request) => {
       // Apply search filter
@@ -201,7 +202,7 @@ export default function Page() {
   return (
     <div className="rtl mb-8 mt-3">
       <h1 className="text-2xl font-bold text-primary-500 mb-6">
-        طلبات الوجبات
+        طلبات التوريد
       </h1>
 
       {/* Filters Header */}
@@ -213,7 +214,7 @@ export default function Page() {
             type="text"
             value={searchTerm}
             onChange={handleSearchChange}
-            placeholder="ابحث عن حملة أو موقع..."
+            placeholder="ابحث عن مركز أو موقع..."
             className="flex-1 px-4 py-2 bg-transparent outline-none text-secondary-800"
           />
         </div>
@@ -381,11 +382,11 @@ export default function Page() {
         )}
       </div>
 
-      {/* Meal Requests List */}
+      {/* Supply Requests List */}
       <div className="mb-4">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-bold text-secondary-800">
-            قائمة طلبات الوجبات
+            قائمة طلبات التوريد
           </h2>
           <span className="text-sm text-gray-500">
             إجمالي: {filteredRequests.length}{" "}
@@ -414,7 +415,7 @@ export default function Page() {
                 >
                   <div className="p-4">
                     <div className="flex items-start lg:items-center flex-col lg:flex-row gap-4">
-                      {/* foodCenter Info */}
+                      {/* Food Center Info */}
                       <div className="flex items-center gap-3">
                         <div className="relative h-16 w-16 rounded-full overflow-hidden border-2 border-primary-300">
                           <Image
@@ -440,15 +441,15 @@ export default function Page() {
 
                       <div className="bg-gray-100 h-12 w-0.5 hidden lg:block" />
 
-                      {/* Meal Details */}
+                      {/* Supply Details */}
                       <div className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-3 w-full lg:w-auto">
                         <div className="flex flex-col">
                           <span className="text-xs text-gray-500 flex items-center gap-1">
                             <FontAwesomeIcon
-                              icon={faNoteSticky}
+                              icon={faBoxesPacking}
                               className="text-primary-400"
                             />
-                            اسم الإمداد
+                            المنتج المطلوب
                           </span>
                           <span className="font-medium">
                             {request.supplyName}
@@ -458,13 +459,26 @@ export default function Page() {
                         <div className="flex flex-col">
                           <span className="text-xs text-gray-500 flex items-center gap-1">
                             <FontAwesomeIcon
-                              icon={faBox}
+                              icon={faWarehouse}
                               className="text-primary-400"
                             />
                             الكمية
                           </span>
                           <span className="font-medium">
-                            {request.quantity} وجبة
+                            {request.quantity} {request.unit}
+                          </span>
+                        </div>
+
+                        <div className="flex flex-col">
+                          <span className="text-xs text-gray-500 flex items-center gap-1">
+                            <FontAwesomeIcon
+                              icon={faMoneyBill}
+                              className="text-primary-400"
+                            />
+                            القيمة الإجمالية
+                          </span>
+                          <span className="font-medium">
+                            {request.totalPrice.toLocaleString()} ر.س
                           </span>
                         </div>
 
@@ -474,11 +488,10 @@ export default function Page() {
                               icon={faCalendarDay}
                               className="text-primary-400"
                             />
-                            تاريخ الطلب
+                            تاريخ التسليم المطلوب
                           </span>
                           <span className="font-medium">
-                            {/* {formatDate(request.servingDate)} */}
-                            {request.servingDate}
+                            {request.requestedDeliveryDate}
                           </span>
                         </div>
 
@@ -488,10 +501,10 @@ export default function Page() {
                               icon={faClock}
                               className="text-primary-400"
                             />
-                            وقت الطلب
+                            وقت التسليم
                           </span>
                           <span className="font-medium">
-                            {request.servingTime}
+                            {request.requestedDeliveryTime}
                           </span>
                         </div>
 
@@ -501,28 +514,12 @@ export default function Page() {
                               icon={faLocationDot}
                               className="text-primary-400"
                             />
-                            الموقع
+                            موقع التسليم
                           </span>
                           <span className="font-medium">
                             {request.location}
                           </span>
                         </div>
-
-                        <>
-                          {/* <div className="flex flex-col md:col-span-1">
-                          <span className="text-xs text-gray-500 flex items-center gap-1">
-                            <FontAwesomeIcon
-                              icon={faCalendarDay}
-                              className="text-primary-400"
-                            />
-                            تاريخ الطلب
-                          </span>
-                          <span className="font-medium"> */}
-                          {/* {formatDate(request.requestDate)} */}
-                          {/* {request.requestDate}
-                          </span>
-                        </div> */}
-                        </>
                       </div>
 
                       {/* Action Button */}
@@ -540,14 +537,18 @@ export default function Page() {
                       </div>
                     </div>
 
-                    {/* Special Requirements */}
-                    {request.specialRequirements && (
+                    {/* Storage Notes */}
+                    {request.storageNotes && (
                       <div className="mt-3 pt-3 border-t border-gray-100">
                         <span className="text-xs text-gray-500 mb-1 block">
-                          متطلبات خاصة:
+                          متطلبات التخزين:
                         </span>
-                        <p className="text-sm text-secondary-800 bg-gray-50 p-2 rounded">
-                          {request.specialRequirements}
+                        <p className="text-sm text-secondary-800 bg-gray-50 p-2 rounded flex items-center gap-2">
+                          <FontAwesomeIcon
+                            icon={faTemperatureLow}
+                            className="text-primary-400"
+                          />
+                          {request.storageNotes}
                         </p>
                       </div>
                     )}

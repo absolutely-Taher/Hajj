@@ -8,11 +8,10 @@ import {
   faChevronDown,
   faCoins,
   faEdit,
-  faFilter,
   faPlus,
   faSearch,
   faTrash,
-  faWarehouse,
+  faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
@@ -23,26 +22,62 @@ import Button from "../../_components/Button";
 const suppliesList = [
   {
     id: 1,
-    name: "أدوات مطبخ متعددة الاستخدام",
-    images: ["/default-image.svg", "/default-image.svg", "/default-image.svg"],
-    availableUntil: "2025-06-30",
-    description:
-      "مجموعة أدوات مطبخ متعددة الاستخدام، تشمل سكاكين، ملاعق، شوك، وأدوات تقطيع عالية الجودة",
-    pricePerUnit: 120.5,
-    discount: 15, // 15% discount
-    availableQuantity: 50,
-    minOrderQuantity: 5,
-    unit: "مجموعة",
-    location: "المستودع الرئيسي - الرياض",
-    category: "أدوات مطبخ",
-    tags: ["مطبخ", "عالي الجودة", "ستانلس ستيل", "متعدد الاستخدام"],
+    name: "أرز بسمتي فاخر",
+    images: ["/default-image.svg", "/default-image.svg"],
+    availableDate: "2024-04-15",
+    description: "أرز بسمتي هندي فاخر، حبة طويلة، مناسب للمطاعم والفنادق",
+    pricePerKg: 12.99,
+    discount: 5, // 5% discount
+    availableQuantity: 1000, // in KG
+    minimumOrder: 100, // in KG
+    storageConditions: "مكان جاف وبارد",
+    expiryDate: "2025-04-15",
+  },
+  {
+    id: 2,
+    name: "زيت زيتون بكر ممتاز",
+    images: ["/default-image.svg", "/default-image.svg"],
+    availableDate: "2024-04-12",
+    description: "زيت زيتون بكر ممتاز، معصور على البارد، إنتاج محلي",
+    pricePerLiter: 45.5,
+    discount: 0,
+    availableQuantity: 500, // in Liters
+    minimumOrder: 50, // in Liters
+    storageConditions: "بعيداً عن أشعة الشمس المباشرة",
+    expiryDate: "2025-12-31",
+  },
+  {
+    id: 3,
+    name: "دقيق القمح الفاخر",
+    images: ["/default-image.svg", "/default-image.svg"],
+    availableDate: "2024-04-10",
+    description: "دقيق قمح فاخر متعدد الاستخدامات، مناسب للمخابز والمطاعم",
+    pricePerKg: 8.75,
+    discount: 10,
+    availableQuantity: 2000, // in KG
+    minimumOrder: 200, // in KG
+    storageConditions: "مكان جاف",
+    expiryDate: "2024-10-10",
+  },
+  {
+    id: 4,
+    name: "لحم بقري مجمد",
+    images: ["/default-image.svg", "/default-image.svg"],
+    availableDate: "2024-04-08",
+    description: "لحم بقري مجمد عالي الجودة، مناسب للمطاعم والفنادق",
+    pricePerKg: 85.99,
+    discount: 0,
+    availableQuantity: 300, // in KG
+    minimumOrder: 50, // in KG
+    storageConditions: "مجمد تحت -18 درجة مئوية",
+    expiryDate: "2024-07-08",
   },
 ];
 
 export default function Page() {
   const [searchTerm, setSearchTerm] = useState("");
   const [openFilterMenu, setOpenFilterMenu] = useState("");
-  const [categoryFilter, setCategoryFilter] = useState("all");
+  // const [categoryFilter, setCategoryFilter] = useState("all");
   const [sortBy, setSortBy] = useState("date-new");
   const [priceRangeFilter, setPriceRangeFilter] = useState({
     min: 0,
@@ -58,42 +93,37 @@ export default function Page() {
         return (
           supply.name.toLowerCase().includes(searchLower) ||
           supply.description.toLowerCase().includes(searchLower) ||
-          supply.category.toLowerCase().includes(searchLower) ||
-          supply.tags.some((tag) => tag.toLowerCase().includes(searchLower))
+          supply.storageConditions.toLowerCase().includes(searchLower)
         );
       }
       return true;
     })
     .filter((supply) => {
-      // Apply category filter
-      if (categoryFilter === "all") return true;
-      return (
-        supply.category === categoryFilter ||
-        supply.tags.includes(categoryFilter)
-      );
-    })
-    .filter((supply) => {
       // Apply price range filter
-      return (
-        supply.pricePerUnit >= priceRangeFilter.min &&
-        supply.pricePerUnit <= priceRangeFilter.max
-      );
+      const price = supply.pricePerKg || supply.pricePerLiter;
+      return price >= priceRangeFilter.min && price <= priceRangeFilter.max;
     })
     .sort((a, b) => {
       // Apply sorting
       switch (sortBy) {
         case "date-new":
-          return new Date(b.availableUntil) - new Date(a.availableUntil);
+          return new Date(b.expiryDate) - new Date(a.expiryDate);
         case "date-old":
-          return new Date(a.availableUntil) - new Date(b.availableUntil);
+          return new Date(a.expiryDate) - new Date(b.expiryDate);
         case "price-low":
-          return a.pricePerUnit - b.pricePerUnit;
+          return (
+            (a.pricePerKg || a.pricePerLiter) -
+            (b.pricePerKg || b.pricePerLiter)
+          );
         case "price-high":
-          return b.pricePerUnit - a.pricePerUnit;
-        case "discount-high":
-          return b.discount - a.discount;
+          return (
+            (b.pricePerKg || b.pricePerLiter) -
+            (a.pricePerKg || a.pricePerLiter)
+          );
         case "quantity-high":
           return b.availableQuantity - a.availableQuantity;
+        case "quantity-low":
+          return a.availableQuantity - b.availableQuantity;
         default:
           return 0;
       }
@@ -111,10 +141,10 @@ export default function Page() {
     }
   };
 
-  const handleCategoryFilterChange = (category) => {
-    setCategoryFilter(category);
-    setOpenFilterMenu("");
-  };
+  // const handleCategoryFilterChange = (category) => {
+  //   setCategoryFilter(category);
+  //   setOpenFilterMenu("");
+  // };
 
   const handlePriceRangeChange = (range) => {
     setPriceRangeFilter(range);
@@ -127,7 +157,7 @@ export default function Page() {
   };
 
   const resetFilters = () => {
-    setCategoryFilter("all");
+    // setCategoryFilter("all");
     setSortBy("date-new");
     setSearchTerm("");
     setPriceRangeFilter({ min: 0, max: 500 });
@@ -162,7 +192,7 @@ export default function Page() {
         {/* Filter Controls */}
         <div className="flex flex-wrap gap-2">
           {/* Category Filter */}
-          <div className="relative">
+          {/* <div className="relative">
             <button
               onClick={() => toggleFilterMenu("category")}
               className="flex items-center gap-1 bg-gray-200 hover:bg-gray-300 cursor-pointer transition-colors px-3 py-2 rounded-md text-sm"
@@ -190,34 +220,33 @@ export default function Page() {
                     { id: "قرطاسية", label: "قرطاسية" },
                     { id: "إلكترونيات", label: "إلكترونيات" },
                   ].map((category) => (
-                    <div key={category.id} className="flex items-center">
-                      <button
-                        onClick={() => handleCategoryFilterChange(category.id)}
-                        className={`flex items-center gap-2 cursor-pointer text-sm py-1 px-2 rounded-md w-full ${
+                    <button
+                      key={category.id}
+                      onClick={() => handleCategoryFilterChange(category.id)}
+                      className={`flex items-center gap-2 cursor-pointer text-sm py-1 px-2 rounded-md w-full ${
+                        categoryFilter === category.id
+                          ? "bg-primary-100 text-primary-500"
+                          : "hover:bg-gray-100"
+                      }`}
+                    >
+                      <span
+                        className={`w-4 h-4 rounded-full border mr-2 inline-block relative ${
                           categoryFilter === category.id
-                            ? "bg-primary-100 text-primary-500"
-                            : "hover:bg-gray-100"
+                            ? "border-primary-500"
+                            : "border-gray-400"
                         }`}
                       >
-                        <span
-                          className={`w-4 h-4 rounded-full border mr-2 inline-block relative ${
-                            categoryFilter === category.id
-                              ? "border-primary-500"
-                              : "border-gray-400"
-                          }`}
-                        >
-                          {categoryFilter === category.id && (
-                            <span className="absolute inset-0.5 rounded-full bg-primary-500"></span>
-                          )}
-                        </span>
-                        {category.label}
-                      </button>
-                    </div>
+                        {categoryFilter === category.id && (
+                          <span className="absolute inset-0.5 rounded-full bg-primary-500"></span>
+                        )}
+                      </span>
+                      {category.label}
+                    </button>
                   ))}
                 </div>
               </div>
             )}
-          </div>
+          </div> */}
 
           {/* Price Range Filter */}
           <div className="relative">
@@ -312,35 +341,31 @@ export default function Page() {
                     { id: "date-old", label: "تاريخ الصلاحية: الأقرب" },
                     { id: "price-low", label: "السعر: من الأقل" },
                     { id: "price-high", label: "السعر: من الأعلى" },
-                    { id: "discount-high", label: "الخصم: من الأعلى" },
-                    {
-                      id: "quantity-high",
-                      label: "الكمية المتاحة: من الأعلى",
-                    },
+                    { id: "quantity-high", label: "الكمية المتاحة: من الأعلى" },
+                    { id: "quantity-low", label: "الكمية المتاحة: من الأقل" },
                   ].map((sort) => (
-                    <div key={sort.id} className="flex items-center">
-                      <button
-                        onClick={() => handleSortChange(sort.id)}
-                        className={`flex items-center cursor-pointer text-sm py-1 px-2 rounded-md w-full ${
+                    <button
+                      key={sort.id}
+                      onClick={() => handleSortChange(sort.id)}
+                      className={`flex gap-2 items-center cursor-pointer text-sm py-1 px-2 rounded-md w-full ${
+                        sortBy === sort.id
+                          ? "bg-primary-100 text-primary-500"
+                          : "hover:bg-gray-100"
+                      }`}
+                    >
+                      <span
+                        className={`w-4 h-4 rounded-full border mr-2 inline-block relative ${
                           sortBy === sort.id
-                            ? "bg-primary-100 text-primary-500"
-                            : "hover:bg-gray-100"
+                            ? "border-primary-500"
+                            : "border-gray-400"
                         }`}
                       >
-                        <span
-                          className={`w-4 h-4 rounded-full border mr-2 inline-block relative ${
-                            sortBy === sort.id
-                              ? "border-primary-500"
-                              : "border-gray-400"
-                          }`}
-                        >
-                          {sortBy === sort.id && (
-                            <span className="absolute inset-0.5 rounded-full bg-primary-500"></span>
-                          )}
-                        </span>
-                        {sort.label}
-                      </button>
-                    </div>
+                        {sortBy === sort.id && (
+                          <span className="absolute inset-0.5 rounded-full bg-primary-500"></span>
+                        )}
+                      </span>
+                      {sort.label}
+                    </button>
                   ))}
                 </div>
               </div>
@@ -368,23 +393,22 @@ export default function Page() {
         </div>
 
         {/* Active Filters Display */}
-        {(categoryFilter !== "all" ||
-          priceRangeFilter.min > 0 ||
-          priceRangeFilter.max < 500) && (
+        {/* categoryFilter !== "all" || */}
+        {(priceRangeFilter.min > 0 || priceRangeFilter.max < 500) && (
           <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t border-gray-200">
             <div className="text-sm text-gray-500">الفلاتر النشطة:</div>
 
-            {categoryFilter !== "all" && (
+            {/* {categoryFilter !== "all" && (
               <div className="flex items-center gap-1 bg-primary-100 text-primary-500 text-xs px-2 py-1 rounded-full">
                 <span>{categoryFilter}</span>
                 <button
                   onClick={() => handleCategoryFilterChange("all")}
                   className="hover:text-primary-600"
                 >
-                  <FontAwesomeIcon icon={faChevronDown} />
+                  <FontAwesomeIcon icon={faXmark} />
                 </button>
               </div>
-            )}
+            )} */}
 
             {(priceRangeFilter.min > 0 || priceRangeFilter.max < 500) && (
               <div className="flex items-center gap-1 bg-primary-100 text-primary-500 text-xs px-2 py-1 rounded-full">
@@ -395,7 +419,7 @@ export default function Page() {
                   onClick={() => setPriceRangeFilter({ min: 0, max: 500 })}
                   className="hover:text-primary-600"
                 >
-                  <FontAwesomeIcon icon={faChevronDown} />
+                  <FontAwesomeIcon icon={faXmark} />
                 </button>
               </div>
             )}
@@ -404,7 +428,7 @@ export default function Page() {
       </div>
 
       <Link
-        href="/supplyer/supplies/add"
+        href="/supplyer/supplies-list/add"
         className="flex justify-end items-center mb-6"
       >
         <Button type="regular" size="md">
@@ -441,7 +465,7 @@ export default function Page() {
                 key={supply.id}
                 className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100"
               >
-                {/* Supply Image with carousel */}
+                {/* Supply Image */}
                 <ImageSlider images={supply.images} />
 
                 {/* Supply Info */}
@@ -454,81 +478,84 @@ export default function Page() {
                     {supply.description}
                   </p>
 
-                  {/* Price and discount */}
-                  <div className="flex justify-between items-center mb-3">
-                    <div className="flex items-center gap-2">
-                      {supply.discount > 0 ? (
-                        <>
-                          <span className="font-bold text-primary-500 text-lg">
-                            {(
-                              supply.pricePerUnit *
-                              (1 - supply.discount / 100)
-                            ).toFixed(2)}{" "}
-                            ر.س
-                          </span>
-                          <span className="text-gray-500 text-sm line-through">
-                            {supply.pricePerUnit.toFixed(2)} ر.س
-                          </span>
-                        </>
-                      ) : (
-                        <span className="font-bold text-primary-500 text-lg">
-                          {supply.pricePerUnit.toFixed(2)} ر.س
-                        </span>
-                      )}
-                      <span className="text-xs text-gray-500">
-                        / {supply.unit}
-                      </span>
-                    </div>
-                    <div className="text-sm text-gray-600 flex items-center gap-1">
-                      <FontAwesomeIcon
-                        icon={faBoxesPacking}
-                        className="text-primary-400"
-                      />
-                      <span>متاح: {supply.availableQuantity}</span>
-                    </div>
-                  </div>
-
-                  {/* Location and Date */}
-                  <div className="flex flex-col gap-1 mb-3 text-sm">
-                    <div className="flex items-center gap-1">
-                      <FontAwesomeIcon
-                        icon={faCalendarDay}
-                        className="text-primary-400"
-                      />
-                      <span className="text-gray-700">
-                        متاح حتى: {supply.availableUntil}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <FontAwesomeIcon
-                        icon={faWarehouse}
-                        className="text-primary-400"
-                      />
-                      <span className="text-gray-700">{supply.location}</span>
-                    </div>
-                  </div>
-
-                  {/* Category and Tags */}
+                  {/* Price */}
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="px-2 py-0.5 bg-primary-100 text-primary-600 rounded-full text-xs">
-                      {supply.category}
+                    {supply.discount > 0 ? (
+                      <>
+                        <span className="font-bold text-primary-500 text-lg">
+                          {(
+                            (supply.pricePerKg || supply.pricePerLiter) *
+                            (1 - supply.discount / 100)
+                          ).toFixed(2)}{" "}
+                          ر.س
+                        </span>
+                        <span className="text-gray-500 text-sm line-through">
+                          {(supply.pricePerKg || supply.pricePerLiter).toFixed(
+                            2
+                          )}{" "}
+                          ر.س
+                        </span>
+                      </>
+                    ) : (
+                      <span className="font-bold text-primary-500 text-lg">
+                        {(supply.pricePerKg || supply.pricePerLiter).toFixed(2)}{" "}
+                        ر.س
+                      </span>
+                    )}
+                    <span className="text-xs text-gray-500">
+                      / {supply.pricePerKg ? "كجم" : "لتر"}
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap gap-1 mb-4">
-                    {supply.tags.map((tag, index) => (
-                      <span
-                        key={index}
-                        className="px-2 py-0.5 bg-gray-100 text-gray-700 rounded-full text-xs"
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                  {/* discount */}
+                  <div className="text-sm text-gray-600 flex items-center gap-1 mb-2">
+                    <FontAwesomeIcon
+                      icon={faBoxesPacking}
+                      className="text-primary-400"
+                    />
+                    <span>
+                      متاح: {supply.availableQuantity}{" "}
+                      {supply.pricePerKg ? "كجم" : "لتر"}
+                    </span>
+                  </div>
+
+                  {/* Dates */}
+                  <div className="flex items-center gap-1 mb-2">
+                    <FontAwesomeIcon
+                      icon={faCalendarDay}
+                      className="text-primary-400"
+                    />
+                    <span className="text-gray-700">
+                      تاريخ الانتهاء: {supply.expiryDate}
+                    </span>
+                  </div>
+
+                  {/* Storage Conditions */}
+                  {/* <div className="flex items-center gap-1 mb-2">
+                    <FontAwesomeIcon
+                      icon={faTemperatureLow}
+                      className="text-primary-400"
+                    />
+                    <span className="text-gray-700">
+                      {supply.storageConditions}
+                    </span>
+                  </div> */}
+
+                  {/* Minimum Order */}
+                  <div className="flex items-center gap-1 mb-4 text-sm text-gray-600">
+                    <FontAwesomeIcon
+                      icon={faBoxesPacking}
+                      className="text-primary-400"
+                    />
+                    <span>
+                      الحد الأدنى للطلب: {supply.minimumOrder}{" "}
+                      {supply.pricePerKg ? "كجم" : "لتر"}
+                    </span>
                   </div>
 
                   {/* Action Buttons */}
                   <div className="flex justify-between items-center pt-3 border-t border-gray-100">
-                    <Link href={`/supplyer/supplies/${supply.id}`}>
+                    <Link href={`/supplyer/supplies-list/${supply.id}`}>
                       <Button
                         type="custom"
                         size="sm"
@@ -539,7 +566,7 @@ export default function Page() {
                     </Link>
 
                     <div className="flex gap-2">
-                      <Link href={`/supplyer/supplies/edit/${supply.id}`}>
+                      <Link href={`/supplyer/supplies-list/edit/${supply.id}`}>
                         <Button
                           type="custom"
                           size="sm"

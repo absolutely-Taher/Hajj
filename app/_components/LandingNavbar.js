@@ -1,0 +1,73 @@
+"use client";
+
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Image from "next/image";
+import Link from "next/link";
+import Button from "./Button";
+
+// import logo from "@/public/logo-.png";
+import logo from "@/public/logo.svg";
+import { faArrowLeft, faBars } from "@fortawesome/free-solid-svg-icons";
+import { useState } from "react";
+
+export default function LandingNavbar() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <header className="md:overflow-hidden landing-header shadow-[0_5px_40px_0_rgba(0,0,0,0.5)] absolute top-0 left-0 right-0 z-10">
+      <div className="main-container relative flex items-center justify-between max-h-[85px]">
+        <div className="flex items-center gap-6">
+          <figure className="h-[85px] w-[60px] relative">
+            <Image src={logo} alt="logo" fill className="object-cover" />
+          </figure>
+
+          <button
+            onClick={() => setIsOpen((pre) => !pre)}
+            className="md:hidden cursor-pointer text-2xl"
+          >
+            <FontAwesomeIcon icon={faBars} />
+          </button>
+        </div>
+
+        <nav
+          className={`p-4 bg-white z-20 rounded-lg shadow-md absolute top-full right-21 transition-all duration-300 ${
+            isOpen
+              ? "visible translate-y-0 opacity-100"
+              : "invisible -translate-y-2 opacity-0"
+          } md:static md:p-0 md:bg-transparent md:shadow-none md:translate-y-0 md:opacity-100 md:visible`}
+        >
+          <ul className="flex flex-col md:flex-row items-center">
+            <li className="hover:text-white hover:bg-secondary-400 /80 px-4 py-2 rounded-full transition-all duration-200">
+              <Link href="#home">من نحن؟</Link>
+            </li>
+            <li className="hover:text-white hover:bg-secondary-400 /80 px-4 py-2 rounded-full transition-all duration-200">
+              <Link href="#our-goals">هدفنا</Link>
+            </li>
+            <li className="hover:text-white hover:bg-secondary-400 /80 px-4 py-2 rounded-full transition-all duration-200">
+              <Link href="#our-vision">رؤيتنا</Link>
+            </li>
+            <li className="hover:text-white hover:bg-secondary-400 /80 px-4 py-2 rounded-full transition-all duration-200">
+              <Link href="#our-clients">عملاؤنا</Link>
+            </li>
+            <li className="hover:text-white hover:bg-secondary-400 /80 px-4 py-2 rounded-full transition-all duration-200">
+              <Link href="#our-services">ماذا نقدم</Link>
+            </li>
+          </ul>
+        </nav>
+        {isOpen && (
+          <div
+            onClick={() => setIsOpen(false)}
+            className="absolute top-0 left-0 w-full h-screen z-15 bg-transparent"
+          ></div>
+        )}
+
+        <Button classes="">
+          <span>تواصل معنا</span>
+          <span>
+            <FontAwesomeIcon icon={faArrowLeft} />
+          </span>
+        </Button>
+      </div>
+    </header>
+  );
+}

@@ -22,8 +22,9 @@
 
   --color-secondary-800: rgba(53, 37, 5, 1);
   --color-secondary-700: rgba(85, 68, 37, 1);
-  --color-secondary-500: rgba(255, 157, 0, 0.75);
+  --color-secondary-500: rgba(255, 157, 0, 1);
   --color-secondary-400: rgba(235, 188, 0, 1);
+  --color-secondary-200: rgba(255, 234, 188, 1);
 
   --color-grey-400: rgba(202, 202, 202, 0.7);
   --color-grey-300: rgba(223, 223, 223, 0.7);
@@ -63,7 +64,7 @@ body {
     max-width: 860px;
   }
   @media (width >= 80rem /* 1280px */) {
-    max-width: 1100px;
+    max-width: 1200px;
   }
 }
 
@@ -207,7 +208,6 @@ table.user-table {
 .custom-checkbox input:checked + span > * {
   opacity: 1;
 }
-
 .custom-radio > label {
   position: relative;
   width: 16px;
@@ -253,3 +253,48 @@ table.user-table {
 /* .custom-radio input:checked + span > * {
   opacity: 1;
 } */
+
+.landing-header {
+  background-color: rgba(121, 135, 121, 0.5);
+  backdrop-filter: blur(5px);
+}
+
+.hero-section {
+  background-image: linear-gradient(
+      to right,
+      rgba(130, 176, 126, 0.6401),
+      rgba(78, 148, 99, 0.7845) 13%,
+      rgba(45, 131, 81, 0.8782) 25%,
+      rgba(19, 117, 68, 0.95) 45%,
+      rgba(61, 139, 90, 0.9742) 84%,
+      rgba(79, 148, 99, 0.963) 89%,
+      rgba(109, 164, 115, 0.9442) 95%,
+      rgba(180, 202, 152, 0.9)
+    ),
+    url("/Welcom.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.our-vision-section {
+  background-color: rgba(0, 86, 36, 1);
+  background-image: radial-gradient(
+      circle at 70% 40%,
+      rgba(0, 57, 24, 0) 0%,
+      rgba(0, 75, 31, 0.6833) 22%,
+      rgba(0, 86, 36, 0.7254) 27%,
+      rgba(0, 93, 39, 0.9) 75%,
+      rgba(0, 86, 36, 1) 85%
+    ),
+    url("/our-vision-image.png");
+  /*  */
+
+  background-size: cover;
+  background-position-y: 355px;
+  background-position-x: 146px;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
