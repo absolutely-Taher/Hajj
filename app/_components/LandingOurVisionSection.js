@@ -1,6 +1,6 @@
 export default function LandingOurVisionSection() {
   return (
-    <section className="our-vision-section">
+    <section className="our-vision-section" id="our-vision">
       <div className="main-container py-10 lg:flex items-center justify-end gap-6">
         <article className="lg:w-2/4 text-center lg:text-right relative z-20">
           <h2 className="text-6xl font-bold mb-10 text-secondary-500">

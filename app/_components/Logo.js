@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import logo from "../../public/logo.svg";
 import Link from "next/link";
+import logo from "../../public/logo.svg";
 
 function Logo({ classes = "" }) {
   // let width, height; { size = "md" }
@@ -25,7 +25,7 @@ function Logo({ classes = "" }) {
   // }
 
   return (
-    <Link href="/">
+    <Link href="/" className="flex justify-center items-center">
       <Image
         alt="Logo of the app"
         src={logo}

@@ -15,10 +15,16 @@
   --shadow-header: -26px -12px 24px inset rgba(0, 0, 0, 0.15),
     0px 13px 29px rgba(0, 0, 0, 0.2);
 
+  --color-primary-700: rgba(0, 65, 27, 1);
+  --color-primary-650: rgba(4, 53, 0, 1);
+  --color-primary-600: rgba(4, 53, 0, 0.54);
   --color-primary-500: rgba(15, 96, 49, 1);
   --color-primary-400: rgba(38, 154, 96, 1);
   --color-primary-300: rgba(166, 221, 189, 1);
   --color-primary-200: rgba(201, 224, 211, 1);
+  --color-primary-100: rgba(243, 255, 242, 1);
+
+  --color-special-300: rgba(180, 202, 152, 0.9);
 
   --color-secondary-800: rgba(53, 37, 5, 1);
   --color-secondary-700: rgba(85, 68, 37, 1);
@@ -38,7 +44,8 @@
   }
 }
 
-body {
+html {
+  scroll-behavior: smooth;
 }
 
 .main-container {
@@ -256,7 +263,7 @@ table.user-table {
 
 .landing-header {
   background-color: rgba(121, 135, 121, 0.5);
-  backdrop-filter: blur(5px);
+  backdrop-filter: blur(10px);
 }
 
 .hero-section {

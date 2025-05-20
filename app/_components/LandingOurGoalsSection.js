@@ -10,7 +10,7 @@ import green_dots_2 from "@/public/our-goals upper-side-image.png";
 
 export default function LandingOurGoalsSection() {
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative overflow-hidden" id="our-goals">
       <Image
         src={green_dots_1}
         alt="green dots"

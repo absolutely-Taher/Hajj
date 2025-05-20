@@ -2,19 +2,19 @@
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
-import Link from "next/link";
 import Button from "./Button";
 
 // import logo from "@/public/logo-.png";
 import logo from "@/public/logo.svg";
-import { faArrowLeft, faBars } from "@fortawesome/free-solid-svg-icons";
+import { faArrowLeft, faBars, faUser } from "@fortawesome/free-solid-svg-icons";
+import Link from "next/link";
 import { useState } from "react";
 
 export default function LandingNavbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="md:overflow-hidden landing-header shadow-[0_5px_40px_0_rgba(0,0,0,0.5)] absolute top-0 left-0 right-0 z-10">
+    <header className="md:overflow-hidden landing-header shadow-[0_5px_40px_0_rgba(0,0,0,0.5)] fixed top-0 left-0 right-0 z-50">
       <div className="main-container relative flex items-center justify-between max-h-[85px]">
         <div className="flex items-center gap-6">
           <figure className="h-[85px] w-[60px] relative">
@@ -36,21 +36,46 @@ export default function LandingNavbar() {
               : "invisible -translate-y-2 opacity-0"
           } md:static md:p-0 md:bg-transparent md:shadow-none md:translate-y-0 md:opacity-100 md:visible`}
         >
-          <ul className="flex flex-col md:flex-row items-center">
-            <li className="hover:text-white hover:bg-secondary-400 /80 px-4 py-2 rounded-full transition-all duration-200">
-              <Link href="#home">من نحن؟</Link>
+          <ul className="flex flex-col gap-4 md:flex-row items-center">
+            <li>
+              <a
+                href="#home"
+                className="hover:bg-secondary-400 /80 px-4 py-2 rounded-full transition-all duration-200 text-black md:text-white font-bold"
+              >
+                من نحن؟
+              </a>
             </li>
-            <li className="hover:text-white hover:bg-secondary-400 /80 px-4 py-2 rounded-full transition-all duration-200">
-              <Link href="#our-goals">هدفنا</Link>
+            <li>
+              <a
+                href="#our-goals"
+                className="hover:bg-secondary-400 /80 px-4 py-2 rounded-full transition-all duration-200 text-black md:text-white font-bold"
+              >
+                هدفنا
+              </a>
             </li>
-            <li className="hover:text-white hover:bg-secondary-400 /80 px-4 py-2 rounded-full transition-all duration-200">
-              <Link href="#our-vision">رؤيتنا</Link>
+            <li>
+              <a
+                href="#our-vision"
+                className="hover:bg-secondary-400 /80 px-4 py-2 rounded-full transition-all duration-200 text-black md:text-white font-bold"
+              >
+                رؤيتنا
+              </a>
             </li>
-            <li className="hover:text-white hover:bg-secondary-400 /80 px-4 py-2 rounded-full transition-all duration-200">
-              <Link href="#our-clients">عملاؤنا</Link>
+            <li>
+              <a
+                href="#our-clients"
+                className="hover:bg-secondary-400 /80 px-4 py-2 rounded-full transition-all duration-200 text-black md:text-white font-bold"
+              >
+                من نخدم؟
+              </a>
             </li>
-            <li className="hover:text-white hover:bg-secondary-400 /80 px-4 py-2 rounded-full transition-all duration-200">
-              <Link href="#our-services">ماذا نقدم</Link>
+            <li>
+              <a
+                href="#our-services"
+                className="hover:bg-secondary-400 /80 px-4 py-2 rounded-full transition-all duration-200 text-black md:text-white font-bold"
+              >
+                ماذا نقدم
+              </a>
             </li>
           </ul>
         </nav>
@@ -61,12 +86,17 @@ export default function LandingNavbar() {
           ></div>
         )}
 
-        <Button classes="">
-          <span>تواصل معنا</span>
-          <span>
-            <FontAwesomeIcon icon={faArrowLeft} />
-          </span>
-        </Button>
+        <Link href="/login">
+          <Button type="warning">
+            <span>
+              <FontAwesomeIcon icon={faUser} />
+            </span>
+            <span>سجل دخول</span>
+            <span>
+              <FontAwesomeIcon icon={faArrowLeft} />
+            </span>
+          </Button>
+        </Link>
       </div>
     </header>
   );
