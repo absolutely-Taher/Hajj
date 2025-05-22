@@ -8,6 +8,7 @@ function Input({
   label,
   classes,
   disabled = false,
+  error = "",
 }) {
   return (
     <div>
@@ -27,6 +28,11 @@ function Input({
           disabled ? "bg-gray-100 cursor-not-allowed" : "bg-white"
         } ${classes}`}
       />
+      {error && (
+        <div className="mt-1 py-2 pr-2 border-3 border-red-500 rounded-lg">
+          {error}
+        </div>
+      )}
     </div>
   );
 }

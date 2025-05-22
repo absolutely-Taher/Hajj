@@ -2,11 +2,9 @@
 
 import {
   faArrowRightArrowLeft,
-  faCheck,
   faChevronLeft,
   faChevronRight,
   faFilter,
-  faList,
   faSearch,
   faShoppingCart,
   faSliders,
@@ -327,20 +325,6 @@ export default function Page() {
           </button>
         </section>
       </main>
-    </div>
-  );
-}
-
-function CustomCheckbox({ label, name, id }) {
-  return (
-    <div className="flex items-center gap-2">
-      <label className="custom-checkbox cursor-pointer w-[16px] h-[16px]">
-        <input type="checkbox" id={id} name={name} />
-        <span className="text-[12px] bg-primary-500">
-          <FontAwesomeIcon icon={faCheck} />
-        </span>
-      </label>
-      <span className="text-gray-700 text-sm">{label}</span>
     </div>
   );
 }
