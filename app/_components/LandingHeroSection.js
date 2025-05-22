@@ -1,6 +1,6 @@
 export default function LandingHeroSection() {
   return (
-    <section className="hero-section h-[60vh]" id="home">
+    <section className="hero-section h-screen [60vh]" id="home">
       <div className="main-container h-full flex items-center justify-center">
         <article className="mt-25 text-center md:text-right">
           <h1 className="text-secondary-400 text-5xl font-bold mb-10">

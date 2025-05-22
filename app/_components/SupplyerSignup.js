@@ -133,7 +133,7 @@ function PersonalInfo({ state, dispatch }) {
     <>
       <SignupFormMessage>معلومات الحملة</SignupFormMessage>
 
-      <div className="flex gap-4">
+      <div className="flex flex-col md:flex-row gap-4">
         <Input
           type="text"
           name="name"

@@ -301,8 +301,12 @@ table.user-table {
   /*  */
 
   background-size: cover;
-  background-position-y: 355px;
-  background-position-x: 146px;
+  /* background-position-y: 355px;
+  background-position-x: 146px; */
   background-repeat: no-repeat;
   background-attachment: fixed;
+
+  height: 100vh;
+  display: flex;
+  align-items: center;
 }

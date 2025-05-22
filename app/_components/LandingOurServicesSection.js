@@ -35,13 +35,16 @@ export default function LandingOurServicesSection() {
   }
 
   return (
-    <section className="bg-primary-600" id="our-services">
+    <section
+      className="bg-primary-600 h-screen flex items-center"
+      id="our-services"
+    >
       <div className="main-container py-10">
         <h2 className="text-6xl font-bold mb-10 text-white text-center">
           ماذا نقدم
         </h2>
 
-        <div className="flex flex-col lg:flex-row gap-4">
+        <div className="flex flex-col h-100 lg:flex-row gap-4">
           <ul className="lg:max-w-64 grid grid-cols-3 lg:grid-cols-1 gap-4">
             <li>
               <button
