@@ -1,5 +1,6 @@
 "use server";
 
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod/v4";
 import { login } from "../api/authAPI";
@@ -37,20 +38,23 @@ export async function loginAction(preState, formData) {
       loading: false,
     };
 
-  if (resData.data.user.role === "Kitchen")
-    redirect(new URL("/food-center", "http://localhost:3000"));
+  const header = await headers();
+  const referer = header.get("referer");
+  const origin = referer ? new URL(referer).origin : "unknown";
 
-  if (resData.data.user.role === "Admin")
-    redirect(new URL("/admin", "http://localhost:3000"));
+  if (resData.data.user.role === "Kitchen")
+    redirect(new URL("/food-center", origin));
+
+  if (resData.data.user.role === "Admin") redirect(new URL("/admin", origin));
 
   if (resData.data.user.role === "Supplier")
-    redirect(new URL("/supplier", "http://localhost:3000"));
+    redirect(new URL("/supplier", origin));
 
   if (resData.data.user.role === "Charity")
-    redirect(new URL("/charity", "http://localhost:3000"));
+    redirect(new URL("/charity", origin));
 
   if (resData.data.user.role === "Campaign")
-    redirect(new URL("/campaign", "http://localhost:3000"));
+    redirect(new URL("/campaign", origin));
 }
 
 export async function logoutAction() {
