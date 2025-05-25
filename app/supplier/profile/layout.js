@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import { faIdCard, faUser } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faUser, faIdCard } from "@fortawesome/free-solid-svg-icons";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export default function Layout({ children }) {
@@ -18,16 +18,16 @@ export default function Layout({ children }) {
         <ul className="flex">
           <li className="flex-1 border-l border-gray-500 ">
             <Link
-              href="/supplyer/profile"
+              href="/supplier/profile"
               className={`flex items-center gap-3 p-2.5 aspect-square md:aspect-auto justify-center lg:p-5 transition-all hover:bg-green-50 ${
-                isActive("/supplyer/profile")
+                isActive("/supplier/profile")
                   ? "bg-green-100 text-green-600 font-medium"
                   : "text-secondary-700"
               }`}
             >
               <span
                 className={`flex justify-center items-center w-9 h-9 rounded-full ${
-                  isActive("/supplyer/profile")
+                  isActive("/supplier/profile")
                     ? "bg-primary-500 text-white"
                     : "bg-green-100 text-primary-500"
                 }`}
@@ -40,16 +40,16 @@ export default function Layout({ children }) {
 
           <li className="flex-1 border-gray-500 ">
             <Link
-              href="/supplyer/profile/licenses"
+              href="/supplier/profile/licenses"
               className={`flex items-center gap-3 p-2.5 aspect-square md:aspect-auto justify-center lg:p-5 transition-all hover:bg-green-50 ${
-                isActive("/supplyer/profile/licenses")
+                isActive("/supplier/profile/licenses")
                   ? "bg-green-100 text-green-600 font-medium"
                   : "text-secondary-700"
               }`}
             >
               <span
                 className={`flex justify-center items-center w-9 h-9 rounded-full ${
-                  isActive("/supplyer/profile/licenses")
+                  isActive("/supplier/profile/licenses")
                     ? "bg-primary-500 text-white"
                     : "bg-green-100 text-primary-500"
                 }`}
@@ -62,16 +62,16 @@ export default function Layout({ children }) {
 
           {/* <li className="flex-1 border-l border-gray-500 ">
             <Link
-              href="/supplyer/profile/payment-methods"
+              href="/supplier/profile/payment-methods"
               className={`flex items-center gap-3 p-2.5 aspect-square md:aspect-auto justify-center lg:p-5 transition-all hover:bg-green-50 ${
-                isActive("/supplyer/profile/payment-methods")
+                isActive("/supplier/profile/payment-methods")
                   ? "bg-green-100 text-green-600 font-medium"
                   : "text-secondary-700"
               }`}
             >
               <span
                 className={`flex justify-center items-center w-9 h-9 rounded-full ${
-                  isActive("/supplyer/profile/payment-methods")
+                  isActive("/supplier/profile/payment-methods")
                     ? "bg-primary-500 text-white"
                     : "bg-green-100 text-primary-500"
                 }`}
@@ -84,16 +84,16 @@ export default function Layout({ children }) {
 
           {/* <li className="flex-1 ">
             <Link
-              href="/supplyer/profile/settings"
+              href="/supplier/profile/settings"
               className={`flex aspect-square md:aspect-auto justify-center items-center gap-3 p-2.5 lg:p-5 transition-all hover:bg-green-50 ${
-                isActive("/supplyer/profile/settings")
+                isActive("/supplier/profile/settings")
                   ? "bg-green-100 text-green-600 font-medium"
                   : "text-secondary-700"
               }`}
             >
               <span
                 className={`flex justify-center items-center w-9 h-9 rounded-full ${
-                  isActive("/supplyer/profile/settings")
+                  isActive("/supplier/profile/settings")
                     ? "bg-primary-500 text-white"
                     : "bg-green-100 text-primary-500"
                 }`}

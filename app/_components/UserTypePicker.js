@@ -41,9 +41,9 @@ export default function UserTypePicker({ type, setType, setStep }) {
       </button>
 
       <button
-        onClick={() => setType("supplyer")}
+        onClick={() => setType("supplier")}
         className={`flex flex-col items-center justify-center gap-1 border border-gray-300 rounded-lg py-2 px-4 transition duration-200 cursor-pointer hover:bg-green-300 ${
-          type === "supplyer" && "bg-green-300"
+          type === "supplier" && "bg-green-300"
         }`}
       >
         <span className="h-10 w-10 flex items-center justify-center rounded-full bg-primary-400 text-white">

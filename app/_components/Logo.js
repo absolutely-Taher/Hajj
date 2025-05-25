@@ -33,6 +33,7 @@ function Logo({ classes = "", onClick }) {
       <Image
         alt="Logo of the app"
         src={logo}
+        // priority
         // width={width}
         // height={height}
         // sizes="100vh"

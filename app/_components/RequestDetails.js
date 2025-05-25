@@ -50,7 +50,7 @@ export default function RequestDetails({ requestDetails }) {
             }`}
             aria-current={activeTab === seller ? "page" : undefined}
           >
-            معلومات {seller === "supplyer" ? "مركز الإعاشة" : "الحملة"}
+            معلومات {seller === "supplier" ? "مركز الإعاشة" : "الحملة"}
           </button>
         </nav>
       </div>
@@ -65,7 +65,7 @@ export default function RequestDetails({ requestDetails }) {
         >
           <article className="bg-white rounded-lg shadow-sm p-6 mb-6">
             <h2 className="text-xl font-bold text-secondary-800 mb-4">
-              تفاصيل {seller === "supplyer" ? "الإمداد" : "الوجبة"}
+              تفاصيل {seller === "supplier" ? "الإمداد" : "الوجبة"}
             </h2>
 
             <div className="flex flex-col md:flex-row gap-6">
@@ -109,7 +109,7 @@ export default function RequestDetails({ requestDetails }) {
                     <span className="text-sm text-gray-500 block">الكمية:</span>
                     <span className="font-semibold text-secondary-800">
                       {requestDetails.quantity}{" "}
-                      {seller === "supplyer" ? "صندوق" : "وجبة"}
+                      {seller === "supplier" ? "صندوق" : "وجبة"}
                     </span>
                   </div>
 

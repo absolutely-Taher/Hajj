@@ -428,7 +428,7 @@ export default function Page() {
       </div>
 
       <Link
-        href="/supplyer/supplies-list/add"
+        href="/supplier/supplies-list/add"
         className="flex justify-end items-center mb-6"
       >
         <Button type="regular" size="md">
@@ -555,7 +555,7 @@ export default function Page() {
 
                   {/* Action Buttons */}
                   <div className="flex justify-between items-center pt-3 border-t border-gray-100">
-                    <Link href={`/supplyer/supplies-list/${supply.id}`}>
+                    <Link href={`/supplier/supplies-list/${supply.id}`}>
                       <Button
                         type="custom"
                         size="sm"
@@ -566,7 +566,7 @@ export default function Page() {
                     </Link>
 
                     <div className="flex gap-2">
-                      <Link href={`/supplyer/supplies-list/edit/${supply.id}`}>
+                      <Link href={`/supplier/supplies-list/edit/${supply.id}`}>
                         <Button
                           type="custom"
                           size="sm"

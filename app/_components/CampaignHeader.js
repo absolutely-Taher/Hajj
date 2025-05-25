@@ -1,19 +1,17 @@
 "use client";
 
+import { faRightFromBracket, faUser } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import Logo from "../_components/Logo";
-import {
-  faBell,
-  faMagnifyingGlass,
-  faRightFromBracket,
-  faUser,
-} from "@fortawesome/free-solid-svg-icons";
-import Notification from "../_components/Notification";
 import Link from "next/link";
 import { useState } from "react";
+import { useSelector } from "react-redux";
+import Logo from "../_components/Logo";
+import Notification from "../_components/Notification";
 
 function CampaignHeader() {
   const [isOpen, setIsOpen] = useState(false);
+
+  const user = useSelector((state) => state.auth.user);
 
   return (
     <header className="shadow-header bg-primary-400">
@@ -35,7 +33,7 @@ function CampaignHeader() {
             className="flex items-center gap-2 hover:bg-white/50 px-2 py-1 rounded-full transition-all duration-300"
           >
             <p className="text-secondary-800 font-medium text-sm">
-              اسم المستخدم
+              {user.name}
             </p>
             <span className="flex justify-center items-center w-7 h-7 bg-secondary-800 text-white rounded-full">
               <FontAwesomeIcon icon={faUser} className="text-sm" />

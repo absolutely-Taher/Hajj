@@ -9,6 +9,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { useSelector } from "react-redux";
 import Avatar from "./Avatar";
 import Notification from "./Notification";
 
@@ -29,18 +30,20 @@ const pages = {
   "food-center/deals": "المعاملات",
   "food-center/leftovers": "الفائض",
   "food-center/profile": "ملومات الحساب",
-  supplyer: "لوحة التحكم",
-  "supplyer/requests": "الطلبات",
-  "supplyer/supplies-list": "قائمة العروض",
-  "supplyer/deals": "المعاملات",
-  "supplyer/leftovers": "الفائض",
-  "supplyer/profile": "ملومات الحساب",
+  supplier: "لوحة التحكم",
+  "supplier/requests": "الطلبات",
+  "supplier/supplies-list": "قائمة العروض",
+  "supplier/deals": "المعاملات",
+  "supplier/leftovers": "الفائض",
+  "supplier/profile": "ملومات الحساب",
 };
 
 function Header() {
   const pathname = usePathname();
   const pageName = pathname.split("/").slice(1, 3).join("/");
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+
+  const user = useSelector((state) => state.auth.user);
 
   const toggleProfileMenu = () => {
     setProfileMenuOpen(!profileMenuOpen);
@@ -60,7 +63,7 @@ function Header() {
             {pathname !== "/admin" &&
               pathname !== "/charity" &&
               pathname !== "/food-center" &&
-              pathname !== "/supplyer" && (
+              pathname !== "/supplier" && (
                 <span className="flex items-center text-gray-400 text-sm font-normal">
                   <FontAwesomeIcon
                     icon={faChevronLeft}
@@ -92,7 +95,7 @@ function Header() {
             >
               <Avatar classes="w-8 h-8 rounded-full border-2 border-primary-300" />
               <span className="text-sm font-medium hidden md:inline">
-                اسم المستخدم
+                {user.name}
               </span>
             </button>
 

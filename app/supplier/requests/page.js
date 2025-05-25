@@ -524,7 +524,7 @@ export default function Page() {
 
                       {/* Action Button */}
                       <div className="w-full lg:w-auto flex justify-end">
-                        <Link href={`/supplyer/requests/${request.id}`}>
+                        <Link href={`/supplier/requests/${request.id}`}>
                           <Button
                             type="regular"
                             size="md"

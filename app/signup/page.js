@@ -7,7 +7,7 @@ import CharitySignup from "../_components/CharitySignup";
 import FoodCenterSignup from "../_components/FoodCenterSignup";
 import Logo from "../_components/Logo";
 import ProgressBar from "../_components/ProgressBar";
-import SupplyerSignup from "../_components/SupplyerSignup";
+import SupplierSignup from "../_components/SupplierSignup";
 import UserTypePicker from "../_components/UserTypePicker";
 
 export default function Page() {
@@ -51,8 +51,8 @@ export default function Page() {
               setStep={setStep}
             />
           )}
-          {step >= 2 && type === "supplyer" && (
-            <SupplyerSignup
+          {step >= 2 && type === "supplier" && (
+            <SupplierSignup
               currentStep={step}
               steps={SIGNUP_STEPS}
               setStep={setStep}

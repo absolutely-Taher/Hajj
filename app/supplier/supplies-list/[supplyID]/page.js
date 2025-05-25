@@ -86,7 +86,7 @@ export default async function Page({ params }) {
       {/* Breadcrumb */}
       <nav className="flex items-center mb-6 text-sm">
         <Link
-          href="/supplyer/supplies-list"
+          href="/supplier/supplies-list"
           className="text-primary-500 flex items-center hover:underline"
         >
           <FontAwesomeIcon icon={faArrowLeft} className="ml-1" />

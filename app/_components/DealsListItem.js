@@ -1,17 +1,15 @@
 "use client";
 
 import {
-  faArrowUpRightFromSquare,
   faHandHoldingDollar,
   faPeopleGroup,
   faTruck,
   faTruckRampBox,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import Modal from "./Modal";
+import Link from "next/link";
 import { useState } from "react";
 import Button from "./Button";
-import Link from "next/link";
 
 function DealsListItem({ deal }) {
   const [openDetails, setOpenDetails] = useState(false);
@@ -31,7 +29,7 @@ function DealsListItem({ deal }) {
           <span className="flex justify-center items-center rounded-full w-12 lg:w-20 lg:h-20 h-12 text-lg shadow-md mb-2 bg-green-100 lg:text-2xl text-primary-400 border border-grey-200">
             {deal.from.type === "campaign" ? (
               <FontAwesomeIcon icon={faPeopleGroup} />
-            ) : deal.from.type === "supplyer" ? (
+            ) : deal.from.type === "supplier" ? (
               <FontAwesomeIcon icon={faTruck} />
             ) : deal.from.type === "food-center" ? (
               <FontAwesomeIcon icon={faTruckRampBox} />
@@ -48,7 +46,7 @@ function DealsListItem({ deal }) {
           <span className="flex justify-center items-center rounded-full w-12 lg:w-20 lg:h-20 h-12 text-lg shadow-md mb-2 bg-green-100 lg:text-2xl text-primary-400">
             {deal.to.type === "campaign" ? (
               <FontAwesomeIcon icon={faPeopleGroup} />
-            ) : deal.to.type === "supplyer" ? (
+            ) : deal.to.type === "supplier" ? (
               <FontAwesomeIcon icon={faTruck} />
             ) : deal.to.type === "food-center" ? (
               <FontAwesomeIcon icon={faTruckRampBox} />
@@ -122,7 +120,7 @@ function DealsListItem({ deal }) {
   //         <span className="flex justify-center items-center rounded-full lg:w-20 w-12 lg:h-20 h-12 text-lg bg-primary-400 lg:text-2xl text-white border border-grey-200">
   //           {deal.from.type === "campaign" ? (
   //             <FontAwesomeIcon icon={faPeopleGroup} />
-  //           ) : deal.from.type === "supplyer" ? (
+  //           ) : deal.from.type === "supplier" ? (
   //             <FontAwesomeIcon icon={faTruck} />
   //           ) : deal.from.type === "food-center" ? (
   //             <FontAwesomeIcon icon={faTruckRampBox} />
@@ -133,7 +131,7 @@ function DealsListItem({ deal }) {
   //         <span className="flex justify-center items-center rounded-full lg:w-20 w-12 lg:h-20 h-12 text-lg bg-primary-400 lg:text-2xl text-white">
   //           {deal.to.type === "campaign" ? (
   //             <FontAwesomeIcon icon={faPeopleGroup} />
-  //           ) : deal.to.type === "supplyer" ? (
+  //           ) : deal.to.type === "supplier" ? (
   //             <FontAwesomeIcon icon={faTruck} />
   //           ) : deal.to.type === "food-center" ? (
   //             <FontAwesomeIcon icon={faTruckRampBox} />
@@ -147,7 +145,7 @@ function DealsListItem({ deal }) {
   //         <span className="block lg:w-20 w-12 text-center">
   //           {deal.from.type === "campaign"
   //             ? "حملة"
-  //             : deal.from.type === "supplyer"
+  //             : deal.from.type === "supplier"
   //             ? "مورد"
   //             : deal.from.type === "food-center"
   //             ? "شركة إعاشة"
@@ -156,7 +154,7 @@ function DealsListItem({ deal }) {
   //         <span className="block lg:w-20 w-12 text-center">
   //           {deal.to.type === "campaign"
   //             ? "حملة"
-  //             : deal.to.type === "supplyer"
+  //             : deal.to.type === "supplier"
   //             ? "مورد"
   //             : deal.to.type === "food-center"
   //             ? "شركة إعاشة"
@@ -191,7 +189,7 @@ function DealsListItem({ deal }) {
   //             <span className="flex justify-center items-center rounded-full lg:w-20 w-12 lg:h-20 h-12 text-lg bg-primary-400 lg:text-2xl text-white border border-grey-200">
   //               {deal.from.type === "campaign" ? (
   //                 <FontAwesomeIcon icon={faPeopleGroup} />
-  //               ) : deal.from.type === "supplyer" ? (
+  //               ) : deal.from.type === "supplier" ? (
   //                 <FontAwesomeIcon icon={faTruck} />
   //               ) : deal.from.type === "food-center" ? (
   //                 <FontAwesomeIcon icon={faTruckRampBox} />
@@ -202,7 +200,7 @@ function DealsListItem({ deal }) {
   //             <span className="flex justify-center items-center rounded-full lg:w-20 w-12 lg:h-20 h-12 text-lg bg-primary-400 lg:text-2xl text-white">
   //               {deal.to.type === "campaign" ? (
   //                 <FontAwesomeIcon icon={faPeopleGroup} />
-  //               ) : deal.to.type === "supplyer" ? (
+  //               ) : deal.to.type === "supplier" ? (
   //                 <FontAwesomeIcon icon={faTruck} />
   //               ) : deal.to.type === "food-center" ? (
   //                 <FontAwesomeIcon icon={faTruckRampBox} />
@@ -216,7 +214,7 @@ function DealsListItem({ deal }) {
   //             <span className="block lg:w-20 w-12 text-center">
   //               {deal.from.type === "campaign"
   //                 ? "حملة"
-  //                 : deal.from.type === "supplyer"
+  //                 : deal.from.type === "supplier"
   //                 ? "مورد"
   //                 : deal.from.type === "food-center"
   //                 ? "شركة إعاشة"
@@ -225,7 +223,7 @@ function DealsListItem({ deal }) {
   //             <span className="block lg:w-20 w-12 text-center">
   //               {deal.to.type === "campaign"
   //                 ? "حملة"
-  //                 : deal.to.type === "supplyer"
+  //                 : deal.to.type === "supplier"
   //                 ? "مورد"
   //                 : deal.to.type === "food-center"
   //                 ? "شركة إعاشة"

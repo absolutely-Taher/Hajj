@@ -157,7 +157,7 @@ export default async function Page({ params }) {
       {/* Breadcrumb and back button */}
       <nav className="flex items-center mb-6 text-sm">
         <Link
-          href="/supplyer/requests"
+          href="/supplier/requests"
           className="text-primary-500 flex items-center hover:underline"
         >
           <FontAwesomeIcon icon={faChevronLeft} className="ml-1" />

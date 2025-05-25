@@ -16,11 +16,49 @@ import Button from "../_components/Button";
 
 import default_image from "@/public/default-image.svg";
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
+import { useSelector } from "react-redux";
 
 export default function Page() {
   const [openFilter, setOpenFilter] = useState(false);
+  const [selectedFoodCenter, setSelectedFoodCenter] = useState(null);
+  const [cart, setCart] = useState([]);
+
+  const user = useSelector((state) => state.auth);
+
+  const meals = Array.from({ length: 10 }).map((_, index) => ({
+    id: index + 1,
+    name: "وجبة غداء كاملة",
+    price: 20,
+    originalPrice: 25,
+    description:
+      "وجبة متكاملة مكونة من رز وصدر دجاج مطهو بالأعشاب مع سلطة خضراء طازجة...",
+    foodCenterId: index < 5 ? 1 : 2,
+    available: true,
+  }));
+
+  // Dummy food centers for filter
+  const foodCenters = [
+    { id: 1, name: "مركز إعاشة 1" },
+    { id: 2, name: "مركز إعاشة 2" },
+  ];
+  const [foodCenterFilter, setFoodCenterFilter] = useState(null);
+
+  // Filter meals based on selected food center
+  const filteredMeals = foodCenterFilter
+    ? meals.filter((meal) => meal.foodCenterId === foodCenterFilter)
+    : meals;
+
+  function handleAddToCart(meal) {
+    if (!selectedFoodCenter) {
+      setSelectedFoodCenter(meal.foodCenterId);
+      setCart((prev) => [...prev, meal]);
+    } else if (meal.foodCenterId === selectedFoodCenter) {
+      setCart((prev) => [...prev, meal]);
+    } else {
+      alert("يمكنك اختيار وجبات من مركز إعاشة واحد فقط في الحملة.");
+    }
+  }
 
   return (
     <div className="flex flex-col gap-6 md:flex-row">
@@ -192,119 +230,78 @@ export default function Page() {
           </Button>
         </section>
 
-        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {Array.from({ length: 10 }).map((_, index) => (
-            <Link key={index} href={`/campain/${""}`}>
-              <article className="bg-white rounded-lg overflow-hidden shadow-md transition-transform hover:bg-gray-100 hover:-translate-y-1 hover:shadow-lg">
-                <div className="relative h-48 p-2">
-                  <Image
-                    src={default_image}
-                    alt="وجبة غداء كاملة"
-                    className="w-full h-full object-cover"
-                  />
-                  <span className="absolute top-3 left-3 bg-primary-500 text-white px-2 py-1 rounded-full text-xs font-semibold">
-                    متاح
-                  </span>
-                </div>
-
-                <div className="p-4">
-                  <h3 className="text-lg font-semibold mb-2">
-                    وجبة غداء كاملة
-                  </h3>
-
-                  <div className="flex justify-between text-sm text-gray-600 mb-3">
-                    <span className="font-bold text-primary-500">20 ر.س</span>
-                    <span>السعر الأصلي: 25</span>
-                  </div>
-
-                  <p className="text-gray-600 text-sm mb-4 line-clamp-2">
-                    وجبة متكاملة مكونة من رز وصدر دجاج مطهو بالأعشاب مع سلطة
-                    خضراء طازجة...
-                  </p>
-
-                  <div className="flex justify-between items-center flex-wrap gap-2">
-                    {/* <Button
-                    type="custom"
-                    classes="border border-primary-500 text-primary-500 hover:bg-green-700 hover:text-white w-full xl:w-fit"
-                  >
-                    <FontAwesomeIcon icon={faChevronRight} />
-                    تفاصيل
-                  </Button> */}
-
-                    <Button
-                      type="custom"
-                      classes="bg-primary-500 hover:bg-green-700 text-white w-full"
-                    >
-                      إضافة للسلة
-                      <FontAwesomeIcon icon={faShoppingCart} />
-                    </Button>
-                  </div>
-                </div>
-              </article>
-            </Link>
+        {/* Food Center Filter */}
+        <section className="mb-6 flex flex-wrap gap-2 items-center justify-start">
+          <span className="text-gray-700 font-medium mr-2">مراكز الإعاشة:</span>
+          <button
+            className={`px-4 py-1 rounded-full border transition-all text-sm font-semibold
+              ${
+                foodCenterFilter === null
+                  ? "bg-primary-500 text-white border-primary-500 shadow-md"
+                  : "bg-white text-primary-500 border-primary-200 hover:bg-primary-50"
+              }
+            `}
+            onClick={() => setFoodCenterFilter(null)}
+          >
+            الكل
+          </button>
+          {foodCenters.map((center) => (
+            <button
+              key={center.id}
+              className={`px-4 py-1 rounded-full border transition-all text-sm font-semibold
+                ${
+                  foodCenterFilter === center.id
+                    ? "bg-primary-500 text-white border-primary-500 shadow-md"
+                    : "bg-white text-primary-500 border-primary-200 hover:bg-primary-50"
+                }
+              `}
+              onClick={() => setFoodCenterFilter(center.id)}
+            >
+              {center.name}
+            </button>
           ))}
+        </section>
 
-          {/* <article className="bg-white rounded-lg overflow-hidden shadow-md transition-transform hover:-translate-y-1 hover:shadow-lg">
-            <div className="relative h-48">
-              <img
-                src="/api/placeholder/400/320"
-                alt="وجبة غداء كاملة مميزة"
-                className="w-full h-full object-cover"
-              />
-              <span className="absolute top-3 left-3 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-semibold">
-                نفذت الكمية
-              </span>
-            </div>
-            <div className="p-4">
-              <h3 className="text-lg font-semibold mb-2">
-                وجبة غداء كاملة مميزة
-              </h3>
-              <div className="flex justify-between text-sm text-gray-600 mb-3">
-                <span className="font-bold text-primary-500">25 ر.س</span>
-                <span>السعر الأصلي: 30</span>
+        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredMeals.map((meal) => (
+            <article
+              key={meal.id}
+              className="bg-white rounded-lg overflow-hidden shadow-md transition-transform hover:bg-gray-100 hover:-translate-y-1 hover:shadow-lg"
+            >
+              <div className="relative h-48 p-2">
+                <Image
+                  src={default_image}
+                  alt={meal.name}
+                  className="w-full h-full object-cover"
+                />
+                <span className="absolute top-3 left-3 bg-primary-500 text-white px-2 py-1 rounded-full text-xs font-semibold">
+                  متاح
+                </span>
               </div>
-              <p className="text-gray-600 text-sm mb-4 line-clamp-2">
-                وجبة متكاملة مكونة من أرز بسمتي ولحم ضأن مطهو على نار هادئة مع
-                سلطة طازجة...
-              </p>
-              <div className="flex justify-between items-center">
-                <button className="flex items-center text-gray-600 border border-gray-300 rounded-lg px-3 py-1 hover:bg-primary-50 hover:text-primary-500 hover:border-primary-500 transition-colors">
-                  <svg
-                    className="ml-1 w-4 h-4"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
+              <div className="p-4">
+                <h3 className="text-lg font-semibold mb-2">{meal.name}</h3>
+                <div className="flex justify-between text-sm text-gray-600 mb-3">
+                  <span className="font-bold text-primary-500">
+                    {meal.price} ر.س
+                  </span>
+                  <span>السعر الأصلي: {meal.originalPrice}</span>
+                </div>
+                <p className="text-gray-600 text-sm mb-4 line-clamp-2">
+                  {meal.description}
+                </p>
+                <div className="flex justify-between items-center flex-wrap gap-2">
+                  <Button
+                    type="custom"
+                    classes="bg-primary-500 hover:bg-green-700 text-white w-full"
+                    onClick={() => handleAddToCart(meal)}
                   >
-                    <path
-                      d="M15 19L8 12L15 5"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                  تفاصيل
-                </button>
-                <button className="flex items-center bg-gray-300 text-gray-500 rounded-lg px-3 py-1 cursor-not-allowed opacity-70">
-                  نفذت الكمية
-                  <svg
-                    className="mr-1 w-4 h-4"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M3 3H5L5.4 5M5.4 5H21L17 13H7M5.4 5L7 13M7 13L4.707 15.293C4.077 15.923 4.523 17 5.414 17H17M17 17C15.8954 17 15 17.8954 15 19C15 20.1046 15.8954 21 17 21C18.1046 21 19 20.1046 19 19C19 17.8954 18.1046 17 17 17ZM9 19C9 20.1046 8.10457 21 7 21C5.89543 21 5 20.1046 5 19C5 17.8954 5.89543 17 7 17C8.10457 17 9 17.8954 9 19Z"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </button>
+                    إضافة للسلة
+                    <FontAwesomeIcon icon={faShoppingCart} />
+                  </Button>
+                </div>
               </div>
-            </div>
-          </article> */}
+            </article>
+          ))}
         </section>
 
         <section className="flex justify-center mt-10 gap-2">

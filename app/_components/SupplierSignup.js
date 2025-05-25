@@ -61,7 +61,7 @@ function reducer(state, action) {
   }
 }
 
-export default function CampainSignup({ currentStep, steps, setStep }) {
+export default function SupplierSignup({ currentStep, steps, setStep }) {
   const [state, dispatch] = useReducer(reducer, initialState);
 
   const { name, email, phone, password, confirmPassword, loading } = state;

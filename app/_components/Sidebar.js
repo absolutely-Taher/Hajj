@@ -4,15 +4,16 @@ import { faRightFromBracket } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useFormStatus } from "react-dom";
+import { logoutAction } from "../_lib/actions/auth-action";
 import Logo from "./Logo";
 
 function Sidebar({ links }) {
   const pathname = usePathname();
-
   const root = pathname.split("/")[1];
 
   return (
-    <nav className="row-span-2 col-start-2 xl:w-[280px] transition-shadow shadow-sidebar-mobile lg:shadow-sidebar flex flex-col items-center gap-6 text-primary-500">
+    <nav className="row-span-2 col-start-2 xl:w-70 transition-shadow shadow-sidebar-mobile lg:shadow-sidebar flex flex-col items-center gap-6 text-primary-500">
       <Logo classes="sm:w-[64px] md:w-[120px] lg:w-[190px]" />
 
       <ul className="flex-1 w-full flex flex-col">
@@ -54,15 +55,31 @@ function Sidebar({ links }) {
         })}
       </ul>
 
-      <button className="mb-6 rounded-lg w-full flex justify-end items-center gap-4 p-4 hover:bg-red-500 hover:text-white transition-colors duration-200 cursor-pointer">
-        <span className="hidden font-bold md:block lg:text-2xl">
-          تسجيل خروج
-        </span>
-        <span className="flex justify-center items-center w-4 h-4 sm:w-8 sm:h-8 sm:text-2xl">
-          <FontAwesomeIcon icon={faRightFromBracket} />
-        </span>
-      </button>
+      <form action={logoutAction} className="">
+        <LogoutButton />
+      </form>
     </nav>
+  );
+}
+
+function LogoutButton() {
+  const { pending } = useFormStatus();
+
+  return (
+    <button
+      className={`mb-6 rounded-lg w-full flex justify-end items-center gap-4 p-4 ${
+        pending
+          ? "bg-gray-300 text-gray-600 cursor-not-allowed"
+          : "hover:bg-red-500 hover:text-white cursor-pointer"
+      } transition-colors duration-200 overflow-hidden`}
+    >
+      <span className="hidden font-bold md:block lg:text-2xl">
+        {pending ? "... جاري الخروج" : "تسجيل خروج"}
+      </span>
+      <span className="flex justify-center items-center w-4 h-4 sm:w-8 sm:h-8 sm:text-2xl">
+        <FontAwesomeIcon icon={faRightFromBracket} />
+      </span>
+    </button>
   );
 }
 

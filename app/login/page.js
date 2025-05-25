@@ -1,31 +1,51 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import Button from "../_components/Button";
 import Input from "../_components/Input";
 import Logo from "../_components/Logo";
 
-export default function Page() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+// import { useActiontate } from "react-dom";
+import { useActionState } from "react";
+import { useDispatch } from "react-redux";
+import { loginAction } from "../_lib/actions/auth-action";
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setError("");
-    // Simulate login logic
-    setTimeout(() => {
-      setLoading(false);
-      if (!email || !password) {
-        setError("يرجى إدخال البريد الإلكتروني وكلمة المرور.");
-      } else {
-        // Redirect or handle login
-      }
-    }, 1000);
-  };
+/*
+
+Supplyer:
+  supplier15@igatha.com
+  12345Aa$
+
+Kitchen:
+  kitchen0@igatha.com
+  12345Aa$
+
+Charity:
+  charity15@igatha.com
+  12345Aa$
+
+Campaign:
+  campaign15@igatha.com
+  12345Aa$
+
+Admin:
+  super.admin@gmail.com
+  12345Aa$
+
+*/
+
+export default function Page() {
+  const [formState, formAction, isPending] = useActionState(loginAction, {
+    data: { email: "supplier15@igatha.com", password: "12345Aa$" },
+    error: null,
+  });
+  const dispatch = useDispatch();
+  // const router = useRouter()
+
+  const {
+    data: { email, password },
+    error,
+  } = formState;
 
   return (
     <main className="min-h-screen flex items-center justify-center bg-primary-100 rtl">
@@ -37,21 +57,50 @@ export default function Page() {
             مرحباً بعودتك! الرجاء تسجيل الدخول للمتابعة.
           </p>
         </div>
+
+        <p className="flex flex-wrap justify-end gap-1 text-left text-[10px]">
+          <span className="flex  flex-col border-1 p-4 flex-1">
+            Supplyer <span className="ml-10">supplier15@igatha.com</span>
+            <span className="ml-10">12345Aa$</span>
+          </span>
+
+          <span className="flex  flex-col border-1 p-4 flex-1">
+            Kitchen <span className="ml-10">kitchen0@igatha.com</span>
+            <span className="ml-10">12345Aa$</span>
+          </span>
+
+          <span className="flex  flex-col border-1 p-4 flex-1">
+            Charity <span className="ml-10">charity15@igatha.com</span>
+            <span className="ml-10">12345Aa$</span>
+          </span>
+
+          <span className="flex  flex-col border-1 p-4 flex-1">
+            Campaign <span className="ml-10">campaign15@igatha.com</span>
+            <span className="ml-10">12345Aa$</span>
+          </span>
+
+          <span className="flex  flex-col border-1 p-4 flex-1">
+            Admin <span className="ml-10">super.admin@gmail.com</span>
+            <span className="ml-10">12345Aa$</span>
+          </span>
+        </p>
+
         <form
           className="flex flex-col gap-4"
-          onSubmit={handleSubmit}
           autoComplete="on"
+          action={formAction}
         >
           <Input
-            type="email"
+            // type="email"
             name="email"
             id="email"
             label="البريد الإلكتروني"
             placeholder="example@email.com"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            defaultValue={email}
+            error={error?.email}
             classes="w-full"
             autoComplete="email"
+            disabled={isPending}
             required
           />
           <Input
@@ -60,24 +109,23 @@ export default function Page() {
             id="password"
             label="كلمة المرور"
             placeholder="••••••••"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            defaultValue={password}
+            error={error?.password}
             classes="w-full"
             autoComplete="current-password"
+            disabled={isPending}
             required
           />
-          {error && (
-            <div className="text-red-600 text-sm text-center mt-1">{error}</div>
-          )}
-          <Button
-            type="regular"
-            size="lg"
-            classes="w-full mt-2"
-            disabled={loading}
-          >
-            {loading ? "جاري الدخول..." : "دخول"}
+          <Button size="lg" classes="w-full mt-2" disabled={isPending}>
+            {isPending ? "جاري الدخول..." : "دخول"}
           </Button>
+          {error && (
+            <p className="text-sm px-3 py-1 bg-red-100 border-r-3 border-r-red-500 text-red-500 ">
+              {error.error}
+            </p>
+          )}
         </form>
+
         <div className="text-center text-sm text-gray-600">
           ليس لديك حساب؟
           <Link
