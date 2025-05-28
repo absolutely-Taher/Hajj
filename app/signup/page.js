@@ -1,20 +1,23 @@
 "use client";
 
+import { faArrowLeft, faArrowRight } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 import { useState } from "react";
+import Button from "../_components/Button";
 import CampainSignup from "../_components/CampainSignup";
 import CharitySignup from "../_components/CharitySignup";
 import FoodCenterSignup from "../_components/FoodCenterSignup";
 import Logo from "../_components/Logo";
 import ProgressBar from "../_components/ProgressBar";
 import SupplierSignup from "../_components/SupplierSignup";
-import UserTypePicker from "../_components/UserTypePicker";
+import UserRolePicker from "../_components/UserRolePicker";
+
+const SIGNUP_STEPS = 3;
 
 export default function Page() {
-  const [type, setType] = useState("");
+  const [role, setRole] = useState("");
   const [step, setStep] = useState(1);
-
-  const SIGNUP_STEPS = 3;
 
   return (
     <main className="min-h-screen px-2 flex items-center justify-center bg-primary-100 rtl">
@@ -34,37 +37,66 @@ export default function Page() {
           <ProgressBar steps={SIGNUP_STEPS} currentStep={step} />
 
           {step === 1 && (
-            <UserTypePicker type={type} setType={setType} setStep={setStep} />
+            <UserRolePicker role={role} setRole={setRole} setStep={setStep} />
           )}
 
-          {step >= 2 && type === "campaign" && (
+          {step >= 2 && role === "campaign" && (
             <CampainSignup
               currentStep={step}
               steps={SIGNUP_STEPS}
               setStep={setStep}
             />
           )}
-          {step >= 2 && type === "food-center" && (
+          {step >= 2 && role === "food-center" && (
             <FoodCenterSignup
               currentStep={step}
               steps={SIGNUP_STEPS}
               setStep={setStep}
             />
           )}
-          {step >= 2 && type === "supplier" && (
+          {step >= 2 && role === "supplier" && (
             <SupplierSignup
               currentStep={step}
               steps={SIGNUP_STEPS}
               setStep={setStep}
             />
           )}
-          {step >= 2 && type === "charity" && (
+          {step >= 2 && role === "charity" && (
             <CharitySignup
               currentStep={step}
               steps={SIGNUP_STEPS}
               setStep={setStep}
             />
           )}
+
+          <div className="flex flex-wrap gap-2 mt-4">
+            {/* {role && step === SIGNUP_STEPS && (
+              <Button size="lg" classes="flex-1" disabled={isPending}>
+                {isPending ? "جاري التسجيل..." : "إنشاء حساب"}
+              </Button>
+            )} */}
+            {role && step !== SIGNUP_STEPS && (
+              <Button classes="w-full" onClick={() => setStep((pre) => ++pre)}>
+                <span>
+                  <FontAwesomeIcon icon={faArrowRight} />
+                </span>
+                <span>التالي</span>
+              </Button>
+            )}
+
+            {step > 1 && (
+              <Button
+                onClick={() => setStep((pre) => --pre)}
+                classes="w-full"
+                type="secondary"
+              >
+                <span>رجوع</span>
+                <span>
+                  <FontAwesomeIcon icon={faArrowLeft} />
+                </span>
+              </Button>
+            )}
+          </div>
         </div>
 
         <div className="text-center text-sm text-gray-600">

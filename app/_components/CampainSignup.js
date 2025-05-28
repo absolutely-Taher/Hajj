@@ -1,128 +1,76 @@
 "use client";
 
-import {
-  faArrowLeft,
-  faArrowRight,
-  faFileArrowUp,
-} from "@fortawesome/free-solid-svg-icons";
+import { faFileArrowUp } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useReducer } from "react";
+import { useActionState, useMemo, useState } from "react";
+import { CountryDropdown } from "react-country-region-selector";
+import { signupAction } from "../_lib/actions/auth-action";
 import Button from "./Button";
-import CustomCheckbox from "./CustomCheckbox";
 import Input from "./Input";
 import SignupFormMessage from "./SignupFormMessage";
 
-const initialState = {
-  name: "",
-  email: "",
-  phone: "",
-  password: "",
-  confirmPassword: "",
-  nationality: false,
-  document: "",
+export default function CampainSignup({ currentStep, steps }) {
+  const [country, setCountry] = useState("Saudi Arabia");
+  const [documents, setDocuments] = useState(null);
 
-  error: "",
-  loading: "",
-};
+  const [formState, formAction, isPending] = useActionState(signupAction, {
+    name: "Campaign #130",
+    email: "campaign130@igatha.com",
+    password: "12345Aa$",
+    confirmPassword: "12345Aa$",
+    role: "Campaign",
+    phone: "01000000000",
+    country: country,
+    pilgrimsCount: 100,
+    documents: documents,
 
-function reducer(state, action) {
-  switch (action.type) {
-    case "setName":
-      return { ...state, name: action.payload };
+    error: "",
+  });
 
-    case "setEmail":
-      return { ...state, email: action.payload };
+  const { error } = formState;
 
-    case "setPhone":
-      return { ...state, phone: action.payload };
-
-    case "setPassword":
-      return { ...state, password: action.payload };
-
-    case "setConfirmPassword":
-      return { ...state, confirmPassword: action.payload };
-
-    case "setNationality":
-      return { ...state, nationality: !state.nationality };
-
-    case "setDocument":
-      return { ...state, document: action.payload };
-
-    case "setLoading":
-      return { ...state, loading: action.payload };
-    case "setWorkPermit":
-      return { ...state, workPermit: action.payload };
-
-    default:
-      break;
-  }
-}
-
-export default function CampainSignup({ currentStep, steps, setStep }) {
-  const [state, dispatch] = useReducer(reducer, initialState);
-
-  const { name, email, phone, password, confirmPassword, loading } = state;
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setError("");
-    // Simulate signup logic
-    setTimeout(() => {
-      setLoading(false);
-      if (!name || !email || !phone || !password || !confirmPassword) {
-        setError("يرجى ملء جميع الحقول.");
-      } else if (password !== confirmPassword) {
-        setError("كلمتا المرور غير متطابقتين.");
-      } else {
-        // Redirect or handle signup
-      }
-    }, 1000);
-  };
+  console.log(formState);
 
   return (
     <>
       <SignupFormMessage></SignupFormMessage>
 
       <form
+        action={formAction}
         className="flex flex-col gap-4"
-        onSubmit={handleSubmit}
         autoComplete="on"
       >
-        {currentStep === 2 && (
-          <PersonalInfo state={state} dispatch={dispatch} />
+        <div className={`${currentStep !== 2 && "absolute opacity-0 -z-999"}`}>
+          <PersonalInfo state={formState} />
+        </div>
+
+        <div className={`${currentStep !== 3 && "absolute opacity-0 -z-999"}`}>
+          <LegalDocuments
+            state={formState}
+            country={country}
+            setCountry={setCountry}
+            documents={documents}
+            setDocuments={setDocuments}
+          />
+        </div>
+
+        {error && (
+          <p className="text-sm px-3 py-1 bg-red-100 border-r-3 border-r-red-500 text-red-500 ">
+            {error ? error : "وقعت مشكلة غير متوقعة"}
+          </p>
         )}
-        {currentStep === 3 && (
-          <LegalDocuments state={state} dispatch={dispatch} />
+
+        {currentStep === steps && (
+          <Button classes="w-full" disabled={isPending}>
+            إنشاء الحساب
+          </Button>
         )}
       </form>
-
-      <div className="flex justify-between gap-3 flex-wrap mt-4">
-        {currentStep === steps ? (
-          <Button size="lg" classes="flex-1" disabled={loading}>
-            {loading ? "جاري التسجيل..." : "إنشاء حساب"}
-          </Button>
-        ) : (
-          <Button onClick={() => setStep((pre) => ++pre)}>
-            <span>
-              <FontAwesomeIcon icon={faArrowRight} />
-            </span>
-            <span>التالي</span>
-          </Button>
-        )}
-
-        <Button onClick={() => setStep((pre) => --pre)} type="secondary">
-          <span>رجوع</span>
-          <span>
-            <FontAwesomeIcon icon={faArrowLeft} />
-          </span>
-        </Button>
-      </div>
     </>
   );
 }
 
-function PersonalInfo({ state, dispatch }) {
+function PersonalInfo({ state }) {
   const { name, email, phone, password, confirmPassword, error } = state;
 
   return (
@@ -134,28 +82,24 @@ function PersonalInfo({ state, dispatch }) {
           type="text"
           name="name"
           id="name"
+          defaultValue={name}
           label="الاسم الكامل"
           placeholder="اسمك الكامل"
-          value={name}
-          onChange={(e) =>
-            dispatch({ type: "setName", payload: e.target.value })
-          }
           classes="w-full"
           autoComplete="name"
+          error={error?.name?.[0]}
           required
         />
         <Input
           type="email"
           name="email"
           id="email"
+          defaultValue={email}
           label="البريد الإلكتروني"
           placeholder="example@email.com"
-          value={email}
-          onChange={(e) =>
-            dispatch({ type: "setEmail", payload: e.target.value })
-          }
           classes="w-full"
           autoComplete="email"
+          error={error?.email?.[0]}
           required
         />
       </div>
@@ -164,69 +108,97 @@ function PersonalInfo({ state, dispatch }) {
         type="phone"
         name="phone"
         id="phone"
+        defaultValue={phone}
         label="رقم الهاتف"
         placeholder="0123456789"
-        value={phone}
-        onChange={(e) =>
-          dispatch({ type: "setPhone", payload: e.target.value })
-        }
         classes="w-full"
         autoComplete="phone"
+        error={error?.phone?.[0]}
         required
       />
       <Input
         type="password"
         name="password"
         id="password"
+        defaultValue={password}
         label="كلمة المرور"
         placeholder="••••••••"
-        value={password}
-        onChange={(e) =>
-          dispatch({ type: "setPassword", payload: e.target.value })
-        }
         classes="w-full"
         autoComplete="new-password"
+        error={error?.password?.[0]}
         required
       />
       <Input
         type="password"
         name="confirmPassword"
         id="confirmPassword"
+        defaultValue={confirmPassword}
         label="تأكيد كلمة المرور"
         placeholder="••••••••"
-        value={confirmPassword}
-        onChange={(e) =>
-          dispatch({ type: "setConfirmPassword", payload: e.target.value })
-        }
         classes="w-full"
         autoComplete="new-password"
+        error={error?.confirmPassword?.[0]}
         required
       />
-      {error && (
-        <div className="text-red-600 text-sm text-center mt-1">{error}</div>
-      )}
     </>
   );
 }
 
-function LegalDocuments({ state, dispatch }) {
-  const { nationality, document } = state;
+function LegalDocuments({
+  country,
+  setCountry,
+  documents,
+  setDocuments,
+  state,
+}) {
+  const { pilgrimsCount, error } = state;
+
+  const customRender = ({ options, customProps, ...selectProps }) => (
+    <select
+      className="custom-select"
+      name="country"
+      {...selectProps}
+      {...customProps}
+    >
+      {options.map(({ label, value, key }) => (
+        <option value={value} key={key}>
+          {label}
+        </option>
+      ))}
+    </select>
+  );
 
   return (
     <>
       <SignupFormMessage>المستندات القانونية</SignupFormMessage>
 
-      <CustomCheckbox
-        label="الحملة سعودية"
-        name="nationality"
-        id="nationality"
-        checked={nationality}
-        onChange={() => dispatch({ type: "setNationality" })}
+      <input type="text" name="role" id="role" defaultValue="Campaign" hidden />
+
+      <Input
+        type="number"
+        name="pilgrimsCount"
+        id="pilgrimsCount"
+        defaultValue={pilgrimsCount}
+        error={error?.pilgrimsCount?.[0]}
+        label="عدد الحجاج"
+        placeholder="عدد الحجاج"
+        classes="w-full mb-4"
+        autoComplete="name"
+        required
+      />
+      <CountryDropdown
+        name="country"
+        id="country"
+        // className="pr-3 py-2 border-1 border-primary-400 rounded mb-4"
+        customRender={customRender}
+        value={country}
+        onChange={(val) => setCountry(val)}
+        priorityOptions={useMemo(() => ["SA"], [])}
       />
 
       <div className="flex items-center justify-center w-full">
         <label
-          htmlFor="document"
+          htmlFor="documents"
           className="flex flex-col items-center justify-center p-6 w-full h-64 border-2 border-primary-400 border-dashed rounded-lg cursor-pointer bg-primary-100 hover:bg-primary-200"
         >
           <div className="flex flex-col items-center">
@@ -235,21 +207,33 @@ function LegalDocuments({ state, dispatch }) {
               className="text-7xl mb-4 text-primary-500"
             />
             <p className="mb-1 text-sm text-primary-500">
-              برجاء رفع {!nationality ? "السجل التجاري" : "تصريح من وزارة الحج"}
+              برجاء رفع
+              {country === "Saudi Arabia"
+                ? " السجل التجاري "
+                : " تصريح من وزارة الحج "}
+              صورة أو ملف
             </p>
             <p className="text-xs text-primary-500">PDF or DOCX (MAX. 5MB)</p>
             <p className="mt-2 ltr: max-w-50 text-sm text-primary-500 truncate">
-              {document ? document : "لم يتم رفع أي مستندات"}
+              {documents
+                ? `تم رفع ${
+                    documents.length === 1
+                      ? "ملف واحد"
+                      : documents.length === 2
+                      ? "ملفين"
+                      : documents.length + " ملفات "
+                  }`
+                : "لم يتم رفع أي مستندات أو صور"}
             </p>
           </div>
           <input
-            id="document"
+            id="documents"
+            name="documents"
             type="file"
+            accept=".png, .jpg, .jpeg, .pdf, .docx, .doc"
+            multiple
             className="hidden"
-            // value={document}
-            onChange={(e) =>
-              dispatch({ type: "setDocument", payload: e.target.value })
-            }
+            onChange={(e) => setDocuments(e.target.files)}
           />
         </label>
       </div>

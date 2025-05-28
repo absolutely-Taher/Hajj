@@ -7,7 +7,7 @@ import Logo from "../_components/Logo";
 
 // import { useActiontate } from "react-dom";
 import { useActionState } from "react";
-import { useDispatch } from "react-redux";
+import Spinner from "../_components/Spinner";
 import { loginAction } from "../_lib/actions/auth-action";
 
 /*
@@ -36,16 +36,12 @@ Admin:
 
 export default function Page() {
   const [formState, formAction, isPending] = useActionState(loginAction, {
-    data: { email: "supplier15@igatha.com", password: "12345Aa$" },
+    email: "supplier15@igatha.com",
+    password: "12345Aa$",
     error: null,
   });
-  const dispatch = useDispatch();
-  // const router = useRouter()
 
-  const {
-    data: { email, password },
-    error,
-  } = formState;
+  const { email, password, error } = formState;
 
   return (
     <main className="min-h-screen flex items-center justify-center bg-primary-100 rtl">
@@ -117,11 +113,11 @@ export default function Page() {
             required
           />
           <Button size="lg" classes="w-full mt-2" disabled={isPending}>
-            {isPending ? "جاري الدخول..." : "دخول"}
+            {isPending ? <Spinner /> : "دخول"}
           </Button>
-          {error && (
+          {error?.type && (
             <p className="text-sm px-3 py-1 bg-red-100 border-r-3 border-r-red-500 text-red-500 ">
-              {error.error}
+              {error.message ? error.message : "وقعت مشكلة غير متوقعة"}
             </p>
           )}
         </form>

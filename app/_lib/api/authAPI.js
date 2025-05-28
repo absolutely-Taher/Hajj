@@ -1,5 +1,5 @@
 import axios from "@/app/_lib/api/axios";
-import { deleteCookies, getCookies, setCookies } from "../utils/cookies";
+import { getCookies, setCookies } from "../utils/cookies";
 
 export async function login(email, password) {
   try {
@@ -8,8 +8,6 @@ export async function login(email, password) {
       password: password,
     });
 
-    await deleteCookies("token");
-
     await setCookies("token", response.data.data.token);
 
     return response.data;
@@ -17,9 +15,36 @@ export async function login(email, password) {
     console.error("From Error login: ", error.message);
 
     return {
-      type: "server",
-      error: error.message,
+      error: { type: "server", message: error.message },
     };
+  }
+}
+
+export async function signup(campaign) {
+  try {
+    const response = await axios.post("/campaign", {
+      name: campaign.name,
+      email: campaign.email,
+      password: campaign.password,
+      phone: campaign.phone,
+      country: campaign.country,
+      role: campaign.role,
+      pilgrimsCount: campaign.pilgrimsCount,
+      commercialRegisterImage: campaign.commercialRegisterImage,
+      commercialRegisterFile: campaign.commercialRegisterFile,
+      hajjReferenceImage: campaign.hajjReferenceImage,
+      hajjReferenceFile: campaign.hajjReferenceFile,
+    });
+
+    console.log(response.data);
+
+    await setCookies("token", response.data.data.token);
+
+    return response.data;
+  } catch (error) {
+    console.error("From Error Signup: ", error);
+
+    return error;
   }
 }
 
@@ -39,10 +64,15 @@ export async function getUser() {
       },
     });
 
+    console.log("From getUser: ", response.data);
+
     return response.data.data;
   } catch (error) {
     console.error(error.message);
 
-    return null;
+    return {
+      type: "server",
+      error: error.message,
+    };
   }
 }

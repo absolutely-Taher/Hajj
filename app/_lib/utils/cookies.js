@@ -3,6 +3,8 @@ import { cookies } from "next/headers";
 export async function setCookies(name, value) {
   const cookieStore = await cookies();
 
+  await deleteCookies(name);
+
   cookieStore.set(name, value, {
     httpOnly: true,
     secure: true,
