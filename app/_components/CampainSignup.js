@@ -1,35 +1,50 @@
 "use client";
 
-import { faFileArrowUp } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useActionState, useMemo, useState } from "react";
+import { useActionState, useEffect, useMemo, useState } from "react";
 import { CountryDropdown } from "react-country-region-selector";
-import { signupAction } from "../_lib/actions/auth-action";
+import { campaignSignupAction } from "../_lib/actions/auth-action";
 import Button from "./Button";
+import FilePicker from "./FilePicker";
 import Input from "./Input";
 import SignupFormMessage from "./SignupFormMessage";
+import Spinner from "./Spinner";
 
-export default function CampainSignup({ currentStep, steps }) {
+export default function CampainSignup({ currentStep, steps, setStep }) {
   const [country, setCountry] = useState("Saudi Arabia");
   const [documents, setDocuments] = useState(null);
 
-  const [formState, formAction, isPending] = useActionState(signupAction, {
-    name: "Campaign #130",
-    email: "campaign130@igatha.com",
-    password: "12345Aa$",
-    confirmPassword: "12345Aa$",
-    role: "Campaign",
-    phone: "01000000000",
-    country: country,
-    pilgrimsCount: 100,
-    documents: documents,
+  const [formState, formAction, isPending] = useActionState(
+    campaignSignupAction,
+    {
+      name: "Campaign $1",
+      email: "campaign1@gatha.com",
+      password: "12345Aa$",
+      confirmPassword: "12345Aa$",
+      role: "Campaign",
+      phone: "01000000000",
+      country: country,
+      pilgrimsCount: 100,
+      documents: documents,
 
-    error: "",
-  });
+      error: {},
+    }
+  );
 
   const { error } = formState;
 
-  console.log(formState);
+  useEffect(
+    function () {
+      if (
+        error?.email ||
+        error?.name ||
+        error?.phone ||
+        error?.password ||
+        error?.confirmPassword
+      )
+        setStep(2);
+    },
+    [error, setStep]
+  );
 
   return (
     <>
@@ -54,15 +69,15 @@ export default function CampainSignup({ currentStep, steps }) {
           />
         </div>
 
-        {error && (
+        {error?.message && (
           <p className="text-sm px-3 py-1 bg-red-100 border-r-3 border-r-red-500 text-red-500 ">
-            {error ? error : "وقعت مشكلة غير متوقعة"}
+            {error.message ? error.message : "وقعت مشكلة غير متوقعة"}
           </p>
         )}
 
         {currentStep === steps && (
           <Button classes="w-full" disabled={isPending}>
-            إنشاء الحساب
+            {isPending ? <Spinner /> : "إنشاء الحساب"}
           </Button>
         )}
       </form>
@@ -87,11 +102,11 @@ function PersonalInfo({ state }) {
           placeholder="اسمك الكامل"
           classes="w-full"
           autoComplete="name"
-          error={error?.name?.[0]}
+          error={error?.name?.errors?.[0]}
           required
         />
         <Input
-          type="email"
+          type="text"
           name="email"
           id="email"
           defaultValue={email}
@@ -99,7 +114,7 @@ function PersonalInfo({ state }) {
           placeholder="example@email.com"
           classes="w-full"
           autoComplete="email"
-          error={error?.email?.[0]}
+          error={error?.email?.errors?.[0]}
           required
         />
       </div>
@@ -113,7 +128,7 @@ function PersonalInfo({ state }) {
         placeholder="0123456789"
         classes="w-full"
         autoComplete="phone"
-        error={error?.phone?.[0]}
+        error={error?.phone?.errors?.[0]}
         required
       />
       <Input
@@ -125,7 +140,7 @@ function PersonalInfo({ state }) {
         placeholder="••••••••"
         classes="w-full"
         autoComplete="new-password"
-        error={error?.password?.[0]}
+        error={error?.password?.errors?.[0]}
         required
       />
       <Input
@@ -137,7 +152,7 @@ function PersonalInfo({ state }) {
         placeholder="••••••••"
         classes="w-full"
         autoComplete="new-password"
-        error={error?.confirmPassword?.[0]}
+        error={error?.confirmPassword?.errors?.[0]}
         required
       />
     </>
@@ -179,64 +194,30 @@ function LegalDocuments({
         name="pilgrimsCount"
         id="pilgrimsCount"
         defaultValue={pilgrimsCount}
-        error={error?.pilgrimsCount?.[0]}
+        error={error?.pilgrimsCount?.errors?.[0]}
         label="عدد الحجاج"
         placeholder="عدد الحجاج"
-        classes="w-full mb-4"
+        classes="w-full"
         autoComplete="name"
         required
       />
+
       <CountryDropdown
         name="country"
         id="country"
-        // className="pr-3 py-2 border-1 border-primary-400 rounded mb-4"
         customRender={customRender}
         value={country}
         onChange={(val) => setCountry(val)}
         priorityOptions={useMemo(() => ["SA"], [])}
       />
 
-      <div className="flex items-center justify-center w-full">
-        <label
-          htmlFor="documents"
-          className="flex flex-col items-center justify-center p-6 w-full h-64 border-2 border-primary-400 border-dashed rounded-lg cursor-pointer bg-primary-100 hover:bg-primary-200"
-        >
-          <div className="flex flex-col items-center">
-            <FontAwesomeIcon
-              icon={faFileArrowUp}
-              className="text-7xl mb-4 text-primary-500"
-            />
-            <p className="mb-1 text-sm text-primary-500">
-              برجاء رفع
-              {country === "Saudi Arabia"
-                ? " السجل التجاري "
-                : " تصريح من وزارة الحج "}
-              صورة أو ملف
-            </p>
-            <p className="text-xs text-primary-500">PDF or DOCX (MAX. 5MB)</p>
-            <p className="mt-2 ltr: max-w-50 text-sm text-primary-500 truncate">
-              {documents
-                ? `تم رفع ${
-                    documents.length === 1
-                      ? "ملف واحد"
-                      : documents.length === 2
-                      ? "ملفين"
-                      : documents.length + " ملفات "
-                  }`
-                : "لم يتم رفع أي مستندات أو صور"}
-            </p>
-          </div>
-          <input
-            id="documents"
-            name="documents"
-            type="file"
-            accept=".png, .jpg, .jpeg, .pdf, .docx, .doc"
-            multiple
-            className="hidden"
-            onChange={(e) => setDocuments(e.target.files)}
-          />
-        </label>
-      </div>
+      <FilePicker
+        documents={documents}
+        setDocuments={setDocuments}
+        name="documents"
+        id="documents"
+        error={error?.documents?.errors?.[0] || ""}
+      />
     </>
   );
 }

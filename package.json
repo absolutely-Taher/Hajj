@@ -24,6 +24,7 @@
     "react": "^19.0.0",
     "react-country-region-selector": "^4.0.2",
     "react-dom": "^19.0.0",
+    "react-dropzone": "^14.3.8",
     "react-pdf": "^9.2.1",
     "react-redux": "^9.2.0",
     "zod": "^3.25.28"

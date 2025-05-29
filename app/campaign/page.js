@@ -19,6 +19,12 @@ import Image from "next/image";
 import { useState } from "react";
 import { useSelector } from "react-redux";
 
+// Dummy food centers for filter
+const foodCenters = [
+  { id: 1, name: "مركز إعاشة 1" },
+  { id: 2, name: "مركز إعاشة 2" },
+];
+
 export default function Page() {
   const [openFilter, setOpenFilter] = useState(false);
   const [selectedFoodCenter, setSelectedFoodCenter] = useState(null);
@@ -37,11 +43,6 @@ export default function Page() {
     available: true,
   }));
 
-  // Dummy food centers for filter
-  const foodCenters = [
-    { id: 1, name: "مركز إعاشة 1" },
-    { id: 2, name: "مركز إعاشة 2" },
-  ];
   const [foodCenterFilter, setFoodCenterFilter] = useState(null);
 
   // Filter meals based on selected food center

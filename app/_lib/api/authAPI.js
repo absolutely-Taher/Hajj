@@ -20,31 +20,84 @@ export async function login(email, password) {
   }
 }
 
-export async function signup(campaign) {
+export async function signup(user) {
   try {
-    const response = await axios.post("/campaign", {
-      name: campaign.name,
-      email: campaign.email,
-      password: campaign.password,
-      phone: campaign.phone,
-      country: campaign.country,
-      role: campaign.role,
-      pilgrimsCount: campaign.pilgrimsCount,
-      commercialRegisterImage: campaign.commercialRegisterImage,
-      commercialRegisterFile: campaign.commercialRegisterFile,
-      hajjReferenceImage: campaign.hajjReferenceImage,
-      hajjReferenceFile: campaign.hajjReferenceFile,
-    });
+    const formData = new FormData();
+    formData.append("name", user.name);
+    formData.append("email", user.email);
+    formData.append("password", user.password);
+    formData.append("phone", user.phone);
+    formData.append("role", user.role);
 
-    console.log(response.data);
+    if (user.role === "Campaign") {
+      formData.append("country", user.country);
+      formData.append("pilgrimsCount", user.pilgrimsCount);
+    } else {
+      formData.append("address", user.address);
+    }
+
+    if (user.role === "Campaign") {
+      const documentFiles = user.documents.filter((file) =>
+        file.type.includes("application")
+      );
+      const documentImages = user.documents.filter((file) =>
+        file.type.includes("image")
+      );
+
+      formData.append("commercialRegisterImage", documentImages[0]);
+      formData.append("commercialRegisterFile", documentFiles[0]);
+      formData.append("hajjReferenceImage", documentImages[0]);
+      formData.append("hajjReferenceFile", documentFiles[0]);
+    } else if (user.role === "kitchen" || user.role === "supplier") {
+      const workPermitFiles = user.workPermit.filter((file) =>
+        file.type.includes("application")
+      );
+      const workPermitImages = user.workPermit.filter((file) =>
+        file.type.includes("image")
+      );
+
+      const commercialRegisteryFiles = user.commercialRegistery.filter((file) =>
+        file.type.includes("application")
+      );
+      const commercialRegisteryImages = user.commercialRegistery.filter(
+        (file) => file.type.includes("image")
+      );
+
+      formData.append("commercialRegisterImage", commercialRegisteryImages[0]);
+      formData.append("commercialRegisterFile", commercialRegisteryFiles[0]);
+      formData.append("workPermitImage", workPermitImages[0]);
+      formData.append("workPermitFile", workPermitFiles[0]);
+    } else if (user.role === "charity") {
+      console.log("------33------");
+      const workPermitFiles = user.workPermit.filter((file) =>
+        file.type.includes("application")
+      );
+      const workPermitImages = user.workPermit.filter((file) =>
+        file.type.includes("image")
+      );
+
+      formData.append("workPermitImage", workPermitImages[0]);
+      formData.append("workPermitFile", workPermitFiles[0]);
+    }
+
+    const url =
+      user.role === "food-center"
+        ? "Kitchen"
+        : user.role[0].toUpperCase() + user.role.slice(1);
+
+    const response = await axios.post(`/${url}`, formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
 
     await setCookies("token", response.data.data.token);
 
     return response.data;
   } catch (error) {
-    console.error("From Error Signup: ", error);
+    console.error("From Error Signup: ", error.response.data);
 
-    return error;
+    return error.response;
   }
 }
 
@@ -64,7 +117,7 @@ export async function getUser() {
       },
     });
 
-    console.log("From getUser: ", response.data);
+    // console.log("From getUser: ", response.data);
 
     return response.data.data;
   } catch (error) {

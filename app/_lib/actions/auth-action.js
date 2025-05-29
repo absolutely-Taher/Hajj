@@ -74,12 +74,12 @@ const schemaSignup = z.object({
     .string()
     .min(8, "كلمة المرور يجب أن تكون 8 خانات أو أطول")
     .trim(),
-  pilgrimsCount: z.number().min(10),
+  pilgrimsCount: z.number().min(10, "يجب ان يكون عدد الحجاج أكبر من 10"),
   role: z.string(),
   country: z.string(),
-  documents: z.array(z.file()).min(1),
+  documents: z.array(z.file()).min(0),
 });
-export async function signupAction(preState, formData) {
+export async function campaignSignupAction(preState, formData) {
   const name = formData.get("name");
   const email = formData.get("email");
   const phone = formData.get("phone");
@@ -102,8 +102,7 @@ export async function signupAction(preState, formData) {
     documents,
   });
 
-  console.log("1----------------1");
-  if (!validInputs.success)
+  if (!validInputs.success) {
     return {
       // ...preState,
       name,
@@ -116,15 +115,48 @@ export async function signupAction(preState, formData) {
       country,
       documents,
 
-      error: validInputs.error.flatten().fieldErrors,
+      error: z.treeifyError(validInputs.error).properties,
     };
+  }
 
-  const documentFiles = validInputs.data.documents.filter((document) =>
-    document.type.includes("application")
-  );
-  const documentImages = validInputs.data.documents.filter((document) =>
-    document.type.includes("image")
-  );
+  if (validInputs.data.password !== validInputs.data.confirmPassword) {
+    return {
+      // ...preState,
+      name,
+      email,
+      phone,
+      password,
+      confirmPassword,
+      pilgrimsCount,
+      role,
+      country,
+      documents,
+
+      error: {
+        password: { errors: ["كلمة السر غير متطابقة"] },
+        confirmPassword: { errors: ["كلمة السر غير متطابقة"] },
+      },
+    };
+  }
+
+  if (!validInputs.data.documents[0].size) {
+    return {
+      // ...preState,
+      name,
+      email,
+      phone,
+      password,
+      confirmPassword,
+      pilgrimsCount,
+      role,
+      country,
+      documents,
+
+      error: {
+        documents: { errors: ["برجاء رفع المستندات القانونية المطلوبة"] },
+      },
+    };
+  }
 
   const resData = await signup({
     name: validInputs.data.name,
@@ -134,14 +166,10 @@ export async function signupAction(preState, formData) {
     password: validInputs.data.password,
     country: validInputs.data.country,
     pilgrimsCount: validInputs.data.pilgrimsCount,
-    commercialRegisterImage: documentImages[0],
-    commercialRegisterFile: documentFiles[0],
-    hajjReferenceImage: documentImages[0],
-    hajjReferenceFile: documentFiles[0],
+    documents: validInputs.data.documents,
   });
 
-  console.log("2----------------2", resData.message);
-  if (!resData.success)
+  if (!resData.success) {
     return {
       name,
       email,
@@ -153,26 +181,278 @@ export async function signupAction(preState, formData) {
       country,
       documents,
 
-      error: resData.message,
+      error: { message: resData.data.message },
     };
-
-  console.log(resData);
+  }
 
   const header = await headers();
   const referer = header.get("referer");
   const origin = referer ? new URL(referer).origin : "unknown";
 
-  // if (resData.data.kitchen.role === "Kitchen")
-  //   redirect(new URL("/food-center", origin));
+  redirect(new URL("/campaign", origin));
+}
 
-  // if (resData.data.admin.role === "Admin") redirect(new URL("/admin", origin));
+const kitchenSupplierSchemaSignup = z.object({
+  name: z.string(),
+  email: z.email("أدخل الإميل بشكل صحيح"),
+  phone: z
+    .string()
+    .regex(/^\d+$/, "يجب أن يكون الهاتف مكون من أرقام فقط!")
+    .min(11, "يجب أن يكون الهاتف مكون من 11 رقم علي الأقل")
+    .max(11, "يجب ألا يكون الهاتف أكبر من 11 رقم"),
+  password: z.string().min(8, "كلمة المرور يجب أن تكون 8 خانات أو أطول").trim(),
+  confirmPassword: z
+    .string()
+    .min(8, "كلمة المرور يجب أن تكون 8 خانات أو أطول")
+    .trim(),
+  role: z.string(),
+  address: z.string(),
+  workPermit: z.array(z.file()).min(1),
+  commercialRegistery: z.array(z.file()).min(1),
+});
+export async function kitchenSupplierSignupAction(preState, formData) {
+  const name = formData.get("name");
+  const email = formData.get("email");
+  const phone = formData.get("phone");
+  const password = formData.get("password");
+  const confirmPassword = formData.get("confirmPassword");
+  const role = formData.get("role");
+  const address = formData.get("address");
+  const workPermit = formData.getAll("workPermit");
+  const commercialRegistery = formData.getAll("commercialRegistery");
 
-  // if (resData.data.supplier.role === "Supplier")
-  //   redirect(new URL("/supplier", origin));
+  const validInputs = kitchenSupplierSchemaSignup.safeParse({
+    name,
+    email,
+    phone,
+    password,
+    confirmPassword,
+    role,
+    address,
+    workPermit,
+    commercialRegistery,
+  });
 
-  // if (resData.data.charity.role === "Charity")
-  //   redirect(new URL("/charity", origin));
+  if (!validInputs.success) {
+    return {
+      // ...preState,
+      name,
+      email,
+      phone,
+      password,
+      confirmPassword,
+      role,
+      address,
+      workPermit,
+      commercialRegistery,
 
-  if (resData.data.campaign.role === "Campaign")
-    redirect(new URL("/campaign", origin));
+      error: z.treeifyError(validInputs.error).properties,
+    };
+  }
+
+  if (validInputs.data.password !== validInputs.data.confirmPassword) {
+    return {
+      // ...preState,
+      name,
+      email,
+      phone,
+      password,
+      confirmPassword,
+      role,
+      address,
+      workPermit,
+      commercialRegistery,
+
+      error: {
+        password: { errors: ["كلمة السر غير متطابقة"] },
+        confirmPassword: { errors: ["كلمة السر غير متطابقة"] },
+      },
+    };
+  }
+
+  if (
+    !validInputs.data.workPermit[0].size ||
+    !validInputs.data.commercialRegistery[0].size
+  ) {
+    return {
+      // ...preState,
+      name,
+      email,
+      phone,
+      password,
+      confirmPassword,
+      role,
+      address,
+      workPermit,
+      commercialRegistery,
+
+      error: {
+        workPermit: { errors: ["برجاء رفع المستندات القانونية المطلوبة"] },
+        commercialRegistery: {
+          errors: ["برجاء رفع المستندات القانونية المطلوبة"],
+        },
+      },
+    };
+  }
+
+  const resData = await signup({
+    name: validInputs.data.name,
+    email: validInputs.data.email,
+    phone: validInputs.data.phone,
+    role: validInputs.data.role,
+    password: validInputs.data.password,
+    address: validInputs.data.address,
+    workPermit: validInputs.data.workPermit,
+    commercialRegistery: validInputs.data.commercialRegistery,
+  });
+
+  if (!resData.success) {
+    return {
+      name,
+      email,
+      phone,
+      password,
+      confirmPassword,
+      role,
+      address,
+      workPermit,
+      commercialRegistery,
+
+      error: { message: resData.data.message },
+    };
+  }
+
+  const header = await headers();
+  const referer = header.get("referer");
+  const origin = referer ? new URL(referer).origin : "unknown";
+
+  console.log(resData.data);
+
+  if (resData?.data?.supplier?.role.toLowerCase() === "supplier")
+    redirect(new URL("/supplier", origin));
+
+  redirect(new URL("/food-center", origin));
+}
+
+const charitySchemaSignup = z.object({
+  name: z.string(),
+  email: z.email("أدخل الإميل بشكل صحيح"),
+  phone: z
+    .string()
+    .regex(/^\d+$/, "يجب أن يكون الهاتف مكون من أرقام فقط!")
+    .min(11, "يجب أن يكون الهاتف مكون من 11 رقم علي الأقل")
+    .max(11, "يجب ألا يكون الهاتف أكبر من 11 رقم"),
+  password: z.string().min(8, "كلمة المرور يجب أن تكون 8 خانات أو أطول").trim(),
+  confirmPassword: z
+    .string()
+    .min(8, "كلمة المرور يجب أن تكون 8 خانات أو أطول")
+    .trim(),
+  role: z.string(),
+  address: z.string(),
+  workPermit: z.array(z.file()).min(1),
+});
+export async function charitySignupAction(preState, formData) {
+  const name = formData.get("name");
+  const email = formData.get("email");
+  const phone = formData.get("phone");
+  const password = formData.get("password");
+  const confirmPassword = formData.get("confirmPassword");
+  const role = formData.get("role");
+  const address = formData.get("address");
+  const workPermit = formData.getAll("workPermit");
+
+  const validInputs = charitySchemaSignup.safeParse({
+    name,
+    email,
+    phone,
+    password,
+    confirmPassword,
+    role,
+    address,
+    workPermit,
+  });
+
+  if (!validInputs.success) {
+    return {
+      // ...preState,
+      name,
+      email,
+      phone,
+      password,
+      confirmPassword,
+      role,
+      address,
+      workPermit,
+
+      error: z.treeifyError(validInputs.error).properties,
+    };
+  }
+
+  if (validInputs.data.password !== validInputs.data.confirmPassword) {
+    return {
+      // ...preState,
+      name,
+      email,
+      phone,
+      password,
+      confirmPassword,
+      role,
+      address,
+      workPermit,
+
+      error: {
+        password: { errors: ["كلمة السر غير متطابقة"] },
+        confirmPassword: { errors: ["كلمة السر غير متطابقة"] },
+      },
+    };
+  }
+
+  if (!validInputs.data.workPermit[0].size) {
+    return {
+      // ...preState,
+      name,
+      email,
+      phone,
+      password,
+      confirmPassword,
+      role,
+      address,
+      workPermit,
+
+      error: {
+        workPermit: { errors: ["برجاء رفع المستندات القانونية المطلوبة"] },
+      },
+    };
+  }
+
+  const resData = await signup({
+    name: validInputs.data.name,
+    email: validInputs.data.email,
+    phone: validInputs.data.phone,
+    role: validInputs.data.role,
+    password: validInputs.data.password,
+    address: validInputs.data.address,
+    workPermit: validInputs.data.workPermit,
+  });
+
+  if (!resData.success) {
+    return {
+      name,
+      email,
+      phone,
+      password,
+      confirmPassword,
+      role,
+      address,
+      workPermit,
+
+      error: { message: resData.data.message },
+    };
+  }
+
+  const header = await headers();
+  const referer = header.get("referer");
+  const origin = referer ? new URL(referer).origin : "unknown";
+
+  redirect(new URL("/charity", origin));
 }

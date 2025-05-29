@@ -1,83 +1,47 @@
 "use client";
 
-import {
-  faArrowLeft,
-  faArrowRight,
-  faFileArrowUp,
-} from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useReducer } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { charitySignupAction } from "../_lib/actions/auth-action";
 import Button from "./Button";
+import FilePicker from "./FilePicker";
 import Input from "./Input";
 import SignupFormMessage from "./SignupFormMessage";
-
-const initialState = {
-  name: "",
-  email: "",
-  phone: "",
-  password: "",
-  confirmPassword: "",
-  address: "",
-  workPermit: "",
-
-  error: "",
-  loading: "",
-};
-
-function reducer(state, action) {
-  switch (action.type) {
-    case "setName":
-      return { ...state, name: action.payload };
-
-    case "setEmail":
-      return { ...state, email: action.payload };
-
-    case "setPhone":
-      return { ...state, phone: action.payload };
-
-    case "setPassword":
-      return { ...state, password: action.payload };
-
-    case "setConfirmPassword":
-      return { ...state, confirmPassword: action.payload };
-
-    case "setAddress":
-      return { ...state, address: action.payload };
-
-    case "setWorkPermit":
-      return { ...state, workPermit: action.payload };
-
-    case "setLoading":
-      return { ...state, loading: action.payload };
-    case "setWorkPermit":
-      return { ...state, workPermit: action.payload };
-
-    default:
-      break;
-  }
-}
+import Spinner from "./Spinner";
 
 export default function CampainSignup({ currentStep, steps, setStep }) {
-  const [state, dispatch] = useReducer(reducer, initialState);
+  const [workPermit, setWorkPermit] = useState(null);
 
-  const { name, email, phone, password, confirmPassword, loading } = state;
+  const [formState, formAction, isPending] = useActionState(
+    charitySignupAction,
+    {
+      name: "Charity $1",
+      email: "Charity1@gatha.com",
+      password: "12345Aa$",
+      confirmPassword: "12345Aa$",
+      role: "charity",
+      phone: "01000000000",
+      address: "مكة ,السعودية",
+      workPermit: workPermit,
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    dispatch({ type: "setLoading", payload: true });
-    setError("");
-    // Simulate signup logic
-    setTimeout(() => {
-      dispatch({ type: "setLoading", payload: false });
-      if (!name || !email || !phone || !password || !confirmPassword) {
-        setError("يرجى ملء جميع الحقول.");
-      } else if (password !== confirmPassword) {
-        setError("كلمتا المرور غير متطابقتين.");
-      } else {
-        // Redirect or handle signup
-      }
-    }, 1000);
-  };
+      error: {},
+    }
+  );
+
+  const { error } = formState;
+
+  useEffect(
+    function () {
+      if (
+        error?.email ||
+        error?.name ||
+        error?.phone ||
+        error?.password ||
+        error?.confirmPassword
+      )
+        setStep(2);
+    },
+    [error, setStep]
+  );
 
   return (
     <>
@@ -85,43 +49,38 @@ export default function CampainSignup({ currentStep, steps, setStep }) {
 
       <form
         className="flex flex-col gap-4"
-        onSubmit={handleSubmit}
+        action={formAction}
         autoComplete="on"
       >
-        {currentStep === 2 && (
-          <PersonalInfo state={state} dispatch={dispatch} />
+        <div className={`${currentStep !== 2 && "absolute opacity-0 -z-999"}`}>
+          <PersonalInfo state={formState} />
+        </div>
+
+        <div className={`${currentStep !== 3 && "absolute opacity-0 -z-999"}`}>
+          <LegalworkPermits
+            state={formState}
+            workPermit={workPermit}
+            setWorkPermit={setWorkPermit}
+          />
+        </div>
+
+        {error?.message && (
+          <p className="text-sm px-3 py-1 bg-red-100 border-r-3 border-r-red-500 text-red-500 ">
+            {error.message ? error.message : "وقعت مشكلة غير متوقعة"}
+          </p>
         )}
-        {currentStep === 3 && (
-          <LegalworkPermits state={state} dispatch={dispatch} />
+
+        {currentStep === steps && (
+          <Button classes="w-full" disabled={isPending}>
+            {isPending ? <Spinner /> : "إنشاء الحساب"}
+          </Button>
         )}
       </form>
-
-      <div className="flex justify-between gap-3 flex-wrap mt-4">
-        {currentStep === steps ? (
-          <Button size="lg" classes="flex-1" disabled={loading}>
-            {loading ? "جاري التسجيل..." : "إنشاء حساب"}
-          </Button>
-        ) : (
-          <Button onClick={() => setStep((pre) => ++pre)}>
-            <span>
-              <FontAwesomeIcon icon={faArrowRight} />
-            </span>
-            <span>التالي</span>
-          </Button>
-        )}
-
-        <Button onClick={() => setStep((pre) => --pre)} type="secondary">
-          <span>رجوع</span>
-          <span>
-            <FontAwesomeIcon icon={faArrowLeft} />
-          </span>
-        </Button>
-      </div>
     </>
   );
 }
 
-function PersonalInfo({ state, dispatch }) {
+function PersonalInfo({ state }) {
   const { name, email, phone, password, confirmPassword, address, error } =
     state;
 
@@ -136,24 +95,20 @@ function PersonalInfo({ state, dispatch }) {
           id="name"
           label="الاسم الكامل"
           placeholder="اسمك الكامل"
-          value={name}
-          onChange={(e) =>
-            dispatch({ type: "setName", payload: e.target.value })
-          }
+          defaultValue={name}
+          error={error?.name?.errors?.[0]}
           classes="w-full"
           autoComplete="name"
           required
         />
         <Input
-          type="email"
+          type="text"
           name="email"
           id="email"
           label="البريد الإلكتروني"
           placeholder="example@email.com"
-          value={email}
-          onChange={(e) =>
-            dispatch({ type: "setEmail", payload: e.target.value })
-          }
+          defaultValue={email}
+          error={error?.email?.errors?.[0]}
           classes="w-full"
           autoComplete="email"
           required
@@ -166,10 +121,8 @@ function PersonalInfo({ state, dispatch }) {
         id="address"
         label="العنوان"
         placeholder="المدينة, شارع الحرمين"
-        value={address}
-        onChange={(e) =>
-          dispatch({ type: "setAddress", payload: e.target.value })
-        }
+        defaultValue={address}
+        error={error?.address?.errors?.[0]}
         classes="w-full"
         autoComplete="address"
         required
@@ -180,10 +133,8 @@ function PersonalInfo({ state, dispatch }) {
         id="phone"
         label="رقم الهاتف"
         placeholder="0123456789"
-        value={phone}
-        onChange={(e) =>
-          dispatch({ type: "setPhone", payload: e.target.value })
-        }
+        defaultValue={phone}
+        error={error?.phone?.errors?.[0]}
         classes="w-full"
         autoComplete="phone"
         required
@@ -194,10 +145,8 @@ function PersonalInfo({ state, dispatch }) {
         id="password"
         label="كلمة المرور"
         placeholder="••••••••"
-        value={password}
-        onChange={(e) =>
-          dispatch({ type: "setPassword", payload: e.target.value })
-        }
+        defaultValue={password}
+        error={error?.password?.errors?.[0]}
         classes="w-full"
         autoComplete="new-password"
         required
@@ -208,57 +157,33 @@ function PersonalInfo({ state, dispatch }) {
         id="confirmPassword"
         label="تأكيد كلمة المرور"
         placeholder="••••••••"
-        value={confirmPassword}
-        onChange={(e) =>
-          dispatch({ type: "setConfirmPassword", payload: e.target.value })
-        }
+        defaultValue={confirmPassword}
+        error={error?.confirmPassword?.errors?.[0]}
         classes="w-full"
         autoComplete="new-password"
         required
       />
-      {error && (
-        <div className="text-red-600 text-sm text-center mt-1">{error}</div>
-      )}
     </>
   );
 }
 
-function LegalworkPermits({ state, dispatch }) {
-  const { workPermit } = state;
+function LegalworkPermits({ workPermit, setWorkPermit, state }) {
+  const { error } = state;
 
   return (
     <>
       <SignupFormMessage>المستندات القانونية</SignupFormMessage>
 
-      <div className="flex items-center justify-center w-full">
-        <label
-          htmlFor="workPermit"
-          className="flex flex-col items-center justify-center p-6 w-full h-64 border-2 border-primary-400 border-dashed rounded-lg cursor-pointer bg-primary-100 hover:bg-primary-200"
-        >
-          <div className="flex flex-col items-center">
-            <FontAwesomeIcon
-              icon={faFileArrowUp}
-              className="text-7xl mb-4 text-primary-500"
-            />
-            <p className="mb-1 text-sm text-primary-500">
-              برجاء رفع تصريح العمل
-            </p>
-            <p className="text-xs text-primary-500">PDF or DOCX (MAX. 5MB)</p>
-            <p className="mt-2 ltr: max-w-50 text-sm text-primary-500 truncate">
-              {workPermit ? workPermit : "لم يتم رفع أي مستندات"}
-            </p>
-          </div>
-          <input
-            id="workPermit"
-            type="file"
-            className="hidden"
-            // value={workPermit}
-            onChange={(e) =>
-              dispatch({ type: "setWorkPermit", payload: e.target.value })
-            }
-          />
-        </label>
-      </div>
+      <input type="text" name="role" id="role" defaultValue="charity" hidden />
+
+      <FilePicker
+        documents={workPermit}
+        name="workPermit"
+        id="workPermit"
+        setDocuments={setWorkPermit}
+        error={error?.workPermit?.errors?.[0] || ""}
+        label="برجاء رفع تصريح العمل"
+      />
     </>
   );
 }

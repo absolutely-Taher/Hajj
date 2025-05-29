@@ -7,10 +7,9 @@ import { useState } from "react";
 import Button from "../_components/Button";
 import CampainSignup from "../_components/CampainSignup";
 import CharitySignup from "../_components/CharitySignup";
-import FoodCenterSignup from "../_components/FoodCenterSignup";
+import FoodCenterSupplierSignup from "../_components/FoodCenterSupplierSignup";
 import Logo from "../_components/Logo";
 import ProgressBar from "../_components/ProgressBar";
-import SupplierSignup from "../_components/SupplierSignup";
 import UserRolePicker from "../_components/UserRolePicker";
 
 const SIGNUP_STEPS = 3;
@@ -47,20 +46,21 @@ export default function Page() {
               setStep={setStep}
             />
           )}
-          {step >= 2 && role === "food-center" && (
-            <FoodCenterSignup
+          {step >= 2 && (role === "kitchen" || role === "supplier") && (
+            <FoodCenterSupplierSignup
               currentStep={step}
               steps={SIGNUP_STEPS}
               setStep={setStep}
+              role={role}
             />
           )}
-          {step >= 2 && role === "supplier" && (
+          {/* {step >= 2 && role === "supplier" && (
             <SupplierSignup
               currentStep={step}
               steps={SIGNUP_STEPS}
               setStep={setStep}
             />
-          )}
+          )} */}
           {step >= 2 && role === "charity" && (
             <CharitySignup
               currentStep={step}
@@ -70,11 +70,6 @@ export default function Page() {
           )}
 
           <div className="flex flex-wrap gap-2 mt-4">
-            {/* {role && step === SIGNUP_STEPS && (
-              <Button size="lg" classes="flex-1" disabled={isPending}>
-                {isPending ? "جاري التسجيل..." : "إنشاء حساب"}
-              </Button>
-            )} */}
             {role && step !== SIGNUP_STEPS && (
               <Button classes="w-full" onClick={() => setStep((pre) => ++pre)}>
                 <span>

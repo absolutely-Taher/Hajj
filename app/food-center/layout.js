@@ -85,7 +85,9 @@ export default async function Layout({ children }) {
         <Sidebar links={links} />
 
         <div className="rtl overflow-y-auto transition-shadow shadow-main-mobile xl:shadow-main ">
-          <main className="main-container mx-auto pb-8">{children}</main>
+          <main className="main-container relative mx-auto pb-8">
+            {children}
+          </main>
         </div>
       </div>
     </>

@@ -39,15 +39,15 @@ export default function UserRolePicker({ role, setRole }) {
         <input
           type="radio"
           name="role"
-          value="food-center"
-          id="food-center"
+          value="kitchen"
+          id="kitchen"
           className="appearance-none absolute"
         />
 
         <span
-          onClick={() => setRole("food-center")}
+          onClick={() => setRole("kitchen")}
           className={`flex flex-col items-center justify-center gap-1 border border-gray-300 rounded-lg py-2 px-4 transition duration-200 cursor-pointer hover:bg-green-300 ${
-            role === "food-center" && "bg-green-300"
+            role === "kitchen" && "bg-green-300"
           }`}
         >
           <span className="h-10 w-10 flex items-center justify-center rounded-full bg-primary-400 text-white">

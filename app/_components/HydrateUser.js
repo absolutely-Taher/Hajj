@@ -11,7 +11,7 @@ export default function HydrateUser({ user }) {
     if (user) {
       dispatch(setUser(user)); // set Redux with server data
     }
-  }, [user]);
+  }, [user, dispatch]);
 
   return null;
 }
