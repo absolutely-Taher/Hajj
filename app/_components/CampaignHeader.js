@@ -4,26 +4,33 @@ import { faRightFromBracket, faUser } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 import { useState } from "react";
-import { useSelector } from "react-redux";
+import { useFormStatus } from "react-dom";
+import { useDispatch, useSelector } from "react-redux";
 import Logo from "../_components/Logo";
 import Notification from "../_components/Notification";
+import { resetUser } from "../_lib/_store/slices/authSlice";
 import { logoutAction } from "../_lib/actions/auth-action";
-import LogoutButton from "./LogoutButton";
 import Spinner from "./Spinner";
 
 function CampaignHeader() {
   const [isOpen, setIsOpen] = useState(false);
 
   const user = useSelector((state) => state.auth.user);
+  const dispatch = useDispatch();
+
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    dispatch(resetUser());
+    logoutAction();
+  }
 
   return (
     <header className="shadow-header bg-primary-400">
       <div className="custom-container mx-auto px-2 sm:px-4 flex items-center justify-between gap-4">
         <section className="flex items-center gap-3 px-3 py-2 bg-white/20 backdrop-blur-md rounded-full shadow-lg">
-          <form action={logoutAction}>
-            <LogoutButton>
-              <LogoutButton1 />
-            </LogoutButton>
+          <form onSubmit={handleSubmit}>
+            <LogoutButton />
           </form>
 
           <Notification />
@@ -49,7 +56,9 @@ function CampaignHeader() {
   );
 }
 
-function LogoutButton1({ pending }) {
+function LogoutButton() {
+  const { pending } = useFormStatus();
+
   return (
     <button
       aria-label="تسجيل الخروج"

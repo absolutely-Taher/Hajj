@@ -249,7 +249,7 @@ export default function RequestDetails({ requestDetails }) {
                 </p>
               </div>
 
-              {seller === "food-center" && (
+              {seller === "kitchen" && (
                 <div>
                   <h3 className="text-md font-medium text-gray-500 mb-1">
                     عدد الحجاج:

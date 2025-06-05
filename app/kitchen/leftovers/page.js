@@ -510,7 +510,7 @@ export default function Page() {
       </section>
 
       <div className="flex justify-end items-center mb-6">
-        <Link href="/food-center/leftovers/add">
+        <Link href="/kitchen/leftovers/add">
           <Button type="regular" size="md">
             <FontAwesomeIcon icon={faPlus} />
             <span>إضافة فائض جديد</span>

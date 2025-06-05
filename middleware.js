@@ -6,21 +6,39 @@ export async function middleware(request) {
 
   const pathname = request.nextUrl.pathname;
 
-  if (
-    !user ||
-    !pathname.startsWith(
-      `/${
-        user?.role.toLowerCase() === "kitchen"
-          ? "food-center"
-          : user?.role.toLowerCase()
-      }`
-    )
-  )
+  if (!user || !pathname.startsWith(`/${user?.role?.toLowerCase()}`))
     return NextResponse.redirect(new URL("/login", request.url));
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/admin", "/charity", "/food-center", "/supplier", "/campaign"],
+  matcher: [
+    "/admin",
+    "/admin/bills",
+    "/admin/new-users",
+    "/admin/profile",
+    "/admin/users",
+    "/admin/workers",
+    "/admin/workers/:workerID",
+    "/charity",
+    "/charity/deals",
+    "/charity/profile",
+    "/charity/profile/licenses",
+    "/kitchen",
+    "/kitchen/requests",
+    "/kitchen/supplies-list",
+    "/kitchen/leftovers",
+    "/kitchen/profile",
+    "/kitchen/profile/licenses",
+    "/supplier",
+    "/supplier/requests",
+    "/supplier/supplies-list",
+    "/supplier/leftovers",
+    "/supplier/profile",
+    "/supplier/profile/licenses",
+    "/campaign",
+    "/campaign/profile",
+    "/campaign/profile/licenses",
+  ],
 };

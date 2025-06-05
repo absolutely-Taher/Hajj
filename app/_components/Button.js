@@ -4,6 +4,7 @@ function Button({
   onClick = () => {},
   classes = "",
   type = "regular",
+  buttonType = null,
   size = "md",
   rounded = "md",
   disabled = false,
@@ -42,6 +43,7 @@ function Button({
     <button
       onClick={onClick}
       disabled={disabled}
+      type={buttonType}
       className={`${theme[disabled ? "disabled" : type]} ${_size[size]} ${
         _rounded[rounded]
       } flex justify-center items-center gap-2 ${

@@ -12,7 +12,7 @@ const data = [
   {
     id: 2,
     from: { type: "charity", name: "جمعية الإحسان الخيرية" },
-    to: { type: "food-center", name: "مطبخ البركة المركزي" },
+    to: { type: "kitchen", name: "مطبخ البركة المركزي" },
     amount: 15000,
     profit: 2250,
     description: "تحضير 1000 وجبة غذائية ساخنة",
@@ -20,7 +20,7 @@ const data = [
   {
     id: 3,
     from: { type: "campaign", name: "حملة النور للحج" },
-    to: { type: "food-center", name: "مركز نور الغذائي" },
+    to: { type: "kitchen", name: "مركز نور الغذائي" },
     amount: 18000,
     profit: 2700,
     description: "توفير 300 كيلو أرز و 150 كيلو دجاج",
@@ -43,7 +43,7 @@ const data = [
   },
   {
     id: 6,
-    from: { type: "food-center", name: "مركز طعام الرحمن" },
+    from: { type: "kitchen", name: "مركز طعام الرحمن" },
     to: { type: "supplier", name: "مؤسسة الحرمين للتموين" },
     amount: 22000,
     profit: 3300,
@@ -68,7 +68,7 @@ const data = [
   {
     id: 9,
     from: { type: "campaign", name: "حملة بيت الله" },
-    to: { type: "food-center", name: "مركز ضيافة الحجيج" },
+    to: { type: "kitchen", name: "مركز ضيافة الحجيج" },
     amount: 21000,
     profit: 3150,
     description: "تقديم 700 وجبة إفطار و500 وجبة غداء",
@@ -76,14 +76,14 @@ const data = [
   {
     id: 10,
     from: { type: "charity", name: "جمعية نور الحاج" },
-    to: { type: "food-center", name: "مركز زمزم للتموين" },
+    to: { type: "kitchen", name: "مركز زمزم للتموين" },
     amount: 16000,
     profit: 2400,
     description: "إعداد سلال غذائية متنوعة للحجاج",
   },
   {
     id: 11,
-    from: { type: "food-center", name: "مركز المائدة الخيرية" },
+    from: { type: "kitchen", name: "مركز المائدة الخيرية" },
     to: { type: "supplier", name: "مؤسسة الوادي الأخضر" },
     amount: 19500,
     profit: 2925,
@@ -100,7 +100,7 @@ const data = [
   {
     id: 13,
     from: { type: "supplier", name: "شركة البركات" },
-    to: { type: "food-center", name: "مركز طعام الرحمن" },
+    to: { type: "kitchen", name: "مركز طعام الرحمن" },
     amount: 23000,
     profit: 3450,
     description: "توريد معدات طهي وأواني كبيرة الحجم",
@@ -116,7 +116,7 @@ const data = [
   {
     id: 15,
     from: { type: "campaign", name: "حملة الصفوة" },
-    to: { type: "food-center", name: "مركز المائدة الخيرية" },
+    to: { type: "kitchen", name: "مركز المائدة الخيرية" },
     amount: 19000,
     profit: 2850,
     description: "تحضير وجبات فاخرة لمجموعة كبار السن",

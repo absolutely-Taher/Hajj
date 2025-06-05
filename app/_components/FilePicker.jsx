@@ -1,3 +1,5 @@
+"use client";
+
 import { faFileArrowUp } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useCallback } from "react";
@@ -9,27 +11,29 @@ function FilePicker({
   setDocuments,
   error,
   label,
+  extensions = {
+    "image/*": [],
+    "application/pdf": [],
+    "application/msword": [],
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
+      [],
+  },
+  extensionsLabel,
   name,
   id,
 }) {
   const onDrop = useCallback(
     (acceptedFiles) => {
-      setDocuments(acceptedFiles);
+      setDocuments((pre) => [...pre, ...acceptedFiles]);
     },
     [setDocuments]
   );
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
-    accept: {
-      "image/*": [],
-      "application/pdf": [],
-      "application/msword": [],
-      "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
-        [],
-    },
+    accept: extensions,
     multiple: true,
-    minSize: 1,
+    maxFiles: 5 - documents.length,
   });
 
   return (
@@ -62,7 +66,7 @@ function FilePicker({
               <>
                 <p className="mb-1 text-sm text-primary-500">{label}</p>
                 <p className="text-xs text-primary-500">
-                  PDF, DOC or DOCX (MAX. 5MB)
+                  {extensionsLabel} (MAX. 5MB)
                 </p>
                 <p className="mt-2 ltr: max-w-50 text-sm text-primary-500 truncate">
                   {documents

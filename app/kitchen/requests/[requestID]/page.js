@@ -1,22 +1,12 @@
-import Tag from "@/app/_components/Tag";
+import RequestDetails from "@/app/_components/RequestDetails";
 import {
-  faCalendarAlt,
   faChevronLeft,
-  faClock,
-  faEnvelope,
   faFileInvoice,
-  faLocationDot,
-  faPhone,
   faThumbsUp,
-  faUser,
-  faUserGroup,
-  faUtensils,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import Image from "next/image";
 import Link from "next/link";
 import Button from "../../../_components/Button";
-import RequestDetails from "@/app/_components/RequestDetails";
 
 // Sample data - this would typically come from an API call using the requestID
 const getRequestDetails = (id) => ({
@@ -101,7 +91,7 @@ export default async function Page({ params }) {
       {/* Breadcrumb and back button */}
       <nav className="flex items-center mb-6 text-sm">
         <Link
-          href="/food-center/requests"
+          href="/kitchen/requests"
           className="text-primary-500 flex items-center hover:underline"
         >
           <FontAwesomeIcon icon={faChevronLeft} className="ml-1" />

@@ -29,7 +29,7 @@ export async function loginAction(preState, formData) {
     validInputs.data.password
   );
 
-  if (resData?.error?.type)
+  if (resData?.error)
     return {
       // ...preState,
       email,
@@ -42,7 +42,7 @@ export async function loginAction(preState, formData) {
   const origin = referer ? new URL(referer).origin : "unknown";
 
   if (resData.data.user.role === "Kitchen")
-    redirect(new URL("/food-center", origin));
+    redirect(new URL("/kitchen", origin));
 
   if (resData.data.user.role === "Admin") redirect(new URL("/admin", origin));
 
@@ -326,12 +326,10 @@ export async function kitchenSupplierSignupAction(preState, formData) {
   const referer = header.get("referer");
   const origin = referer ? new URL(referer).origin : "unknown";
 
-  console.log(resData.data);
-
   if (resData?.data?.supplier?.role.toLowerCase() === "supplier")
     redirect(new URL("/supplier", origin));
 
-  redirect(new URL("/food-center", origin));
+  redirect(new URL("/kitchen", origin));
 }
 
 const charitySchemaSignup = z.object({

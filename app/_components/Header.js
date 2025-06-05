@@ -23,13 +23,13 @@ const pages = {
   charity: "التبرعات المتاحة",
   "charity/deals": "المعاملات",
   "charity/profile": "معلومات الحساب",
-  "food-center": "لوحة التحكم",
-  "food-center/requests": "الطلبات",
-  "food-center/supplies": "الموارد",
-  "food-center/meals-list": "قائمة العروض",
-  "food-center/deals": "المعاملات",
-  "food-center/leftovers": "الفائض",
-  "food-center/profile": "ملومات الحساب",
+  kitchen: "لوحة التحكم",
+  "kitchen/requests": "الطلبات",
+  "kitchen/supplies": "الموارد",
+  "kitchen/meals-list": "قائمة العروض",
+  "kitchen/deals": "المعاملات",
+  "kitchen/leftovers": "الفائض",
+  "kitchen/profile": "ملومات الحساب",
   supplier: "لوحة التحكم",
   "supplier/requests": "الطلبات",
   "supplier/supplies-list": "قائمة العروض",
@@ -62,7 +62,7 @@ function Header() {
             {pages[pageName]}
             {pathname !== "/admin" &&
               pathname !== "/charity" &&
-              pathname !== "/food-center" &&
+              pathname !== "/kitchen" &&
               pathname !== "/supplier" && (
                 <span className="flex items-center text-gray-400 text-sm font-normal">
                   <FontAwesomeIcon

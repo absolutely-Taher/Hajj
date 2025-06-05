@@ -5,7 +5,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 
-export default function ImageSlider({ images, discount = 0, name }) {
+export default function ImageSlider({ images, discount = 0, name = "" }) {
   // Image slider state
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -52,7 +52,7 @@ export default function ImageSlider({ images, discount = 0, name }) {
             }`}
           >
             <Image
-              src={image}
+              src={image || null}
               alt={`${name} - صورة ${index + 1}`}
               fill
               className="object-cover"
@@ -119,34 +119,32 @@ export default function ImageSlider({ images, discount = 0, name }) {
       </div>
 
       {/* Thumbnails */}
-      {images.length > 1 && (
-        <div className="flex items-center gap-2 overflow-x-auto pb-2">
-          {images.map((image, index) => (
-            <button
-              key={index}
-              className={`relative h-16 w-16 cursor-pointer rounded-md overflow-hidden flex-shrink-0 border-2 transition-all ${
-                index === currentImageIndex
-                  ? "border-primary-500"
-                  : "border-transparent hover:border-gray-300"
-              }`}
-              onClick={() => {
-                setIsTransitioning(true);
-                setTimeout(() => {
-                  setCurrentImageIndex(index);
-                  setIsTransitioning(false);
-                }, 300);
-              }}
-            >
-              <Image
-                src={image}
-                alt={`${name} thumbnail ${index + 1}`}
-                fill
-                className="object-cover"
-              />
-            </button>
-          ))}
-        </div>
-      )}
+      <div className="flex items-center gap-2 overflow-x-auto pb-2">
+        {images.map((image, index) => (
+          <button
+            key={index}
+            className={`relative h-16 w-16 cursor-pointer rounded-md overflow-hidden flex-shrink-0 border-2 transition-all ${
+              index === currentImageIndex
+                ? "border-primary-500"
+                : "border-transparent hover:border-gray-300"
+            }`}
+            onClick={() => {
+              setIsTransitioning(true);
+              setTimeout(() => {
+                setCurrentImageIndex(index);
+                setIsTransitioning(false);
+              }, 300);
+            }}
+          >
+            <Image
+              src={image}
+              alt={`${name} thumbnail ${index + 1}`}
+              fill
+              className="object-cover"
+            />
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

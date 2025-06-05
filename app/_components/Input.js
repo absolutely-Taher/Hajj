@@ -7,15 +7,22 @@ function Input({
   id,
   placeholder = "",
   label,
+  min = null,
   required,
   classes,
+  autoComplete = "",
   disabled = false,
+  disabledNoStyle = false,
+
   error = "",
 }) {
   return (
     <div>
       {label && (
-        <label htmlFor={id || name} className="mb-1 text-sm text-gray-700">
+        <label
+          htmlFor={id || name}
+          className="block mb-1 text-sm text-gray-700"
+        >
           {label}
         </label>
       )}
@@ -25,10 +32,13 @@ function Input({
         placeholder={placeholder}
         id={id || name}
         value={value}
+        min={min}
         required={required}
         defaultValue={defaultValue}
         onChange={onChange}
-        className={`py-2 px-3 rounded-lg border-1 border-gray-300 focus:outline-none focus:border-primary-400 ${
+        autoComplete={autoComplete}
+        disabled={disabled || disabledNoStyle}
+        className={`py-2 px-3 rounded-lg border-1 border-gray-300 focus:outline-none focus:border-primary-400 w-full ${
           disabled ? "bg-gray-100 cursor-not-allowed" : "bg-white"
         } ${classes}`}
       />

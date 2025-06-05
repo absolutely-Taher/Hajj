@@ -1,5 +1,6 @@
 "use client";
 
+import ImageSlider from "@/app/_components/ImageSlider";
 import {
   faArrowRightArrowLeft,
   faCalendarDay,
@@ -12,11 +13,9 @@ import {
   faTrash,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import Button from "../../_components/Button";
-import ImageSlider from "@/app/_components/ImageSlider";
 
 // Sample data for meals
 const mealsList = [
@@ -431,7 +430,7 @@ export default function Page() {
       </div>
 
       <Link
-        href="/food-center/meals-list/add"
+        href="/kitchen/meals-list/add"
         className="flex justify-end items-center mb-6"
       >
         <Button type="regular" size="md">
@@ -529,7 +528,7 @@ export default function Page() {
 
                   {/* Action Buttons */}
                   <div className="flex justify-between items-center pt-3 border-t border-gray-100">
-                    <Link href={`/food-center/meals-list/${meal.id}`}>
+                    <Link href={`/kitchen/meals-list/${meal.id}`}>
                       <Button
                         type="custom"
                         size="sm"
@@ -540,7 +539,7 @@ export default function Page() {
                     </Link>
 
                     <div className="flex gap-2">
-                      <Link href={`/food-center/meals-list/edit/${meal.id}`}>
+                      <Link href={`/kitchen/meals-list/edit/${meal.id}`}>
                         <Button
                           type="custom"
                           size="sm"

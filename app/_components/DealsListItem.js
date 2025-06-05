@@ -31,7 +31,7 @@ function DealsListItem({ deal }) {
               <FontAwesomeIcon icon={faPeopleGroup} />
             ) : deal.from.type === "supplier" ? (
               <FontAwesomeIcon icon={faTruck} />
-            ) : deal.from.type === "food-center" ? (
+            ) : deal.from.type === "kitchen" ? (
               <FontAwesomeIcon icon={faTruckRampBox} />
             ) : (
               <FontAwesomeIcon icon={faHandHoldingDollar} />
@@ -48,7 +48,7 @@ function DealsListItem({ deal }) {
               <FontAwesomeIcon icon={faPeopleGroup} />
             ) : deal.to.type === "supplier" ? (
               <FontAwesomeIcon icon={faTruck} />
-            ) : deal.to.type === "food-center" ? (
+            ) : deal.to.type === "kitchen" ? (
               <FontAwesomeIcon icon={faTruckRampBox} />
             ) : (
               <FontAwesomeIcon icon={faHandHoldingDollar} />
@@ -122,7 +122,7 @@ function DealsListItem({ deal }) {
   //             <FontAwesomeIcon icon={faPeopleGroup} />
   //           ) : deal.from.type === "supplier" ? (
   //             <FontAwesomeIcon icon={faTruck} />
-  //           ) : deal.from.type === "food-center" ? (
+  //           ) : deal.from.type === "kitchen" ? (
   //             <FontAwesomeIcon icon={faTruckRampBox} />
   //           ) : (
   //             <FontAwesomeIcon icon={faHandHoldingDollar} />
@@ -133,7 +133,7 @@ function DealsListItem({ deal }) {
   //             <FontAwesomeIcon icon={faPeopleGroup} />
   //           ) : deal.to.type === "supplier" ? (
   //             <FontAwesomeIcon icon={faTruck} />
-  //           ) : deal.to.type === "food-center" ? (
+  //           ) : deal.to.type === "kitchen" ? (
   //             <FontAwesomeIcon icon={faTruckRampBox} />
   //           ) : (
   //             <FontAwesomeIcon icon={faHandHoldingDollar} />
@@ -147,7 +147,7 @@ function DealsListItem({ deal }) {
   //             ? "حملة"
   //             : deal.from.type === "supplier"
   //             ? "مورد"
-  //             : deal.from.type === "food-center"
+  //             : deal.from.type === "kitchen"
   //             ? "شركة إعاشة"
   //             : "جمعية خيرية"}
   //         </span>
@@ -156,7 +156,7 @@ function DealsListItem({ deal }) {
   //             ? "حملة"
   //             : deal.to.type === "supplier"
   //             ? "مورد"
-  //             : deal.to.type === "food-center"
+  //             : deal.to.type === "kitchen"
   //             ? "شركة إعاشة"
   //             : "جمعية خيرية"}
   //         </span>
@@ -191,7 +191,7 @@ function DealsListItem({ deal }) {
   //                 <FontAwesomeIcon icon={faPeopleGroup} />
   //               ) : deal.from.type === "supplier" ? (
   //                 <FontAwesomeIcon icon={faTruck} />
-  //               ) : deal.from.type === "food-center" ? (
+  //               ) : deal.from.type === "kitchen" ? (
   //                 <FontAwesomeIcon icon={faTruckRampBox} />
   //               ) : (
   //                 <FontAwesomeIcon icon={faHandHoldingDollar} />
@@ -202,7 +202,7 @@ function DealsListItem({ deal }) {
   //                 <FontAwesomeIcon icon={faPeopleGroup} />
   //               ) : deal.to.type === "supplier" ? (
   //                 <FontAwesomeIcon icon={faTruck} />
-  //               ) : deal.to.type === "food-center" ? (
+  //               ) : deal.to.type === "kitchen" ? (
   //                 <FontAwesomeIcon icon={faTruckRampBox} />
   //               ) : (
   //                 <FontAwesomeIcon icon={faHandHoldingDollar} />
@@ -216,7 +216,7 @@ function DealsListItem({ deal }) {
   //                 ? "حملة"
   //                 : deal.from.type === "supplier"
   //                 ? "مورد"
-  //                 : deal.from.type === "food-center"
+  //                 : deal.from.type === "kitchen"
   //                 ? "شركة إعاشة"
   //                 : "جمعية خيرية"}
   //             </span>
@@ -225,7 +225,7 @@ function DealsListItem({ deal }) {
   //                 ? "حملة"
   //                 : deal.to.type === "supplier"
   //                 ? "مورد"
-  //                 : deal.to.type === "food-center"
+  //                 : deal.to.type === "kitchen"
   //                 ? "شركة إعاشة"
   //                 : "جمعية خيرية"}
   //             </span>

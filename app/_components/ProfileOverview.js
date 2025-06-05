@@ -1,14 +1,17 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import Avatar from "./Avatar";
 import {
   faFacebook,
   faInstagram,
   faTwitter,
 } from "@fortawesome/free-brands-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useSelector } from "react-redux";
+import Avatar from "./Avatar";
 
-export default function ProfileOverview({ user }) {
+export default function ProfileOverview() {
+  const user = useSelector((state) => state.auth.user);
+
   return (
     <div className="flex flex-col items-center flex-1/3 bg-white rounded-xl shadow-md p-6 w-full lg:w-auto lg:self-start">
       <div className="w-36 h-36 rounded-full border-1 overflow-hidden mb-2">
@@ -16,8 +19,6 @@ export default function ProfileOverview({ user }) {
       </div>
 
       <h2 className="text-xl font-semibold">فهد سريع</h2>
-      {/* <p className="text-gray-500 mb-4">مبرمج برمجيات</p> */}
-
       <div className="flex justify-center gap-3 mt-4">
         <a
           href="#"

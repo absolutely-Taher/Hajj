@@ -41,6 +41,13 @@ export default function Page() {
     error: null,
   });
 
+  // useEffect(function () {
+  //   async function fetchProducts() {
+  //     await getProducts();
+  //   }
+  //   fetchProducts();
+  // }, []);
+
   const { email, password, error } = formState;
 
   return (
@@ -87,7 +94,6 @@ export default function Page() {
           action={formAction}
         >
           <Input
-            // type="email"
             name="email"
             id="email"
             label="البريد الإلكتروني"
@@ -115,7 +121,7 @@ export default function Page() {
           <Button size="lg" classes="w-full mt-2" disabled={isPending}>
             {isPending ? <Spinner /> : "دخول"}
           </Button>
-          {error?.type && (
+          {error && (
             <p className="text-sm px-3 py-1 bg-red-100 border-r-3 border-r-red-500 text-red-500 ">
               {error.message ? error.message : "وقعت مشكلة غير متوقعة"}
             </p>

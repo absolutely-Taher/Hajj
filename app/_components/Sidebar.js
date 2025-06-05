@@ -5,17 +5,27 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useFormStatus } from "react-dom";
+import { useDispatch } from "react-redux";
+import { resetUser } from "../_lib/_store/slices/authSlice";
 import { logoutAction } from "../_lib/actions/auth-action";
 import Logo from "./Logo";
 
 function Sidebar({ links }) {
+  const dispatch = useDispatch();
+
   const pathname = usePathname();
   const root = pathname.split("/")[1];
+
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    dispatch(resetUser());
+    logoutAction();
+  }
 
   return (
     <nav className="row-span-2 col-start-2 xl:w-70 transition-shadow shadow-sidebar-mobile lg:shadow-sidebar flex flex-col items-center gap-6 text-primary-500">
       <Logo classes="sm:w-[64px] md:w-[120px] lg:w-[190px]" />
-
       <ul className="flex-1 w-full flex flex-col">
         {links.map((link, index) => {
           const isActive =
@@ -55,7 +65,7 @@ function Sidebar({ links }) {
         })}
       </ul>
 
-      <form action={logoutAction} className="">
+      <form onSubmit={handleSubmit} className="">
         <LogoutButton />
       </form>
     </nav>

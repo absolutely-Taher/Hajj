@@ -1,12 +1,11 @@
-import ProfileDetails from "@/app/_components/ProfileDetails";
-import ProfileOverview from "@/app/_components/ProfileOverview";
+import CampaignProfile from "@/app/_components/CampaignProfile";
 
 export default function Page() {
   return (
     <div className="space-y-3">
-      <ProfileOverview />
+      {/* <ProfileOverview /> */}
 
-      <ProfileDetails />
+      <CampaignProfile />
     </div>
   );
 }

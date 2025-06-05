@@ -67,6 +67,7 @@ Modal.Header = function ModalHeader({ children, showCloseButton = true }) {
   return (
     <div className="flex justify-between items-center border-b p-4">
       <div className="text-lg font-semibold">{children}</div>
+
       {showCloseButton && (
         <button
           onClick={onClose}

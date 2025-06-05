@@ -10,8 +10,10 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Header from "../_components/Header";
-import HydrateUser from "../_components/HydrateUser";
+import HydrateSupplierData from "../_components/HydrateSupplierData";
+import { ReduxProvider } from "../_lib/_store/provider";
 import { getUser } from "../_lib/api/authAPI";
+import { getSupplierProducts } from "../_lib/api/productAPI";
 
 const links = [
   {
@@ -46,27 +48,19 @@ const links = [
   },
 ];
 
-// Original Component
-// export default function Layout({ children }) {
-//   return (
-//     <div className="grid grid-cols-[1fr_auto] grid-rows-[auto_1fr] h-screen">
-//       <Header />
-
-//       <Sidebar links={links} />
-
-//       <div className="rtl transition-shadow shadow-main-mobile lg:shadow-main overflow-y-auto">
-//         <main className="main-container mx-auto">{children}</main>
-//       </div>
-//     </div>
-//   );
-// }
-
 export default async function Layout({ children }) {
-  const user = await getUser();
+  const supplier = await getUser();
+  const products = await getSupplierProducts(supplier._id);
+  // const products = await getProducts();
 
   return (
-    <>
-      <HydrateUser user={user} />
+    <ReduxProvider
+      initialState={{
+        products: { products: products.data, error: null },
+        auth: { user: supplier, error: null },
+      }}
+    >
+      <HydrateSupplierData supplier={supplier} products={products.data} />
 
       <div className="grid grid-cols-[1fr_auto] grid-rows-[auto_1fr] h-screen">
         <Header />
@@ -79,6 +73,6 @@ export default async function Layout({ children }) {
           </main>
         </div>
       </div>
-    </>
+    </ReduxProvider>
   );
 }

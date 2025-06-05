@@ -1,19 +1,14 @@
+import ImageSlider from "@/app/_components/ImageSlider";
+import MealOrderBox from "@/app/_components/MealOrderBox";
 import Tag from "@/app/_components/Tag";
-import Rating from "@/app/_components/Rating";
 import {
   faArrowLeft,
-  faBasketShopping,
-  faCalendarDay,
-  faClock,
-  faCreditCard,
-  faUtensils,
   faBoxOpen,
+  faCalendarDay,
+  faCreditCard,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
-import Button from "@/app/_components/Button";
-import ImageSlider from "@/app/_components/ImageSlider";
-import MealOrderBox from "@/app/_components/MealOrderBox";
 
 // Sample data for meals (copied from meals list)
 const mealsList = [
@@ -107,7 +102,7 @@ export default async function Page({ params }) {
       {/* Breadcrumb */}
       <nav className="flex items-center mb-6 text-sm">
         <Link
-          href="/food-center/meals-list"
+          href="/kitchen/meals-list"
           className="text-primary-500 flex items-center hover:underline"
         >
           <FontAwesomeIcon icon={faArrowLeft} className="ml-1" />

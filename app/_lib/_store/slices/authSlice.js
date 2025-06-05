@@ -1,10 +1,6 @@
 "use client";
 
 import { createSlice } from "@reduxjs/toolkit";
-//createAsyncThunk,  import { getUser as getUserAPI, login as loginAPI } from "../../api/authAPI";
-
-// export const getUser = createAsyncThunk("auth/user", getUserAPI);
-// export const login = createAsyncThunk("auth/login", loginAPI);
 
 const initialState = {
   user: {},
@@ -18,10 +14,13 @@ export const authSlice = createSlice({
     setUser: function (state, action) {
       state.user = action.payload;
     },
+    resetUser: function (state) {
+      state.user = {};
+    },
   },
 });
 
 // Action creators are generated for each case reducer function
-export const { setUser } = authSlice.actions;
+export const { setUser, resetUser } = authSlice.actions;
 
 export default authSlice.reducer;

@@ -17,37 +17,37 @@ import { getUser } from "../_lib/api/authAPI";
 
 const links = [
   {
-    href: "/food-center",
+    href: "/kitchen",
     label: "لوحة التحكم",
     icon: <FontAwesomeIcon icon={faChartLine} />,
   },
   {
-    href: "/food-center/requests",
+    href: "/kitchen/requests",
     label: "الطلبات",
     icon: <FontAwesomeIcon icon={faFileMedical} />,
   },
   {
-    href: "/food-center/supplies",
+    href: "/kitchen/supplies",
     label: "موارد",
     icon: <FontAwesomeIcon icon={faDolly} />,
   },
   {
-    href: "/food-center/meals-list",
+    href: "/kitchen/meals-list",
     label: "قائمة العروض",
     icon: <FontAwesomeIcon icon={faTableList} />,
   },
   {
-    href: "/food-center/deals",
+    href: "/kitchen/deals",
     label: "المعاملات",
     icon: <FontAwesomeIcon icon={faCircleCheck} />,
   },
   {
-    href: "/food-center/leftovers",
+    href: "/kitchen/leftovers",
     label: "الفائض",
     icon: <FontAwesomeIcon icon={faBoxesStacked} />,
   },
   {
-    href: "/food-center/profile",
+    href: "/kitchen/profile",
     label: "الحساب",
     icon: <FontAwesomeIcon icon={faCircleUser} />,
   },

@@ -12,10 +12,10 @@ export async function login(email, password) {
 
     return response.data;
   } catch (error) {
-    console.error("From Error login: ", error.message);
+    console.error("From Error login: ", error.response.data);
 
     return {
-      error: { type: "server", message: error.message },
+      error: { message: error.response.data.message },
     };
   }
 }
@@ -68,7 +68,6 @@ export async function signup(user) {
       formData.append("workPermitImage", workPermitImages[0]);
       formData.append("workPermitFile", workPermitFiles[0]);
     } else if (user.role === "charity") {
-      console.log("------33------");
       const workPermitFiles = user.workPermit.filter((file) =>
         file.type.includes("application")
       );
@@ -81,7 +80,7 @@ export async function signup(user) {
     }
 
     const url =
-      user.role === "food-center"
+      user.role === "kitchen"
         ? "Kitchen"
         : user.role[0].toUpperCase() + user.role.slice(1);
 
