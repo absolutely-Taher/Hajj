@@ -1,13 +1,20 @@
 import CampaignHeader from "../_components/CampaignHeader";
-import HydrateUser from "../_components/HydrateUser";
+import HydrateCampaignData from "../_components/HydrateCampaignData";
+import { ReduxProvider } from "../_lib/_store/provider";
 import { getUser } from "../_lib/api/authAPI";
 
 export default async function Layout({ children }) {
-  const user = await getUser();
+  const campaign = await getUser();
+  // const meals = await getMeals();
 
   return (
-    <>
-      <HydrateUser user={user} />
+    <ReduxProvider
+      initialState={{
+        // meals: { meals: meals.data, error: null },
+        auth: { user: campaign, error: null },
+      }}
+    >
+      <HydrateCampaignData campaign={campaign} />
 
       <div className="">
         <CampaignHeader />
@@ -16,6 +23,6 @@ export default async function Layout({ children }) {
           {children}
         </main>
       </div>
-    </>
+    </ReduxProvider>
   );
 }

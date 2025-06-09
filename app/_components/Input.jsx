@@ -10,6 +10,7 @@ function Input({
   min = null,
   required,
   classes,
+  containerClasses = "",
   autoComplete = "",
   disabled = false,
   disabledNoStyle = false,
@@ -17,7 +18,7 @@ function Input({
   error = "",
 }) {
   return (
-    <div>
+    <div className={containerClasses}>
       {label && (
         <label
           htmlFor={id || name}

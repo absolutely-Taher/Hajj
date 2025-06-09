@@ -11,9 +11,12 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Header from "../_components/Header";
-// import { Suspense } from "react";
-import HydrateUser from "../_components/HydrateUser";
+import HydrateKitchenData from "../_components/HydrateKitchenData";
+import { ReduxProvider } from "../_lib/_store/provider";
+import { getAddresses } from "../_lib/api/addressAPI";
 import { getUser } from "../_lib/api/authAPI";
+import { getKitchenProductCart } from "../_lib/api/cartAPI";
+import { getProducts } from "../_lib/api/productAPI";
 
 const links = [
   {
@@ -53,31 +56,27 @@ const links = [
   },
 ];
 
-// Original Component
-// export default function Layout({ children }) {
-//   const x = 0;
-
-//   return (
-//     <div className="grid grid-cols-[1fr_auto] grid-rows-[auto_1fr] h-screen">
-//       <Header />
-
-//       <Sidebar links={links} />
-
-//       <Suspense fallback={<div>Loading...</div>}>
-//         <div className="rtl transition-shadow shadow-main-mobile lg:shadow-main overflow-auto">
-//           <main className="main-container mx-auto">{children}</main>
-//         </div>
-//       </Suspense>
-//     </div>
-//   );
-// }
-
 export default async function Layout({ children }) {
-  const user = await getUser();
+  const kitchen = await getUser();
+  const products = await getProducts();
+  const addresses = await getAddresses();
+  const cart = await getKitchenProductCart();
 
   return (
-    <>
-      <HydrateUser user={user} />
+    <ReduxProvider
+      initialState={{
+        products: { products: products.data, error: null },
+        addresses: { addresses: addresses.data, error: null },
+        productsCart: { cart: cart.data, error: null },
+        auth: { user: kitchen, error: null },
+      }}
+    >
+      <HydrateKitchenData
+        addresses={addresses.data}
+        products={products.data}
+        cart={cart.data}
+        kitchen={kitchen}
+      />
 
       <div className="grid grid-cols-[1fr_auto] grid-rows-[auto_1fr] h-screen">
         <Header />
@@ -90,6 +89,6 @@ export default async function Layout({ children }) {
           </main>
         </div>
       </div>
-    </>
+    </ReduxProvider>
   );
 }

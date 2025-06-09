@@ -7,9 +7,9 @@ import { useState } from "react";
 import { useFormStatus } from "react-dom";
 import { useDispatch, useSelector } from "react-redux";
 import Logo from "../_components/Logo";
-import Notification from "../_components/Notification";
 import { resetUser } from "../_lib/_store/slices/authSlice";
 import { logoutAction } from "../_lib/actions/auth-action";
+import Notification from "./Notification";
 import Spinner from "./Spinner";
 
 function CampaignHeader() {

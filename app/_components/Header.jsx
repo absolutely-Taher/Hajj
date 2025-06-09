@@ -2,6 +2,7 @@
 
 import {
   faChevronLeft,
+  faLocationDot,
   faSignOut,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
@@ -9,9 +10,13 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { useSelector } from "react-redux";
+import { useFormStatus } from "react-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { resetUser } from "../_lib/_store/slices/authSlice";
+import { logoutAction } from "../_lib/actions/auth-action";
 import Avatar from "./Avatar";
 import Notification from "./Notification";
+import ProductsCart from "./ProductsCart";
 
 const pages = {
   admin: "لوحة التحكم",
@@ -43,6 +48,8 @@ function Header() {
   const pageName = pathname.split("/").slice(1, 3).join("/");
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
 
+  const dispatch = useDispatch();
+
   const user = useSelector((state) => state.auth.user);
 
   const toggleProfileMenu = () => {
@@ -52,6 +59,13 @@ function Header() {
   const closeProfileMenu = () => {
     setProfileMenuOpen(false);
   };
+
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    dispatch(resetUser());
+    logoutAction();
+  }
 
   return (
     <header className="sticky top-0 z-50 rtl transition-all bg-white/70 backdrop-blur-lg duration-300">
@@ -81,9 +95,11 @@ function Header() {
         </section>
 
         {/* Left: User Actions */}
-        <section className="flex items-center gap-3">
+        <section className="flex items-center gap-2">
           {/* Notifications */}
           <Notification />
+
+          <ProductsCart />
 
           {/* Profile */}
           <div className="relative">
@@ -103,7 +119,7 @@ function Header() {
             {profileMenuOpen && (
               <>
                 <div
-                  className="fixed inset-0 z-40"
+                  className="fixed top-0 left-0 h-screen w-screen z-40"
                   onClick={closeProfileMenu}
                 ></div>
                 <div className="absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-lg z-50 py-1 animate-fadeIn">
@@ -115,14 +131,21 @@ function Header() {
                     <FontAwesomeIcon icon={faUser} />
                     <span>الملف الشخصي</span>
                   </Link>
+
                   <hr className="my-1 border-gray-200" />
-                  <button
-                    className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
+                  <Link
+                    href={`/${pageName.split("/")[0]}/profile/addresses`}
+                    className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary-500 transition-colors"
                     onClick={closeProfileMenu}
                   >
-                    <FontAwesomeIcon icon={faSignOut} />
-                    <span>تسجيل الخروج</span>
-                  </button>
+                    <FontAwesomeIcon icon={faLocationDot} />
+                    <span>عناويني</span>
+                  </Link>
+
+                  <hr className="my-1 border-gray-200" />
+                  <form onSubmit={handleSubmit} className="">
+                    <LogoutButton />
+                  </form>
                 </div>
               </>
             )}
@@ -130,6 +153,23 @@ function Header() {
         </section>
       </div>
     </header>
+  );
+}
+
+function LogoutButton() {
+  const { pending } = useFormStatus();
+
+  return (
+    <button
+      className={`w-full flex items-center gap-2 px-4 py-2 text-sm ${
+        pending
+          ? "bg-gray-300 text-gray-600 cursor-not-allowed"
+          : "text-red-600 hover:bg-red-50 cursor-pointer"
+      } transition-colors`}
+    >
+      <FontAwesomeIcon icon={faSignOut} />
+      <span>{pending ? "... جاري الخروج" : "تسجيل خروج"}</span>
+    </button>
   );
 }
 

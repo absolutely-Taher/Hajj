@@ -1,0 +1,68 @@
+import { getCookies } from "../utils/cookies";
+import axios from "./axios";
+
+export async function getAddresses() {
+  try {
+    const token = await getCookies("token");
+
+    const response = await axios.get("/address", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    return response.data;
+  } catch (error) {
+    console.error(error.response.data.message);
+
+    return { message: error.response.data.message };
+  }
+}
+
+export async function deleteAddress(addressID) {
+  try {
+    const token = await getCookies("token");
+
+    const response = await axios.delete(`/address/${addressID}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    return response.data;
+  } catch (error) {
+    console.error(error.response.data);
+
+    return { message: error.response.data.message };
+  }
+}
+
+export async function addEditAddress(newAddress, addressID = "") {
+  const isEditSession = Boolean(addressID);
+
+  try {
+    const token = await getCookies("token");
+
+    let response;
+
+    if (isEditSession)
+      response = await axios.patch(`/address/${addressID}`, newAddress, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+      });
+    else
+      response = await axios.post("/address", newAddress, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+    return response.data;
+  } catch (error) {
+    console.error(error.response.data);
+
+    return error.response.data;
+  }
+}

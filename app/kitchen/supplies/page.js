@@ -1,20 +1,16 @@
 "use client";
 
-import Tag from "@/app/_components/Tag";
+import ProductsList from "@/app/_components/ProductsList";
 import {
   faArrowRightArrowLeft,
-  faBasketShopping,
   faChevronDown,
   faCoins,
   faFilter,
   faSearch,
-  faStar,
-  faWarehouse,
-  faWeightScale,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import Image from "next/image";
 import { useState } from "react";
+import { useSelector } from "react-redux";
 import Button from "../../_components/Button";
 
 // Sample data for supplies
@@ -118,6 +114,8 @@ export default function Page() {
   const [priceRange, setPriceRange] = useState({ min: 0, max: 200 });
   const [sortBy, setSortBy] = useState("name");
 
+  const products = useSelector((state) => state.products.products);
+
   // Filter and sort the supplies
   const filteredSupplies = suppliesList
     .filter((supply) => {
@@ -200,16 +198,7 @@ export default function Page() {
   ];
 
   return (
-    <div className="rtl mb-8 mt-3">
-      <header className="mb-6">
-        <h1 className="text-2xl font-bold text-primary-600">
-          قائمة التوريدات المتاحة
-        </h1>
-        <p className="text-gray-600 mt-1">
-          اطلع على قائمة المواد والمنتجات المتاحة للطلب من الموردين
-        </p>
-      </header>
-
+    <div className="mb-8 mt-3">
       {/* Filters Section */}
       <section className="bg-white rounded-lg shadow-sm p-4 mb-6">
         {/* Search Bar */}
@@ -474,130 +463,7 @@ export default function Page() {
       </section>
 
       {/* Supplies Grid */}
-      <section aria-labelledby="supplies-heading">
-        <div className="flex justify-between items-center mb-4">
-          <h2
-            id="supplies-heading"
-            className="text-lg font-bold text-secondary-800"
-          >
-            المنتجات المتاحة للطلب
-          </h2>
-          <span className="text-sm text-gray-500">
-            إجمالي: {filteredSupplies.length} منتج
-          </span>
-        </div>
-
-        {filteredSupplies.length === 0 ? (
-          <div className="bg-white rounded-lg p-8 text-center shadow-sm">
-            <p className="text-lg text-secondary-800">
-              لا توجد منتجات تطابق معايير البحث
-            </p>
-            <p className="text-sm text-gray-500 mt-2">
-              يرجى تغيير معايير البحث أو الفلترة وإعادة المحاولة
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filteredSupplies.map((supply) => (
-              <article
-                key={supply.id}
-                className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 border border-gray-100"
-              >
-                {/* Supply Image */}
-                <div className="relative h-40 w-full overflow-hidden">
-                  <Image
-                    src={supply.image}
-                    alt={supply.name}
-                    className="object-cover hover:scale-105 transition-transform duration-300"
-                    fill
-                  />
-                  <div className="absolute top-2 left-2">
-                    <span className="px-2 py-1 rounded-full text-xs font-medium bg-primary-100 text-primary-700">
-                      {supply.category}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Supply Info */}
-                <div className="p-4">
-                  <div className="flex justify-between items-start mb-2">
-                    <h3 className="font-bold text-lg text-secondary-800 leading-tight">
-                      {supply.name}
-                    </h3>
-                    <div className="flex items-center gap-1 bg-amber-50 text-amber-600 px-2 py-1 rounded-full">
-                      <FontAwesomeIcon icon={faStar} className="text-xs" />
-                      <span className="text-xs font-medium">
-                        {supply.rating}
-                      </span>
-                    </div>
-                  </div>
-
-                  <p className="text-sm text-gray-600 mb-3 line-clamp-2">
-                    {supply.description}
-                  </p>
-
-                  <div className="flex justify-between items-center mb-3">
-                    <div className="text-primary-600 font-bold text-lg">
-                      {supply.price.toFixed(2)} ر.س
-                      <span className="text-xs text-gray-500 font-normal mr-1">
-                        / {supply.unit}
-                      </span>
-                    </div>
-                    <div className="text-sm">
-                      <span className="text-gray-500">الحد الأدنى: </span>
-                      <span className="text-secondary-700 font-medium">
-                        {supply.minimumOrder}{" "}
-                        {supply.unit.includes("كجم") ? "كجم" : "وحدة"}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-1 mb-3 text-sm text-gray-600">
-                    <FontAwesomeIcon
-                      icon={faWarehouse}
-                      className="text-primary-400"
-                    />
-                    <span>المورد: {supply.supplierName}</span>
-                  </div>
-
-                  <div className="flex items-center gap-1 mb-4 text-sm text-gray-600">
-                    <FontAwesomeIcon
-                      icon={faWeightScale}
-                      className="text-primary-400"
-                    />
-                    <span>
-                      المتوفر: {supply.inStock}{" "}
-                      {supply.unit.includes("كجم") ? "كجم" : "وحدة"}
-                    </span>
-                  </div>
-
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-1 mb-4">
-                    {supply.tags.map((tag, index) => (
-                      <Tag key={index} label={tag} />
-                    ))}
-                  </div>
-
-                  {/* Action Buttons */}
-                  <div className="flex justify-between items-center pt-3 border-t border-gray-100">
-                    <Button
-                      type="custom"
-                      size="sm"
-                      classes="bg-primary-50 text-primary-600 hover:bg-primary-100 w-full"
-                    >
-                      <FontAwesomeIcon
-                        icon={faBasketShopping}
-                        className="ml-1"
-                      />
-                      إضافة للسلة
-                    </Button>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
-      </section>
+      <ProductsList products={products} />
     </div>
   );
 }

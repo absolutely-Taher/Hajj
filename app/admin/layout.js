@@ -10,8 +10,10 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Header from "../_components/Header";
-import HydrateUser from "../_components/HydrateUser";
+import HydrateAdminData from "../_components/HydrateAdminData";
+import { ReduxProvider } from "../_lib/_store/provider";
 import { getUser } from "../_lib/api/authAPI";
+import { getProducts } from "../_lib/api/productAPI";
 
 const links = [
   {
@@ -47,11 +49,21 @@ const links = [
 ];
 
 export default async function Layout({ children }) {
-  const user = await getUser();
+  const admin = await getUser();
+  const products = await getProducts();
+  // const meals = await getMeals();
+  // const leftovers = await getLeftovers();
 
   return (
-    <>
-      <HydrateUser user={user} />
+    <ReduxProvider
+      initialState={{
+        products: { products: products.data, error: null },
+        // meals: { meals: meals.data, error: null },
+        // leftovers: { leftovers: leftovers.data, error: null },
+        auth: { admin: admin, error: null },
+      }}
+    >
+      <HydrateAdminData products={products} admin={admin} />
 
       <div className="grid grid-cols-[1fr_auto] grid-rows-[auto_1fr] h-screen">
         <Header />
@@ -62,6 +74,6 @@ export default async function Layout({ children }) {
           <main className="main-container relative pb-8">{children}</main>
         </div>
       </div>
-    </>
+    </ReduxProvider>
   );
 }

@@ -3,12 +3,12 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  products: {},
+  products: [],
   error: null,
 };
 
 export const productsSlice = createSlice({
-  name: "auth",
+  name: "products",
   initialState,
   reducers: {
     setProducts: function (state, action) {

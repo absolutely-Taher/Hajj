@@ -7,7 +7,8 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Header from "../_components/Header";
-import HydrateUser from "../_components/HydrateUser";
+import HydrateCharityData from "../_components/HydrateCharityData";
+import { ReduxProvider } from "../_lib/_store/provider";
 import { getUser } from "../_lib/api/authAPI";
 
 const links = [
@@ -29,11 +30,17 @@ const links = [
 ];
 
 export default async function Layout({ children }) {
-  const user = await getUser();
+  const charity = await getUser();
+  // const leftovers = await getLeftovers();
 
   return (
-    <>
-      <HydrateUser user={user} />
+    <ReduxProvider
+      initialState={{
+        // leftovers: { leftovers: leftovers.data, error: null },
+        auth: { user: charity, error: null },
+      }}
+    >
+      <HydrateCharityData charity={charity} />
 
       <div className="grid grid-cols-[1fr_auto] grid-rows-[auto_1fr] h-screen">
         <Header />
@@ -46,6 +53,6 @@ export default async function Layout({ children }) {
           </main>
         </div>
       </div>
-    </>
+    </ReduxProvider>
   );
 }

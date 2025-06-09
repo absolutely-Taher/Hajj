@@ -15,7 +15,7 @@ import Button from "./Button";
 import ImageSlider from "./ImageSlider";
 import Modal from "./Modal";
 
-function SuppliesItem({ supply }) {
+function SupplierProductsItem({ supply }) {
   const [openModal, setOpenModal] = useState(false);
 
   const images = supply.images.map((image) => image.secure_url);
@@ -26,7 +26,7 @@ function SuppliesItem({ supply }) {
       className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100"
     >
       {/* Supply Image */}
-      <ImageSlider images={images} />
+      <ImageSlider images={images} showThumbnails={false} />
 
       {/* Supply Info */}
       <div className="p-4">
@@ -66,20 +66,6 @@ function SuppliesItem({ supply }) {
           <FontAwesomeIcon icon={faBoxesPacking} className="text-primary-400" />
           <span>الحد الأدنى للطلب: {supply.minimumOrderQuantity} لكل وحدة</span>
         </div>
-
-        {/* Dates */}
-        {/* <div className="text-sm text-gray-600 flex items-center gap-1 mb-2">
-          <FontAwesomeIcon icon={faCalendarDay} className="text-primary-400" />
-          <span className="text-gray-700">
-            تاريخ الإضافة: {format(supply.createdAt, "MMM d, yyyy")}
-          </span>
-        </div>
-        <div className="text-sm text-gray-600 flex items-center gap-1 mb-4">
-          <FontAwesomeIcon icon={faCalendarDay} className="text-primary-400" />
-          <span className="text-gray-700">
-            آخر تعديل: {format(supply.updatedAt, "MMM d, yyyy")}
-          </span>
-        </div> */}
 
         {/* Action Buttons */}
         <div className="flex justify-between items-center pt-3 border-t border-gray-100">
@@ -147,4 +133,4 @@ function DeleteButon() {
   );
 }
 
-export default SuppliesItem;
+export default SupplierProductsItem;

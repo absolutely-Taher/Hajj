@@ -1,0 +1,105 @@
+import {
+  faBasketShopping,
+  faStar,
+  faWarehouse,
+  faWeightScale,
+} from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Link from "next/link";
+import Button from "./Button";
+import ImageSlider from "./ImageSlider";
+
+function ProductsItem({ product }) {
+  const images = product.images.map((image) => image.secure_url);
+
+  return (
+    //
+    <article className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 border border-gray-100">
+      {/* product Image */}
+      <ImageSlider
+        discount={product.discount}
+        images={images}
+        showThumbnails={false}
+      />
+
+      {/* product Info */}
+      <Link href={`/kitchen/supplies/${product.slug}`}>
+        <div className="p-4 hover:bg-gray-50">
+          <div className="flex justify-between items-start mb-2">
+            <h3 className="font-bold text-lg text-secondary-800 leading-tight">
+              {product.title}
+            </h3>
+            <div className="flex items-center gap-1 bg-amber-50 text-amber-600 px-2 py-1 rounded-full">
+              <FontAwesomeIcon icon={faStar} className="text-xs" />
+              <span className="text-xs font-medium">
+                {product.supplierData.rating}
+              </span>
+            </div>
+          </div>
+
+          <p className="text-sm text-gray-600 mb-3 line-clamp-2">
+            {product.desc}
+          </p>
+
+          <div className="flex justify-between items-center flex-wrap mb-3">
+            <div className="text-primary-600 font-bold text-lg">
+              {product.discount > 0 ? (
+                <>
+                  <span>{product.appliedPrice.toFixed(2)} ر.س</span>
+                  <span className="text-gray-300 text-[12px] line-through">
+                    {product.price.toFixed(2)} ر.س
+                  </span>
+                </>
+              ) : (
+                <span>{product.price.toFixed(2)} ر.س</span>
+              )}
+              <span className="text-xs text-gray-500 font-normal mr-1">
+                / وحدة
+              </span>
+            </div>
+            <div className="text-sm">
+              <span className="text-gray-500">الحد الأدنى: </span>
+              <span className="text-secondary-700 font-medium">
+                {product.minimumOrderQuantity === 1
+                  ? "وحدة واحدة"
+                  : product.minimumOrderQuantity === 2
+                  ? "وحدتين"
+                  : product.minimumOrderQuantity > 2
+                  ? `${product.minimumOrderQuantity} وحدات`
+                  : `${product.minimumOrderQuantity} وحدة`}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1 mb-3 text-sm text-gray-600">
+            <FontAwesomeIcon icon={faWarehouse} className="text-primary-400" />
+            <span>المورد: {product.supplierData.name}</span>
+          </div>
+
+          <div className="flex items-center gap-1 mb-4 text-sm text-gray-600">
+            <FontAwesomeIcon
+              icon={faWeightScale}
+              className="text-primary-400"
+            />
+            <span>المتوفر: {product.stock} وحدة</span>
+          </div>
+        </div>
+      </Link>
+
+      {/* Action Buttons */}
+      <div className="flex justify-between items-center p-1 border-t border-gray-100">
+        <Button
+          type="custom"
+          size="sm"
+          classes="bg-primary-50 text-primary-600 p-2 hover:bg-primary-200 w-full"
+        >
+          <FontAwesomeIcon icon={faBasketShopping} className="ml-1" />
+          إضافة للسلة
+        </Button>
+      </div>
+    </article>
+    //
+  );
+}
+
+export default ProductsItem;

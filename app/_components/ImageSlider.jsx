@@ -1,37 +1,28 @@
 "use client";
 
-import { faArrowLeft, faPercent } from "@fortawesome/free-solid-svg-icons";
+import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 
-export default function ImageSlider({ images, discount = 0, name = "" }) {
+export default function ImageSlider({
+  images,
+  discount = 0,
+  name = "",
+  showThumbnails = true,
+}) {
   // Image slider state
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   // Function to cycle through the images with fade effect
   const showNextImage = () => {
-    if (!isTransitioning) {
-      setIsTransitioning(true);
-      setTimeout(() => {
-        setCurrentImageIndex((prev) => (prev + 1) % images.length);
-        setIsTransitioning(false);
-      }, 300);
-    }
+    setCurrentImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
   };
 
   const showPrevImage = useCallback(() => {
-    if (!isTransitioning) {
-      setIsTransitioning(true);
-      setTimeout(() => {
-        setCurrentImageIndex((prev) =>
-          prev === 0 ? images.length - 1 : prev - 1
-        );
-        setIsTransitioning(false);
-      }, 300);
-    }
-  }, [images.length, isTransitioning, setIsTransitioning]);
+    setCurrentImageIndex((prev) => (prev + 1) % images.length);
+  }, [images.length]);
 
   // Auto cycle through images
   useEffect(() => {
@@ -55,6 +46,7 @@ export default function ImageSlider({ images, discount = 0, name = "" }) {
               src={image || null}
               alt={`${name} - صورة ${index + 1}`}
               fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className="object-cover"
               priority={index === 0}
             />
@@ -95,13 +87,7 @@ export default function ImageSlider({ images, discount = 0, name = "" }) {
                       ? "bg-primary-500 w-4"
                       : "bg-white/70 hover:bg-white"
                   }`}
-                  onClick={() => {
-                    setIsTransitioning(true);
-                    setTimeout(() => {
-                      setCurrentImageIndex(index);
-                      setIsTransitioning(false);
-                    }, 300);
-                  }}
+                  onClick={() => setCurrentImageIndex(index)}
                   aria-label={`عرض الصورة ${index + 1}`}
                 />
               ))}
@@ -112,39 +98,35 @@ export default function ImageSlider({ images, discount = 0, name = "" }) {
         {/* Discount Tag */}
         {discount > 0 && (
           <div className="absolute top-4 right-4 z-20 bg-red-500 text-white py-1 px-3 rounded-full font-bold text-sm flex items-center gap-1">
-            <FontAwesomeIcon icon={faPercent} className="text-xs" />
             <span>خصم {discount}%</span>
           </div>
         )}
       </div>
 
       {/* Thumbnails */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2">
-        {images.map((image, index) => (
-          <button
-            key={index}
-            className={`relative h-16 w-16 cursor-pointer rounded-md overflow-hidden flex-shrink-0 border-2 transition-all ${
-              index === currentImageIndex
-                ? "border-primary-500"
-                : "border-transparent hover:border-gray-300"
-            }`}
-            onClick={() => {
-              setIsTransitioning(true);
-              setTimeout(() => {
-                setCurrentImageIndex(index);
-                setIsTransitioning(false);
-              }, 300);
-            }}
-          >
-            <Image
-              src={image}
-              alt={`${name} thumbnail ${index + 1}`}
-              fill
-              className="object-cover"
-            />
-          </button>
-        ))}
-      </div>
+      {showThumbnails && (
+        <div className="flex items-center gap-2 overflow-x-auto pb-2">
+          {images.map((image, index) => (
+            <button
+              key={index}
+              className={`relative h-16 w-16 cursor-pointer rounded-md overflow-hidden flex-shrink-0 border-2 transition-all ${
+                index === currentImageIndex
+                  ? "border-primary-500"
+                  : "border-transparent hover:border-gray-300"
+              }`}
+              onClick={() => setCurrentImageIndex(index)}
+            >
+              <Image
+                src={image}
+                alt={`${name} thumbnail ${index + 1}`}
+                fill
+                sizes="64px"
+                className="object-cover"
+              />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

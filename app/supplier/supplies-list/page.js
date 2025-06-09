@@ -2,7 +2,6 @@
 
 import AddEditSupplyForm from "@/app/_components/AddEditSupplyForm";
 import Modal from "@/app/_components/Modal";
-import SuppliesList from "@/app/_components/SuppliesList";
 import {
   faArrowRightArrowLeft,
   faChevronDown,
@@ -12,9 +11,14 @@ import {
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+// import dynamic from "next/dynamic";
+import SuppliesList from "@/app/_components/SupplierProductsList";
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import Button from "../../_components/Button";
+// const SuppliesList = dynamic(() => import("@/app/_components/SuppliesList"), {
+//   ssr: false,
+// });
 
 export default function Page() {
   const [searchTerm, setSearchTerm] = useState("");

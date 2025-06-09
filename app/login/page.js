@@ -36,7 +36,7 @@ Admin:
 
 export default function Page() {
   const [formState, formAction, isPending] = useActionState(loginAction, {
-    email: "supplier15@igatha.com",
+    email: "kitchen0@igatha.com",
     password: "12345Aa$",
     error: null,
   });

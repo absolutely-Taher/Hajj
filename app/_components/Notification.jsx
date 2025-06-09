@@ -1,14 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import {
-  faBell,
-  faTimes,
-  faCircle,
-  faEye,
-} from "@fortawesome/free-solid-svg-icons";
+import { faBell, faCircle, faEye } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
+import { useState } from "react";
 
 // Example notifications for demonstration
 const demoNotifications = [
@@ -87,7 +82,7 @@ function Notification() {
       {open && (
         <>
           <div
-            className="fixed inset-0 z-40"
+            className="fixed top-0 left-0 w-screen h-screen z-40"
             onClick={closeNotifications}
           ></div>
           <div className="absolute left-0 mt-2 w-80 bg-white rounded-lg shadow-lg z-50 overflow-hidden">
