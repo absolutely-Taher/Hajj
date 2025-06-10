@@ -1,15 +1,15 @@
 "use client";
 
-import { useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
+  faCalendarAlt,
   faCheck,
   faDownload,
   faFileAlt,
-  faCalendarAlt,
   faInfoCircle,
   faWarning,
 } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useState } from "react";
 
 export default function Page() {
   const [licenses, setLicenses] = useState([

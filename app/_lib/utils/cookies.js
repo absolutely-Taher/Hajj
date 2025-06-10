@@ -5,7 +5,7 @@ export async function setCookies(name, value) {
 
   await deleteCookies(name);
 
-  cookieStore.set(name, value, {
+  await cookieStore.set(name, value, {
     httpOnly: true,
     secure: true,
     path: "/",
@@ -19,10 +19,10 @@ export async function getCookies(name) {
 
   if (!token) throw new Error("انتهت مهلة تسجيل الدخول");
 
-  return token.value;
+  return await token.value;
 }
 
 export async function deleteCookies(name) {
   const cookieStore = await cookies();
-  cookieStore.delete(name);
+  await cookieStore.delete(name);
 }

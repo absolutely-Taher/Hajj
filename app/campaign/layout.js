@@ -3,6 +3,8 @@ import HydrateCampaignData from "../_components/HydrateCampaignData";
 import { ReduxProvider } from "../_lib/_store/provider";
 import { getUser } from "../_lib/api/authAPI";
 
+export const dynamic = "force-dynamic";
+
 export default async function Layout({ children }) {
   const campaign = await getUser();
   // const meals = await getMeals();

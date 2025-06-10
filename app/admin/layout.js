@@ -15,6 +15,8 @@ import { ReduxProvider } from "../_lib/_store/provider";
 import { getUser } from "../_lib/api/authAPI";
 import { getProducts } from "../_lib/api/productAPI";
 
+export const dynamic = "force-dynamic";
+
 const links = [
   {
     href: "/admin",
@@ -60,7 +62,7 @@ export default async function Layout({ children }) {
         products: { products: products.data, error: null },
         // meals: { meals: meals.data, error: null },
         // leftovers: { leftovers: leftovers.data, error: null },
-        auth: { admin: admin, error: null },
+        auth: { user: admin, error: null },
       }}
     >
       <HydrateAdminData products={products} admin={admin} />

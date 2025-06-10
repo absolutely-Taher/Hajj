@@ -34,6 +34,7 @@ function Button({
   };
 
   const _size = {
+    sm: "py-1 px-2 text-sm",
     md: "py-1 px-2 md:py-2 md:px-4",
     lg: "py-2 px-4 md:py-3 md:px-6",
     custom: "",

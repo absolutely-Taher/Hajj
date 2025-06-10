@@ -16,6 +16,7 @@ export const config = {
   matcher: [
     "/admin",
     "/admin/bills",
+    "/admin/bills/billID",
     "/admin/new-users",
     "/admin/profile",
     "/admin/users",

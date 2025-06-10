@@ -60,7 +60,7 @@ function ProductsCart() {
               <h3 className="font-semibold text-gray-700">سلة المشتريات</h3>
               {itemCount > 0 && (
                 <Link
-                  href="/cart"
+                  href="/kitchen/cart"
                   className="text-xs text-primary-500 hover:text-primary-600 flex items-center gap-1"
                   onClick={closeCart}
                 >

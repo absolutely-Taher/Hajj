@@ -1,22 +1,15 @@
 "use client";
 
-import { useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBell,
-  faGlobe,
-  faLock,
-  faShield,
-  faToggleOn,
-  faToggleOff,
   faCheck,
-  faEnvelope,
   faCircleInfo,
-  faLanguage,
-  faMoon,
-  faSun,
-  faArrowRight,
+  faEnvelope,
+  faToggleOff,
+  faToggleOn,
 } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useState } from "react";
 
 export default function Page() {
   const [settings, setSettings] = useState({

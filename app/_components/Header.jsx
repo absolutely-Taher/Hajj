@@ -99,7 +99,7 @@ function Header() {
           {/* Notifications */}
           <Notification />
 
-          <ProductsCart />
+          {user.role === "Kitchen" && <ProductsCart />}
 
           {/* Profile */}
           <div className="relative">

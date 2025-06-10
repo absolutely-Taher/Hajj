@@ -40,14 +40,20 @@ export async function deleteKitchenProductCart() {
 }
 
 export async function deleteProductFromKitchenProductCart(productID) {
+  console.log("From deleteProductFromKitchenProductCart: ", productID);
   try {
     const token = await getCookies("token");
 
-    const response = await axios.delete("/product-cart", {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    const response = await axios.patch(
+      "/product-cart",
+      { productID: productID },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+      }
+    );
 
     return response.data;
   } catch (error) {
@@ -57,8 +63,8 @@ export async function deleteProductFromKitchenProductCart(productID) {
   }
 }
 
-export async function addEditKitchenProductCart(newAddress, addressID = "") {
-  const isEditSession = Boolean(addressID);
+export async function addEditKitchenProductCart(newProduct, productID = "") {
+  const isEditSession = Boolean(productID);
 
   try {
     const token = await getCookies("token");
@@ -66,16 +72,17 @@ export async function addEditKitchenProductCart(newAddress, addressID = "") {
     let response;
 
     if (isEditSession)
-      response = await axios.patch("/product-cart", newAddress, {
+      response = await axios.post("/product-cart", newProduct, {
         headers: {
           Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
         },
       });
     else
-      response = await axios.post("/product-cart", newAddress, {
+      response = await axios.post("/product-cart", newProduct, {
         headers: {
           Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
         },
       });
 

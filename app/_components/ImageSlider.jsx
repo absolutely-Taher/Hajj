@@ -10,15 +10,16 @@ export default function ImageSlider({
   discount = 0,
   name = "",
   showThumbnails = true,
+  padding = "p-6",
 }) {
   // Image slider state
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   // Function to cycle through the images with fade effect
-  const showNextImage = () => {
+  const showNextImage = useCallback(() => {
     setCurrentImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
-  };
+  }, [images.length]);
 
   const showPrevImage = useCallback(() => {
     setCurrentImageIndex((prev) => (prev + 1) % images.length);
@@ -33,8 +34,12 @@ export default function ImageSlider({
   }, [images.length, showNextImage]);
 
   return (
-    <div className="bg-white rounded-lg shadow-sm p-6 mmb-6">
-      <div className="relative overflow-hidden rounded-lg aspect-video mb-4">
+    <div className={`bg-white rounded-lg shadow-sm ${padding}`}>
+      <div
+        className={`relative overflow-hidden rounded-lg aspect-video ${
+          showThumbnails && "mb-4"
+        }`}
+      >
         {images.map((image, index) => (
           <figure
             key={index}

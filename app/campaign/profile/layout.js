@@ -1,13 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import { faIdCard, faUser } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faUser,
-  faIdCard,
-  faCreditCard,
-  faGear,
-} from "@fortawesome/free-solid-svg-icons";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export default function Layout({ children }) {

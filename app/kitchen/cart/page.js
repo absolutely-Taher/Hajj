@@ -1,78 +1,86 @@
 "use client";
 
-import Avatar from "@/app/_components/Avatar";
 import Button from "@/app/_components/Button";
+import CartList from "@/app/_components/CartList";
 import Spinner from "@/app/_components/Spinner";
-import { useState } from "react";
+import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Link from "next/link";
+import { useSelector } from "react-redux";
 
 // Dummy cart data
-const initialCart = [
-  {
-    id: 1,
-    name: "وجبة إفطار",
-    image: null,
-    price: 25.5,
-    quantity: 2,
-    description: "وجبة إفطار متكاملة تشمل خبز، جبن، تمر، عصير.",
-    tag: "وجبة",
-  },
-  {
-    id: 2,
-    name: "سلة غذائية",
-    image: null,
-    price: 120,
-    quantity: 1,
-    description: "سلة غذائية متنوعة تكفي عائلة لمدة أسبوع.",
-    tag: "سلة",
-  },
-];
+// const cart = {
+//   _id: "682c6ce21b20ea56c47d6b57",
+//   kitchenId: "682c5bc1d018cafe0a7a36ef",
+//   products: [
+//     {
+//       productId: "682c4b4a4c5281f3f998438e",
+//       price: 100,
+//       quantity: 10,
+//       note: "اي حاجة",
+//       _id: "682c5cd1d018cafe0a7a3716",
+//       id: "682c5cd1d018cafe0a7a3716",
+//     },
+//   ],
+//   createdAt: "2025-05-20T10:43:29.300Z",
+//   updatedAt: "2025-05-20T10:45:25.655Z",
+//   totalPrice: 4000,
+//   kitchenData: {
+//     _id: "682c5bc1d018cafe0a7a36ef",
+//     name: "Kitchen #0",
+//     role: "Kitchen",
+//     rating: 0,
+//   },
+//   productsData: [
+//     {
+//       _id: "682c4b4a4c5281f3f998438e",
+//       supplierId: "6825a2d50d1c1398ecc68596",
+//       title: "product 1 from supplier-0",
+//       slug: "product-1-from-supplier-0",
+//       desc: "منتج جامد كدا كدا",
+//       appliedPrice: 100,
+//       images: [
+//         {
+//           secure_url:
+//             "https://res.cloudinary.com/dcgq0qrza/image/upload/v1747733321/Igatha/Public/Products/s2y6fu34dqikuvw7gbqs.jpg",
+//           public_id: "Igatha/Public/Products/s2y6fu34dqikuvw7gbqs",
+//           _id: "682c4b4a4c5281f3f998438f",
+//           id: "682c4b4a4c5281f3f998438f",
+//         },
+//       ],
+//       minimumOrderQuantity: 7,
+//       supplierData: {
+//         _id: "6825a2d50d1c1398ecc68596",
+//         name: "Supplier #0",
+//         role: "Supplier",
+//         rating: 0,
+//       },
+//       id: "682c4b4a4c5281f3f998438e",
+//     },
+//   ],
+//   id: "682c6ce21b20ea56c47d6b57",
+// };
 
 export default function CartPage() {
-  const [cart, setCart] = useState(initialCart);
-  const [loading, setLoading] = useState(false);
+  const cart = useSelector((state) => state.productsCart.cart);
 
-  // Handlers
-  const handleQuantity = (id, change) => {
-    setCart((prev) =>
-      prev.map((item) =>
-        item.id === id
-          ? { ...item, quantity: Math.max(1, item.quantity + change) }
-          : item
-      )
-    );
-  };
-
-  const handleRemove = (id) => {
-    setCart((prev) => prev.filter((item) => item.id !== id));
-  };
-
-  const handleClear = () => {
-    setCart([]);
-  };
-
-  const handleCheckout = () => {
-    setLoading(true);
-    setTimeout(() => setLoading(false), 1500); // Simulate checkout
-  };
-
-  // Cart summary
-  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-  const totalPrice = cart.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
-  );
+  const cartData = cart.products;
 
   return (
     <main className="main-container py-8 rtl">
       <header className="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <h1 className="text-2xl font-bold text-primary-500">سلة المشتريات</h1>
-        {cart.length > 0 && (
-          <Button
-            type="danger_border"
-            onClick={handleClear}
-            size="md"
-            rounded="full"
+        <div className="flex gap-1 items-end">
+          <h1 className="text-2xl font-bold text-primary-500">سلة المشتريات</h1>
+          <Link
+            href="/kitchen/supplies"
+            className="text-base hover:underline text-primary-400"
           >
+            <span className="ml-1">قائمة العروض</span>
+            <FontAwesomeIcon icon={faChevronLeft} />
+          </Link>
+        </div>
+        {cart.length > 0 && (
+          <Button type="danger_border" size="md" rounded="full">
             إفراغ السلة
           </Button>
         )}
@@ -88,73 +96,13 @@ export default function CartPage() {
             أضف منتجات إلى السلة للمتابعة إلى الدفع.
           </p>
           <Button type="regular" size="lg" rounded="full">
-            تصفح المنتجات
+            <Link href="/kitchen/supplies">تصفح المنتجات</Link>
           </Button>
         </section>
       ) : (
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Cart Items */}
-          <ul className="col-span-2 space-y-6">
-            {cart.map((item) => (
-              <li
-                key={item.id}
-                className="bg-white rounded-xl shadow-md p-6 flex flex-col md:flex-row items-center gap-6 border border-gray-100"
-                aria-label={`عنصر في السلة: ${item.name}`}
-              >
-                <div className="flex-shrink-0">
-                  <Avatar classes="w-20 h-20 rounded-lg border-2 border-primary-200" />
-                </div>
-                <div className="flex-1 w-full">
-                  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-2">
-                    <h3 className="text-lg font-bold text-secondary-800">
-                      {item.name}
-                    </h3>
-                    <span className="inline-block bg-primary-100 text-primary-500 text-xs rounded-full px-3 py-1 font-medium">
-                      {item.tag}
-                    </span>
-                  </div>
-                  <p className="text-gray-500 text-sm mb-3">
-                    {item.description}
-                  </p>
-                  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                    <div className="flex items-center gap-2">
-                      <button
-                        onClick={() => handleQuantity(item.id, -1)}
-                        className="h-8 w-8 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center text-xl font-medium disabled:opacity-50"
-                        disabled={item.quantity <= 1}
-                        aria-label="إنقاص الكمية"
-                      >
-                        -
-                      </button>
-                      <span className="mx-2 font-semibold text-lg min-w-8 text-center">
-                        {item.quantity}
-                      </span>
-                      <button
-                        onClick={() => handleQuantity(item.id, 1)}
-                        className="h-8 w-8 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center text-xl font-medium"
-                        aria-label="زيادة الكمية"
-                      >
-                        +
-                      </button>
-                    </div>
-                    <div className="font-bold text-primary-500 text-lg">
-                      {(item.price * item.quantity).toFixed(2)} ر.س
-                    </div>
-                  </div>
-                </div>
-                <div className="flex flex-col items-center gap-2">
-                  <Button
-                    type="danger"
-                    size="md"
-                    rounded="full"
-                    onClick={() => handleRemove(item.id)}
-                  >
-                    إزالة
-                  </Button>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <CartList cart={cart} />
 
           {/* Cart Summary */}
           <aside className="bg-white rounded-xl shadow-md p-6 h-fit flex flex-col gap-6 border border-gray-100">
@@ -163,24 +111,25 @@ export default function CartPage() {
             </h2>
             <div className="flex items-center justify-between text-secondary-800 font-medium">
               <span>عدد العناصر:</span>
-              <span>{totalItems}</span>
+              <span>{cartData.length}</span>
             </div>
             <div className="flex items-center justify-between text-secondary-800 font-medium">
               <span>الإجمالي:</span>
               <span className="text-xl text-primary-600 font-bold">
-                {totalPrice.toFixed(2)} ر.س
+                {cartData
+                  .reduce((sum, item) => sum + item.price * item.quantity, 0)
+                  .toFixed(2)}{" "}
+                ر.س
               </span>
             </div>
             <Button
               type="regular"
               size="lg"
               rounded="full"
-              onClick={handleCheckout}
-              disabled={loading}
               classes="w-full mt-2"
               aria-label="الدفع الآن"
             >
-              {loading ? <Spinner /> : "الدفع الآن"}
+              {false ? <Spinner /> : "الدفع الآن"}
             </Button>
           </aside>
         </section>

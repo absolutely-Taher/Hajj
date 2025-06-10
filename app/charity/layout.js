@@ -29,6 +29,8 @@ const links = [
   },
 ];
 
+export const dynamic = "force-dynamic";
+
 export default async function Layout({ children }) {
   const charity = await getUser();
   // const leftovers = await getLeftovers();

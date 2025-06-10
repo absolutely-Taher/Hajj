@@ -56,6 +56,8 @@ const links = [
   },
 ];
 
+export const dynamic = "force-dynamic";
+
 export default async function Layout({ children }) {
   const kitchen = await getUser();
   const products = await getProducts();

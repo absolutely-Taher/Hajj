@@ -15,6 +15,8 @@ import { ReduxProvider } from "../_lib/_store/provider";
 import { getUser } from "../_lib/api/authAPI";
 import { getSupplierProducts } from "../_lib/api/productAPI";
 
+export const dynamic = "force-dynamic";
+
 const links = [
   {
     href: "/supplier",
