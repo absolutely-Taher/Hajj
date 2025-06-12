@@ -3,6 +3,7 @@ import "./globals.css";
 
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 config.autoAddCss = false;
 
 const geistSans = Geist({
@@ -26,7 +27,7 @@ export default function RootLayout({ children }) {
       <body
         className={`scroll-auto ${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <NuqsAdapter>{children}</NuqsAdapter>
       </body>
     </html>
   );

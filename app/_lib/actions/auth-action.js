@@ -24,23 +24,14 @@ export async function loginAction(preState, formData) {
       error: validInputs.error.flatten().fieldErrors,
     };
 
-  try {
-    console.log("111111111111111111111111111");
-    const resData = await login(
-      validInputs.data.email,
-      validInputs.data.password
-    );
-  } catch (error) {
-    return {
-      email,
-      password,
-      error: error.message,
-    };
-  }
+  // try {
+  const resData = await login(
+    validInputs.data.email,
+    validInputs.data.password
+  );
 
   if (resData?.error)
     return {
-      // ...preState,
       email,
       password,
       error: resData.error,
@@ -63,6 +54,13 @@ export async function loginAction(preState, formData) {
 
   if (resData.data.user.role === "Campaign")
     redirect(new URL("/campaign", origin));
+  // } catch (error) {
+  //   return {
+  //     email,
+  //     password,
+  //     error: error.message,
+  //   };
+  // }
 }
 
 export async function logoutAction() {

@@ -1,469 +1,113 @@
 "use client";
 
+import FiltersAndSorters from "@/app/_components/FiltersAndSorters";
 import ProductsList from "@/app/_components/ProductsList";
-import {
-  faArrowRightArrowLeft,
-  faChevronDown,
-  faCoins,
-  faFilter,
-  faSearch,
-} from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useSelector } from "react-redux";
-import Button from "../../_components/Button";
 
-// Sample data for supplies
-const suppliesList = [
-  {
-    id: 1,
-    name: "أرز بسمتي ممتاز",
-    image: "/default-image.svg",
-    category: "مواد غذائية أساسية",
-    supplierName: "شركة الريان للتجارة",
-    price: 159.99,
-    unit: "كيس 10 كجم",
-    inStock: 350,
-    minimumOrder: 20,
-    rating: 4.8,
-    tags: ["أساسي", "أرز", "جودة ممتازة"],
-    description:
-      "أرز بسمتي هندي ممتاز، مناسب للولائم والمناسبات، حبة طويلة ورائحة عطرية.",
-  },
-  {
-    id: 2,
-    name: "دجاج طازج مبرد",
-    image: "/default-image.svg",
-    category: "لحوم ودواجن",
-    supplierName: "مزارع الصفوة",
-    price: 22.5,
-    unit: "كجم",
-    inStock: 500,
-    minimumOrder: 50,
-    rating: 4.6,
-    tags: ["دواجن", "طازج", "مبرد"],
-    description:
-      "دجاج طازج مبرد، خالي من الهرمونات، مذبوح على الطريقة الإسلامية ومعد وفق أعلى معايير الجودة.",
-  },
-  {
-    id: 3,
-    name: "زيت زيتون بكر ممتاز",
-    image: "/default-image.svg",
-    category: "زيوت وسمن",
-    supplierName: "مزارع الجوف",
-    price: 89.75,
-    unit: "عبوة 3 لتر",
-    inStock: 120,
-    minimumOrder: 10,
-    rating: 4.9,
-    tags: ["زيت", "صحي", "جودة عالية"],
-    description:
-      "زيت زيتون بكر ممتاز من أجود أنواع الزيتون، معصور على البارد، غني بمضادات الأكسدة ومفيد للصحة.",
-  },
-  {
-    id: 4,
-    name: "طماطم طازجة",
-    image: "/default-image.svg",
-    category: "خضروات وفواكه",
-    supplierName: "مزارع الخيرات",
-    price: 8.99,
-    unit: "كجم",
-    inStock: 800,
-    minimumOrder: 50,
-    rating: 4.3,
-    tags: ["خضروات", "طازج", "محلي"],
-    description:
-      "طماطم طازجة من المزارع المحلية، تم قطفها حديثاً، خالية من المبيدات ومناسبة للسلطات والطبخ.",
-  },
-  {
-    id: 5,
-    name: "دقيق متعدد الاستخدامات",
-    image: "/default-image.svg",
-    category: "مواد غذائية أساسية",
-    supplierName: "مطاحن الوطنية",
-    price: 45.5,
-    unit: "كيس 10 كجم",
-    inStock: 250,
-    minimumOrder: 20,
-    rating: 4.7,
-    tags: ["دقيق", "خبز", "معجنات"],
-    description:
-      "دقيق أبيض متعدد الاستخدامات، مناسب للخبز والمعجنات وجميع أنواع الحلويات.",
-  },
-  {
-    id: 6,
-    name: "حليب طازج كامل الدسم",
-    image: "/default-image.svg",
-    category: "ألبان ومنتجات الألبان",
-    supplierName: "مزارع الصفاء",
-    price: 12.75,
-    unit: "لتر",
-    inStock: 400,
-    minimumOrder: 40,
-    rating: 4.5,
-    tags: ["ألبان", "طازج", "عالي الجودة"],
-    description:
-      "حليب بقر طازج كامل الدسم، غير مبستر، غني بالكالسيوم والفيتامينات.",
-  },
-];
+// Products List:
+// {
+//   _id: "682c4b9f4c5281f3f9984395",
+//   supplierId: "6825a2d50d1c1398ecc68596",
+//   title: "product 2 from supplier-0",
+//   slug: "product-2-from-supplier-0",
+//   desc: "منتج جامد كدا كدا",
+//   price: 100,
+//   discount: 0,
+//   appliedPrice: 100,
+//   images: [
+//     {
+//       secure_url:
+//         "https://res.cloudinary.com/dcgq0qrza/image/upload/v1747733407/Igatha/Public/Products/ylubvxh0ybanglrzd7cr.jpg",
+//       public_id: "Igatha/Public/Products/ylubvxh0ybanglrzd7cr",
+//       _id: "682c4b9f4c5281f3f9984396",
+//       id: "682c4b9f4c5281f3f9984396",
+//     },
+//   ],
+//   stock: 910,
+//   isActive: true,
+//   isDeleted: false,
+//   minimumOrderQuantity: 7,
+//   saleCounter: 90,
+//   createdAt: "2025-05-20T09:30:07.979Z",
+//   updatedAt: "2025-05-20T12:34:28.273Z",
+//   supplierData: {
+//     _id: "6825a2d50d1c1398ecc68596",
+//     name: "Supplier #0",
+//     role: "Supplier",
+//     rating: 0,
+//   },
+//   id: "682c4b9f4c5281f3f9984395",
+// }
 
 export default function Page() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [openFilterMenu, setOpenFilterMenu] = useState("");
-  const [categoryFilter, setCategoryFilter] = useState("all");
-  const [priceRange, setPriceRange] = useState({ min: 0, max: 200 });
-  const [sortBy, setSortBy] = useState("name");
-
   const products = useSelector((state) => state.products.products);
+  const minPrice = 1;
+  const maxPrice = 250;
 
-  // Filter and sort the supplies
-  const filteredSupplies = suppliesList
-    .filter((supply) => {
-      // Apply search filter
-      if (searchTerm) {
-        const searchLower = searchTerm.toLowerCase();
-        return (
-          supply.name.toLowerCase().includes(searchLower) ||
-          supply.category.toLowerCase().includes(searchLower) ||
-          supply.supplierName.toLowerCase().includes(searchLower) ||
-          supply.tags.some((tag) => tag.toLowerCase().includes(searchLower))
-        );
-      }
-      return true;
-    })
-    .filter((supply) => {
-      // Apply category filter
-      if (categoryFilter === "all") return true;
-      return supply.category === categoryFilter;
-    })
-    .filter((supply) => {
-      // Apply price range filter
-      return supply.price >= priceRange.min && supply.price <= priceRange.max;
-    })
-    .sort((a, b) => {
-      // Apply sorting
-      switch (sortBy) {
-        case "name":
-          return a.name.localeCompare(b.name);
-        case "price-low":
-          return a.price - b.price;
-        case "price-high":
-          return b.price - a.price;
-        case "rating":
-          return b.rating - a.rating;
-        case "in-stock":
-          return b.inStock - a.inStock;
-        default:
-          return 0;
-      }
-    });
+  const searchParams = useSearchParams();
 
-  const handleSearchChange = (e) => {
-    setSearchTerm(e.target.value);
-  };
+  const minPriceFilter = searchParams.get("minPrice"); // 1 or 100
+  const maxPriceFilter = searchParams.get("maxPrice"); // 200 or 1000
+  const ratingFilter = searchParams.get("rating"); // 0 to 5
+  const searchFilter = searchParams.get("search"); // title or description
+  const sortBy = searchParams.get("sortBy"); // title-asc, title-desc, price-asc, price-desc, rating-asc, rating-desc
 
-  const toggleFilterMenu = (menuName) => {
-    if (openFilterMenu === menuName) {
-      setOpenFilterMenu("");
-    } else {
-      setOpenFilterMenu(menuName);
-    }
-  };
+  let filteredProducts = products.filter(
+    (product) =>
+      (minPriceFilter ? product.appliedPrice >= minPriceFilter : true) &&
+      (maxPriceFilter ? product.appliedPrice <= maxPriceFilter : true)
+  );
 
-  const handleCategoryFilterChange = (category) => {
-    setCategoryFilter(category);
-    setOpenFilterMenu("");
-  };
+  if (ratingFilter) {
+    filteredProducts = products.filter(
+      (product) => product.supplierData.rating >= ratingFilter
+    );
+  }
 
-  const handlePriceRangeChange = (range) => {
-    setPriceRange(range);
-  };
+  if (searchFilter) {
+    filteredProducts = filteredProducts.filter(
+      (product) =>
+        product.title.toLowerCase().includes(searchFilter.toLowerCase()) ||
+        product.desc.toLowerCase().includes(searchFilter.toLowerCase())
+    );
+  }
 
-  const handleSortChange = (sort) => {
-    setSortBy(sort);
-    setOpenFilterMenu("");
-  };
+  let sortedProducts = filteredProducts;
+  if (sortBy) {
+    let [field, direction] = sortBy.split("-");
 
-  const resetFilters = () => {
-    setCategoryFilter("all");
-    setPriceRange({ min: 0, max: 200 });
-    setSortBy("name");
-    setSearchTerm("");
-  };
+    field = field === "price" ? "appliedPrice" : field;
 
-  // Extract unique categories for the filter
-  const categories = [
-    "all",
-    ...new Set(suppliesList.map((supply) => supply.category)),
-  ];
+    sortedProducts =
+      field === "rating"
+        ? filteredProducts.sort((a, b) =>
+            direction === "asc"
+              ? a.supplierData[field] - b.supplierData[field]
+              : b.supplierData[field] - a.supplierData[field]
+          )
+        : filteredProducts.sort((a, b) =>
+            direction === "asc" ? a[field] - b[field] : b[field] - a[field]
+          );
+  }
 
   return (
     <div className="mb-8 mt-3">
-      {/* Filters Section */}
-      <section className="bg-white rounded-lg shadow-sm p-4 mb-6">
-        {/* Search Bar */}
-        <div className="flex items-center bg-gray-100 rounded-lg p-2 mb-4">
-          <FontAwesomeIcon icon={faSearch} className="text-gray-400 mr-3" />
-          <input
-            type="text"
-            value={searchTerm}
-            onChange={handleSearchChange}
-            placeholder="ابحث عن اسم المنتج، المورد، أو الفئة..."
-            className="flex-1 px-4 py-2 bg-transparent outline-none text-secondary-800"
-            aria-label="بحث عن منتجات"
-          />
-        </div>
+      <FiltersAndSorters
+        includeSearch={true}
+        sorters={[
+          { value: "title-asc", label: "الإسم (من الأكبر)" },
+          { value: "title-desc", label: "الإسم (من الأصغر)" },
+          { value: "price-asc", label: "السعر (من الأكبر)" },
+          { value: "price-desc", label: "السعر (من الأصغر)" },
+          { value: "rating-asc", label: "التقييم (من الأكبر)" },
+          { value: "rating-desc", label: "التقييم (من الأصغر)" },
+        ]}
+        price={{ min: minPrice, max: maxPrice }}
+        ratings={true}
+      />
 
-        {/* Filter Controls */}
-        <div className="flex flex-wrap gap-2">
-          {/* Category Filter */}
-          <div className="relative">
-            <button
-              onClick={() => toggleFilterMenu("category")}
-              className="flex items-center gap-1 bg-gray-200 hover:bg-gray-300 cursor-pointer transition-colors px-3 py-2 rounded-md text-sm"
-              aria-haspopup="true"
-              aria-expanded={openFilterMenu === "category"}
-            >
-              <FontAwesomeIcon icon={faFilter} />
-              <span>الفئة</span>
-              <FontAwesomeIcon
-                icon={faChevronDown}
-                className={`transition-transform ${
-                  openFilterMenu === "category" ? "rotate-180" : ""
-                }`}
-              />
-            </button>
-
-            {openFilterMenu === "category" && (
-              <div
-                className="absolute top-full right-0 mt-1 z-30 bg-white shadow-md rounded-lg p-3 min-w-48 border border-gray-200"
-                role="menu"
-              >
-                <div className="space-y-2">
-                  {categories.map((category) => (
-                    <div key={category} className="flex items-center">
-                      <button
-                        onClick={() => handleCategoryFilterChange(category)}
-                        className={`flex items-center gap-2 cursor-pointer text-sm py-1 px-2 rounded-md w-full text-right ${
-                          categoryFilter === category
-                            ? "bg-primary-100 text-primary-500"
-                            : "hover:bg-gray-100"
-                        }`}
-                        role="menuitem"
-                      >
-                        <span
-                          className={`w-4 h-4 rounded-full border mr-2 inline-block relative ${
-                            categoryFilter === category
-                              ? "border-primary-500"
-                              : "border-gray-400"
-                          }`}
-                        >
-                          {categoryFilter === category && (
-                            <span className="absolute inset-0.5 rounded-full bg-primary-500"></span>
-                          )}
-                        </span>
-                        {category === "all" ? "جميع الفئات" : category}
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Price Range Filter */}
-          <div className="relative">
-            <button
-              onClick={() => toggleFilterMenu("price")}
-              className="flex items-center gap-1 bg-gray-200 hover:bg-gray-300 cursor-pointer transition-colors px-3 py-2 rounded-md text-sm"
-              aria-haspopup="true"
-              aria-expanded={openFilterMenu === "price"}
-            >
-              <FontAwesomeIcon icon={faCoins} />
-              <span>السعر</span>
-              <FontAwesomeIcon
-                icon={faChevronDown}
-                className={`transition-transform ${
-                  openFilterMenu === "price" ? "rotate-180" : ""
-                }`}
-              />
-            </button>
-
-            {openFilterMenu === "price" && (
-              <div
-                className="absolute top-full right-0 mt-1 z-30 bg-white shadow-md rounded-lg p-3 min-w-56 border border-gray-200"
-                role="menu"
-              >
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-sm mb-1">
-                      الحد الأدنى: {priceRange.min} ر.س
-                    </label>
-                    <input
-                      type="range"
-                      min="0"
-                      max="200"
-                      step="5"
-                      value={priceRange.min}
-                      onChange={(e) =>
-                        handlePriceRangeChange({
-                          ...priceRange,
-                          min: Number(e.target.value),
-                        })
-                      }
-                      className="w-full"
-                      aria-label="الحد الأدنى للسعر"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm mb-1">
-                      الحد الأقصى: {priceRange.max} ر.س
-                    </label>
-                    <input
-                      type="range"
-                      min="0"
-                      max="200"
-                      step="5"
-                      value={priceRange.max}
-                      onChange={(e) =>
-                        handlePriceRangeChange({
-                          ...priceRange,
-                          max: Number(e.target.value),
-                        })
-                      }
-                      className="w-full"
-                      aria-label="الحد الأقصى للسعر"
-                    />
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Sort By Filter */}
-          <div className="relative">
-            <button
-              onClick={() => toggleFilterMenu("sortBy")}
-              className="flex items-center gap-1 bg-gray-200 hover:bg-gray-300 cursor-pointer transition-colors px-3 py-2 rounded-md text-sm"
-              aria-haspopup="true"
-              aria-expanded={openFilterMenu === "sortBy"}
-            >
-              <FontAwesomeIcon
-                icon={faArrowRightArrowLeft}
-                className="rotate-90"
-              />
-              <span>ترتيب حسب</span>
-              <FontAwesomeIcon
-                icon={faChevronDown}
-                className={`transition-transform ${
-                  openFilterMenu === "sortBy" ? "rotate-180" : ""
-                }`}
-              />
-            </button>
-
-            {openFilterMenu === "sortBy" && (
-              <div
-                className="absolute top-full right-0 mt-1 z-30 bg-white shadow-md rounded-lg p-3 min-w-48 border border-gray-200"
-                role="menu"
-              >
-                <div className="space-y-2">
-                  {[
-                    { id: "name", label: "الاسم" },
-                    { id: "price-low", label: "السعر: من الأقل" },
-                    { id: "price-high", label: "السعر: من الأعلى" },
-                    { id: "rating", label: "التقييم" },
-                    { id: "in-stock", label: "الكمية المتوفرة" },
-                  ].map((sort) => (
-                    <div key={sort.id} className="flex items-center">
-                      <button
-                        onClick={() => handleSortChange(sort.id)}
-                        className={`flex items-center cursor-pointer text-sm py-1 px-2 rounded-md w-full ${
-                          sortBy === sort.id
-                            ? "bg-primary-100 text-primary-500"
-                            : "hover:bg-gray-100"
-                        }`}
-                        role="menuitem"
-                      >
-                        <span
-                          className={`w-4 h-4 rounded-full border mr-2 inline-block relative ${
-                            sortBy === sort.id
-                              ? "border-primary-500"
-                              : "border-gray-400"
-                          }`}
-                        >
-                          {sortBy === sort.id && (
-                            <span className="absolute inset-0.5 rounded-full bg-primary-500"></span>
-                          )}
-                        </span>
-                        {sort.label}
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
-          <div className="flex-1"></div>
-
-          {/* Filter menu overlay */}
-          {openFilterMenu && (
-            <div
-              onClick={() => setOpenFilterMenu("")}
-              className="fixed inset-0 bg-transparent z-25"
-            ></div>
-          )}
-
-          {/* Reset Button */}
-          <Button
-            onClick={resetFilters}
-            type="custom"
-            classes="border border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white"
-          >
-            إعادة ضبط الفلاتر
-          </Button>
-        </div>
-
-        {/* Active Filters Display */}
-        {(categoryFilter !== "all" ||
-          priceRange.min > 0 ||
-          priceRange.max < 200) && (
-          <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t border-gray-200">
-            <div className="text-sm text-gray-500">الفلاتر النشطة:</div>
-
-            {categoryFilter !== "all" && (
-              <div className="flex items-center gap-1 bg-primary-100 text-primary-500 text-xs px-2 py-1 rounded-full">
-                <span>{categoryFilter}</span>
-                <button
-                  onClick={() => handleCategoryFilterChange("all")}
-                  className="hover:text-primary-600"
-                  aria-label="إزالة فلتر الفئة"
-                >
-                  <FontAwesomeIcon icon={faChevronDown} />
-                </button>
-              </div>
-            )}
-
-            {(priceRange.min > 0 || priceRange.max < 200) && (
-              <div className="flex items-center gap-1 bg-primary-100 text-primary-500 text-xs px-2 py-1 rounded-full">
-                <span>
-                  السعر: {priceRange.min} - {priceRange.max} ر.س
-                </span>
-                <button
-                  onClick={() => handlePriceRangeChange({ min: 0, max: 200 })}
-                  className="hover:text-primary-600"
-                  aria-label="إزالة فلتر السعر"
-                >
-                  <FontAwesomeIcon icon={faChevronDown} />
-                </button>
-              </div>
-            )}
-          </div>
-        )}
-      </section>
-
-      {/* Supplies Grid */}
-      <ProductsList products={products} />
+      <ProductsList products={sortedProducts} />
     </div>
   );
 }
