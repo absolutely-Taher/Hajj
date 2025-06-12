@@ -2,6 +2,8 @@ import { faTrash } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
 import Link from "next/link";
+import { useActionState } from "react";
+import { deleteProductFromKitchenCartAction } from "../_lib/actions/productCart-action";
 
 function ProductsCartListItem({ item, product, onClick }) {
   return (
@@ -34,15 +36,42 @@ function ProductsCartListItem({ item, product, onClick }) {
         </div>
       </Link>
 
+      <DeleteProductForm productID={product.id} />
+    </li>
+  );
+}
+
+function DeleteProductForm({ productID }) {
+  const [formState, formAction, isPending] = useActionState(
+    deleteProductFromKitchenCartAction,
+    {
+      id: productID,
+
+      error: {},
+    }
+  );
+
+  function onAddToCart(formState) {
+    formState.append("id", productID);
+
+    formAction(formState);
+  }
+
+  return (
+    <form action={onAddToCart}>
       <button
-        onClick={() => handleRemove(item.id)}
-        className="text-gray-400 ml-3 w-8 h-8 hover:bg-red-500/20 hover:text-red-500 rounded-full cursor-pointer"
+        disabled={isPending}
+        className={`text-gray-400 ml-3 w-8 h-8 rounded-full ${
+          isPending
+            ? "hover:bg-gray-500/20 hover:text-gray-500 cursor-not-allowed"
+            : "hover:bg-red-500/20 hover:text-red-500 cursor-pointer"
+        }`}
         title="إزالة من السلة"
         aria-label="إزالة من السلة"
       >
         <FontAwesomeIcon icon={faTrash} />
       </button>
-    </li>
+    </form>
   );
 }
 

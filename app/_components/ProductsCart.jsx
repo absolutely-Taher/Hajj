@@ -15,14 +15,8 @@ function ProductsCart() {
   const [open, setOpen] = useState(false);
   const cart = useSelector((state) => state.productsCart.cart);
 
-  const products = cart.products;
-  const productsData = cart.productsData;
-
-  // const itemCount = 5;
-  const itemCount = products.reduce(
-    (sum, item) => sum + (item.quantity || 1),
-    0
-  );
+  const products = cart?.products ?? [];
+  const productsData = cart?.productsData ?? [];
 
   const toggleOpen = () => setOpen((prev) => !prev);
   const closeCart = () => setOpen(false);
@@ -35,16 +29,16 @@ function ProductsCart() {
         className={`w-9 h-9 flex justify-center items-center ${
           open ? "bg-primary-500" : "bg-gray-100 hover:bg-gray-200"
         } ${
-          itemCount > 0 ? "text-primary-500" : "text-gray-600"
+          products.length > 0 ? "text-primary-500" : "text-gray-600"
         } rounded-full cursor-pointer transition-all duration-300 relative`}
       >
         <FontAwesomeIcon
           icon={faShoppingCart}
           className={open ? "text-white" : ""}
         />
-        {itemCount > 0 && (
+        {products.length > 0 && (
           <span className="absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center bg-red-500 text-white text-xs font-bold rounded-full">
-            {itemCount > 9 ? "9+" : itemCount}
+            {products.length > 9 ? "9+" : products.length}
           </span>
         )}
       </button>
@@ -58,7 +52,7 @@ function ProductsCart() {
           <aside className="absolute left-0 mt-2 w-96 max-w-xs bg-white rounded-lg shadow-lg z-50 overflow-hidden animate-fadeIn">
             <header className="flex items-center justify-between p-3 border-b">
               <h3 className="font-semibold text-gray-700">سلة المشتريات</h3>
-              {itemCount > 0 && (
+              {products.length > 0 && (
                 <Link
                   href="/kitchen/cart"
                   className="text-xs text-primary-500 hover:text-primary-600 flex items-center gap-1"

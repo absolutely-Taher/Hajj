@@ -3,9 +3,11 @@
 import Button from "@/app/_components/Button";
 import CartList from "@/app/_components/CartList";
 import Spinner from "@/app/_components/Spinner";
+import { deleteKitchenCartAction } from "@/app/_lib/actions/productCart-action";
 import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
+import { useFormStatus } from "react-dom";
 import { useSelector } from "react-redux";
 
 // Dummy cart data
@@ -64,7 +66,7 @@ import { useSelector } from "react-redux";
 export default function CartPage() {
   const cart = useSelector((state) => state.productsCart.cart);
 
-  const cartData = cart.products;
+  const cartData = cart?.products ?? [];
 
   return (
     <main className="main-container py-8 rtl">
@@ -79,14 +81,20 @@ export default function CartPage() {
             <FontAwesomeIcon icon={faChevronLeft} />
           </Link>
         </div>
-        {cart.length > 0 && (
-          <Button type="danger_border" size="md" rounded="full">
-            إفراغ السلة
-          </Button>
+
+        {cartData.length > 0 && (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              deleteKitchenCartAction();
+            }}
+          >
+            <DeleteButton />
+          </form>
         )}
       </header>
 
-      {cart.length === 0 ? (
+      {cartData.length === 0 ? (
         <section className="bg-white rounded-xl shadow-md p-8 flex flex-col items-center justify-center min-h-[300px]">
           <span className="text-5xl mb-4">🛒</span>
           <h2 className="text-xl font-semibold text-secondary-800 mb-2">
@@ -95,9 +103,13 @@ export default function CartPage() {
           <p className="text-gray-500 mb-4">
             أضف منتجات إلى السلة للمتابعة إلى الدفع.
           </p>
-          <Button type="regular" size="lg" rounded="full">
-            <Link href="/kitchen/supplies">تصفح المنتجات</Link>
-          </Button>
+          <Link
+            href="/kitchen/supplies"
+            className="bg-primary-400 hover:bg-primary-500 text-white rounded-full py-1 px-2 md:py-2 md:px-4"
+          >
+            <span className="ml-2">تصفح المنتجات</span>
+            <FontAwesomeIcon icon={faChevronLeft} />
+          </Link>
         </section>
       ) : (
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -135,5 +147,15 @@ export default function CartPage() {
         </section>
       )}
     </main>
+  );
+}
+
+function DeleteButton() {
+  const { pending } = useFormStatus();
+
+  return (
+    <Button type="danger_border" size="md" disabled={pending} rounded="full">
+      إفراغ السلة
+    </Button>
   );
 }

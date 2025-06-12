@@ -15,7 +15,7 @@ import HydrateKitchenData from "../_components/HydrateKitchenData";
 import { ReduxProvider } from "../_lib/_store/provider";
 import { getAddresses } from "../_lib/api/addressAPI";
 import { getUser } from "../_lib/api/authAPI";
-import { getKitchenProductCart } from "../_lib/api/cartAPI";
+import { getKitchenCart } from "../_lib/api/cartAPI";
 import { getProducts } from "../_lib/api/productAPI";
 
 const links = [
@@ -62,21 +62,21 @@ export default async function Layout({ children }) {
   const kitchen = await getUser();
   const products = await getProducts();
   const addresses = await getAddresses();
-  const cart = await getKitchenProductCart();
+  const cart = await getKitchenCart();
 
   return (
     <ReduxProvider
       initialState={{
         products: { products: products.data, error: null },
         addresses: { addresses: addresses.data, error: null },
-        productsCart: { cart: cart.data, error: null },
+        productsCart: { cart: cart.success ? cart.data : [], error: null },
         auth: { user: kitchen, error: null },
       }}
     >
       <HydrateKitchenData
         addresses={addresses.data}
         products={products.data}
-        cart={cart.data}
+        cart={cart.success ? cart.data : []}
         kitchen={kitchen}
       />
 

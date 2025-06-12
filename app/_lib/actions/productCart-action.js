@@ -2,189 +2,95 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod/v4";
-import { addProduct, deleteProducts, editProduct } from "../api/productAPI";
+import {
+  addEditKitchenCart,
+  deleteKitchenCart,
+  deleteProductFromKitchenCart,
+} from "../api/cartAPI";
 
-const schemaAddProduct = z.object({
-  title: z.string().min(1, "هذا الحقل مطلوب"),
-  desc: z.string().min(1, "هذا الحقل مطلوب"),
-  discount: z.number().max(100, "يجب ألا يكون الخصم أكبر من 100%"),
-  minimumOrderQuantity: z
-    .number()
-    .min(1, "يجب أن يكون الحد الأدني منتج واحد علي الأقل"),
-  stock: z.number().min(1, "يجب أن يحتوي المخزون علي منتج واحد علي الأقل"),
-  price: z.number().min(1, "يجب ألا يقل السعر عن ريال واحد"),
-});
-
-export async function addProductAction(preState, formData) {
-  const title = formData.get("title");
-  const desc = formData.get("desc");
-  const discount = Number(formData.get("discount"));
-  const price = Number(formData.get("price"));
-  const minimumOrderQuantity = Number(formData.get("minimumOrderQuantity"));
-  const stock = Number(formData.get("stock"));
-  const images = formData.getAll("images");
-
-  const validInputs = schemaAddProduct.safeParse({
-    title,
-    desc,
-    discount,
-    price,
-    minimumOrderQuantity,
-    stock,
-    images,
-  });
-
-  if (!validInputs.success)
-    return {
-      // ...preState,
-      title,
-      desc,
-      discount,
-      price,
-      minimumOrderQuantity,
-      stock,
-      images,
-
-      error: z.treeifyError(validInputs.error).properties,
-    };
-
-  const resData = await addProduct({
-    title: validInputs.data.title,
-    desc: validInputs.data.desc,
-    discount: validInputs.data.discount,
-    price: validInputs.data.price,
-    minimumOrderQuantity: validInputs.data.minimumOrderQuantity,
-    stock: validInputs.data.stock,
-    images: validInputs.data.images,
-  });
+export async function deleteKitchenCartAction() {
+  const resData = await deleteKitchenCart();
 
   if (!resData.success) {
     return {
-      title,
-      desc,
-      discount,
-      price,
-      minimumOrderQuantity,
-      stock,
-      images,
-
       error: { message: resData.message },
     };
   }
 
-  revalidatePath("/supplier/supplies-list");
+  revalidatePath("/kitchen/cart");
+  revalidatePath("/kitchen/supplies");
 
   return {
-    title: "",
-    desc: "",
-    discount: 0,
-    price: 0,
-    minimumOrderQuantity: 0,
-    stock: 0,
-    images,
-
     error: {},
   };
 }
 
-export async function deleteProductAction(productID) {
-  const resData = await deleteProducts(productID);
+export async function deleteProductFromKitchenCartAction(_, formData) {
+  const productID = formData.get("id");
+  const slug = formData.get("slug");
 
-  // return {
-  //   userID,
+  const resData = await deleteProductFromKitchenCart(productID);
 
-  //   error: {},
-  // };
+  if (!resData.success) {
+    return {
+      error: { message: resData.message },
+    };
+  }
 
-  revalidatePath("/supplier/supplies-list");
+  revalidatePath("/kitchen/cart");
+  revalidatePath("/kitchen/supplies");
+  if (slug) {
+    revalidatePath(`/kitchen/supplies/${slug}`);
+  }
 }
-export async function editProductAction(_, formData) {
-  const title = formData.get("title");
-  const desc = formData.get("desc");
-  const discount = Number(formData.get("discount"));
-  const price = Number(formData.get("price"));
-  const minimumOrderQuantity = Number(formData.get("minimumOrderQuantity"));
-  const stock = Number(formData.get("stock"));
 
-  const productID = formData.get("slug");
+const schemaKitchenCart = z.object({
+  note: z.string(),
+  quantity: z.number().min(1, "يجب أن تكون الكمية الحد الأدني لطلب المنتج"),
+});
+export async function addEditKitchenCartAction(_, formData) {
+  const note = formData.get("note");
+  const quantity = +formData.get("quantity");
+  const productID = formData.get("id");
+  const slug = formData.get("slug");
 
-  const newImages = formData.getAll("images");
-  const oldImages = formData.getAll("oldImages").map((img) => JSON.parse(img));
-  const deletedImages = formData
-    .getAll("deletedImages")
-    .map((img) => JSON.parse(img));
-
-  const validInputs = schemaEditProduct.safeParse({
-    title,
-    desc,
-    discount,
-    price,
-    minimumOrderQuantity,
-    stock,
-    images: newImages?.[0]?.size ? newImages : [],
+  const validInputs = schemaKitchenCart.safeParse({
+    note,
+    quantity,
   });
 
   if (!validInputs.success)
     return {
-      title,
-      desc,
-      discount,
-      price,
-      minimumOrderQuantity,
-      stock,
+      note,
+      quantity,
 
       error: z.treeifyError(validInputs.error).properties,
     };
 
-  if (oldImages.length + newImages.length === 0)
-    return {
-      title,
-      desc,
-      discount,
-      price,
-      minimumOrderQuantity,
-      stock,
-
-      error: { images: { errors: ["برجاء رفع صورة واحدة علي الأقل"] } },
-    };
-
-  const resData = await editProduct(
-    {
-      title: validInputs.data.title,
-      desc: validInputs.data.desc,
-      discount: validInputs.data.discount,
-      price: validInputs.data.price,
-      minimumOrderQuantity: validInputs.data.minimumOrderQuantity,
-      stock: validInputs.data.stock,
-      newImages: validInputs.data.images,
-      oldImages,
-      deletedImages,
-    },
-    productID
-  );
+  const resData = await addEditKitchenCart({
+    note: validInputs.data.note,
+    quantity: validInputs.data.quantity,
+    productId: productID,
+  });
 
   if (!resData.success) {
     return {
-      title,
-      desc,
-      discount,
-      price,
-      minimumOrderQuantity,
-      stock,
+      note,
+      quantity,
 
       error: { message: resData.message },
     };
   }
 
-  revalidatePath("/supplier/supplies-list");
+  revalidatePath("/kitchen/cart");
+  revalidatePath("/kitchen/supplies");
+  if (slug) {
+    revalidatePath(`/kitchen/supplies/${slug}`);
+  }
 
   return {
-    title,
-    desc,
-    discount,
-    price,
-    minimumOrderQuantity,
-    stock,
+    note,
+    quantity,
 
     error: {},
   };

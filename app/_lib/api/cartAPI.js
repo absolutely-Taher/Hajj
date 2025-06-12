@@ -1,7 +1,7 @@
 import { getCookies } from "../utils/cookies";
 import axios from "./axios";
 
-export async function getKitchenProductCart() {
+export async function getKitchenCart() {
   try {
     const token = await getCookies("token");
 
@@ -11,17 +11,15 @@ export async function getKitchenProductCart() {
       },
     });
 
-    console.log(response.data);
-
     return response.data;
   } catch (error) {
-    console.error(error.response.data.message);
+    // console.error(error.response.data);
 
-    return { message: error.response.data.message };
+    return error.response.data;
   }
 }
 
-export async function deleteKitchenProductCart() {
+export async function deleteKitchenCart() {
   try {
     const token = await getCookies("token");
 
@@ -39,14 +37,13 @@ export async function deleteKitchenProductCart() {
   }
 }
 
-export async function deleteProductFromKitchenProductCart(productID) {
-  console.log("From deleteProductFromKitchenProductCart: ", productID);
+export async function deleteProductFromKitchenCart(productID) {
   try {
     const token = await getCookies("token");
 
     const response = await axios.patch(
       "/product-cart",
-      { productID: productID },
+      { productId: productID },
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -63,28 +60,16 @@ export async function deleteProductFromKitchenProductCart(productID) {
   }
 }
 
-export async function addEditKitchenProductCart(newProduct, productID = "") {
-  const isEditSession = Boolean(productID);
-
+export async function addEditKitchenCart(newProduct) {
   try {
     const token = await getCookies("token");
 
-    let response;
-
-    if (isEditSession)
-      response = await axios.post("/product-cart", newProduct, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-      });
-    else
-      response = await axios.post("/product-cart", newProduct, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-      });
+    const response = await axios.post("/product-cart", newProduct, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+    });
 
     return response.data;
   } catch (error) {

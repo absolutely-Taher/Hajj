@@ -1,19 +1,55 @@
+"use client";
+
 import {
   faBasketShopping,
   faStar,
+  faTrash,
   faWarehouse,
   faWeightScale,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
+import { useActionState } from "react";
+import { useSelector } from "react-redux";
+import {
+  addEditKitchenCartAction,
+  deleteProductFromKitchenCartAction,
+} from "../_lib/actions/productCart-action";
 import Button from "./Button";
 import ImageSlider from "./ImageSlider";
 
 function ProductsItem({ product }) {
   const images = product.images.map((image) => image.secure_url);
 
+  const cart = useSelector((state) => state.productsCart.cart);
+  const isItemInCart = cart?.products?.some(
+    (prod) => prod.productId === product.id
+  );
+
+  const [formState, formAction, isPending] = useActionState(
+    isItemInCart
+      ? deleteProductFromKitchenCartAction
+      : addEditKitchenCartAction,
+    {
+      id: product?.id || "",
+      note: "",
+      quantity: product.minimumOrderQuantity,
+
+      error: {},
+    }
+  );
+
+  function onAddToCart(formState) {
+    if (!isItemInCart) {
+      formState.append("note", "");
+      formState.append("quantity", product.minimumOrderQuantity);
+    }
+    formState.append("id", product.id);
+
+    formAction(formState);
+  }
+
   return (
-    //
     <article className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 border border-gray-100">
       {/* product Image */}
       <ImageSlider
@@ -87,16 +123,40 @@ function ProductsItem({ product }) {
       </Link>
 
       {/* Action Buttons */}
-      <div className="flex justify-between items-center p-1 border-t border-gray-100">
-        <Button
-          type="custom"
-          size="sm"
-          classes="bg-primary-50 text-primary-600 p-2 hover:bg-primary-200 w-full"
-        >
-          <FontAwesomeIcon icon={faBasketShopping} className="ml-1" />
-          إضافة للسلة
-        </Button>
-      </div>
+      <form
+        action={onAddToCart}
+        className="flex justify-between items-center p-1 border-t border-gray-100"
+      >
+        {!isItemInCart ? (
+          <Button
+            type="custom"
+            size="sm"
+            disabled={isPending}
+            classes={`bg-primary-50 p-2 w-full ${
+              isPending
+                ? "bg-gray-50 text-gray-600 hover:bg-gray-200"
+                : "bg-primary-50 text-primary-600 hover:bg-primary-200"
+            }`}
+          >
+            <FontAwesomeIcon icon={faBasketShopping} className="ml-1" />
+            إضافة للسلة
+          </Button>
+        ) : (
+          <Button
+            type="custom"
+            size="sm"
+            disabled={isPending}
+            classes={`p-2 w-full ${
+              isPending
+                ? "bg-gray-50 text-gray-600 hover:bg-gray-200"
+                : "bg-red-50 text-red-600 hover:bg-red-200"
+            }`}
+          >
+            <FontAwesomeIcon icon={faTrash} className="ml-1" />
+            حذف من السلة
+          </Button>
+        )}
+      </form>
     </article>
     //
   );
