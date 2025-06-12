@@ -22,7 +22,9 @@ function AddEditProductForm({ product }) {
     (prod) => prod.productId === product.id
   );
 
-  const [quantity, setQuantity] = useState(productInCart?.quantity || 0);
+  const [quantity, setQuantity] = useState(
+    productInCart?.quantity || product?.minimumOrderQuantity
+  );
   const [note, setNote] = useState(productInCart?.note || "");
 
   const [isDelete, setIsDelete] = useState(false);

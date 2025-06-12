@@ -45,9 +45,8 @@ export default async function Page({ params }) {
 
           {/* Product Description */}
           <section className="bg-white rounded-lg shadow-sm mb-6">
-            <h2 className="border-b border-gray-200 py-4 px-6 text-xl font-medium relative text-primary-500">
+            <h2 className="border-b border-primary-500 py-4 px-6 text-xl font-medium relative text-primary-500">
               وصف المنتج
-              <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary-500"></span>
             </h2>
             <div className="p-6">
               <p className="text-secondary-700 leading-relaxed mb-4">

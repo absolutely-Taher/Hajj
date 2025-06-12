@@ -24,10 +24,19 @@ export async function loginAction(preState, formData) {
       error: validInputs.error.flatten().fieldErrors,
     };
 
-  const resData = await login(
-    validInputs.data.email,
-    validInputs.data.password
-  );
+  try {
+    console.log("111111111111111111111111111");
+    const resData = await login(
+      validInputs.data.email,
+      validInputs.data.password
+    );
+  } catch (error) {
+    return {
+      email,
+      password,
+      error: error.message,
+    };
+  }
 
   if (resData?.error)
     return {

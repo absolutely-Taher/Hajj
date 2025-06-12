@@ -46,11 +46,13 @@ export async function deleteProductFromKitchenCartAction(_, formData) {
 
 const schemaKitchenCart = z.object({
   note: z.string(),
-  quantity: z.number().min(1, "يجب أن تكون الكمية الحد الأدني لطلب المنتج"),
+  quantity: z.number("").min(1, "يجب أن تكون الكمية الحد الأدني لطلب المنتج"),
 });
 export async function addEditKitchenCartAction(_, formData) {
+  console.log(formData);
+
   const note = formData.get("note");
-  const quantity = +formData.get("quantity");
+  const quantity = Number(formData.get("quantity"));
   const productID = formData.get("id");
   const slug = formData.get("slug");
 
