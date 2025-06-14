@@ -32,7 +32,7 @@ const pages = {
   "kitchen/requests": "الطلبات",
   "kitchen/supplies": "الموارد",
   "kitchen/meals-list": "قائمة العروض",
-  "kitchen/deals": "المعاملات",
+  "kitchen/orders": "عمليات الشراء",
   "kitchen/leftovers": "الفائض",
   "kitchen/profile": "ملومات الحساب",
   supplier: "لوحة التحكم",

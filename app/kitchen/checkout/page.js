@@ -1,0 +1,261 @@
+"use client";
+
+import AddressPicker from "@/app/_components/AddressPicker";
+import Button from "@/app/_components/Button";
+import Spinner from "@/app/_components/Spinner";
+import { createOrderAction } from "@/app/_lib/actions/kitchenOrder-action";
+import {
+  faChevronLeft,
+  faCreditCard,
+  faMoneyBill,
+} from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import { useFormStatus } from "react-dom";
+import { useSelector } from "react-redux";
+
+export default function Page() {
+  const cart = useSelector((state) => state.productsCart.cart);
+  const addresses = useSelector((state) => state.addresses.addresses);
+
+  const [paymentMethod, setPaymentMethod] = useState("cash"); // 'cash' or 'card'
+  const [addressID, setAddressID] = useState(addresses?.[0]?.id || "");
+
+  return (
+    <main className="main-container py-8">
+      <header className="flex items-center gap-2 text-2xl font-bold text-secondary-800 mb-8">
+        <h1 className="text-2xl font-bold text-primary-500">إتمام العملية</h1>
+
+        <Link
+          href="/kitchen/supplies"
+          className="text-base hover:underline text-primary-400"
+        >
+          <span className="ml-1">قائمة العروض</span>
+          <FontAwesomeIcon icon={faChevronLeft} />
+        </Link>
+      </header>
+
+      {Object.keys(cart).length === 0 ? (
+        <section className="bg-white rounded-xl shadow-md p-8 flex flex-col items-center justify-center min-h-[300px]">
+          <span className="text-5xl mb-4">🛒</span>
+          <h2 className="text-xl font-semibold text-secondary-800 mb-2">
+            سلتك فارغة
+          </h2>
+
+          <p className="text-gray-500 mb-4">
+            أضف منتجات إلى السلة للمتابعة إلى الدفع.
+          </p>
+
+          <Link
+            href="/kitchen/supplies"
+            className="bg-primary-400 hover:bg-primary-500 text-white rounded-full py-1 px-2 md:py-2 md:px-4"
+          >
+            <span className="ml-2">تصفح المنتجات</span>
+            <FontAwesomeIcon icon={faChevronLeft} />
+          </Link>
+        </section>
+      ) : (
+        <div className="flex flex-col gap-8">
+          <div className="space-y-6">
+            {/* Cart Items */}
+            <section className="bg-white rounded-lg shadow-sm p-6">
+              <h2 className="text-xl font-semibold text-secondary-800 mb-4">
+                المنتجات المطلوبة
+              </h2>
+
+              <div className="space-y-4">
+                {cart?.productsData.map((product) => {
+                  const cartItem = cart?.products.find(
+                    (item) => item.productId === product._id
+                  );
+                  return (
+                    <Link
+                      key={product._id}
+                      href={`/kitchen/supplies/${product.slug}`}
+                      className="flex flex-wrap gap-4 p-4 bg-gray-50 rounded-lg hover:bg-gray-200 transition-colors"
+                    >
+                      <div className="relative w-24 h-24 shrink-0">
+                        <Image
+                          src={product.images[0].secure_url}
+                          alt={product.title}
+                          fill
+                          className="object-cover rounded-lg"
+                        />
+                      </div>
+
+                      <div className="grow-0 order-last md:grow md:order-2">
+                        <div className="flex-wrap flex items-center gap-2 mb-1">
+                          <h3 className="font-medium text-secondary-800">
+                            {product.title}
+                          </h3>
+
+                          <span className="text-sm text-gray-500">•</span>
+                          <span className="text-sm text-primary-500">
+                            {product.supplierData.name}
+                          </span>
+                        </div>
+
+                        <div className="text-sm text-gray-600">
+                          <p>الكمية: {cartItem.quantity}</p>
+                          <p>السعر: {cartItem.price} ريال</p>
+                          {cartItem.note && (
+                            <p className="mt-2 text-gray-700">
+                              <span className="font-medium">ملاحظات:</span>{" "}
+                              {cartItem.note}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="grow order-2 md:grow-0 md:order-last text-left">
+                        <p className="font-medium text-primary-500">
+                          {cartItem.price * cartItem.quantity} ريال
+                        </p>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+
+            {/* Payment Method Selection */}
+            <section className="bg-white rounded-lg shadow-sm p-6">
+              <h2 className="text-xl font-semibold text-secondary-800 mb-4">
+                اختر طريقة الدفع
+              </h2>
+
+              <div className="flex flex-col sm:flex-row gap-4">
+                <label className="custom-role-pick grow">
+                  <input
+                    type="radio"
+                    name="payment"
+                    value="cash"
+                    checked={paymentMethod === "cash"}
+                    onChange={() => setPaymentMethod("cash")}
+                    className="appearance-none absolute"
+                  />
+                  <span
+                    className={`flex items-center gap-3 border border-gray-300 rounded-lg p-4 transition duration-200 cursor-pointer hover:bg-primary-100 ${
+                      paymentMethod === "cash"
+                        ? "bg-primary-100 border-primary-400"
+                        : ""
+                    }`}
+                  >
+                    <span className="h-10 w-10 flex items-center justify-center rounded-full bg-primary-400 text-white">
+                      <FontAwesomeIcon icon={faMoneyBill} />
+                    </span>
+
+                    <div>
+                      <h3 className="font-medium text-secondary-800">
+                        الدفع عند الاستلام
+                      </h3>
+                      <p className="text-sm text-gray-600">
+                        ادفع نقداً عند وصول الطلب
+                      </p>
+                    </div>
+                  </span>
+                </label>
+
+                <label className="custom-role-pick grow">
+                  <input
+                    type="radio"
+                    name="payment"
+                    value="card"
+                    checked={paymentMethod === "card"}
+                    onChange={() => setPaymentMethod("card")}
+                    className="appearance-none absolute"
+                  />
+                  <span
+                    className={`flex items-center gap-3 border border-gray-300 rounded-lg p-4 transition duration-200 cursor-pointer hover:bg-primary-100 ${
+                      paymentMethod === "card"
+                        ? "bg-primary-100 border-primary-400"
+                        : ""
+                    }`}
+                  >
+                    <span className="h-10 w-10 flex items-center justify-center rounded-full bg-primary-400 text-white">
+                      <FontAwesomeIcon icon={faCreditCard} />
+                    </span>
+
+                    <div>
+                      <h3 className="font-medium text-secondary-800">
+                        الدفع بالبطاقة
+                      </h3>
+                      <p className="text-sm text-gray-600">
+                        ادفع باستخدام بطاقة الائتمان
+                      </p>
+                    </div>
+                  </span>
+                </label>
+              </div>
+            </section>
+          </div>
+
+          <div className="space-y-6">
+            {/* Address Selection */}
+            <section className="bg-white rounded-lg shadow-sm p-6">
+              <h2 className="text-xl font-semibold text-secondary-800 mb-4">
+                اختر عنوان التوصيل
+              </h2>
+
+              <AddressPicker
+                addresses={addresses}
+                addressID={addressID}
+                setAddressID={setAddressID}
+              />
+            </section>
+
+            {/* Order Summary */}
+            <section className="bg-white rounded-lg shadow-sm p-6">
+              <h2 className="text-xl font-semibold text-secondary-800 mb-4">
+                ملخص الطلب
+              </h2>
+
+              <div className="space-y-3">
+                <div className="flex justify-between text-gray-600">
+                  <span>عدد المنتجات</span>
+                  <span>{cart?.products.length}</span>
+                </div>
+
+                <div className="flex justify-between text-gray-600">
+                  <span>المجموع</span>
+                  <span>{cart?.totalPrice} ريال</span>
+                </div>
+
+                <div className="flex justify-between text-gray-600">
+                  <span>الشحن</span>
+                  <span>مجاني</span>
+                </div>
+
+                <div className="flex justify-between text-lg font-semibold text-secondary-800 border-t pt-3 my-3">
+                  <span>الإجمالي</span>
+                  <span>{cart?.totalPrice} ريال</span>
+                </div>
+              </div>
+
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  createOrderAction(addressID);
+                }}
+              >
+                <CreateOrderButton />
+              </form>
+            </section>
+          </div>
+        </div>
+      )}
+    </main>
+  );
+}
+
+function CreateOrderButton() {
+  const { pending } = useFormStatus();
+
+  return (
+    <Button size="lg" disabled={pending} aria-label="طلب الآن">
+      {pending ? <Spinner /> : "طلب الآن"}
+    </Button>
+  );
+}

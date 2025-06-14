@@ -15,7 +15,7 @@ export const leftoversSlice = createSlice({
       state.leftovers = action.payload;
     },
     resetLeftovers: function (state) {
-      state.leftovers = {};
+      state.leftovers = [];
     },
   },
 });

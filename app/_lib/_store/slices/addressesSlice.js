@@ -15,7 +15,7 @@ export const addressesSlice = createSlice({
       state.addresses = action.payload;
     },
     resetAddresses: function (state) {
-      state.addresses = {};
+      state.addresses = [];
     },
   },
 });

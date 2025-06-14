@@ -3,10 +3,10 @@ import Sidebar from "../_components/Sidebar";
 import {
   faBoxesStacked,
   faChartLine,
-  faCircleCheck,
   faCircleUser,
   faDolly,
   faFileMedical,
+  faShoppingCart,
   faTableList,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -16,6 +16,7 @@ import { ReduxProvider } from "../_lib/_store/provider";
 import { getAddresses } from "../_lib/api/addressAPI";
 import { getUser } from "../_lib/api/authAPI";
 import { getKitchenCart } from "../_lib/api/cartAPI";
+import { getOrders } from "../_lib/api/kitchenOrderAPI";
 import { getProducts } from "../_lib/api/productAPI";
 
 const links = [
@@ -35,14 +36,14 @@ const links = [
     icon: <FontAwesomeIcon icon={faDolly} />,
   },
   {
+    href: "/kitchen/orders",
+    label: "قائمة المشتريات",
+    icon: <FontAwesomeIcon icon={faShoppingCart} />,
+  },
+  {
     href: "/kitchen/meals-list",
     label: "قائمة العروض",
     icon: <FontAwesomeIcon icon={faTableList} />,
-  },
-  {
-    href: "/kitchen/deals",
-    label: "المعاملات",
-    icon: <FontAwesomeIcon icon={faCircleCheck} />,
   },
   {
     href: "/kitchen/leftovers",
@@ -61,6 +62,7 @@ export const dynamic = "force-dynamic";
 export default async function Layout({ children }) {
   const kitchen = await getUser();
   const products = await getProducts();
+  const orders = await getOrders();
   const addresses = await getAddresses();
   const cart = await getKitchenCart();
 
@@ -68,6 +70,7 @@ export default async function Layout({ children }) {
     <ReduxProvider
       initialState={{
         products: { products: products.data, error: null },
+        orders: { orders: orders.data, error: null },
         addresses: { addresses: addresses.data, error: null },
         productsCart: { cart: cart.success ? cart.data : [], error: null },
         auth: { user: kitchen, error: null },
@@ -76,6 +79,7 @@ export default async function Layout({ children }) {
       <HydrateKitchenData
         addresses={addresses.data}
         products={products.data}
+        orders={orders.data}
         cart={cart.success ? cart.data : []}
         kitchen={kitchen}
       />

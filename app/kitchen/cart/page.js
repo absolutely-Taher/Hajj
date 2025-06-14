@@ -2,66 +2,12 @@
 
 import Button from "@/app/_components/Button";
 import CartList from "@/app/_components/CartList";
-import Spinner from "@/app/_components/Spinner";
 import { deleteKitchenCartAction } from "@/app/_lib/actions/productCart-action";
 import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 import { useFormStatus } from "react-dom";
 import { useSelector } from "react-redux";
-
-// Dummy cart data
-// const cart = {
-//   _id: "682c6ce21b20ea56c47d6b57",
-//   kitchenId: "682c5bc1d018cafe0a7a36ef",
-//   products: [
-//     {
-//       productId: "682c4b4a4c5281f3f998438e",
-//       price: 100,
-//       quantity: 10,
-//       note: "اي حاجة",
-//       _id: "682c5cd1d018cafe0a7a3716",
-//       id: "682c5cd1d018cafe0a7a3716",
-//     },
-//   ],
-//   createdAt: "2025-05-20T10:43:29.300Z",
-//   updatedAt: "2025-05-20T10:45:25.655Z",
-//   totalPrice: 4000,
-//   kitchenData: {
-//     _id: "682c5bc1d018cafe0a7a36ef",
-//     name: "Kitchen #0",
-//     role: "Kitchen",
-//     rating: 0,
-//   },
-//   productsData: [
-//     {
-//       _id: "682c4b4a4c5281f3f998438e",
-//       supplierId: "6825a2d50d1c1398ecc68596",
-//       title: "product 1 from supplier-0",
-//       slug: "product-1-from-supplier-0",
-//       desc: "منتج جامد كدا كدا",
-//       appliedPrice: 100,
-//       images: [
-//         {
-//           secure_url:
-//             "https://res.cloudinary.com/dcgq0qrza/image/upload/v1747733321/Igatha/Public/Products/s2y6fu34dqikuvw7gbqs.jpg",
-//           public_id: "Igatha/Public/Products/s2y6fu34dqikuvw7gbqs",
-//           _id: "682c4b4a4c5281f3f998438f",
-//           id: "682c4b4a4c5281f3f998438f",
-//         },
-//       ],
-//       minimumOrderQuantity: 7,
-//       supplierData: {
-//         _id: "6825a2d50d1c1398ecc68596",
-//         name: "Supplier #0",
-//         role: "Supplier",
-//         rating: 0,
-//       },
-//       id: "682c4b4a4c5281f3f998438e",
-//     },
-//   ],
-//   id: "682c6ce21b20ea56c47d6b57",
-// };
 
 export default function CartPage() {
   const cart = useSelector((state) => state.productsCart.cart);
@@ -100,9 +46,11 @@ export default function CartPage() {
           <h2 className="text-xl font-semibold text-secondary-800 mb-2">
             سلتك فارغة
           </h2>
+
           <p className="text-gray-500 mb-4">
             أضف منتجات إلى السلة للمتابعة إلى الدفع.
           </p>
+
           <Link
             href="/kitchen/supplies"
             className="bg-primary-400 hover:bg-primary-500 text-white rounded-full py-1 px-2 md:py-2 md:px-4"
@@ -121,10 +69,12 @@ export default function CartPage() {
             <h2 className="text-lg font-bold text-primary-500 mb-2">
               ملخص السلة
             </h2>
+
             <div className="flex items-center justify-between text-secondary-800 font-medium">
               <span>عدد العناصر:</span>
               <span>{cartData.length}</span>
             </div>
+
             <div className="flex items-center justify-between text-secondary-800 font-medium">
               <span>الإجمالي:</span>
               <span className="text-xl text-primary-600 font-bold">
@@ -134,14 +84,20 @@ export default function CartPage() {
                 ر.س
               </span>
             </div>
+
+            {/* <CreateOrder
+              addressID={addressID}
+              addresses={addresses}
+              setAddressID={setAddressID}
+            /> */}
             <Button
-              type="regular"
               size="lg"
+              buttonType="button"
               rounded="full"
               classes="w-full mt-2"
               aria-label="الدفع الآن"
             >
-              {false ? <Spinner /> : "الدفع الآن"}
+              <Link href="/kitchen/checkout">الدفع الآن</Link>
             </Button>
           </aside>
         </section>
@@ -149,7 +105,6 @@ export default function CartPage() {
     </main>
   );
 }
-
 function DeleteButton() {
   const { pending } = useFormStatus();
 

@@ -2,6 +2,7 @@
 
 function Button({
   onClick = () => {},
+  onSubmit = null,
   classes = "",
   type = "regular",
   buttonType = null,
@@ -43,6 +44,7 @@ function Button({
   return (
     <button
       onClick={onClick}
+      onSubmit={onSubmit}
       disabled={disabled}
       type={buttonType}
       className={`${theme[disabled ? "disabled" : type]} ${_size[size]} ${

@@ -15,7 +15,7 @@ export const mealsSlice = createSlice({
       state.meals = action.payload;
     },
     resetMeals: function (state) {
-      state.meals = {};
+      state.meals = [];
     },
   },
 });

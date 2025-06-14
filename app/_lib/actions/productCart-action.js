@@ -49,8 +49,6 @@ const schemaKitchenCart = z.object({
   quantity: z.number("").min(1, "يجب أن تكون الكمية الحد الأدني لطلب المنتج"),
 });
 export async function addEditKitchenCartAction(_, formData) {
-  console.log(formData);
-
   const note = formData.get("note");
   const quantity = Number(formData.get("quantity"));
   const productID = formData.get("id");

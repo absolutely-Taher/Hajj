@@ -16,7 +16,7 @@ import Button from "./Button";
 
 function FiltersAndSoretrs({
   includeSearch,
-  price, // { min: 0, max: 500 },
+  price, // = { min: 0, max: 500 },
   categories = [],
   ratings,
 
@@ -33,10 +33,10 @@ function FiltersAndSoretrs({
   const [category, setCategory] = useQueryState("category");
   const [rating, setRating] = useQueryState("rating");
   const [minPrice, setMinPrice] = useQueryState("minPrice", {
-    defaultValue: price.min,
+    defaultValue: price?.min || 0,
   });
   const [maxPrice, setMaxPrice] = useQueryState("maxPrice", {
-    defaultValue: price.max,
+    defaultValue: price?.max || 1000000,
   });
   const [sortBy, setSortBy] = useQueryState("sortBy");
 
@@ -371,8 +371,8 @@ function FiltersAndSoretrs({
 
       {/* Active Filters Display */}
       {(Boolean(categories.length) ||
-        minPrice > price.min ||
-        maxPrice < price.max ||
+        (minPrice > price?.min ?? 0) ||
+        (maxPrice < price?.max ?? 1000000) ||
         rating) && (
         <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t border-gray-200">
           <div className="text-sm text-gray-500">الفلاتر النشطة:</div>

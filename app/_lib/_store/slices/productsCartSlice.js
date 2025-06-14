@@ -15,7 +15,7 @@ export const productsCart = createSlice({
       state.cart = action.payload;
     },
     resetProductsCart: function (state) {
-      state.cart = {};
+      state.cart = [];
     },
   },
 });
