@@ -1,0 +1,211 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { z } from "zod/v4";
+import { addMeal, deleteMeal, editMeal } from "../api/mealsAPI";
+
+const schemaAddMeal = z.object({
+  title: z.string().min(1, "هذا الحقل مطلوب"),
+  desc: z.string().min(1, "هذا الحقل مطلوب"),
+  discount: z.number().max(100, "يجب ألا يكون الخصم أكبر من 100%"),
+  minimumOrderQuantity: z
+    .number()
+    .min(1, "يجب أن يكون الحد الأدني وجبة واحدة علي الأقل"),
+  stock: z.number().min(1, "يجب أن يحتوي المخزون علي وجبة واحدة علي الأقل"),
+  price: z.number().min(1, "يجب ألا يقل السعر عن ريال واحد"),
+
+  images: z.array(
+    z
+      .file()
+      .min(1, "برجاء رفع صورة واحدة علي الأقل")
+      .max(1024 * 1024 * 5, "يجب ألا تزيد الصورة الواحدة عن 5MB")
+      .mime(["image/jpg", "image/jpeg"], "يجب أن تكون الصورة بامتداد jpg")
+  ),
+});
+export async function addMealAction(_, formData) {
+  const title = formData.get("title");
+  const desc = formData.get("desc");
+  const discount = Number(formData.get("discount"));
+  const price = Number(formData.get("price"));
+  const minimumOrderQuantity = Number(formData.get("minimumOrderQuantity"));
+  const stock = Number(formData.get("stock"));
+  const images = formData.getAll("images");
+
+  const validInputs = schemaAddMeal.safeParse({
+    title,
+    desc,
+    discount,
+    price,
+    minimumOrderQuantity,
+    stock,
+    images,
+  });
+
+  if (!validInputs.success)
+    return {
+      title,
+      desc,
+      discount,
+      price,
+      minimumOrderQuantity,
+      stock,
+      images,
+
+      error: z.treeifyError(validInputs.error).properties,
+    };
+
+  const resData = await addMeal({
+    title: validInputs.data.title,
+    desc: validInputs.data.desc,
+    discount: validInputs.data.discount,
+    price: validInputs.data.price,
+    minimumOrderQuantity: validInputs.data.minimumOrderQuantity,
+    stock: validInputs.data.stock,
+    images: validInputs.data.images,
+  });
+
+  if (!resData.success) {
+    return {
+      title,
+      desc,
+      discount,
+      price,
+      minimumOrderQuantity,
+      stock,
+      images,
+
+      error: { message: resData.message },
+    };
+  }
+
+  revalidatePath("/kitchen/meals-list");
+  revalidatePath("/kitchen/meals-list/[mealID]");
+
+  return {
+    title: "",
+    desc: "",
+    discount: 0,
+    price: 0,
+    minimumOrderQuantity: 0,
+    stock: 0,
+    images,
+
+    error: {},
+  };
+}
+
+export async function deleteMealAction(mealID) {
+  const resData = await deleteMeal(mealID);
+
+  revalidatePath("/kitchen/meals-list");
+}
+
+const schemaEditMeal = z.object({
+  title: z.string().min(1, "هذا الحقل مطلوب"),
+  desc: z.string().min(1, "هذا الحقل مطلوب"),
+  discount: z.number().max(100, "يجب ألا يكون الخصم أكبر من 100%"),
+  minimumOrderQuantity: z
+    .number()
+    .min(1, "يجب أن يكون الحد الأدني منتج واحد علي الأقل"),
+  stock: z.number().min(1, "يجب أن يحتوي المخزون علي منتج واحد علي الأقل"),
+  price: z.number().min(1, "يجب ألا يقل السعر عن ريال واحد"),
+
+  images: z.array(
+    z
+      .file()
+      .max(1024 * 1024 * 5, "يجب ألا تزيد الصورة الواحدة عن 5MB")
+      .mime(["image/jpg", "image/jpeg"], "يجب أن تكون الصورة بامتداد jpg")
+  ),
+});
+export async function editMealAction(_, formData) {
+  const title = formData.get("title");
+  const desc = formData.get("desc");
+  const discount = Number(formData.get("discount"));
+  const price = Number(formData.get("price"));
+  const minimumOrderQuantity = Number(formData.get("minimumOrderQuantity"));
+  const stock = Number(formData.get("stock"));
+
+  const mealID = formData.get("slug");
+
+  const newImages = formData.getAll("images");
+  const oldImages = formData.getAll("oldImages").map((img) => JSON.parse(img));
+  const deletedImages = formData
+    .getAll("deletedImages")
+    .map((img) => JSON.parse(img));
+
+  const validInputs = schemaEditMeal.safeParse({
+    title,
+    desc,
+    discount,
+    price,
+    minimumOrderQuantity,
+    stock,
+    images: newImages?.[0]?.size ? newImages : [],
+  });
+
+  if (!validInputs.success)
+    return {
+      title,
+      desc,
+      discount,
+      price,
+      minimumOrderQuantity,
+      stock,
+
+      error: z.treeifyError(validInputs.error).properties,
+    };
+
+  if (oldImages.length + newImages.length === 0)
+    return {
+      title,
+      desc,
+      discount,
+      price,
+      minimumOrderQuantity,
+      stock,
+
+      error: { images: { errors: ["برجاء رفع صورة واحدة علي الأقل"] } },
+    };
+
+  const resData = await editMeal(
+    {
+      title: validInputs.data.title,
+      desc: validInputs.data.desc,
+      discount: validInputs.data.discount,
+      price: validInputs.data.price,
+      minimumOrderQuantity: validInputs.data.minimumOrderQuantity,
+      stock: validInputs.data.stock,
+      newImages: validInputs.data.images,
+      oldImages,
+      deletedImages,
+    },
+    mealID
+  );
+
+  if (!resData.success) {
+    return {
+      title,
+      desc,
+      discount,
+      price,
+      minimumOrderQuantity,
+      stock,
+
+      error: { message: resData.message },
+    };
+  }
+
+  revalidatePath("/kitchen/meals-list");
+  revalidatePath("/kitchen/meals-list/[mealID]");
+
+  return {
+    title,
+    desc,
+    discount,
+    price,
+    minimumOrderQuantity,
+    stock,
+
+    error: {},
+  };
+}

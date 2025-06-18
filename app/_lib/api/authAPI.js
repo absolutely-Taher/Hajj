@@ -128,3 +128,26 @@ export async function getUser() {
     };
   }
 }
+
+export async function updateKitchenData(newData) {
+  try {
+    const formData = new FormData();
+    formData.append("name", newData.name);
+    formData.append("phone", newData.phone);
+    formData.append("address", newData.address);
+
+    const token = await getCookies("token");
+
+    const response = await axios.patch("/kitchen", formData, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    return response.data;
+  } catch (error) {
+    console.error(error.message);
+
+    return error;
+  }
+}

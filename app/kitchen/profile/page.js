@@ -2,10 +2,10 @@ import SupplierKitchenCharityProfile from "@/app/_components/SupplierKitchenChar
 
 export default function Page() {
   return (
-    <div>
+    <section>
       {/* <ProfileOverview /> */}
 
       <SupplierKitchenCharityProfile />
-    </div>
+    </section>
   );
 }

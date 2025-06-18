@@ -1,0 +1,148 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { z } from "zod/v4";
+import { addSurplus, deleteSurplus, editSurplus } from "../api/surplusAPI";
+
+const schemaAddSurplus = z.object({
+  title: z.string().min(1, "هذا الحقل مطلوب"),
+  description: z.string().min(1, "هذا الحقل مطلوب"),
+
+  images: z.array(
+    z
+      .file()
+      .min(1, "برجاء رفع صورة واحدة علي الأقل")
+      .max(1024 * 1024 * 5, "يجب ألا تزيد الصورة الواحدة عن 5MB")
+      .mime(["image/jpg", "image/jpeg"], "يجب أن تكون الصورة بامتداد jpg")
+  ),
+});
+export async function addSurplusAction(_, formData) {
+  const title = formData.get("title");
+  const description = formData.get("description");
+  const images = formData.getAll("images");
+
+  const validInputs = schemaAddSurplus.safeParse({
+    title,
+    description,
+    images,
+  });
+
+  if (!validInputs.success)
+    return {
+      title,
+      description,
+      images,
+
+      error: z.treeifyError(validInputs.error).properties,
+    };
+
+  const resData = await addSurplus({
+    title: validInputs.data.title,
+    description: validInputs.data.description,
+    images: validInputs.data.images,
+  });
+
+  if (!resData.success) {
+    return {
+      title,
+      description,
+      images,
+
+      error: { message: resData.message },
+    };
+  }
+
+  revalidatePath("/kitchen/leftovers");
+  revalidatePath("/kitchen/leftovers/[leftoverID]");
+
+  return {
+    title: "",
+    description: "",
+    images,
+
+    error: {},
+  };
+}
+
+export async function deleteSurplusAction(surplusID) {
+  const resData = await deleteSurplus(surplusID);
+
+  revalidatePath("/kitchen/leftovers");
+}
+
+const schemaEditSurplus = z.object({
+  title: z.string().min(1, "هذا الحقل مطلوب"),
+  description: z.string().min(1, "هذا الحقل مطلوب"),
+
+  images: z.array(
+    z
+      .file()
+      .max(1024 * 1024 * 5, "يجب ألا تزيد الصورة الواحدة عن 5MB")
+      .mime(["image/jpg", "image/jpeg"], "يجب أن تكون الصورة بامتداد jpg")
+  ),
+});
+export async function editSurplusAction(_, formData) {
+  const title = formData.get("title");
+  const description = formData.get("description");
+
+  const surplusID = formData.get("id");
+
+  const newImages = formData.getAll("images");
+  const oldImages = formData.getAll("oldImages").map((img) => JSON.parse(img));
+  const deletedImages = formData
+    .getAll("deletedImages")
+    .map((img) => JSON.parse(img));
+
+  const validInputs = schemaEditSurplus.safeParse({
+    title,
+    description,
+    images: newImages?.[0]?.size ? newImages : [],
+  });
+
+  if (!validInputs.success)
+    return {
+      title,
+      description,
+
+      error: z.treeifyError(validInputs.error).properties,
+    };
+
+  if (oldImages.length + newImages.length === 0)
+    return {
+      title,
+      description,
+
+      error: { images: { errors: ["برجاء رفع صورة واحدة علي الأقل"] } },
+    };
+
+  const resData = await editSurplus(
+    {
+      title: validInputs.data.title,
+      description: validInputs.data.description,
+
+      newImages: validInputs.data.images,
+      oldImages,
+      deletedImages,
+    },
+    surplusID
+  );
+
+  if (!resData.success) {
+    return {
+      title,
+      description,
+
+      error: { message: resData.message },
+    };
+  }
+
+  revalidatePath("/kitchen/leftovers");
+  revalidatePath("/kitchen/leftovers/[leftoverID]");
+
+  return {
+    title,
+    description,
+
+    error: {},
+  };
+}

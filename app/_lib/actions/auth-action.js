@@ -1,16 +1,17 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod/v4";
-import { login, signup } from "../api/authAPI";
+import { login, signup, updateKitchenData } from "../api/authAPI";
 import { deleteCookies } from "../utils/cookies";
 
 const schemaLogin = z.object({
   email: z.email("أدخل الإميل بشكل صحيح"),
   password: z.string().min(8, "كلمة المرور يجب أن تكون 8 خانات أو أطول"),
 });
-export async function loginAction(preState, formData) {
+export async function loginAction(_, formData) {
   const email = formData.get("email");
   const password = formData.get("password");
 
@@ -86,7 +87,7 @@ const schemaSignup = z.object({
   country: z.string(),
   documents: z.array(z.file()).min(0),
 });
-export async function campaignSignupAction(preState, formData) {
+export async function campaignSignupAction(_, formData) {
   const name = formData.get("name");
   const email = formData.get("email");
   const phone = formData.get("phone");
@@ -217,7 +218,7 @@ const kitchenSupplierSchemaSignup = z.object({
   workPermit: z.array(z.file()).min(1),
   commercialRegistery: z.array(z.file()).min(1),
 });
-export async function kitchenSupplierSignupAction(preState, formData) {
+export async function kitchenSupplierSignupAction(_, formData) {
   const name = formData.get("name");
   const email = formData.get("email");
   const phone = formData.get("phone");
@@ -356,7 +357,7 @@ const charitySchemaSignup = z.object({
   address: z.string(),
   workPermit: z.array(z.file()).min(1),
 });
-export async function charitySignupAction(preState, formData) {
+export async function charitySignupAction(_, formData) {
   const name = formData.get("name");
   const email = formData.get("email");
   const phone = formData.get("phone");
@@ -460,4 +461,88 @@ export async function charitySignupAction(preState, formData) {
   const origin = referer ? new URL(referer).origin : "unknown";
 
   redirect(new URL("/charity", origin));
+}
+
+const kitchenSchemaUpdate = z.object({
+  name: z.string(),
+  phone: z
+    .string()
+    .regex(/^\d+$/, "يجب أن يكون الهاتف مكون من أرقام فقط!")
+    .min(11, "يجب أن يكون الهاتف مكون من 11 رقم علي الأقل")
+    .max(11, "يجب ألا يكون الهاتف أكبر من 11 رقم"),
+  address: z.string(),
+
+  // workPermit: z.array(z.file()).min(1),
+});
+export async function kitchenUpdateAction(_, formData) {
+  // console.log("0--------------0", formData);
+
+  const name = formData.get("name");
+  const phone = formData.get("phone");
+  const address = formData.get("address");
+
+  // const workPermit = formData.getAll("workPermit");
+
+  const validInputs = kitchenSchemaUpdate.safeParse({
+    name,
+    phone,
+    address,
+    // workPermit,
+  });
+
+  if (!validInputs.success) {
+    return {
+      name,
+      phone,
+      address,
+      // workPermit,
+
+      error: z.treeifyError(validInputs.error).properties,
+    };
+  }
+
+  // if (!validInputs.data.workPermit[0].size) {
+  //   return {
+  //     name,
+  //     phone,
+  //     address,
+  //     // workPermit,
+
+  //     error: {
+  //       workPermit: { errors: ["برجاء رفع المستندات القانونية المطلوبة"] },
+  //     },
+  //   };
+  // }
+
+  const resData = await updateKitchenData({
+    name: validInputs.data.name,
+    phone: validInputs.data.phone,
+    address: validInputs.data.address,
+    // workPermit: validInputs.data.workPermit,
+  });
+
+  // console.log(resData);
+
+  if (!resData.success) {
+    return {
+      name,
+      phone,
+      address,
+      // workPermit,
+
+      error: { message: resData.message },
+      // error: { message: resData.data.message },
+    };
+  }
+
+  revalidatePath("/kitchen/profile");
+
+  return {
+    name,
+    phone,
+    address,
+
+    error: {},
+    message: resData.message,
+  };
 }

@@ -4,12 +4,16 @@ import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { setAddresses } from "../_lib/_store/slices/addressesSlice";
 import { setUser } from "../_lib/_store/slices/authSlice";
+import { setMeals } from "../_lib/_store/slices/mealsSlice";
 import { setOrders } from "../_lib/_store/slices/ordersSlice";
 import { setProductsCart } from "../_lib/_store/slices/productsCartSlice";
 import { setProducts } from "../_lib/_store/slices/productsSlice";
+import { setSurplus } from "../_lib/_store/slices/surplusSlice";
 
 export default function HydrateKitchenData({
   kitchen,
+  meals,
+  surplus,
   products,
   addresses,
   orders,
@@ -20,6 +24,12 @@ export default function HydrateKitchenData({
   useEffect(() => {
     if (kitchen) {
       dispatch(setUser(kitchen)); // set Redux with server data
+    }
+    if (meals) {
+      dispatch(setMeals(meals)); // set Redux with server data
+    }
+    if (surplus) {
+      dispatch(setSurplus(surplus)); // set Redux with server data
     }
     if (products) {
       dispatch(setProducts(products)); // set Redux with server data

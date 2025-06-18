@@ -3,8 +3,10 @@
 import { faPenToSquare } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
-import { useEffect, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useSelector } from "react-redux";
+import { kitchenUpdateAction } from "../_lib/actions/auth-action";
 import Button from "./Button";
 import Input from "./Input";
 
@@ -15,11 +17,24 @@ export default function SupplierKitchenCharityProfile() {
 
   const [isEditing, setIsEditing] = useState(false);
   const [name, setName] = useState(user.name || "جاري التحميل ...");
-  const [email, setEmail] = useState(user.email || "جاري التحميل ...");
   const [phone, setPhone] = useState(user.phone || "جاري التحميل ...");
-  const [address, setAddress] = useState(user.address || "جاري التحميل ...");
+  const [address, setAddress] = useState(user.phone || "جاري التحميل ...");
   const [dateJoined, setDateJoined] = useState("");
   const [dateUpdated, setDateUpdated] = useState("");
+
+  const [formState, formAction, isPending] = useActionState(
+    kitchenUpdateAction,
+    {
+      name: name,
+      phone: phone,
+      address: address,
+
+      error: {},
+      message: "",
+    }
+  );
+
+  const { error, message } = formState;
 
   useEffect(
     function () {
@@ -39,20 +54,23 @@ export default function SupplierKitchenCharityProfile() {
     setIsEditing(false);
 
     setName(user.name);
-    setEmail(user.email);
     setPhone(user.phone);
     setAddress(user.address);
   }
 
-  function handleEditSave() {
-    setIsEditing((pre) => !pre);
+  async function onSubmit(formData) {
+    formData.delete("email");
 
-    if (!isEditing) return;
+    await formAction(formData);
+
+    if (message) toast.success(message, { duration: 3000 });
+
+    setIsEditing(false);
   }
 
   return (
     <div className="bg-white rounded-xl shadow-md p-6 flex-2/3">
-      <div className="mb-8">
+      <form action={onSubmit} className="mb-8">
         <div className="flex justify-between items-center pb-3 mb-4 border-b border-gray-200">
           <h3 className="text-lg font-semibold text-primary">
             المعلومات الشخصية
@@ -60,7 +78,7 @@ export default function SupplierKitchenCharityProfile() {
 
           <div className="flex gap-3">
             {isEditing && (
-              <Button type="danger" onClick={handleCancel}>
+              <Button buttonType="button" type="danger" onClick={handleCancel}>
                 <span>
                   <FontAwesomeIcon icon={faPenToSquare} />
                 </span>
@@ -68,22 +86,43 @@ export default function SupplierKitchenCharityProfile() {
               </Button>
             )}
 
-            <Button onClick={handleEditSave}>
-              <span>
-                <FontAwesomeIcon icon={faPenToSquare} />
-              </span>
-              <span>{isEditing ? "حفظ" : "تعديل"}</span>
-            </Button>
+            {!isEditing && (
+              <Button
+                buttonType="button"
+                onClick={() => setIsEditing((pre) => !pre)}
+              >
+                <span>
+                  <FontAwesomeIcon icon={faPenToSquare} />
+                </span>
+                <span>تعديل</span>
+              </Button>
+            )}
+
+            {isEditing && (
+              <Button
+              // buttonType={!isEditing ? "submit" : "button"}
+              // onClick={() => setIsEditing((pre) => !pre)}
+              >
+                <span>
+                  <FontAwesomeIcon icon={faPenToSquare} />
+                </span>
+                <span>حفظ</span>
+              </Button>
+            )}
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <Input
+            name="name"
             id="name"
             label="الإسم"
             placeholder="الإسم"
+            autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
+            error={error?.name?.errors[0]}
+            disabled={isPending}
             disabledNoStyle={!isEditing}
             classes={`font-medium ${
               isEditing ? "" : "px-[0px] py-[0px] border-[0px] cursor-text"
@@ -91,23 +130,27 @@ export default function SupplierKitchenCharityProfile() {
           />
 
           <Input
+            name="email"
             id="email"
+            autoComplete="email"
+            disabled={isPending}
             label="البريد الإلكتروني"
             placeholder="البريد الإلكتروني"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            value={user.email}
             disabledNoStyle={!isEditing}
-            classes={`font-medium ${
-              isEditing ? "" : "px-[0px] py-[0px] border-[0px] cursor-text"
-            }`}
+            classes={`font-medium px-[0px] py-[0px] border-[0px] cursor-text`}
           />
 
           <Input
+            name="phone"
             id="phone"
             label="رقم الهاتف"
             placeholder="رقم الهاتف"
+            autoComplete="phone"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
+            error={error?.phone?.errors[0]}
+            disabled={isPending}
             disabledNoStyle={!isEditing}
             classes={`font-medium ${
               isEditing ? "" : "px-[0px] py-[0px] border-[0px] cursor-text"
@@ -115,18 +158,22 @@ export default function SupplierKitchenCharityProfile() {
           />
 
           <Input
+            name="address"
             id="address"
             label="العنوان"
             placeholder="العنوان"
+            autoComplete="address"
             value={address}
             onChange={(e) => setAddress(e.target.value)}
+            error={error?.address?.errors[0]}
+            disabled={isPending}
             disabledNoStyle={!isEditing}
             classes={`font-medium ${
               isEditing ? "" : "px-[0px] py-[0px] border-[0px] cursor-text"
             }`}
           />
         </div>
-      </div>
+      </form>
 
       <div className="mb-8">
         <div className="flex justify-between items-center pb-3 mb-4 border-b border-gray-200">

@@ -3,7 +3,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  meals: {},
+  meals: [],
   error: null,
 };
 

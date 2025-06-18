@@ -8,6 +8,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 import { useState } from "react";
 import { useSelector } from "react-redux";
+import Button from "./Button";
 import ProductsCartList from "./ProductsCartList";
 // import { removeFromCart } from "../_lib/_store/slices/cartSlice"; // Uncomment if you have this action
 
@@ -52,18 +53,20 @@ function ProductsCart() {
           <aside className="absolute left-0 mt-2 w-96 max-w-xs bg-white rounded-lg shadow-lg z-50 overflow-hidden animate-fadeIn">
             <header className="flex items-center justify-between p-3 border-b">
               <h3 className="font-semibold text-gray-700">سلة المشتريات</h3>
-              {products.length > 0 && (
-                <Link
-                  href="/kitchen/cart"
-                  className="text-xs text-primary-500 hover:text-primary-600 flex items-center gap-1"
-                  onClick={closeCart}
-                >
-                  <span>عرض السلة</span>
-                  <FontAwesomeIcon
-                    icon={faChevronLeft}
-                    className="rotate-180"
-                  />
-                </Link>
+              {products.length > 0 ? (
+                <Button size="sm" onClick={closeCart}>
+                  <Link href="/kitchen/cart" onClick={closeCart}>
+                    <span className="ml-1">عرض السلة</span>
+                    <FontAwesomeIcon icon={faChevronLeft} />
+                  </Link>
+                </Button>
+              ) : (
+                <Button size="sm" onClick={closeCart}>
+                  <Link href="/kitchen/supplies">
+                    <span className="ml-1">تصفح المنتجات</span>
+                    <FontAwesomeIcon icon={faChevronLeft} />
+                  </Link>
+                </Button>
               )}
             </header>
 
@@ -91,8 +94,9 @@ function ProductsCart() {
                     ر.س
                   </span>
                 </div>
+
                 <Link
-                  href="/checkout"
+                  href="/kitchen/checkout"
                   className="block w-full text-center bg-primary-500 hover:bg-primary-600 text-white font-bold py-2 rounded transition-colors"
                   onClick={closeCart}
                 >

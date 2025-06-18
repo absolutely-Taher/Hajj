@@ -93,6 +93,7 @@ function ProductsItem({ product }) {
                 / وحدة
               </span>
             </div>
+
             <div className="text-sm">
               <span className="text-gray-500">الحد الأدنى: </span>
               <span className="text-secondary-700 font-medium">

@@ -12,7 +12,7 @@ const nextConfig = {
         protocol: "https",
         hostname: "res.cloudinary.com",
         port: "",
-        pathname: "/dcgq0qrza/image/upload/**/Igatha/Public/Products/**",
+        pathname: "/dcgq0qrza/image/upload/**/Igatha/Public/**/**",
       },
     ],
   },

@@ -1,52 +1,59 @@
 "use client";
 
-import { useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faCheck,
+  faBuilding,
+  faCalendarAlt,
+  faCheckCircle,
   faDownload,
   faFileAlt,
-  faCalendarAlt,
+  faIdCard,
   faInfoCircle,
-  faWarning,
+  faShieldAlt,
+  faTimesCircle,
 } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { format } from "date-fns";
+import Image from "next/image";
+
+const user = {
+  commercialRegister: {
+    file: {
+      secure_url:
+        "https://res.cloudinary.com/dcgq0qrza/image/upload/v1747737533/Igatha/Public/Kitchens/z3ahr1nxilogo9zz8ixi.pdf",
+      public_id: "Igatha/Public/Kitchens/z3ahr1nxilogo9zz8ixi",
+    },
+  },
+  workPermit: {
+    image: {
+      secure_url:
+        "https://res.cloudinary.com/dcgq0qrza/image/upload/v1747737537/Igatha/Public/Kitchens/hwrcjfi6ny8xrriv5day.png",
+      public_id: "Igatha/Public/Kitchens/hwrcjfi6ny8xrriv5day",
+    },
+  },
+  _id: "682c5bc1d018cafe0a7a36ef",
+  name: "Kitchen #0",
+  email: "kitchen0@igatha.com",
+  phone: "01000000000",
+  role: "Kitchen",
+  isVerified: true,
+  status: "approved",
+  address: "مكة-السعودية",
+  rating: 0,
+  sales: 0,
+  totalBalance: 0,
+  currentBalance: 0,
+  createdAt: "2025-05-20T10:38:57.966Z",
+  updatedAt: "2025-06-18T16:52:43.548Z",
+};
 
 export default function Page() {
-  const [licenses, setLicenses] = useState([
-    {
-      id: "LIC-2023-001",
-      name: "تصريح حملة عمرة",
-      issueDate: "2023-05-15",
-      expiryDate: "2024-05-14",
-      status: "active",
-      type: "عمرة",
-      authority: "وزارة الحج والعمرة",
-    },
-    {
-      id: "LIC-2023-002",
-      name: "رخصة نقل الحجاج",
-      issueDate: "2023-06-10",
-      expiryDate: "2024-06-09",
-      status: "active",
-      type: "نقل",
-      authority: "وزارة النقل",
-    },
-    {
-      id: "LIC-2022-045",
-      name: "تصريح حملة حج",
-      issueDate: "2022-03-20",
-      expiryDate: "2023-03-19",
-      status: "expired",
-      type: "حج",
-      authority: "وزارة الحج والعمرة",
-    },
-  ]);
-
   const getStatusColor = (status) => {
     switch (status) {
       case "active":
+      case "approved":
         return "bg-green-100 text-green-800";
       case "expired":
+      case "rejected":
         return "bg-red-100 text-red-800";
       case "pending":
         return "bg-yellow-100 text-yellow-800";
@@ -58,9 +65,11 @@ export default function Page() {
   const getStatusIcon = (status) => {
     switch (status) {
       case "active":
-        return faCheck;
+      case "approved":
+        return faCheckCircle;
       case "expired":
-        return faWarning;
+      case "rejected":
+        return faTimesCircle;
       case "pending":
         return faInfoCircle;
       default:
@@ -71,9 +80,11 @@ export default function Page() {
   const getStatusText = (status) => {
     switch (status) {
       case "active":
-        return "سارية";
+      case "approved":
+        return "مفعل";
       case "expired":
-        return "منتهية";
+      case "rejected":
+        return "مرفوض";
       case "pending":
         return "قيد المراجعة";
       default:
@@ -82,107 +93,164 @@ export default function Page() {
   };
 
   return (
-    <>
-      <div className="bg-white rounded-2xl shadow-md p-6">
-        <div className="mb-6">
-          <h1 className="text-xl font-bold text-gray-800">رخص المحملة</h1>
-          {/* <button className="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg transition-all flex items-center gap-2">
-          <FontAwesomeIcon icon={faFileAlt} />
-          <span>طلب رخصة جديدة</span>
-        </button> */}
+    <main className="space-y-6">
+      {/* Account Status Section */}
+      <section className="bg-white rounded-2xl shadow-md p-6">
+        <div className="flex items-center justify-between mb-6">
+          <h1 className="text-xl font-bold text-gray-800">حالة الحساب</h1>
+          <span
+            className={`px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2 ${getStatusColor(
+              user.status
+            )}`}
+          >
+            <FontAwesomeIcon icon={getStatusIcon(user.status)} />
+            {getStatusText(user.status)}
+          </span>
         </div>
 
-        {licenses.length === 0 ? (
-          <div className="text-center py-12">
-            <FontAwesomeIcon
-              icon={faFileAlt}
-              className="text-gray-400 text-4xl mb-3"
-            />
-            <p className="text-gray-500">لا توجد رخص مسجلة حالياً</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="bg-gray-50 rounded-xl p-4 flex items-center gap-3 mb-2">
+            <span className="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center">
+              <FontAwesomeIcon
+                icon={faShieldAlt}
+                className="text-primary-500"
+              />
+            </span>
+
+            <span>
+              <h3 className="font-medium text-gray-800">التحقق</h3>
+              <p className="text-sm text-gray-600">
+                {user.isVerified ? "حساب موثق" : "حساب غير موثق"}
+              </p>
+            </span>
           </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {licenses.map((license) => (
-              <div
-                key={license.id}
-                className="border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-all"
-              >
-                <div className="bg-gray-50 p-4 border-b border-gray-200">
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <h3 className="font-bold text-gray-800">
-                        {license.name}
-                      </h3>
-                      <p className="text-sm text-gray-500">{license.id}</p>
-                    </div>
-                    <span
-                      className={`px-3 py-1 rounded-full text-xs font-medium flex items-center gap-1.5 ${getStatusColor(
-                        license.status
-                      )}`}
-                    >
-                      <FontAwesomeIcon icon={getStatusIcon(license.status)} />
-                      {getStatusText(license.status)}
-                    </span>
-                  </div>
-                </div>
 
-                <div className="p-4">
-                  <div className="grid grid-cols-2 gap-y-3 text-sm">
-                    <div className="text-gray-500">النوع</div>
-                    <div className="font-medium text-gray-800">
-                      {license.type}
-                    </div>
+          <div className="bg-gray-50 rounded-xl p-4 flex items-center gap-3 mb-2">
+            <span className="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center">
+              <FontAwesomeIcon icon={faBuilding} className="text-primary-500" />
+            </span>
 
-                    <div className="text-gray-500">الجهة المصدرة</div>
-                    <div className="font-medium text-gray-800">
-                      {license.authority}
-                    </div>
-
-                    <div className="text-gray-500 flex items-center gap-1">
-                      <FontAwesomeIcon
-                        icon={faCalendarAlt}
-                        className="text-gray-400"
-                      />
-                      تاريخ الإصدار
-                    </div>
-                    <div className="font-medium text-gray-800">
-                      {license.issueDate}
-                    </div>
-
-                    <div className="text-gray-500 flex items-center gap-1">
-                      <FontAwesomeIcon
-                        icon={faCalendarAlt}
-                        className="text-gray-400"
-                      />
-                      تاريخ الانتهاء
-                    </div>
-                    <div
-                      className={`font-medium ${
-                        license.status === "expired"
-                          ? "text-red-600"
-                          : "text-gray-800"
-                      }`}
-                    >
-                      {license.expiryDate}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="border-t border-gray-200 p-3 bg-gray-50">
-                  <button className="w-full flex items-center justify-center gap-2 text-blue-600 hover:text-blue-800 transition-colors py-1">
-                    <FontAwesomeIcon icon={faDownload} />
-                    <span className="text-sm">تحميل نسخة</span>
-                  </button>
-                </div>
-              </div>
-            ))}
+            <span>
+              <h3 className="font-medium text-gray-800">المطبخ</h3>
+              <p className="text-sm text-gray-600">{user.name}</p>
+            </span>
           </div>
-        )}
-      </div>
 
-      <div className="bg-white rounded-2xl shadow-md p-6 mt-6">
-        <h2 className="text-2xl text-center">PDF Viewer</h2>
-      </div>
-    </>
+          <div className="bg-gray-50 rounded-xl p-4 flex items-center gap-3 mb-2">
+            <span className="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center">
+              <FontAwesomeIcon
+                icon={faCalendarAlt}
+                className="text-primary-500"
+              />
+            </span>
+            <span>
+              <h3 className="font-medium text-gray-800">تاريخ التسجيل</h3>
+              <p className="text-sm text-gray-600">
+                {format(user.createdAt, "MMM d, yyyy")}
+              </p>
+            </span>
+          </div>
+
+          <div className="bg-gray-50 rounded-xl p-4 flex items-center gap-3 mb-2">
+            <span className="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center">
+              <FontAwesomeIcon
+                icon={faCalendarAlt}
+                className="text-primary-500"
+              />
+            </span>
+            <span>
+              <h3 className="font-medium text-gray-800">تاريخ التعديل</h3>
+              <p className="text-sm text-gray-600">
+                {format(user.updatedAt, "MMM d, yyyy")}
+              </p>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* Documents Section */}
+      <section className="bg-white rounded-2xl shadow-md p-6">
+        <h2 className="text-xl font-bold text-gray-800 mb-6">
+          الوثائق الرسمية
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Commercial Register */}
+          <article className="border border-gray-200 rounded-xl overflow-hidden">
+            <div className="bg-gray-50 p-4 border-b border-gray-200 flex items-center gap-3">
+              <span className="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center">
+                <FontAwesomeIcon
+                  icon={faFileAlt}
+                  className="text-primary-500"
+                />
+              </span>
+              <h3 className="font-bold text-gray-800">السجل التجاري</h3>
+            </div>
+
+            <div className="p-4">
+              {user?.commercialRegister?.file ? (
+                <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
+                  <iframe
+                    src={user.commercialRegister.file.secure_url}
+                    className="w-full h-full"
+                    title="Commercial Register"
+                  />
+                </div>
+              ) : (
+                <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
+                  <Image
+                    src={user.commercialRegister.image.secure_url}
+                    alt="Work Permit"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+              )}
+
+              <button className="w-full flex items-center justify-center gap-2 text-primary-400 hover:text-primary-800 transition-colors py-2 border border-primary-200 rounded-lg hover:bg-primary-100">
+                <FontAwesomeIcon icon={faDownload} />
+                <span>تحميل النسخة</span>
+              </button>
+            </div>
+          </article>
+
+          {/* Work Permit */}
+          <article className="border border-gray-200 rounded-xl overflow-hidden">
+            <div className="bg-gray-50 p-4 border-b border-gray-200 flex items-center gap-3">
+              <span className="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center">
+                <FontAwesomeIcon icon={faIdCard} className="text-primary-500" />
+              </span>
+              <h3 className="font-bold text-gray-800">تصريح العمل</h3>
+            </div>
+
+            <div className="p-4">
+              {user?.workPermit?.file ? (
+                <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
+                  <iframe
+                    src={user.workPermit.file.secure_url}
+                    className="w-full h-full"
+                    title="Commercial Register"
+                  />
+                </div>
+              ) : (
+                <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
+                  <Image
+                    src={user.workPermit.image.secure_url}
+                    alt="Work Permit"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+              )}
+
+              <button className="w-full flex items-center justify-center gap-2 text-primary-400 hover:text-primary-800 transition-colors py-2 border border-primary-200 rounded-lg hover:bg-primary-100">
+                <FontAwesomeIcon icon={faDownload} />
+                <span>تحميل النسخة</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
   );
 }

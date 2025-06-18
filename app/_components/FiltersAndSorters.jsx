@@ -19,6 +19,10 @@ function FiltersAndSoretrs({
   price, // = { min: 0, max: 500 },
   categories = [],
   ratings,
+  statuses = [], // ==> [
+  //   {value, label},
+  //   {value, label},
+  // ]
 
   sorters = [], // ==> [
   //   {value, label},
@@ -30,8 +34,11 @@ function FiltersAndSoretrs({
   const [searchTerm, setSearchTerm] = useQueryState("search", {
     defaultValue: "",
   });
-  const [category, setCategory] = useQueryState("category");
+  const [category, setCategory] = useQueryState("category", {
+    defaultValue: "all",
+  });
   const [rating, setRating] = useQueryState("rating");
+  const [status, setStatus] = useQueryState("status", { defaultValue: "all" });
   const [minPrice, setMinPrice] = useQueryState("minPrice", {
     defaultValue: price?.min || 0,
   });
@@ -61,6 +68,11 @@ function FiltersAndSoretrs({
     setOpenFilterMenu("");
   };
 
+  const handleStatusFilterChange = (status) => {
+    setStatus(status);
+    setOpenFilterMenu("");
+  };
+
   const handleRatingFilterChange = (rating) => {
     setRating(rating);
     setOpenFilterMenu("");
@@ -83,6 +95,7 @@ function FiltersAndSoretrs({
     setRating(null);
     setSortBy(null);
     setSearchTerm(null);
+    setStatus(null);
   };
 
   return (
@@ -155,6 +168,64 @@ function FiltersAndSoretrs({
                         )}
                       </span>
                       {cat === "all" ? "جميع الفئات" : cat}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Status Filter */}
+        {Boolean(statuses.length) && (
+          <div className="relative">
+            <button
+              onClick={() => toggleFilterMenu("status")}
+              className="flex items-center gap-1 bg-gray-200 hover:bg-gray-300 cursor-pointer transition-colors px-3 py-2 rounded-md text-sm"
+              aria-haspopup="true"
+              aria-expanded={openFilterMenu === "status"}
+            >
+              <FontAwesomeIcon
+                icon={faArrowRightArrowLeft}
+                className="rotate-90"
+              />
+              <span>الحالة</span>
+              <FontAwesomeIcon
+                icon={faChevronDown}
+                className={`transition-transform ${
+                  openFilterMenu === "status" ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {openFilterMenu === "status" && (
+              <div
+                className="absolute top-full right-0 mt-1 z-30 bg-white shadow-md rounded-lg p-3 min-w-48 border border-gray-200"
+                role="menu"
+              >
+                {statuses.map((stus, index) => (
+                  <div key={index} className="flex items-center">
+                    <button
+                      onClick={() => handleStatusFilterChange(stus.value)}
+                      className={`flex items-center gap-2 cursor-pointer text-sm py-1 px-2 rounded-md w-full ${
+                        status === stus.value
+                          ? "bg-primary-100 text-primary-500"
+                          : "hover:bg-gray-100"
+                      }`}
+                      role="menuitem"
+                    >
+                      <span
+                        className={`w-4 h-4 rounded-full border mr-2 inline-block relative ${
+                          status === stus.value
+                            ? "border-primary-500"
+                            : "border-gray-400"
+                        }`}
+                      >
+                        {status === stus.value && (
+                          <span className="absolute inset-0.5 rounded-full bg-primary-500"></span>
+                        )}
+                      </span>
+                      {stus.label}
                     </button>
                   </div>
                 ))}
@@ -370,14 +441,14 @@ function FiltersAndSoretrs({
       </div>
 
       {/* Active Filters Display */}
-      {(Boolean(categories.length) ||
+      {(category !== "all" ||
         (minPrice > price?.min ?? 0) ||
         (maxPrice < price?.max ?? 1000000) ||
         rating) && (
         <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t border-gray-200">
           <div className="text-sm text-gray-500">الفلاتر النشطة:</div>
 
-          {Boolean(categories.length) && (
+          {category !== "all" && (
             <div className="flex items-center gap-1 bg-primary-100 text-primary-500 text-xs px-2 py-1 rounded-full">
               <span>{category}</span>
               <button

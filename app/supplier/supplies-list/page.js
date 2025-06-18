@@ -12,7 +12,8 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 // import dynamic from "next/dynamic";
-import SuppliesList from "@/app/_components/SupplierProductsList";
+// import SuppliesList from "@/app/_components/SupplierProductsList";
+import SupplierProductsList from "@/app/_components/SupplierProductsList";
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import Button from "../../_components/Button";
@@ -288,7 +289,7 @@ export default function Page() {
 
       {/* This prevents the children compnents from rerendering when changing a state not used in it */}
       <Optimizer>
-        <SuppliesList products={products} />
+        <SupplierProductsList products={products} />
       </Optimizer>
     </div>
   );

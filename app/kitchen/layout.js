@@ -17,7 +17,12 @@ import { getAddresses } from "../_lib/api/addressAPI";
 import { getUser } from "../_lib/api/authAPI";
 import { getKitchenCart } from "../_lib/api/cartAPI";
 import { getOrders } from "../_lib/api/kitchenOrderAPI";
+import {
+  getKitchenMeals,
+  getMealsOrdersByKitchenId,
+} from "../_lib/api/mealsAPI";
 import { getProducts } from "../_lib/api/productAPI";
+import { getUserSurplus } from "../_lib/api/surplusAPI";
 
 const links = [
   {
@@ -61,27 +66,36 @@ export const dynamic = "force-dynamic";
 
 export default async function Layout({ children }) {
   const kitchen = await getUser();
+  const meals = await getKitchenMeals(kitchen._id);
+  const kitchenSurplus = await getUserSurplus(kitchen._id);
   const products = await getProducts();
   const orders = await getOrders();
   const addresses = await getAddresses();
   const cart = await getKitchenCart();
+  const mealsOrder = await getMealsOrdersByKitchenId(kitchen._id);
 
   return (
     <ReduxProvider
       initialState={{
+        auth: { user: kitchen, error: null },
+        meals: { meals: meals.data, error: null },
+        mealsOrder: { mealsOrder: mealsOrder.data, error: null },
+        surplus: { surplus: kitchenSurplus.data, error: null },
         products: { products: products.data, error: null },
         orders: { orders: orders.data, error: null },
         addresses: { addresses: addresses.data, error: null },
         productsCart: { cart: cart.success ? cart.data : [], error: null },
-        auth: { user: kitchen, error: null },
       }}
     >
       <HydrateKitchenData
-        addresses={addresses.data}
+        kitchen={kitchen}
+        surplus={kitchenSurplus.data}
+        meals={meals.data}
+        mealsOrder={mealsOrder.data}
         products={products.data}
+        addresses={addresses.data}
         orders={orders.data}
         cart={cart.success ? cart.data : []}
-        kitchen={kitchen}
       />
 
       <div className="grid grid-cols-[1fr_auto] grid-rows-[auto_1fr] h-screen">

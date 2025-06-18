@@ -1,0 +1,118 @@
+import { getCookies } from "../utils/cookies";
+import axios from "./axios";
+
+export async function getAllSurplus(searchParams = "") {
+  try {
+    const response = await axios.get(`/surplus${searchParams}`);
+
+    return response.data;
+  } catch (error) {
+    console.error(error.response.data.message);
+
+    return { message: error.response.data.message };
+  }
+}
+
+export async function getUserSurplus(userID, searchParams = "") {
+  try {
+    const response = await axios.get(
+      `/surplus?userId=${userID}&size=50${searchParams}`
+    );
+
+    const prods = response.data.data.filter((prod) => !prod.isDeleted);
+
+    return { ...response.data, data: prods };
+  } catch (error) {
+    console.error(error.response.data.message);
+
+    return { message: error.response.data.message };
+  }
+}
+
+export async function getSurplus(id) {
+  try {
+    const response = await axios.get(`/surplus/${id}`);
+
+    return response.data;
+  } catch (error) {
+    console.error(error.response.data.message);
+
+    return { message: error.response.data.message };
+  }
+}
+
+export async function addSurplus(surplus) {
+  try {
+    const formData = new FormData();
+    formData.append("description", surplus.description);
+    formData.append("title", surplus.title);
+    surplus.images.forEach((image) => {
+      formData.append("images", image);
+    });
+
+    const token = await getCookies("token");
+
+    const response = await axios.post("/surplus", formData, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "multipart/form-data",
+      },
+    });
+
+    return response.data;
+  } catch (error) {
+    console.error(error.response);
+
+    return error.response.data;
+  }
+}
+
+export async function deleteSurplus(surplusID) {
+  try {
+    const token = await getCookies("token");
+
+    const response = await axios.delete(`/surplus/${surplusID}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    return response.data;
+  } catch (error) {
+    console.error(error.response.data);
+
+    return { message: error.response.data.message };
+  }
+}
+
+export async function editSurplus(newSurplus, surplusID) {
+  console.log(newSurplus);
+
+  try {
+    const formData = new FormData();
+    formData.append("title", newSurplus.title);
+    formData.append("description", newSurplus.description);
+
+    newSurplus.newImages.forEach((image) => {
+      formData.append("newImages", image);
+    });
+    newSurplus.deletedImages.forEach((image) => {
+      formData.append("deletedImagesIds", image.public_id);
+    });
+
+    const token = await getCookies("token");
+
+    const response = await axios.patch(`/surplus/${surplusID}`, formData, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "multipart/form-data",
+      },
+    });
+
+    return response.data;
+  } catch (error) {
+    console.error(error.response);
+
+    return error.response.data;
+  }
+}

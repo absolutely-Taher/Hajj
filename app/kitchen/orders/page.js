@@ -15,6 +15,7 @@ import {
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { format } from "date-fns";
 import Image from "next/image";
 import Link from "next/link";
 import { useSelector } from "react-redux";
@@ -68,14 +69,6 @@ const getStatusInfo = (status) => {
       };
   }
 };
-
-function formatDate(dateString) {
-  return new Date(dateString).toLocaleDateString("ar-SA", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
 
 export default function Page() {
   const orders = useSelector((state) => state.orders.orders);
@@ -140,7 +133,9 @@ export default function Page() {
                         icon={faCalendarDay}
                         className="text-primary-400"
                       />
-                      <span>تاريخ الإنشاء: {formatDate(order.createdAt)}</span>
+                      <span>
+                        تاريخ الإنشاء: {format(order.createdAt, "d MMM, yyyy")}
+                      </span>
                     </div>
                   </div>
 

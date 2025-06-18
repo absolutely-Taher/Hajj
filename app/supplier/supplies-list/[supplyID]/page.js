@@ -17,7 +17,6 @@ export default async function Page({ params }) {
 
   const response = await getProduct(supplyID);
   const supply = response.data;
-  console.log(supply);
 
   const imagesURLS = supply.images.map((image) => image.secure_url);
 
