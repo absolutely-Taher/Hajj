@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { toast } from "react-toastify";
 import {
   addSurplusAction,
   editSurplusAction,
@@ -26,14 +27,22 @@ function AddEditSurplusForm({ onSubmit, leftover = null }) {
   const [formState, formAction, isPending] = useActionState(
     isEditSession ? editSurplusAction : addSurplusAction,
     {
-      title: leftover.title || "",
-      description: leftover.description || "",
+      title: leftover?.title || "",
+      description: leftover?.description || "",
 
       error: {},
+      message: "",
     }
   );
 
-  const { error } = formState;
+  const { error, message } = formState;
+
+  useEffect(() => {
+    if (message) {
+      onSubmit();
+      toast.success(message + " hellooooo");
+    }
+  }, [message, onSubmit]);
 
   const handleSubmit = (formState) => {
     formState.delete("images");
@@ -55,8 +64,6 @@ function AddEditSurplusForm({ onSubmit, leftover = null }) {
     }
 
     formAction(formState);
-
-    if (!isPending && Object.keys(error).length === 0) onSubmit();
   };
 
   return (

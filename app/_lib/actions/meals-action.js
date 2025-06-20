@@ -91,13 +91,20 @@ export async function addMealAction(_, formData) {
     images,
 
     error: {},
+    message: resData.message,
   };
 }
 
 export async function deleteMealAction(mealID) {
   const resData = await deleteMeal(mealID);
 
+  if (!resData.success) return { error: resData.message };
+
   revalidatePath("/kitchen/meals-list");
+
+  return {
+    message: resData.message,
+  };
 }
 
 const schemaEditMeal = z.object({
@@ -207,5 +214,6 @@ export async function editMealAction(_, formData) {
     stock,
 
     error: {},
+    message: resData.message,
   };
 }

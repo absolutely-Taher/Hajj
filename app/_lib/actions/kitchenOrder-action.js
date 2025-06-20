@@ -11,13 +11,17 @@ export async function createOrderAction(addressID) {
 
   if (!resData.success) {
     return {
-      error: { message: resData.message },
+      error: resData.message,
     };
   }
 
   await deleteKitchenCartAction();
 
   revalidatePath("/kitchen/cart");
+
+  return {
+    message: resData.message,
+  };
 }
 
 // const schemaEditProduct = z.object({

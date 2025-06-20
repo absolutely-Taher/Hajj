@@ -8,6 +8,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 import { useFormStatus } from "react-dom";
 import { useSelector } from "react-redux";
+import { toast } from "react-toastify";
 
 export default function CartPage() {
   const cart = useSelector((state) => state.productsCart.cart);
@@ -30,9 +31,11 @@ export default function CartPage() {
 
         {cartData.length > 0 && (
           <form
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
               e.preventDefault();
-              deleteKitchenCartAction();
+              const res = await deleteKitchenCartAction();
+              if (res.message) toast.success(res.message);
+              else toast.success(res.error.message);
             }}
           >
             <DeleteButton />
@@ -85,11 +88,6 @@ export default function CartPage() {
               </span>
             </div>
 
-            {/* <CreateOrder
-              addressID={addressID}
-              addresses={addresses}
-              setAddressID={setAddressID}
-            /> */}
             <Button
               size="lg"
               buttonType="button"

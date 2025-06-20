@@ -1,15 +1,18 @@
 import { getCookies } from "../utils/cookies";
 import axios from "./axios";
 
-export async function getOrders(searchParams = "") {
+export async function getOrders(kitchenId, searchParams = "") {
   try {
     const token = await getCookies("token");
 
-    const response = await axios.get(`/product-order?size=50${searchParams}`, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    const response = await axios.get(
+      `/product-order?size=50&kitchenId=${kitchenId}${searchParams}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
 
     return response.data;
   } catch (error) {

@@ -34,6 +34,7 @@ export async function addSurplusAction(_, formData) {
       images,
 
       error: z.treeifyError(validInputs.error).properties,
+      message: "",
     };
 
   const resData = await addSurplus({
@@ -49,6 +50,7 @@ export async function addSurplusAction(_, formData) {
       images,
 
       error: { message: resData.message },
+      message: "",
     };
   }
 
@@ -61,13 +63,20 @@ export async function addSurplusAction(_, formData) {
     images,
 
     error: {},
+    message: resData.message,
   };
 }
 
 export async function deleteSurplusAction(surplusID) {
   const resData = await deleteSurplus(surplusID);
 
+  if (!resData.success) return { error: resData.message };
+
   revalidatePath("/kitchen/leftovers");
+
+  return {
+    message: resData.message,
+  };
 }
 
 const schemaEditSurplus = z.object({
@@ -105,6 +114,7 @@ export async function editSurplusAction(_, formData) {
       description,
 
       error: z.treeifyError(validInputs.error).properties,
+      message: "",
     };
 
   if (oldImages.length + newImages.length === 0)
@@ -113,6 +123,7 @@ export async function editSurplusAction(_, formData) {
       description,
 
       error: { images: { errors: ["برجاء رفع صورة واحدة علي الأقل"] } },
+      message: "",
     };
 
   const resData = await editSurplus(
@@ -133,6 +144,7 @@ export async function editSurplusAction(_, formData) {
       description,
 
       error: { message: resData.message },
+      message: "",
     };
   }
 
@@ -144,5 +156,6 @@ export async function editSurplusAction(_, formData) {
     description,
 
     error: {},
+    message: resData.message,
   };
 }

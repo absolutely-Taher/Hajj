@@ -20,8 +20,11 @@ export async function deleteKitchenCartAction() {
   revalidatePath("/kitchen/cart");
   revalidatePath("/kitchen/supplies");
 
+  console.log(resData.message);
+
   return {
     error: {},
+    message: resData.message,
   };
 }
 
@@ -32,9 +35,6 @@ export async function deleteProductFromKitchenCartAction(_, formData) {
   const resData = await deleteProductFromKitchenCart(productID);
 
   if (!resData.success) {
-    return {
-      error: { message: resData.message },
-    };
   }
 
   revalidatePath("/kitchen/cart");
@@ -42,6 +42,13 @@ export async function deleteProductFromKitchenCartAction(_, formData) {
   if (slug) {
     revalidatePath(`/kitchen/supplies/${slug}`);
   }
+
+  console.log(resData.message);
+
+  return {
+    error: {},
+    message: resData.message,
+  };
 }
 
 const schemaKitchenCart = z.object({
@@ -88,10 +95,13 @@ export async function addEditKitchenCartAction(_, formData) {
     revalidatePath(`/kitchen/supplies/${slug}`);
   }
 
+  console.log(resData.message);
+
   return {
     note,
     quantity,
 
     error: {},
+    message: resData.message,
   };
 }

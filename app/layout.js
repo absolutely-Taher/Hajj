@@ -4,7 +4,7 @@ import "./globals.css";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
-import { Toaster } from "react-hot-toast";
+import { ToastContainer } from "react-toastify";
 config.autoAddCss = false;
 
 const geistSans = Geist({
@@ -29,7 +29,8 @@ export default function RootLayout({ children }) {
         className={`scroll-auto ${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <NuqsAdapter>
-          <Toaster position="top-center" />
+          {/* <Toaster position="top-center" /> */}
+          <ToastContainer position="top-center" autoClose={4000} rtl />
           {children}
         </NuqsAdapter>
       </body>

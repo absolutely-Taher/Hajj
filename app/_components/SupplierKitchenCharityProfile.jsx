@@ -4,8 +4,8 @@ import { faPenToSquare } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
 import { useActionState, useEffect, useState } from "react";
-import toast from "react-hot-toast";
 import { useSelector } from "react-redux";
+import { toast } from "react-toastify";
 import { kitchenUpdateAction } from "../_lib/actions/auth-action";
 import Button from "./Button";
 import Input from "./Input";
@@ -50,6 +50,15 @@ export default function SupplierKitchenCharityProfile() {
     [user.createdAt, user.updatedAt]
   );
 
+  useEffect(() => {
+    if (message && !Object.keys(error).length) {
+      toast.success(message);
+    } else if (error && Object.keys(error).length) {
+      toast.error(typeof error === "string" ? error : "حدث خطأ ما");
+    }
+    // Only run when message or error changes
+  }, [message, error]);
+
   function handleCancel() {
     setIsEditing(false);
 
@@ -58,12 +67,16 @@ export default function SupplierKitchenCharityProfile() {
     setAddress(user.address);
   }
 
-  async function onSubmit(formData) {
+  function onSubmit(formData) {
     formData.delete("email");
 
-    await formAction(formData);
-
-    if (message) toast.success(message, { duration: 3000 });
+    if (user.status === "pending") {
+      toast.warn("لم يتم الموافقة علي الحساب بعد!");
+      handleCancel();
+    } else if (user.status === "rejected") {
+      toast.error("تم رفض الموافقة علي الحساب!");
+      handleCancel();
+    } else formAction(formData);
 
     setIsEditing(false);
   }
@@ -78,7 +91,12 @@ export default function SupplierKitchenCharityProfile() {
 
           <div className="flex gap-3">
             {isEditing && (
-              <Button buttonType="button" type="danger" onClick={handleCancel}>
+              <Button
+                disabled={isPending}
+                buttonType="button"
+                type="danger"
+                onClick={handleCancel}
+              >
                 <span>
                   <FontAwesomeIcon icon={faPenToSquare} />
                 </span>
@@ -88,6 +106,7 @@ export default function SupplierKitchenCharityProfile() {
 
             {!isEditing && (
               <Button
+                disabled={isPending}
                 buttonType="button"
                 onClick={() => setIsEditing((pre) => !pre)}
               >
@@ -100,8 +119,9 @@ export default function SupplierKitchenCharityProfile() {
 
             {isEditing && (
               <Button
-              // buttonType={!isEditing ? "submit" : "button"}
-              // onClick={() => setIsEditing((pre) => !pre)}
+                disabled={isPending}
+                // buttonType={!isEditing ? "submit" : "button"}
+                // onClick={() => setIsEditing((pre) => !pre)}
               >
                 <span>
                   <FontAwesomeIcon icon={faPenToSquare} />

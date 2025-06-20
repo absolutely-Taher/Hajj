@@ -43,7 +43,7 @@ export default function HydrateKitchenData({
     if (cart) {
       dispatch(setProductsCart(cart)); // set Redux with server data
     }
-  }, [kitchen, products, addresses, cart, dispatch]);
+  }, [kitchen, products, addresses, cart, meals, orders, surplus, dispatch]);
 
   return null;
 }

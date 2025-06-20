@@ -1,6 +1,8 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
+
+import { toast } from "react-toastify";
 import { charitySignupAction } from "../_lib/actions/auth-action";
 import Button from "./Button";
 import FilePicker from "./FilePicker";
@@ -43,15 +45,24 @@ export default function CampainSignup({ currentStep, steps, setStep }) {
     [error, setStep]
   );
 
+  useEffect(() => {
+    if (!Object.keys(error).length) {
+      toast.success("تم إنشاء حساب بنجاح");
+    } else if (error && Object.keys(error).length) {
+      toast.error(typeof error === "string" ? error : "حدث خطأ ما");
+    }
+    // Only run when message or error changes
+  }, [error]);
+
+  function onSubmit(formData) {
+    formAction(formData);
+  }
+
   return (
     <>
       <SignupFormMessage></SignupFormMessage>
 
-      <form
-        className="flex flex-col gap-4"
-        action={formAction}
-        autoComplete="on"
-      >
+      <form className="flex flex-col gap-4" action={onSubmit} autoComplete="on">
         <div className={`${currentStep !== 2 && "absolute opacity-0 -z-999"}`}>
           <PersonalInfo state={formState} />
         </div>

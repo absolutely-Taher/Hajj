@@ -34,7 +34,9 @@ const pages = {
   "kitchen/meals-list": "قائمة العروض",
   "kitchen/orders": "عمليات الشراء",
   "kitchen/leftovers": "الفائض",
-  "kitchen/profile": "ملومات الحساب",
+  "kitchen/profile": "معلومات الحساب",
+  "kitchen/cart": "سلة المشتريات",
+  "kitchen/checkout": "إتمام العملية",
   supplier: "لوحة التحكم",
   "supplier/requests": "الطلبات",
   "supplier/supplies-list": "قائمة العروض",
@@ -99,6 +101,7 @@ function Header() {
           {/* Notifications */}
           <Notification />
 
+          {/* Shoping Cart */}
           {user.role === "Kitchen" && <ProductsCart />}
 
           {/* Profile */}

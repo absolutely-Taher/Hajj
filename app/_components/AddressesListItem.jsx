@@ -6,8 +6,10 @@ import {
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { format } from "date-fns";
 import { useState } from "react";
 import { useFormStatus } from "react-dom";
+import { toast } from "react-toastify";
 import AddEditAddressForm from "./AddEditAddressForm";
 import Modal from "./Modal";
 
@@ -68,15 +70,13 @@ function AddressesListItem({ address }) {
 
         <div className="flex justify-between flex-wrap text-xs text-gray-400 mt-2">
           <span>
-            تاريخ الإضافة:{" "}
-            {new Date(address.createdAt).toLocaleDateString("ar-SA")}
-            {/*  */}
+            تاريخ الإضافة: {format(address.createdAt, "d MMM, yyyy")}
+            {/* {new Date(address.createdAt).toLocaleDateString("ar-SA")} */}
           </span>
 
           <span>
-            تاريخ التعديل:{" "}
-            {new Date(address.updatedAt).toLocaleDateString("ar-SA")}
-            {/*  */}
+            تاريخ التعديل: {format(address.updatedAt, "d MMM, yyyy")}
+            {/* {new Date(address.updatedAt).toLocaleDateString("ar-SA")} */}
           </span>
         </div>
       </div>
@@ -119,7 +119,10 @@ function EditAddressButton({ address }) {
         <Modal.Body>
           <AddEditAddressForm
             address={address}
-            onSubmit={() => setOpenModal(false)}
+            onSubmit={() => {
+              setOpenModal(false);
+              toast.success("تم التعديل علي العنوان بنجاح");
+            }}
           />
         </Modal.Body>
       </Modal>

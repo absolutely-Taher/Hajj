@@ -441,61 +441,76 @@ function FiltersAndSoretrs({
       </div>
 
       {/* Active Filters Display */}
-      {(category !== "all" ||
+      {category !== "all" ||
         (minPrice > price?.min ?? 0) ||
         (maxPrice < price?.max ?? 1000000) ||
-        rating) && (
-        <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t border-gray-200">
-          <div className="text-sm text-gray-500">الفلاتر النشطة:</div>
+        rating ||
+        (status !== "all" && (
+          <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t border-gray-200">
+            <div className="text-sm text-gray-500">الفلاتر النشطة:</div>
 
-          {category !== "all" && (
-            <div className="flex items-center gap-1 bg-primary-100 text-primary-500 text-xs px-2 py-1 rounded-full">
-              <span>{category}</span>
-              <button
-                onClick={() => setCategory(null)}
-                className="hover:text-primary-600"
-                title="إزالة فلتر الفئة"
-                aria-label="إزالة فلتر الفئة"
-              >
-                <FontAwesomeIcon icon={faXmark} />
-              </button>
-            </div>
-          )}
+            {category !== "all" && (
+              <div className="flex items-center gap-1 bg-primary-100 text-primary-500 text-xs px-2 py-1 rounded-full">
+                <span>{category}</span>
+                <button
+                  onClick={() => setCategory(null)}
+                  className="hover:text-primary-600"
+                  title="إزالة فلتر الفئة"
+                  aria-label="إزالة فلتر الفئة"
+                >
+                  <FontAwesomeIcon icon={faXmark} />
+                </button>
+              </div>
+            )}
 
-          {rating && (
-            <div className="flex items-center gap-1 bg-primary-100 text-primary-500 text-xs px-2 py-1 rounded-full">
-              <span>{rating}</span>
-              <button
-                onClick={() => setRating(null)}
-                className="hover:text-primary-600"
-                title="إزالة فلتر التقييم"
-                aria-label="إزالة فلتر التقييم"
-              >
-                <FontAwesomeIcon icon={faXmark} />
-              </button>
-            </div>
-          )}
+            {status !== "all" && (
+              <div className="flex items-center gap-1 bg-primary-100 text-primary-500 text-xs px-2 py-1 rounded-full">
+                <span>{status}</span>
+                <button
+                  onClick={() => setStatus(null)}
+                  className="hover:text-primary-600"
+                  title="إزالة فلتر الحالة"
+                  aria-label="إزالة فلتر الحالة"
+                >
+                  <FontAwesomeIcon icon={faXmark} />
+                </button>
+              </div>
+            )}
 
-          {(minPrice > price.min || maxPrice < price.max) && (
-            <div className="flex items-center gap-1 bg-primary-100 text-primary-500 text-xs px-2 py-1 rounded-full">
-              <span>
-                السعر: {minPrice} - {maxPrice} ر.س
-              </span>
+            {rating && (
+              <div className="flex items-center gap-1 bg-primary-100 text-primary-500 text-xs px-2 py-1 rounded-full">
+                <span>{rating}</span>
+                <button
+                  onClick={() => setRating(null)}
+                  className="hover:text-primary-600"
+                  title="إزالة فلتر التقييم"
+                  aria-label="إزالة فلتر التقييم"
+                >
+                  <FontAwesomeIcon icon={faXmark} />
+                </button>
+              </div>
+            )}
 
-              <button
-                onClick={() =>
-                  handlePriceRangeChange({ min: price.min, max: price.max })
-                }
-                className="hover:text-primary-600"
-                title="إزالة فلتر السعر"
-                aria-label="إزالة فلتر السعر"
-              >
-                <FontAwesomeIcon icon={faXmark} />
-              </button>
-            </div>
-          )}
-        </div>
-      )}
+            {(minPrice > price?.min || maxPrice < price?.max) && (
+              <div className="flex items-center gap-1 bg-primary-100 text-primary-500 text-xs px-2 py-1 rounded-full">
+                <span>
+                  السعر: {minPrice} - {maxPrice} ر.س
+                </span>
+
+                <button
+                  onClick={() =>
+                    handlePriceRangeChange({ min: price.min, max: price.max })
+                  }
+                  className="hover:text-primary-600"
+                  title="إزالة فلتر السعر"
+                  aria-label="إزالة فلتر السعر"
+                >
+                  <FontAwesomeIcon icon={faXmark} />
+                </button>
+              </div>
+            )}
+          </div>
+        ))}
     </section>
   );
 }

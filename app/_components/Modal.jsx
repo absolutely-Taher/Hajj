@@ -8,7 +8,13 @@ import { createPortal } from "react-dom";
 const ModalContext = createContext(null);
 
 // Main Modal component that provides context
-const Modal = ({ isOpen, onClose, size = "md", children }) => {
+const Modal = ({
+  isOpen,
+  onClose,
+  size = "md",
+  children,
+  customClasses = "",
+}) => {
   // Size classes for the modal
   const sizeClasses = {
     sm: "w-full max-w-md",
@@ -49,7 +55,7 @@ const Modal = ({ isOpen, onClose, size = "md", children }) => {
       <div className="fixed inset-0 flex items-center justify-center z-50 p-4 rtl">
         <div className="fixed inset-0 bg-[#000000aa]" onClick={onClose}></div>
         <div
-          className={`${sizeClasses[size]} bg-white rounded-lg shadow-xl z-10 overflow-hidden`}
+          className={`${sizeClasses[size]} ${customClasses} bg-white rounded-lg shadow-xl z-10 overflow-hidden`}
           onClick={handleModalClick}
         >
           {children}

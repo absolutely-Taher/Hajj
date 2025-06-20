@@ -54,13 +54,6 @@ export default function Page() {
               role={role}
             />
           )}
-          {/* {step >= 2 && role === "supplier" && (
-            <SupplierSignup
-              currentStep={step}
-              steps={SIGNUP_STEPS}
-              setStep={setStep}
-            />
-          )} */}
           {step >= 2 && role === "charity" && (
             <CharitySignup
               currentStep={step}

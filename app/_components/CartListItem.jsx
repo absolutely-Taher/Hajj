@@ -3,7 +3,8 @@
 import { faPlus, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { toast } from "react-toastify";
 import {
   addEditKitchenCartAction,
   deleteProductFromKitchenCartAction,
@@ -82,8 +83,15 @@ function DeleteProductForm({ item }) {
       id: item?.id || "",
 
       error: {},
+      message: "",
     }
   );
+
+  const { message } = formState;
+
+  useEffect(() => {
+    if (message) toast.success(message);
+  }, [message]);
 
   function onDeleteSubmition(formState) {
     formState.append("id", item.productId);
@@ -117,8 +125,11 @@ function EditProductForm({ item, quantity, setQuantity, note }) {
       quantity: quantity,
 
       error: {},
+      message: "",
     }
   );
+
+  const { message } = formState;
 
   function onAddSubmition(formState) {
     formState.delete("note");
@@ -130,6 +141,10 @@ function EditProductForm({ item, quantity, setQuantity, note }) {
 
     formAction(formState);
   }
+
+  useEffect(() => {
+    if (message) toast.success(message);
+  }, [message]);
 
   return (
     <form className="flex gap-2" action={onAddSubmition}>

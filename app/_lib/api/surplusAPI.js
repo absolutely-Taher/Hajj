@@ -81,13 +81,11 @@ export async function deleteSurplus(surplusID) {
   } catch (error) {
     console.error(error.response.data);
 
-    return { message: error.response.data.message };
+    return error.response.data;
   }
 }
 
 export async function editSurplus(newSurplus, surplusID) {
-  console.log(newSurplus);
-
   try {
     const formData = new FormData();
     formData.append("title", newSurplus.title);

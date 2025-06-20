@@ -15,6 +15,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useFormStatus } from "react-dom";
 import { useSelector } from "react-redux";
+import { toast } from "react-toastify";
 
 export default function Page() {
   const cart = useSelector((state) => state.productsCart.cart);
@@ -199,11 +200,22 @@ export default function Page() {
                 اختر عنوان التوصيل
               </h2>
 
-              <AddressPicker
-                addresses={addresses}
-                addressID={addressID}
-                setAddressID={setAddressID}
-              />
+              {addressID ? (
+                <AddressPicker
+                  addresses={addresses}
+                  addressID={addressID}
+                  setAddressID={setAddressID}
+                />
+              ) : (
+                <Button size="lg" classes="mx-auto">
+                  <Link href="/kitchen/profile/addresses">
+                    إضافة عنوان{" "}
+                    <span>
+                      <FontAwesomeIcon icon={faChevronLeft} />
+                    </span>
+                  </Link>
+                </Button>
+              )}
             </section>
 
             {/* Order Summary */}
@@ -235,9 +247,18 @@ export default function Page() {
               </div>
 
               <form
-                onSubmit={(e) => {
+                onSubmit={async (e) => {
                   e.preventDefault();
-                  createOrderAction(addressID);
+
+                  let res;
+
+                  if (!addressID) {
+                    toast.error("يجب إضافة عنوان قبل إتمام الطلب");
+                    return;
+                  } else res = await createOrderAction(addressID);
+
+                  if (res.message) toast.success(res.message);
+                  if (res.error) toast.warning(res.error);
                 }}
               >
                 <CreateOrderButton />

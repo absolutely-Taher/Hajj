@@ -1,5 +1,6 @@
 "use client";
 
+import Modal from "@/app/_components/Modal";
 import {
   faBuilding,
   faCalendarAlt,
@@ -14,39 +15,15 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
 import Image from "next/image";
-
-const user = {
-  commercialRegister: {
-    file: {
-      secure_url:
-        "https://res.cloudinary.com/dcgq0qrza/image/upload/v1747737533/Igatha/Public/Kitchens/z3ahr1nxilogo9zz8ixi.pdf",
-      public_id: "Igatha/Public/Kitchens/z3ahr1nxilogo9zz8ixi",
-    },
-  },
-  workPermit: {
-    image: {
-      secure_url:
-        "https://res.cloudinary.com/dcgq0qrza/image/upload/v1747737537/Igatha/Public/Kitchens/hwrcjfi6ny8xrriv5day.png",
-      public_id: "Igatha/Public/Kitchens/hwrcjfi6ny8xrriv5day",
-    },
-  },
-  _id: "682c5bc1d018cafe0a7a36ef",
-  name: "Kitchen #0",
-  email: "kitchen0@igatha.com",
-  phone: "01000000000",
-  role: "Kitchen",
-  isVerified: true,
-  status: "approved",
-  address: "مكة-السعودية",
-  rating: 0,
-  sales: 0,
-  totalBalance: 0,
-  currentBalance: 0,
-  createdAt: "2025-05-20T10:38:57.966Z",
-  updatedAt: "2025-06-18T16:52:43.548Z",
-};
+import { useState } from "react";
+import { useSelector } from "react-redux";
 
 export default function Page() {
+  const user = useSelector((state) => state.auth.user);
+
+  const [openModal1, setOpenModal1] = useState(false);
+  const [openModal2, setOpenModal2] = useState(false);
+
   const getStatusColor = (status) => {
     switch (status) {
       case "active":
@@ -146,7 +123,8 @@ export default function Page() {
             <span>
               <h3 className="font-medium text-gray-800">تاريخ التسجيل</h3>
               <p className="text-sm text-gray-600">
-                {format(user.createdAt, "MMM d, yyyy")}
+                {Object.keys(user).length &&
+                  format(user.createdAt, "MMM d, yyyy")}
               </p>
             </span>
           </div>
@@ -161,7 +139,8 @@ export default function Page() {
             <span>
               <h3 className="font-medium text-gray-800">تاريخ التعديل</h3>
               <p className="text-sm text-gray-600">
-                {format(user.updatedAt, "MMM d, yyyy")}
+                {Object.keys(user).length &&
+                  format(user.updatedAt, "MMM d, yyyy")}
               </p>
             </span>
           </div>
@@ -188,22 +167,26 @@ export default function Page() {
             </div>
 
             <div className="p-4">
-              {user?.commercialRegister?.file ? (
+              {!Object.keys(user).length ? (
+                <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4"></div>
+              ) : !user?.commercialRegister?.file ? (
                 <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
                   <iframe
-                    src={user.commercialRegister.file.secure_url}
+                    src={user?.commercialRegister?.file?.secure_url}
                     className="w-full h-full"
                     title="Commercial Register"
                   />
                 </div>
               ) : (
                 <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
-                  <Image
-                    src={user.commercialRegister.image.secure_url}
-                    alt="Work Permit"
-                    fill
-                    className="object-cover"
-                  />
+                  <button onClick={() => setOpenModal2(true)}>
+                    <Image
+                      src={user?.commercialRegister?.image?.secure_url}
+                      alt="Work Permit"
+                      fill
+                      className="object-cover hover:scale-110 transition cursor-pointer"
+                    />
+                  </button>
                 </div>
               )}
 
@@ -224,22 +207,26 @@ export default function Page() {
             </div>
 
             <div className="p-4">
-              {user?.workPermit?.file ? (
+              {!Object.keys(user).length ? (
+                <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4"></div>
+              ) : !user?.workPermit?.file ? (
                 <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
                   <iframe
-                    src={user.workPermit.file.secure_url}
+                    src={user?.workPermit?.file?.secure_url}
                     className="w-full h-full"
                     title="Commercial Register"
                   />
                 </div>
               ) : (
                 <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
-                  <Image
-                    src={user.workPermit.image.secure_url}
-                    alt="Work Permit"
-                    fill
-                    className="object-cover"
-                  />
+                  <button onClick={() => setOpenModal1(true)}>
+                    <Image
+                      src={user?.workPermit?.image?.secure_url}
+                      alt="Work Permit"
+                      fill
+                      className="object-cover hover:scale-110 transition cursor-pointer"
+                    />
+                  </button>
                 </div>
               )}
 
@@ -249,6 +236,50 @@ export default function Page() {
               </button>
             </div>
           </article>
+
+          <Modal
+            size="xl"
+            isOpen={openModal1}
+            onClose={() => setOpenModal1(false)}
+            customClasses="overflow-y-auto"
+          >
+            <Modal.Body>
+              <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
+                {!Object.keys(user).length ? (
+                  <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4"></div>
+                ) : (
+                  <Image
+                    src={user?.workPermit?.image?.secure_url}
+                    alt="Work Permit"
+                    fill
+                    className="object-cover object-bottom"
+                  />
+                )}
+              </div>
+            </Modal.Body>
+          </Modal>
+
+          <Modal
+            size="xl"
+            isOpen={openModal2}
+            onClose={() => setOpenModal2(false)}
+            customClasses=""
+          >
+            <Modal.Body>
+              <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
+                {!Object.keys(user).length ? (
+                  <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4"></div>
+                ) : (
+                  <Image
+                    src={user?.commercialRegister?.image?.secure_url}
+                    alt="Work Permit"
+                    fill
+                    className="object-cover"
+                  />
+                )}
+              </div>
+            </Modal.Body>
+          </Modal>
         </div>
       </section>
     </main>

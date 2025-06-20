@@ -2,7 +2,8 @@ import { faTrash } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
+import { toast } from "react-toastify";
 import { deleteProductFromKitchenCartAction } from "../_lib/actions/productCart-action";
 
 function ProductsCartListItem({ item, product, onClick }) {
@@ -21,6 +22,7 @@ function ProductsCartListItem({ item, product, onClick }) {
           className="rounded border object-cover"
           loading="lazy"
         />
+
         <div className="flex-1 min-w-0">
           <div className="flex justify-between items-center">
             <span className="font-medium text-gray-800 truncate block">
@@ -48,7 +50,17 @@ function DeleteProductForm({ productID }) {
       id: productID,
 
       error: {},
+      message: "",
     }
+  );
+
+  const { message } = formState;
+
+  useEffect(
+    function () {
+      if (message) toast.success(message);
+    },
+    [message]
   );
 
   function onAddToCart(formState) {

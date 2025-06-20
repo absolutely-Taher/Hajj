@@ -85,7 +85,7 @@ export async function deleteMeal(mealID) {
   } catch (error) {
     console.error(error.response.data);
 
-    return { message: error.response.data.message };
+    return error.response.data;
   }
 }
 

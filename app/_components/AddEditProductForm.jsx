@@ -6,8 +6,9 @@ import {
   faTrash,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import { toast } from "react-toastify";
 import {
   addEditKitchenCartAction,
   deleteProductFromKitchenCartAction,
@@ -37,7 +38,21 @@ function AddEditProductForm({ product }) {
       quantity: quantity,
 
       error: {},
+      message: "",
     }
+  );
+
+  const { message } = formState;
+
+  useEffect(
+    function () {
+      if (message) {
+        toast.success(message);
+
+        formState.message = "";
+      }
+    },
+    [message]
   );
 
   function onAddSubmition(formState) {

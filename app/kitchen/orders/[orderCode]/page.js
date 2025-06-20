@@ -76,7 +76,6 @@ export default async function Page({ params }) {
   const { orderCode } = await params;
   const response = await getOrder(orderCode);
   const order = response.data;
-  console.log(order);
 
   const statusInfo = getStatusInfo(
     order.timeline[order.timeline.length - 1].status

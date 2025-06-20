@@ -9,8 +9,9 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { useSelector } from "react-redux";
+import { toast } from "react-toastify";
 import {
   addEditKitchenCartAction,
   deleteProductFromKitchenCartAction,
@@ -36,8 +37,20 @@ function ProductsItem({ product }) {
       quantity: product.minimumOrderQuantity,
 
       error: {},
+      message: "",
     }
   );
+
+  const { error, message } = formState;
+
+  useEffect(() => {
+    if (message && !Object.keys(error).length) {
+      toast.success(message);
+    } else if (error && Object.keys(error).length) {
+      toast.error(typeof error === "string" ? error : "حدث خطأ ما");
+    }
+    // Only run when message or error changes
+  }, [message, error]);
 
   function onAddToCart(formState) {
     if (!isItemInCart) {
@@ -45,7 +58,6 @@ function ProductsItem({ product }) {
       formState.append("quantity", product.minimumOrderQuantity);
     }
     formState.append("id", product.id);
-
     formAction(formState);
   }
 

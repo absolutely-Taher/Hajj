@@ -13,8 +13,8 @@ import Button from "../../_components/Button";
 
 export default function Page() {
   const meals = useSelector((state) => state.meals.meals);
-  const minPrice = 1;
-  const maxPrice = 250;
+  const minPrice = Math.min(...meals.map((m) => m.appliedPrice));
+  const maxPrice = Math.max(...meals.map((m) => m.appliedPrice));
 
   const categories = new Set();
   meals.forEach((meal) => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { addEditAddressAction } from "../_lib/actions/addresses-action";
 import Button from "./Button";
 import Input from "./Input";
@@ -24,17 +24,20 @@ function AddEditAddressForm({ onSubmit, address = null }) {
       postal_code: address?.postal_code || "61681",
 
       error: {},
+      message: "",
     }
   );
 
-  const { error } = formState;
+  const { error, message } = formState;
+
+  useEffect(() => {
+    if (message) onSubmit();
+  }, [message, onSubmit]);
 
   const handleSubmit = (formState) => {
     formState.append("addressID", address?.id ?? "");
 
     formAction(formState);
-
-    if (onSubmit && !isPending && Object.keys(error).length === 0) onSubmit();
   };
 
   return (

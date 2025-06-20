@@ -5,50 +5,38 @@ import Button from "../_components/Button";
 import Input from "../_components/Input";
 import Logo from "../_components/Logo";
 
-// import { useActiontate } from "react-dom";
-import { useActionState } from "react";
+import { useRouter } from "next/navigation";
+import { useActionState, useEffect } from "react";
+import { toast } from "react-toastify";
 import Spinner from "../_components/Spinner";
 import { loginAction } from "../_lib/actions/auth-action";
 
-/*
-
-Supplyer:
-  supplier15@igatha.com
-  12345Aa$
-
-Kitchen:
-  kitchen0@igatha.com
-  12345Aa$
-
-Charity:
-  charity15@igatha.com
-  12345Aa$
-
-Campaign:
-  campaign15@igatha.com
-  12345Aa$
-
-Admin:
-  super.admin@gmail.com
-  12345Aa$
-
-*/
-
 export default function Page() {
+  const router = useRouter();
   const [formState, formAction, isPending] = useActionState(loginAction, {
     email: "kitchen0@igatha.com",
     password: "12345Aa$",
+
     error: null,
+    message: "",
+    role: "",
   });
 
-  // useEffect(function () {
-  //   async function fetchProducts() {
-  //     await getProducts();
-  //   }
-  //   fetchProducts();
-  // }, []);
+  const { email, password, error, message, role } = formState;
 
-  const { email, password, error } = formState;
+  useEffect(() => {
+    if (error) {
+      toast.error(typeof error === "string" ? error : "حدث خطأ ما");
+    }
+    if (message) {
+      toast.success(message);
+      router.push(`/${role}`);
+    }
+  }, [error, message, role, router]);
+
+  function onSubmit(formData) {
+    formAction(formData);
+  }
 
   return (
     <main className="min-h-screen flex items-center justify-center bg-primary-100 rtl">
@@ -91,7 +79,7 @@ export default function Page() {
         <form
           className="flex flex-col gap-4"
           autoComplete="on"
-          action={formAction}
+          action={onSubmit}
         >
           <Input
             name="email"

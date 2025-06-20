@@ -2,6 +2,8 @@
 
 import { useActionState, useEffect, useMemo, useState } from "react";
 import { CountryDropdown } from "react-country-region-selector";
+
+import { toast } from "react-toastify";
 import { campaignSignupAction } from "../_lib/actions/auth-action";
 import Button from "./Button";
 import FilePicker from "./FilePicker";
@@ -32,6 +34,10 @@ export default function CampainSignup({ currentStep, steps, setStep }) {
 
   const { error } = formState;
 
+  function onSubmit(formData) {
+    formAction(formData);
+  }
+
   useEffect(
     function () {
       if (
@@ -46,15 +52,20 @@ export default function CampainSignup({ currentStep, steps, setStep }) {
     [error, setStep]
   );
 
+  useEffect(() => {
+    if (!Object.keys(error).length) {
+      toast.success("تم إنشاء حساب بنجاح");
+    } else if (error && Object.keys(error).length) {
+      toast.error(typeof error === "string" ? error : "حدث خطأ ما");
+    }
+    // Only run when message or error changes
+  }, [error]);
+
   return (
     <>
       <SignupFormMessage></SignupFormMessage>
 
-      <form
-        action={formAction}
-        className="flex flex-col gap-4"
-        autoComplete="on"
-      >
+      <form action={onSubmit} className="flex flex-col gap-4" autoComplete="on">
         <div className={`${currentStep !== 2 && "absolute opacity-0 -z-999"}`}>
           <PersonalInfo state={formState} />
         </div>

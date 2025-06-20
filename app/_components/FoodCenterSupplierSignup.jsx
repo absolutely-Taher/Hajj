@@ -1,6 +1,8 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
+import { toast } from "react-toastify";
 import { kitchenSupplierSignupAction } from "../_lib/actions/auth-action";
 import Button from "./Button";
 import FilePicker from "./FilePicker";
@@ -14,14 +16,16 @@ export default function FoodCenterSupplierSignup({
   setStep,
   role,
 }) {
-  const [commercialRegistery, setCommercialRegistery] = useState(null);
-  const [workPermit, setWorkPermit] = useState(null);
+  const [commercialRegistery, setCommercialRegistery] = useState([]);
+  const [workPermit, setWorkPermit] = useState([]);
+
+  const router = useRouter();
 
   const [formState, formAction, isPending] = useActionState(
     kitchenSupplierSignupAction,
     {
-      name: "Supplier $1",
-      email: "Supplier1@gatha.com",
+      name: "Food Center 1",
+      email: "foodcenter@igatha.com",
       password: "12345Aa$",
       confirmPassword: "12345Aa$",
       role: role,
@@ -31,10 +35,11 @@ export default function FoodCenterSupplierSignup({
       commercialRegistery: commercialRegistery,
 
       error: {},
+      message: "",
     }
   );
 
-  const { error } = formState;
+  const { error, message } = formState;
 
   useEffect(
     function () {
@@ -50,15 +55,42 @@ export default function FoodCenterSupplierSignup({
     [error, setStep]
   );
 
+  useEffect(() => {
+    if (error && Object.keys(error).length) {
+      toast.error(typeof error === "string" ? error : "حدث خطأ ما");
+    }
+    if (message) {
+      toast.success(message);
+      router.push(`/${role.toLowerCase()}`);
+    }
+  }, [error, message, router, role]);
+
+  function onSubmit(formData) {
+    formData.delete("workPermit");
+    formData.delete("commercialRegistery");
+
+    workPermit.forEach((file) => {
+      formData.append("workPermit", file);
+    });
+    commercialRegistery.forEach((file) => {
+      formData.append("commercialRegistery", file);
+    });
+
+    const res = formAction(formData);
+
+    if (res && res.message && (!res.error || !Object.keys(res.error).length)) {
+      toast.success(res.message);
+    }
+    if (res && typeof res.redirect === "function") {
+      res.redirect();
+    }
+  }
+
   return (
     <>
       <SignupFormMessage></SignupFormMessage>
 
-      <form
-        className="flex flex-col gap-4"
-        action={formAction}
-        autoComplete="on"
-      >
+      <form className="flex flex-col gap-4" action={onSubmit} autoComplete="on">
         <div className={`${currentStep !== 2 && "absolute opacity-0 -z-999"}`}>
           <PersonalInfo state={formState} />
         </div>
@@ -98,30 +130,34 @@ function PersonalInfo({ state }) {
       <SignupFormMessage>معلومات الحملة</SignupFormMessage>
 
       <div className="flex flex-col md:flex-row gap-4">
-        <Input
-          type="text"
-          name="name"
-          id="name"
-          label="الاسم الكامل"
-          placeholder="اسمك الكامل"
-          defaultValue={name}
-          error={error?.name?.errors?.[0]}
-          classes="w-full"
-          autoComplete="name"
-          required
-        />
-        <Input
-          type="text"
-          name="email"
-          id="email"
-          label="البريد الإلكتروني"
-          placeholder="example@email.com"
-          defaultValue={email}
-          error={error?.email?.errors?.[0]}
-          classes="w-full"
-          autoComplete="email"
-          required
-        />
+        <div className="grow">
+          <Input
+            type="text"
+            name="name"
+            id="name"
+            label="الاسم الكامل"
+            placeholder="اسمك الكامل"
+            defaultValue={name}
+            error={error?.name?.errors?.[0]}
+            classes="w-full"
+            autoComplete="name"
+            required
+          />
+        </div>
+        <div className="grow">
+          <Input
+            type="text"
+            name="email"
+            id="email"
+            label="البريد الإلكتروني"
+            placeholder="example@email.com"
+            defaultValue={email}
+            error={error?.email?.errors?.[0]}
+            classes="w-full"
+            autoComplete="email"
+            required
+          />
+        </div>
       </div>
 
       <Input

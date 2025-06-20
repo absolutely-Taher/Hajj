@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { toast } from "react-toastify";
 import { addMealAction, editMealAction } from "../_lib/actions/meals-action";
 import Button from "./Button";
 import FilePicker from "./FilePicker";
@@ -29,10 +30,19 @@ function AddEditMealForm({ onSubmit, meal = null }) {
       minimumOrderQuantity: meal?.minimumOrderQuantity || 12,
 
       error: {},
+      message: "",
     }
   );
 
-  const { error } = formState;
+  const { error, message } = formState;
+
+  useEffect(() => {
+    if (message) {
+      toast.success(message);
+      onSubmit();
+    }
+    // if (Object.keys(error).length) toast.error(error.message);
+  }, [message, onSubmit]);
 
   const handleSubmit = (formState) => {
     formState.delete("images");
@@ -54,7 +64,6 @@ function AddEditMealForm({ onSubmit, meal = null }) {
     }
 
     formAction(formState);
-    if (!isPending && Object.keys(error).length === 0) onSubmit();
   };
 
   return (

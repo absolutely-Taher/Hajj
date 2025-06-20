@@ -115,13 +115,16 @@ export async function addEditAddressAction(_, formData) {
     postal_code: "",
 
     error: {},
+    message: resData.message,
   };
 }
 
 export async function deleteAddressAction(addressID) {
   const resData = await deleteAddress(addressID);
 
-  const delay = await new Promise((res) => setTimeout(res, 1000));
-
   revalidatePath("/kitchen/profile/addresses");
+
+  return {
+    message: resData.message,
+  };
 }

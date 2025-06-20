@@ -47,7 +47,7 @@ const links = [
   },
   {
     href: "/kitchen/meals-list",
-    label: "قائمة العروض",
+    label: "قائمة الوجبات",
     icon: <FontAwesomeIcon icon={faTableList} />,
   },
   {
@@ -69,7 +69,7 @@ export default async function Layout({ children }) {
   const meals = await getKitchenMeals(kitchen._id);
   const kitchenSurplus = await getUserSurplus(kitchen._id);
   const products = await getProducts();
-  const orders = await getOrders();
+  const orders = await getOrders(kitchen._id);
   const addresses = await getAddresses();
   const cart = await getKitchenCart();
   const mealsOrder = await getMealsOrdersByKitchenId(kitchen._id);

@@ -25,13 +25,12 @@ export async function loginAction(_, formData) {
       error: validInputs.error.flatten().fieldErrors,
     };
 
-  // try {
   const resData = await login(
     validInputs.data.email,
     validInputs.data.password
   );
 
-  if (resData?.error)
+  if (!resData?.success)
     return {
       email,
       password,
@@ -42,31 +41,37 @@ export async function loginAction(_, formData) {
   const referer = header.get("referer");
   const origin = referer ? new URL(referer).origin : "unknown";
 
-  if (resData.data.user.role === "Kitchen")
-    redirect(new URL("/kitchen", origin));
+  // if (resData.data.user.role === "Kitchen")
+  //   action = () => redirect(new URL("/kitchen", origin));
 
-  if (resData.data.user.role === "Admin") redirect(new URL("/admin", origin));
+  // if (resData.data.user.role === "Admin")
+  //   action = () => redirect(new URL("/admin", origin));
 
-  if (resData.data.user.role === "Supplier")
-    redirect(new URL("/supplier", origin));
+  // if (resData.data.user.role === "Supplier")
+  //   action = () => redirect(new URL("/supplier", origin));
 
-  if (resData.data.user.role === "Charity")
-    redirect(new URL("/charity", origin));
+  // if (resData.data.user.role === "Charity")
+  //   action = () => redirect(new URL("/charity", origin));
 
-  if (resData.data.user.role === "Campaign")
-    redirect(new URL("/campaign", origin));
-  // } catch (error) {
-  //   return {
-  //     email,
-  //     password,
-  //     error: error.message,
-  //   };
-  // }
+  // if (resData.data.user.role === "Campaign")
+  //   action = () => redirect(new URL("/campaign", origin));
+
+  return {
+    email,
+    password,
+
+    error: null,
+    message: resData.message,
+    role: resData.data.user.role.toLowerCase(),
+  };
 }
 
 export async function logoutAction() {
   await deleteCookies("token");
-  redirect("/");
+
+  return {
+    message: "تم تسجيل الخروج بنجاح",
+  };
 }
 
 const schemaSignup = z.object({
@@ -335,9 +340,15 @@ export async function kitchenSupplierSignupAction(_, formData) {
   const origin = referer ? new URL(referer).origin : "unknown";
 
   if (resData?.data?.supplier?.role.toLowerCase() === "supplier")
-    redirect(new URL("/supplier", origin));
+    return {
+      message: resData.message,
+      // redirect: redirect(new URL("/supplier", origin)),
+    };
 
-  redirect(new URL("/kitchen", origin));
+  return {
+    message: resData.message,
+    // redirect: redirect(new URL("/kitchen", origin)),
+  };
 }
 
 const charitySchemaSignup = z.object({

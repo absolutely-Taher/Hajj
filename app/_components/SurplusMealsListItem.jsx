@@ -10,6 +10,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
 import { useState } from "react";
 import { useFormStatus } from "react-dom";
+import { toast } from "react-toastify";
 import { deleteSurplusAction } from "../_lib/actions/surplus-action";
 import AddEditSurplusForm from "./AddEditSurplusForm";
 import Button from "./Button";
@@ -107,9 +108,12 @@ function SurplusMealsListItem({ leftover }) {
           </Modal>
 
           <form
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
               e.preventDefault();
-              deleteSurplusAction(leftover.id);
+              const res = await deleteSurplusAction(leftover.id);
+
+              if (res.message) toast.success(res.message);
+              if (res.error) toast.success(res.error);
             }}
           >
             <DeleteButon />
@@ -128,7 +132,11 @@ function DeleteButon() {
       type="custom"
       size="sm"
       disabled={pending}
-      classes="bg-red-50 text-red-600 hover:bg-red-100"
+      classes={
+        pending
+          ? "bg-gray-50 text-gray-600 hover:bg-gray-100"
+          : "bg-red-50 text-red-600 hover:bg-red-100"
+      }
     >
       <FontAwesomeIcon icon={faTrash} />
     </Button>

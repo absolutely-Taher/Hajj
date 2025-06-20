@@ -3,24 +3,40 @@
 import { faRightFromBracket } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useFormStatus } from "react-dom";
+import { usePathname, useRouter } from "next/navigation";
+import { useActionState, useEffect } from "react";
 import { useDispatch } from "react-redux";
+import { toast } from "react-toastify";
 import { resetUser } from "../_lib/_store/slices/authSlice";
 import { logoutAction } from "../_lib/actions/auth-action";
 import Logo from "./Logo";
 
 function Sidebar({ links }) {
   const dispatch = useDispatch();
+  const router = useRouter();
+  const [formState, formAction, isPending] = useActionState(logoutAction, {
+    message: "",
+    error: {},
+  });
+
+  const { error, message } = formState;
 
   const pathname = usePathname();
   const root = pathname.split("/")[1];
 
-  function handleSubmit(e) {
-    e.preventDefault();
+  useEffect(
+    function () {
+      if (message) {
+        dispatch(resetUser());
+        toast.success(message);
+        router.push("");
+      }
+    },
+    [message, dispatch, router]
+  );
 
-    dispatch(resetUser());
-    logoutAction();
+  function handleSubmit() {
+    formAction();
   }
 
   return (
@@ -65,31 +81,23 @@ function Sidebar({ links }) {
         })}
       </ul>
 
-      <form onSubmit={handleSubmit} className="">
-        <LogoutButton />
+      <form action={handleSubmit} className="">
+        <button
+          className={`mb-6 rounded-lg w-full flex justify-end items-center gap-4 p-4 ${
+            isPending
+              ? "bg-gray-300 text-gray-600 cursor-not-allowed"
+              : "hover:bg-red-500 hover:text-white cursor-pointer"
+          } transition-colors duration-200 overflow-hidden`}
+        >
+          <span className="hidden font-bold md:block lg:text-2xl">
+            {isPending ? "... جاري الخروج" : "تسجيل خروج"}
+          </span>
+          <span className="flex justify-center items-center w-4 h-4 sm:w-8 sm:h-8 sm:text-2xl">
+            <FontAwesomeIcon icon={faRightFromBracket} />
+          </span>
+        </button>
       </form>
     </nav>
-  );
-}
-
-function LogoutButton() {
-  const { pending } = useFormStatus();
-
-  return (
-    <button
-      className={`mb-6 rounded-lg w-full flex justify-end items-center gap-4 p-4 ${
-        pending
-          ? "bg-gray-300 text-gray-600 cursor-not-allowed"
-          : "hover:bg-red-500 hover:text-white cursor-pointer"
-      } transition-colors duration-200 overflow-hidden`}
-    >
-      <span className="hidden font-bold md:block lg:text-2xl">
-        {pending ? "... جاري الخروج" : "تسجيل خروج"}
-      </span>
-      <span className="flex justify-center items-center w-4 h-4 sm:w-8 sm:h-8 sm:text-2xl">
-        <FontAwesomeIcon icon={faRightFromBracket} />
-      </span>
-    </button>
   );
 }
 

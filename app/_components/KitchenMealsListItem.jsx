@@ -12,6 +12,7 @@ import { format } from "date-fns";
 import Link from "next/link";
 import { useState } from "react";
 import { useFormStatus } from "react-dom";
+import { toast } from "react-toastify";
 import { deleteMealAction } from "../_lib/actions/meals-action";
 import AddEditMealForm from "./AddEditMealForm";
 import Button from "./Button";
@@ -158,9 +159,12 @@ function KitchenMealsListItem({ meal }) {
             </Modal>
 
             <form
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
-                deleteMealAction(meal.slug);
+                const res = await deleteMealAction(meal.slug);
+
+                if (res.message) toast.success(res.message);
+                if (res.error) toast.success(res.error);
               }}
             >
               <DeleteButon />
@@ -180,7 +184,11 @@ function DeleteButon() {
       type="custom"
       size="sm"
       disabled={pending}
-      classes="bg-red-50 text-red-600 hover:bg-red-100"
+      classes={
+        pending
+          ? "bg-gray-50 text-gray-600 hover:bg-gray-100"
+          : "bg-red-50 text-red-600 hover:bg-red-100"
+      }
     >
       <FontAwesomeIcon icon={faTrash} />
     </Button>
