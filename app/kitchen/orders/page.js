@@ -7,6 +7,7 @@ import { useSelector } from "react-redux";
 
 export default function Page() {
   const orders = useSelector((state) => state.orders.orders);
+  console.log(orders);
 
   const searchParams = useSearchParams();
 

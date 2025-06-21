@@ -1,3 +1,4 @@
+import AddProductToCart from "@/app/_components/AddProductToCart";
 import Button from "@/app/_components/Button";
 import ImageSlider from "@/app/_components/ImageSlider";
 import { getProduct } from "@/app/_lib/api/productAPI";
@@ -152,12 +153,10 @@ export default async function Page({ params }) {
           {/* Order Actions */}
           <div className="space-y-3">
             <Button type="primary" className="w-full justify-center">
-              طلب التوريد
+              طلب المنتج
             </Button>
 
-            <Button type="secondary" className="w-full justify-center">
-              استفسار عن المنتج
-            </Button>
+            <AddProductToCart />
           </div>
 
           {/* Payment Methods */}

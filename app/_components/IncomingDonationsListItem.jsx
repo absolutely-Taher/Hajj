@@ -9,19 +9,15 @@ import {
   faTruckLoading,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { format } from "date-fns";
 import Image from "next/image";
 import { useState } from "react";
 import avatar from "../../public/default-user.svg";
+import ImageSlider from "./ImageSlider";
 
 function IncomingDonationsListItem({ donation }) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
-
-  // Format date to display in a more readable format
-  const formatDate = (dateString) => {
-    const options = { year: "numeric", month: "long", day: "numeric" };
-    return new Date(dateString).toLocaleDateString("ar-SA", options);
-  };
 
   // Calculate how long ago the donation was made
   const getTimeAgo = (dateString) => {
@@ -34,19 +30,31 @@ function IncomingDonationsListItem({ donation }) {
       return "اليوم";
     } else if (diffDays === 1) {
       return "الأمس";
+    } else if (diffDays === 2) {
+      return "يومين";
     } else if (diffDays < 7) {
       return `منذ ${diffDays} أيام`;
     } else if (diffDays < 30) {
       const weeks = Math.floor(diffDays / 7);
-      return `منذ ${weeks} ${weeks === 1 ? "أسبوع" : "أسابيع"}`;
+      return `منذ ${
+        weeks === 1 ? "أسبوع" : weeks === 2 ? "أسبوعين" : `أسابيع ${weeks}`
+      }`;
     } else if (diffDays < 365) {
       const months = Math.floor(diffDays / 30);
-      return `منذ ${months} ${months === 1 ? "شهر" : "أشهر"}`;
+      return `منذ ${
+        months === 1 ? "شهر" : months === 2 ? "شهرين" : `أشهر ${months}`
+      }`;
     } else {
       const years = Math.floor(diffDays / 365);
-      return `منذ ${years} ${years === 1 ? "سنة" : "سنوات"}`;
+      return `منذ ${
+        years === 1 ? "سنة" : years === 2 ? "سنتين" : `سنين ${years}`
+      }`;
     }
   };
+
+  const user = donation.userData;
+  const donorType = user?.name?.includes("Supplier") ? "مورد" : "مطبخ";
+  const images = donation.images.map((image) => image.secure_url);
 
   return (
     <li
@@ -59,67 +67,66 @@ function IncomingDonationsListItem({ donation }) {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
+      <ImageSlider images={images} showThumbnails={false} />
+
       {/* Donation header with donor info */}
       <div className="relative">
         {/* Time badge */}
         <div className="absolute top-3 left-3 bg-white bg-opacity-90 text-xs text-gray-600 px-2 py-1 rounded-full flex items-center gap-1 z-10">
           <FontAwesomeIcon icon={faClock} className="text-primary-400" />
-          <span>{getTimeAgo(donation.date)}</span>
+          <span>{getTimeAgo(donation.createdAt)}</span>
         </div>
-        <div className="p-4 pb-0">
-          <div className="flex items-center gap-3">
-            {/* Donor avatar with hover effect */}
-            <div className="relative">
-              <div
-                className={`h-16 w-16 rounded-full overflow-hidden border-2 transition-all duration-300 ${
-                  isHovered
-                    ? "border-primary-400 scale-105"
-                    : "border-primary-300"
-                }`}
-              >
-                <Image
-                  src={donation.imageUrl || avatar}
-                  width={64}
-                  height={64}
-                  alt="صورة المتبرع"
-                  className="object-cover"
-                />
-              </div>
 
-              <div
-                className={`absolute -bottom-1 -right-1 h-5 w-5 flex items-center justify-center rounded-full transition-all duration-300 ${
-                  isHovered ? "bg-primary-400 scale-110" : "bg-primary-300"
-                }`}
-              >
-                <span className="text-white text-[8px] font-bold">
-                  {donation.rating.toFixed(1)}
-                </span>
-              </div>
+        <div className="p-4 pb-0 flex items-center gap-3">
+          {/* Donor avatar with hover effect */}
+          <div className="relative">
+            <figure
+              className={`h-16 w-16 rounded-full overflow-hidden border-2 transition-all duration-300 ${
+                isHovered
+                  ? "border-primary-400 scale-105"
+                  : "border-primary-300"
+              }`}
+            >
+              <Image
+                src={donation.images?.[0]?.secure_url || avatar}
+                width={64}
+                height={64}
+                alt={`صورة ${user?.name}`}
+                className="object-cover"
+              />
+            </figure>
+
+            <div
+              className={`absolute -bottom-1 -right-1 h-5 w-5 flex items-center justify-center rounded-full transition-all duration-300 ${
+                isHovered ? "bg-primary-400 scale-110" : "bg-primary-300"
+              }`}
+            >
+              <span className="text-white text-[8px] font-bold">
+                {user?.rating?.toFixed(1) || "0.0"}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex-1">
+            <h3
+              className={`font-bold text-secondary-800 transition-all duration-300 ${
+                isHovered ? "text-xl text-primary-500" : "text-lg"
+              }`}
+            >
+              {user?.name}
+            </h3>
+
+            <div className="flex items-center gap-2 text-xs text-gray-500 mb-1">
+              <FontAwesomeIcon icon={faCalendarDays} />
+              <span>{format(donation.createdAt, "d MMM, yyyy")}</span>
             </div>
 
-            <div className="flex-1">
-              <h3
-                className={`font-bold text-secondary-800 transition-all duration-300 ${
-                  isHovered ? "text-xl text-primary-500" : "text-lg"
-                }`}
-              >
-                {donation.name}
-              </h3>
-
-              <div className="flex items-center gap-2 text-xs text-gray-500 mb-1">
-                <FontAwesomeIcon icon={faCalendarDays} />
-                {/* <span>{formatDate(donation.date)}</span> */}
-                <span>{donation.date}</span>
-              </div>
-
-              <div className="bg-primary-200 w-fit text-xs text-primary-500 px-2.5 py-1 rounded-full flex items-center gap-1 z-10">
-                <FontAwesomeIcon
-                  icon={donation.id % 2 === 1 ? faTruck : faTruckLoading}
-                  className="text-primary-500"
-                />
-                <span>{donation.id % 2 === 1 ? "حملة" : "مورد"}</span>
-              </div>
-              {/* <Rating rating={donation.rating} classes="text-secondary-400 text-[10px]" /> */}
+            <div className="bg-primary-200 w-fit text-xs text-primary-500 px-2.5 py-1 rounded-full flex items-center gap-1 z-10">
+              <FontAwesomeIcon
+                icon={donorType === "مورد" ? faTruckLoading : faTruck}
+                className="text-primary-500"
+              />
+              <span>{donorType}</span>
             </div>
           </div>
         </div>
@@ -127,6 +134,10 @@ function IncomingDonationsListItem({ donation }) {
 
       {/* Donation content */}
       <div className="p-4 pt-3">
+        <h4 className="font-semibold text-secondary-800 mb-2">
+          {donation.title}
+        </h4>
+
         <div className="mb-3">
           <div className="flex items-center gap-2 text-primary-500 font-semibold mb-2 text-sm">
             <FontAwesomeIcon icon={faBoxesStacked} />
@@ -139,12 +150,12 @@ function IncomingDonationsListItem({ donation }) {
             }`}
           >
             {donation.description}
-            {!isExpanded && donation.description.length > 60 && (
+            {!isExpanded && donation.description?.length > 60 && (
               <div className="absolute bottom-0 left-0 right-0 h-4 bg-gradient-to-t from-gray-50 to-transparent"></div>
             )}
           </div>
 
-          {donation.description.length > 60 && (
+          {donation.description?.length > 60 && (
             <button
               onClick={() => setIsExpanded(!isExpanded)}
               className="text-primary-400 text-xs mt-2 hover:text-primary-500 flex items-center gap-1 font-medium"
@@ -171,14 +182,12 @@ function IncomingDonationsListItem({ donation }) {
         </div>
 
         {/* Action button */}
-        <div className="mt-4">
-          <button className="w-full cursor-pointer flex items-center justify-center gap-2 rounded-lg py-2.5 text-white transition-all duration-300 hover:bg-primary-500 hover:shadow-md hover:shadow-primary-100 bg-primary-400">
-            <span>عرض التفاصيل الكاملة</span>
-            <span className="rotate-y-180">
-              <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
-            </span>
-          </button>
-        </div>
+        <button className="w-full mt-4 cursor-pointer flex items-center justify-center gap-2 rounded-lg py-2.5 text-white transition-all duration-300 hover:bg-primary-500 hover:shadow-md hover:shadow-primary-100 bg-primary-400">
+          <span>عرض التفاصيل الكاملة</span>
+          <span className="rotate-y-180">
+            <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+          </span>
+        </button>
       </div>
     </li>
   );

@@ -3,19 +3,19 @@
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { setUser } from "../_lib/_store/slices/authSlice";
-import { setLeftovers } from "../_lib/_store/slices/leftoversSlice";
+import { setSurplus } from "../_lib/_store/slices/surplusSlice";
 
-export default function HydrateCharityData({ charity, leftovers }) {
+export default function HydrateCharityData({ charity, surplus }) {
   const dispatch = useDispatch();
 
   useEffect(() => {
     if (charity) {
       dispatch(setUser(charity)); // set Redux with server data
     }
-    if (leftovers) {
-      dispatch(setLeftovers(leftovers)); // set Redux with server data
+    if (surplus) {
+      dispatch(setSurplus(surplus)); // set Redux with server data
     }
-  }, [charity, leftovers, dispatch]);
+  }, [charity, surplus, dispatch]);
 
   return null;
 }

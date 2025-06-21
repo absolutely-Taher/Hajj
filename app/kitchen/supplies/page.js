@@ -5,45 +5,10 @@ import ProductsList from "@/app/_components/ProductsList";
 import { useSearchParams } from "next/navigation";
 import { useSelector } from "react-redux";
 
-// Products List:
-// {
-//   _id: "682c4b9f4c5281f3f9984395",
-//   supplierId: "6825a2d50d1c1398ecc68596",
-//   title: "product 2 from supplier-0",
-//   slug: "product-2-from-supplier-0",
-//   desc: "منتج جامد كدا كدا",
-//   price: 100,
-//   discount: 0,
-//   appliedPrice: 100,
-//   images: [
-//     {
-//       secure_url:
-//         "https://res.cloudinary.com/dcgq0qrza/image/upload/v1747733407/Igatha/Public/Products/ylubvxh0ybanglrzd7cr.jpg",
-//       public_id: "Igatha/Public/Products/ylubvxh0ybanglrzd7cr",
-//       _id: "682c4b9f4c5281f3f9984396",
-//       id: "682c4b9f4c5281f3f9984396",
-//     },
-//   ],
-//   stock: 910,
-//   isActive: true,
-//   isDeleted: false,
-//   minimumOrderQuantity: 7,
-//   saleCounter: 90,
-//   createdAt: "2025-05-20T09:30:07.979Z",
-//   updatedAt: "2025-05-20T12:34:28.273Z",
-//   supplierData: {
-//     _id: "6825a2d50d1c1398ecc68596",
-//     name: "Supplier #0",
-//     role: "Supplier",
-//     rating: 0,
-//   },
-//   id: "682c4b9f4c5281f3f9984395",
-// }
-
 export default function Page() {
   const products = useSelector((state) => state.products.products);
-  const minPrice = 1;
-  const maxPrice = 250;
+  const minPrice = Math.min(...products.map((m) => m.appliedPrice));
+  const maxPrice = Math.max(...products.map((m) => m.appliedPrice));
 
   const searchParams = useSearchParams();
 

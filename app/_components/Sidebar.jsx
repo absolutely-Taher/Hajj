@@ -27,9 +27,9 @@ function Sidebar({ links }) {
   useEffect(
     function () {
       if (message) {
-        dispatch(resetUser());
         toast.success(message);
-        router.push("");
+        router.push("/");
+        dispatch(resetUser());
       }
     },
     [message, dispatch, router]

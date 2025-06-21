@@ -3,7 +3,7 @@
 import AddEditSurplusForm from "@/app/_components/AddEditSurplusForm";
 import FiltersAndSoretrs from "@/app/_components/FiltersAndSorters";
 import Modal from "@/app/_components/Modal";
-import SurplusMealsList from "@/app/_components/SurplusMealsList";
+import SurplusList from "@/app/_components/SurplusList";
 import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useSearchParams } from "next/navigation";
@@ -59,7 +59,7 @@ export default function Page() {
       />
 
       <Optimizer>
-        <SurplusMealsList leftovers={sortedSurplus} />
+        <SurplusList leftovers={sortedSurplus} />
       </Optimizer>
     </div>
   );

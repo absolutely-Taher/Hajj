@@ -68,7 +68,11 @@ export default async function Layout({ children }) {
   const kitchen = await getUser();
   const meals = await getKitchenMeals(kitchen._id);
   const kitchenSurplus = await getUserSurplus(kitchen._id);
-  const products = await getProducts();
+  const products = await getProducts("?size=100");
+  const productsData = products.data.filter(
+    (product) => product.isActive && !product.isDeleted
+  );
+
   const orders = await getOrders(kitchen._id);
   const addresses = await getAddresses();
   const cart = await getKitchenCart();
@@ -81,7 +85,7 @@ export default async function Layout({ children }) {
         meals: { meals: meals.data, error: null },
         mealsOrder: { mealsOrder: mealsOrder.data, error: null },
         surplus: { surplus: kitchenSurplus.data, error: null },
-        products: { products: products.data, error: null },
+        products: { products: productsData, error: null },
         orders: { orders: orders.data, error: null },
         addresses: { addresses: addresses.data, error: null },
         productsCart: { cart: cart.success ? cart.data : [], error: null },
@@ -92,7 +96,7 @@ export default async function Layout({ children }) {
         surplus={kitchenSurplus.data}
         meals={meals.data}
         mealsOrder={mealsOrder.data}
-        products={products.data}
+        products={productsData}
         addresses={addresses.data}
         orders={orders.data}
         cart={cart.success ? cart.data : []}

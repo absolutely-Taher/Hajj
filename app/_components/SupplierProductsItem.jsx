@@ -9,6 +9,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 import { useState } from "react";
 import { useFormStatus } from "react-dom";
+import { toast } from "react-toastify";
 import { deleteProductAction } from "../_lib/actions/products-action";
 import AddEditSupplyForm from "./AddEditSupplyForm";
 import Button from "./Button";
@@ -104,9 +105,11 @@ function SupplierProductsItem({ supply }) {
             </Modal>
 
             <form
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
-                deleteProductAction(supply.slug);
+                const res = await deleteProductAction(supply.slug);
+
+                toast.success(res.message);
               }}
             >
               <DeleteButon />
@@ -126,7 +129,11 @@ function DeleteButon() {
       type="custom"
       size="sm"
       disabled={pending}
-      classes="bg-red-50 text-red-600 hover:bg-red-200 w-6 h-6 flex justify-center items-center rounded-full"
+      classes={`${
+        pending
+          ? "bg-gray-50 text-gray-600 hover:bg-gray-200"
+          : "bg-red-50 text-red-600 hover:bg-red-200"
+      } w-6 h-6 flex justify-center items-center rounded-full`}
     >
       <FontAwesomeIcon icon={faTrash} />
     </Button>

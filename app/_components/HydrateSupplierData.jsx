@@ -4,8 +4,15 @@ import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { setUser } from "../_lib/_store/slices/authSlice";
 import { setProducts } from "../_lib/_store/slices/productsSlice";
+import { setRequests } from "../_lib/_store/slices/requestsSlice";
+import { setSurplus } from "../_lib/_store/slices/surplusSlice";
 
-export default function HydrateSupplierData({ supplier, products }) {
+export default function HydrateSupplierData({
+  requests,
+  surplus,
+  supplier,
+  products,
+}) {
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -15,7 +22,13 @@ export default function HydrateSupplierData({ supplier, products }) {
     if (products) {
       dispatch(setProducts(products)); // set Redux with server data
     }
-  }, [supplier, products, dispatch]);
+    if (surplus) {
+      dispatch(setSurplus(surplus)); // set Redux with server data
+    }
+    if (requests) {
+      dispatch(setRequests(requests)); // set Redux with server data
+    }
+  }, [supplier, products, surplus, requests, dispatch]);
 
   return null;
 }

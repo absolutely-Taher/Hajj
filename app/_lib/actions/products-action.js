@@ -22,7 +22,7 @@ const schemaAddProduct = z.object({
       .mime(["image/jpg", "image/jpeg"], "يجب أن تكون الصورة بامتداد jpg")
   ),
 });
-export async function addProductAction(preState, formData) {
+export async function addProductAction(_, formData) {
   const title = formData.get("title");
   const desc = formData.get("desc");
   const discount = Number(formData.get("discount"));
@@ -43,7 +43,6 @@ export async function addProductAction(preState, formData) {
 
   if (!validInputs.success)
     return {
-      // ...preState,
       title,
       desc,
       discount,
@@ -53,6 +52,7 @@ export async function addProductAction(preState, formData) {
       images,
 
       error: z.treeifyError(validInputs.error).properties,
+      message: "",
     };
 
   const resData = await addProduct({
@@ -76,6 +76,7 @@ export async function addProductAction(preState, formData) {
       images,
 
       error: { message: resData.message },
+      message: "",
     };
   }
 
@@ -91,19 +92,18 @@ export async function addProductAction(preState, formData) {
     images,
 
     error: {},
+    message: resData.message,
   };
 }
 
 export async function deleteProductAction(productID) {
   const resData = await deleteProducts(productID);
 
-  // return {
-  //   userID,
-
-  //   error: {},
-  // };
-
   revalidatePath("/supplier/supplies-list");
+
+  return {
+    message: resData.message,
+  };
 }
 
 const schemaEditProduct = z.object({
@@ -159,6 +159,7 @@ export async function editProductAction(_, formData) {
       stock,
 
       error: z.treeifyError(validInputs.error).properties,
+      message: "",
     };
 
   if (oldImages.length + newImages.length === 0)
@@ -171,6 +172,7 @@ export async function editProductAction(_, formData) {
       stock,
 
       error: { images: { errors: ["برجاء رفع صورة واحدة علي الأقل"] } },
+      message: "",
     };
 
   const resData = await editProduct(
@@ -198,6 +200,7 @@ export async function editProductAction(_, formData) {
       stock,
 
       error: { message: resData.message },
+      message: "",
     };
   }
 
@@ -212,5 +215,6 @@ export async function editProductAction(_, formData) {
     stock,
 
     error: {},
+    message: resData.message,
   };
 }

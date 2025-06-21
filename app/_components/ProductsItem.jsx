@@ -47,7 +47,9 @@ function ProductsItem({ product }) {
     if (message && !Object.keys(error).length) {
       toast.success(message);
     } else if (error && Object.keys(error).length) {
-      toast.error(typeof error === "string" ? error : "حدث خطأ ما");
+      toast.error(
+        typeof error.message === "string" ? error.message : "حدث خطأ ما"
+      );
     }
     // Only run when message or error changes
   }, [message, error]);

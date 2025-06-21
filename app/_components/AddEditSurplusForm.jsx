@@ -40,7 +40,7 @@ function AddEditSurplusForm({ onSubmit, leftover = null }) {
   useEffect(() => {
     if (message) {
       onSubmit();
-      toast.success(message + " hellooooo");
+      toast.success(message);
     }
   }, [message, onSubmit]);
 

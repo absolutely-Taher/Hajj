@@ -24,8 +24,8 @@ export default function FoodCenterSupplierSignup({
   const [formState, formAction, isPending] = useActionState(
     kitchenSupplierSignupAction,
     {
-      name: "Food Center 1",
-      email: "foodcenter@igatha.com",
+      name: "Supplyer 1",
+      email: "supplyer1@igatha.com",
       password: "12345Aa$",
       confirmPassword: "12345Aa$",
       role: role,

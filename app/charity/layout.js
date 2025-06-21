@@ -10,6 +10,7 @@ import Header from "../_components/Header";
 import HydrateCharityData from "../_components/HydrateCharityData";
 import { ReduxProvider } from "../_lib/_store/provider";
 import { getUser } from "../_lib/api/authAPI";
+import { getAllSurplus } from "../_lib/api/surplusAPI";
 
 const links = [
   {
@@ -33,12 +34,12 @@ export const dynamic = "force-dynamic";
 
 export default async function Layout({ children }) {
   const charity = await getUser();
-  // const leftovers = await getLeftovers();
+  const surplus = await getAllSurplus();
 
   return (
     <ReduxProvider
       initialState={{
-        // leftovers: { leftovers: leftovers.data, error: null },
+        surplus: { surplus: surplus.data, error: null },
         auth: { user: charity, error: null },
       }}
     >

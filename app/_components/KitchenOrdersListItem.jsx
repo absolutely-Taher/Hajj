@@ -45,17 +45,17 @@ const getStatusInfo = (status) => {
         icon: faClockRotateLeft,
         text: "قيد الانتظار",
       };
-    case "approved":
+    case "shipped":
       return {
         color: "bg-green-100 text-green-700",
         icon: faCheckCircle,
-        text: "تمت الموافقة",
+        text: "خارج للتوصيل",
       };
-    case "rejected":
+    case "delivered":
       return {
         color: "bg-red-100 text-red-700",
         icon: faBan,
-        text: "تم الرفض",
+        text: "تم التسليم",
       };
     default:
       return {
@@ -64,95 +64,6 @@ const getStatusInfo = (status) => {
         text: "قيد الانتظار",
       };
   }
-};
-
-const order = {
-  _id: "68557237416b9eb22cc06aa6",
-  orderCode: "338780",
-  kitchenId: "682c5bc1d018cafe0a7a36ef",
-  shippingAddressId: "684530e44770de5981fe3723",
-  orderItems: [
-    {
-      image: {
-        secure_url:
-          "https://res.cloudinary.com/dcgq0qrza/image/upload/v1747733407/Igatha/Public/Products/ylubvxh0ybanglrzd7cr.jpg",
-        public_id: "Igatha/Public/Products/ylubvxh0ybanglrzd7cr",
-      },
-      productId: "682c4b9f4c5281f3f9984395",
-      supplierId: "6825a2d50d1c1398ecc68596",
-      title: "product 2 from supplier-0",
-      slug: "product-2-from-supplier-0",
-      price: 100,
-      quantity: 9,
-      note: "ملاحظة!!!!",
-      _id: "68557237416b9eb22cc06aa7",
-      id: "68557237416b9eb22cc06aa7",
-    },
-  ],
-  subtotalPrice: 900,
-  shippingPrice: 0,
-  totalPrice: 900,
-  timeline: [
-    {
-      status: "pending",
-      occuredAt: "2025-06-20T14:37:43.516Z",
-      _id: "68557237416b9eb22cc06aa8",
-      id: "68557237416b9eb22cc06aa8",
-    },
-  ],
-  isPaid: false,
-  createdAt: "2025-06-20T14:37:43.519Z",
-  updatedAt: "2025-06-20T14:37:43.519Z",
-  kitchenData: {
-    _id: "682c5bc1d018cafe0a7a36ef",
-    name: "Kitchen #0",
-    role: "Kitchen",
-    rating: 0,
-  },
-  shippingAddressData: {
-    _id: "684530e44770de5981fe3723",
-    userId: "682c5bc1d018cafe0a7a36ef",
-    first_name: "عبدالرحمن",
-    last_name: "محمد",
-    phone_number: "01020348458",
-    apartment: "5",
-    floor: "2",
-    building: "4",
-    street: "البوابة",
-    city: "المدينة",
-    state: "مكة",
-    postal_code: "61681",
-    createdAt: "2025-06-08T06:42:44.565Z",
-    updatedAt: "2025-06-08T06:42:44.565Z",
-    id: "684530e44770de5981fe3723",
-  },
-  suppliersData: [
-    {
-      _id: "6825a2d50d1c1398ecc68596",
-      name: "Supplier #0",
-      role: "Supplier",
-      rating: 0,
-    },
-    {
-      _id: "6825a2d50d1c1398ecc685961",
-      name: "Supplier #0",
-      role: "Supplier",
-      rating: 0,
-    },
-    {
-      _id: "6825a2d50d1c1398ecc685962",
-      name: "Supplier #0",
-      role: "Supplier",
-      rating: 0,
-    },
-    {
-      _id: "6825a2d50d1c1398ecc685963",
-      name: "Supplier #0",
-      role: "Supplier",
-      rating: 0,
-    },
-  ],
-  id: "68557237416b9eb22cc06aa6",
 };
 
 function KitchenOrdersListItem({ order }) {
@@ -217,9 +128,9 @@ function KitchenOrdersListItem({ order }) {
               </>
             ) : (
               <ul className="space-y-1">
-                {order.suppliersData.slice(0, 1).map((supplier) => (
+                {order.suppliersData.slice(0, 2).map((supplier, index) => (
                   <li
-                    key={supplier._id + order._id}
+                    key={supplier._id + index + order._id}
                     className="flex items-center gap-2"
                   >
                     <span className="font-bold text-secondary-800">

@@ -1,6 +1,6 @@
-import SurplusMealsListItem from "./SurplusMealsListItem";
+import SurplusListItem from "./SurplusListItem";
 
-function SurplusMealsList({ leftovers }) {
+function SurplusList({ leftovers }) {
   return (
     <section className="mb-4" aria-labelledby="leftovers-title">
       <div className="flex justify-between items-center mb-4">
@@ -27,9 +27,7 @@ function SurplusMealsList({ leftovers }) {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {leftovers.map((leftover) => {
-            return (
-              <SurplusMealsListItem key={leftover.id} leftover={leftover} />
-            );
+            return <SurplusListItem key={leftover.id} leftover={leftover} />;
           })}
         </div>
       )}
@@ -37,4 +35,4 @@ function SurplusMealsList({ leftovers }) {
   );
 }
 
-export default SurplusMealsList;
+export default SurplusList;

@@ -14,6 +14,8 @@ import HydrateSupplierData from "../_components/HydrateSupplierData";
 import { ReduxProvider } from "../_lib/_store/provider";
 import { getUser } from "../_lib/api/authAPI";
 import { getSupplierProducts } from "../_lib/api/productAPI";
+import { getRequests } from "../_lib/api/supplierRequestsAPI";
+import { getUserSurplus } from "../_lib/api/surplusAPI";
 
 export const dynamic = "force-dynamic";
 
@@ -53,16 +55,24 @@ const links = [
 export default async function Layout({ children }) {
   const supplier = await getUser();
   const products = await getSupplierProducts(supplier._id);
-  // const products = await getProducts();
+  const surplus = await getUserSurplus(supplier._id);
+  const requests = await getRequests(supplier._id);
 
   return (
     <ReduxProvider
       initialState={{
         products: { products: products.data, error: null },
         auth: { user: supplier, error: null },
+        surplus: { surplus: surplus.data, error: null },
+        requests: { requests: requests.data, error: null },
       }}
     >
-      <HydrateSupplierData supplier={supplier} products={products.data} />
+      <HydrateSupplierData
+        surplus={surplus.data}
+        supplier={supplier}
+        products={products.data}
+        requests={requests.data}
+      />
 
       <div className="grid grid-cols-[1fr_auto] grid-rows-[auto_1fr] h-screen">
         <Header />

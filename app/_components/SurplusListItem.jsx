@@ -17,7 +17,7 @@ import Button from "./Button";
 import ImageSlider from "./ImageSlider";
 import Modal from "./Modal";
 
-function SurplusMealsListItem({ leftover }) {
+function SurplusListItem({ leftover }) {
   const [openModal, setOpenModal] = useState(false);
 
   const images = leftover.images.map((image) => image.secure_url);
@@ -143,4 +143,4 @@ function DeleteButon() {
   );
 }
 
-export default SurplusMealsListItem;
+export default SurplusListItem;

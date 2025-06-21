@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { toast } from "react-toastify";
 import {
   addProductAction,
   editProductAction,
@@ -34,10 +35,21 @@ function AddEditSupplyForm({ onSubmit, supply = null }) {
       minimumOrderQuantity: supply?.minimumOrderQuantity || 12,
 
       error: {},
+      message: "",
     }
   );
 
-  const { error } = formState;
+  const { error, message } = formState;
+
+  useEffect(
+    function () {
+      if (message) {
+        onSubmit();
+        toast.success(message);
+      }
+    },
+    [message, onSubmit]
+  );
 
   const handleSubmit = (formState) => {
     formState.delete("images");
@@ -59,7 +71,6 @@ function AddEditSupplyForm({ onSubmit, supply = null }) {
     }
 
     formAction(formState);
-    if (!isPending && Object.keys(error)) onSubmit();
   };
 
   return (
