@@ -15,13 +15,13 @@ import HydrateKitchenData from "../_components/HydrateKitchenData";
 import { ReduxProvider } from "../_lib/_store/provider";
 import { getAddresses } from "../_lib/api/addressAPI";
 import { getUser } from "../_lib/api/authAPI";
-import { getKitchenCart } from "../_lib/api/cartAPI";
 import { getOrders } from "../_lib/api/kitchenOrderAPI";
 import {
   getKitchenMeals,
   getMealsOrdersByKitchenId,
 } from "../_lib/api/mealsAPI";
 import { getProducts } from "../_lib/api/productAPI";
+import { getKitchenCart } from "../_lib/api/productCartAPI";
 import { getUserSurplus } from "../_lib/api/surplusAPI";
 
 const links = [

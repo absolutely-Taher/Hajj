@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useMemo } from "react";
+import { useSelector } from "react-redux";
 import FiltersAndSoretrs from "../_components/FiltersAndSorters";
 import IncomingDonationsList from "../_components/IncomingDonationsList";
 
@@ -65,6 +66,8 @@ const surplus = [
 ];
 
 export default function Page() {
+  const surplus = useSelector((state) => state.surplus.surplus);
+
   const searchParams = useSearchParams();
 
   const searchTerm = searchParams.get("search") || "";

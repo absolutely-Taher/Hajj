@@ -129,7 +129,7 @@ export async function getUser() {
   }
 }
 
-export async function updateKitchenData(newData) {
+export async function updateUserData(newData, role) {
   try {
     const formData = new FormData();
     formData.append("name", newData.name);
@@ -138,7 +138,7 @@ export async function updateKitchenData(newData) {
 
     const token = await getCookies("token");
 
-    const response = await axios.patch("/kitchen", formData, {
+    const response = await axios.patch(`/${role}`, formData, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

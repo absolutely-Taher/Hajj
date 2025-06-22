@@ -54,6 +54,7 @@ export async function addSurplusAction(_, formData) {
     };
   }
 
+  revalidatePath("/charity");
   revalidatePath("/kitchen/leftovers");
   revalidatePath("/kitchen/leftovers/[leftoverID]");
 

@@ -2,10 +2,17 @@
 
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
+import { setAddresses } from "../_lib/_store/slices/addressesSlice";
 import { setUser } from "../_lib/_store/slices/authSlice";
+import { setOrders } from "../_lib/_store/slices/ordersSlice";
 import { setSurplus } from "../_lib/_store/slices/surplusSlice";
 
-export default function HydrateCharityData({ charity, surplus }) {
+export default function HydrateCharityData({
+  charity,
+  surplus,
+  addresses,
+  orders,
+}) {
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -15,7 +22,13 @@ export default function HydrateCharityData({ charity, surplus }) {
     if (surplus) {
       dispatch(setSurplus(surplus)); // set Redux with server data
     }
-  }, [charity, surplus, dispatch]);
+    if (addresses) {
+      dispatch(setAddresses(addresses)); // set Redux with server data
+    }
+    if (orders) {
+      dispatch(setOrders(orders)); // set Redux with server data
+    }
+  }, [charity, surplus, addresses, orders, dispatch]);
 
   return null;
 }

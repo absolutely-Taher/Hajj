@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod/v4";
-import { login, signup, updateKitchenData } from "../api/authAPI";
+import { login, signup, updateUserData } from "../api/authAPI";
 import { deleteCookies } from "../utils/cookies";
 
 const schemaLogin = z.object({
@@ -474,7 +474,7 @@ export async function charitySignupAction(_, formData) {
   redirect(new URL("/charity", origin));
 }
 
-const kitchenSchemaUpdate = z.object({
+const userSchemaUpdate = z.object({
   name: z.string(),
   phone: z
     .string()
@@ -492,9 +492,11 @@ export async function kitchenUpdateAction(_, formData) {
   const phone = formData.get("phone");
   const address = formData.get("address");
 
+  const role = formData.get("role");
+
   // const workPermit = formData.getAll("workPermit");
 
-  const validInputs = kitchenSchemaUpdate.safeParse({
+  const validInputs = userSchemaUpdate.safeParse({
     name,
     phone,
     address,
@@ -525,14 +527,15 @@ export async function kitchenUpdateAction(_, formData) {
   //   };
   // }
 
-  const resData = await updateKitchenData({
-    name: validInputs.data.name,
-    phone: validInputs.data.phone,
-    address: validInputs.data.address,
-    // workPermit: validInputs.data.workPermit,
-  });
-
-  // console.log(resData);
+  const resData = await updateUserData(
+    {
+      name: validInputs.data.name,
+      phone: validInputs.data.phone,
+      address: validInputs.data.address,
+      // workPermit: validInputs.data.workPermit,
+    },
+    role
+  );
 
   if (!resData.success) {
     return {

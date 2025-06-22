@@ -1,15 +1,17 @@
 import Sidebar from "../_components/Sidebar";
 
 import {
-  faCircleCheck,
   faCircleUser,
   faHandHoldingDollar,
+  faList,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Header from "../_components/Header";
 import HydrateCharityData from "../_components/HydrateCharityData";
 import { ReduxProvider } from "../_lib/_store/provider";
+import { getAddresses } from "../_lib/api/addressAPI";
 import { getUser } from "../_lib/api/authAPI";
+import { getOrders } from "../_lib/api/charityOrderAPI";
 import { getAllSurplus } from "../_lib/api/surplusAPI";
 
 const links = [
@@ -19,9 +21,9 @@ const links = [
     icon: <FontAwesomeIcon icon={faHandHoldingDollar} />,
   },
   {
-    href: "/charity/deals",
-    label: "المعاملات",
-    icon: <FontAwesomeIcon icon={faCircleCheck} />,
+    href: "/charity/donations",
+    label: "قائمة التبرعات",
+    icon: <FontAwesomeIcon icon={faList} />,
   },
   {
     href: "/charity/profile",
@@ -35,15 +37,24 @@ export const dynamic = "force-dynamic";
 export default async function Layout({ children }) {
   const charity = await getUser();
   const surplus = await getAllSurplus();
+  const addresses = await getAddresses();
+  const orders = await getOrders(charity._id);
 
   return (
     <ReduxProvider
       initialState={{
         surplus: { surplus: surplus.data, error: null },
         auth: { user: charity, error: null },
+        addresses: { addresses: addresses.data, error: null },
+        orders: { orders: orders.data, error: null },
       }}
     >
-      <HydrateCharityData charity={charity} />
+      <HydrateCharityData
+        addresses={addresses.data}
+        charity={charity}
+        surplus={surplus.data}
+        orders={orders.data}
+      />
 
       <div className="grid grid-cols-[1fr_auto] grid-rows-[auto_1fr] h-screen">
         <Header />

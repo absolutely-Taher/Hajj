@@ -93,7 +93,7 @@ export default async function Page({ params }) {
       </Link>
 
       {/* Header Section */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+      <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
         <h1 className="text-2xl font-bold text-primary-500 mb-2">
           تفاصيل الطلب #{order.orderCode}
         </h1>
@@ -112,10 +112,10 @@ export default async function Page({ params }) {
             <span>{paidStatusInfo.text}</span>
           </span>
         </div>
-      </div>
+      </header>
 
       {/* Main Content Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <main className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Order Items Section */}
         <div className="lg:col-span-2 space-y-6">
           <section className="bg-white rounded-lg shadow-sm p-6">
@@ -338,7 +338,7 @@ export default async function Page({ params }) {
             </div>
           </section>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

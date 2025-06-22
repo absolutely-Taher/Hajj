@@ -54,7 +54,9 @@ export default function SupplierKitchenCharityProfile() {
     if (message && !Object.keys(error).length) {
       toast.success(message);
     } else if (error && Object.keys(error).length) {
-      toast.error(typeof error === "string" ? error : "حدث خطأ ما");
+      toast.error(
+        typeof error.message === "string" ? error.message : "حدث خطأ ما"
+      );
     }
     // Only run when message or error changes
   }, [message, error]);
@@ -69,6 +71,8 @@ export default function SupplierKitchenCharityProfile() {
 
   function onSubmit(formData) {
     formData.delete("email");
+
+    formData.append("role", user.role);
 
     if (user.status === "pending") {
       toast.warn("لم يتم الموافقة علي الحساب بعد!");

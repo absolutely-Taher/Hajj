@@ -6,7 +6,7 @@ import {
   addEditKitchenCart,
   deleteKitchenCart,
   deleteProductFromKitchenCart,
-} from "../api/cartAPI";
+} from "../api/productCartAPI";
 
 export async function deleteKitchenCartAction() {
   const resData = await deleteKitchenCart();
