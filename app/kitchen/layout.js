@@ -15,6 +15,7 @@ import HydrateKitchenData from "../_components/HydrateKitchenData";
 import { ReduxProvider } from "../_lib/_store/provider";
 import { getAddresses } from "../_lib/api/addressAPI";
 import { getUser } from "../_lib/api/authAPI";
+import { getDonatorOrders } from "../_lib/api/charityOrderAPI";
 import { getOrders } from "../_lib/api/kitchenOrderAPI";
 import {
   getKitchenMeals,
@@ -33,6 +34,11 @@ const links = [
   {
     href: "/kitchen/requests",
     label: "الطلبات",
+    icon: <FontAwesomeIcon icon={faFileMedical} />,
+  },
+  {
+    href: "/kitchen/surplusRequests",
+    label: "طلبات الفائض",
     icon: <FontAwesomeIcon icon={faFileMedical} />,
   },
   {
@@ -68,6 +74,7 @@ export default async function Layout({ children }) {
   const kitchen = await getUser();
   const meals = await getKitchenMeals(kitchen._id);
   const kitchenSurplus = await getUserSurplus(kitchen._id);
+  const surplusRequests = await getDonatorOrders(kitchen._id);
   const products = await getProducts("?size=100");
   const productsData = products.data.filter(
     (product) => product.isActive && !product.isDeleted
@@ -85,6 +92,7 @@ export default async function Layout({ children }) {
         meals: { meals: meals.data, error: null },
         mealsOrder: { mealsOrder: mealsOrder.data, error: null },
         surplus: { surplus: kitchenSurplus.data, error: null },
+        surplusRequests: { surplusRequests: surplusRequests.data, error: null },
         products: { products: productsData, error: null },
         orders: { orders: orders.data, error: null },
         addresses: { addresses: addresses.data, error: null },
@@ -94,6 +102,7 @@ export default async function Layout({ children }) {
       <HydrateKitchenData
         kitchen={kitchen}
         surplus={kitchenSurplus.data}
+        surplusRequests={surplusRequests.data}
         meals={meals.data}
         mealsOrder={mealsOrder.data}
         products={productsData}
@@ -107,7 +116,7 @@ export default async function Layout({ children }) {
 
         <Sidebar links={links} />
 
-        <div className="rtl overflow-y-auto transition-shadow shadow-main-mobile xl:shadow-main ">
+        <div className="rtl overflow-y-auto transition-shadow shadow-main-mobile xl:shadow-main">
           <main className="main-container relative mx-auto pb-8">
             {children}
           </main>

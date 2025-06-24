@@ -17,7 +17,7 @@ import Button from "./Button";
 function FiltersAndSoretrs({
   includeSearch,
   price, // = { min: 0, max: 500 },
-  categories = [],
+  categories = [], // = {value, label}
   ratings,
   statuses = [], // ==> [
   //   {value, label},
@@ -146,9 +146,9 @@ function FiltersAndSoretrs({
                 role="menu"
               >
                 {categories.map((cat) => (
-                  <div key={cat} className="flex items-center">
+                  <div key={cat.value} className="flex items-center">
                     <button
-                      onClick={() => handleCategoryFilterChange(cat)}
+                      onClick={() => handleCategoryFilterChange(cat.value)}
                       className={`flex items-center gap-2 cursor-pointer text-sm py-1 px-2 rounded-md w-full text-right ${
                         category === cat
                           ? "bg-primary-100 text-primary-500"
@@ -158,16 +158,16 @@ function FiltersAndSoretrs({
                     >
                       <span
                         className={`w-4 h-4 rounded-full border mr-2 inline-block relative ${
-                          category === cat
+                          category === cat.value
                             ? "border-primary-500"
                             : "border-gray-400"
                         }`}
                       >
-                        {category === cat && (
+                        {category === cat.value && (
                           <span className="absolute inset-0.5 rounded-full bg-primary-500"></span>
                         )}
                       </span>
-                      {cat === "all" ? "جميع الفئات" : cat}
+                      {cat.value === "all" ? "جميع الفئات" : cat.label}
                     </button>
                   </div>
                 ))}

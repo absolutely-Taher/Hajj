@@ -6,14 +6,16 @@ import {
   faMoneyBillTransfer,
   faUserPlus,
   faUsers,
-  faUserTie,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Header from "../_components/Header";
 import HydrateAdminData from "../_components/HydrateAdminData";
 import { ReduxProvider } from "../_lib/_store/provider";
+import { getUserRequests, getUsers } from "../_lib/api/adminAPI";
 import { getUser } from "../_lib/api/authAPI";
+import { getMeals } from "../_lib/api/mealsAPI";
 import { getProducts } from "../_lib/api/productAPI";
+import { getAllSurplus } from "../_lib/api/surplusAPI";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +27,7 @@ const links = [
   },
   {
     href: "/admin/new-users",
-    label: "المستخدمين الجدد",
+    label: "طلبات المستخدمين",
     icon: <FontAwesomeIcon icon={faUserPlus} />,
   },
   {
@@ -38,11 +40,11 @@ const links = [
     label: "الفواتير والمعاملات",
     icon: <FontAwesomeIcon icon={faMoneyBillTransfer} />,
   },
-  {
-    href: "/admin/workers",
-    label: "الموظفين",
-    icon: <FontAwesomeIcon icon={faUserTie} />,
-  },
+  // {
+  //   href: "/admin/workers",
+  //   label: "الموظفين",
+  //   icon: <FontAwesomeIcon icon={faUserTie} />,
+  // },
   {
     href: "/admin/profile",
     label: "الحساب",
@@ -53,27 +55,40 @@ const links = [
 export default async function Layout({ children }) {
   const admin = await getUser();
   const products = await getProducts();
-  // const meals = await getMeals();
-  // const leftovers = await getLeftovers();
+  const meals = await getMeals();
+  const surplus = await getAllSurplus();
+  const userRequests = await getUserRequests("?size=100");
+  const users = await getUsers();
 
   return (
     <ReduxProvider
       initialState={{
+        users: { users: users.data, error: null },
+        userRequests: { userRequests: userRequests.data, error: null },
         products: { products: products.data, error: null },
-        // meals: { meals: meals.data, error: null },
-        // leftovers: { leftovers: leftovers.data, error: null },
+        meals: { meals: meals.data, error: null },
+        surplus: { surplus: surplus.data, error: null },
         auth: { user: admin, error: null },
       }}
     >
-      <HydrateAdminData products={products} admin={admin} />
+      <HydrateAdminData
+        users={users.data}
+        userRequests={userRequests.data}
+        surplus={surplus.data}
+        products={products.data}
+        meals={meals.data}
+        admin={admin}
+      />
 
       <div className="grid grid-cols-[1fr_auto] grid-rows-[auto_1fr] h-screen">
         <Header />
 
         <Sidebar links={links} />
 
-        <div className="rtl overflow-y-auto transition-shadow shadow-main-mobile xl:shadow-maiLn">
-          <main className="main-container relative pb-8">{children}</main>
+        <div className="rtl overflow-y-auto transition-shadow shadow-main-mobile xl:shadow-main">
+          <main className="main-container relative mx-auto pb-8">
+            {children}
+          </main>
         </div>
       </div>
     </ReduxProvider>

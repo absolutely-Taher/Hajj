@@ -74,9 +74,9 @@ export default function Page() {
   const rating = searchParams.get("rating");
   const sortBy = searchParams.get("sortBy") || "date_desc";
 
-  const filters = {
-    rating: rating ? Number(rating) : null,
-  };
+  const filters = useMemo(() => {
+    return { rating: rating ? Number(rating) : null };
+  }, [rating]);
 
   const filteredData = useMemo(() => {
     let result = [...surplus];
@@ -122,7 +122,7 @@ export default function Page() {
     }
 
     return result;
-  }, [searchTerm, filters, sortBy]);
+  }, [searchTerm, filters, sortBy, surplus]);
 
   const sorters = [
     { value: "date_desc", label: "الأحدث أولاً" },
@@ -130,8 +130,6 @@ export default function Page() {
     { value: "rating_desc", label: "الأعلى تقييماً" },
     { value: "rating_asc", label: "الأقل تقييماً" },
   ];
-
-  console.log(surplus);
 
   return (
     <div className="rtl mb-8 mt-3">

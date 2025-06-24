@@ -3,7 +3,6 @@ import Sidebar from "../_components/Sidebar";
 import {
   faBoxesStacked,
   faChartLine,
-  faCircleCheck,
   faCircleUser,
   faFileMedical,
   faTableList,
@@ -13,6 +12,7 @@ import Header from "../_components/Header";
 import HydrateSupplierData from "../_components/HydrateSupplierData";
 import { ReduxProvider } from "../_lib/_store/provider";
 import { getUser } from "../_lib/api/authAPI";
+import { getDonatorOrders } from "../_lib/api/charityOrderAPI";
 import { getSupplierProducts } from "../_lib/api/productAPI";
 import { getRequests } from "../_lib/api/supplierRequestsAPI";
 import { getUserSurplus } from "../_lib/api/surplusAPI";
@@ -31,14 +31,14 @@ const links = [
     icon: <FontAwesomeIcon icon={faFileMedical} />,
   },
   {
+    href: "/supplier/surplusRequests",
+    label: "طلبات الفائض",
+    icon: <FontAwesomeIcon icon={faFileMedical} />,
+  },
+  {
     href: "/supplier/supplies-list",
     label: "قائمة العروض",
     icon: <FontAwesomeIcon icon={faTableList} />,
-  },
-  {
-    href: "/supplier/deals",
-    label: "المعاملات",
-    icon: <FontAwesomeIcon icon={faCircleCheck} />,
   },
   {
     href: "/supplier/leftovers",
@@ -56,6 +56,7 @@ export default async function Layout({ children }) {
   const supplier = await getUser();
   const products = await getSupplierProducts(supplier._id);
   const surplus = await getUserSurplus(supplier._id);
+  const surplusRequests = await getDonatorOrders(supplier._id);
   const requests = await getRequests(supplier._id);
 
   return (
@@ -64,11 +65,13 @@ export default async function Layout({ children }) {
         products: { products: products.data, error: null },
         auth: { user: supplier, error: null },
         surplus: { surplus: surplus.data, error: null },
+        surplusRequests: { surplusRequests: surplusRequests.data, error: null },
         requests: { requests: requests.data, error: null },
       }}
     >
       <HydrateSupplierData
         surplus={surplus.data}
+        surplusRequests={surplusRequests.data}
         supplier={supplier}
         products={products.data}
         requests={requests.data}

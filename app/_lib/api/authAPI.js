@@ -116,8 +116,6 @@ export async function getUser() {
       },
     });
 
-    // console.log("From getUser: ", response.data);
-
     return response.data.data;
   } catch (error) {
     console.error(error.message);

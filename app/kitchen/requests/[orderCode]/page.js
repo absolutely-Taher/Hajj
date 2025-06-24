@@ -1,3 +1,4 @@
+import RequestStatusButton from "@/app/_components/RequestStatusButton";
 import { getMealsOrder } from "@/app/_lib/api/mealsAPI";
 import {
   faBox,
@@ -5,10 +6,8 @@ import {
   faCheckCircle,
   faChevronLeft,
   faClock,
-  faFileInvoice,
   faMapMarkerAlt,
   faPhone,
-  faThumbsUp,
   faTruck,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
@@ -16,102 +15,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
 import Image from "next/image";
 import Link from "next/link";
-import Button from "../../../_components/Button";
-
-// const order = {
-//   _id: "6845b7eb6c97578a31b770c2",
-//   orderCode: "436642",
-//   kitchenId: "682c5bc1d018cafe0a7a36ef",
-//   campaignId: "6845ad832202231151429f4c",
-//   shippingAddressId: "682c631f255386c6f86ed510",
-//   orderItems: [
-//     {
-//       image: {
-//         secure_url:
-//           "https://res.cloudinary.com/dcgq0qrza/image/upload/v1749395435/Igatha/Public/Meals/pqoihmlaz2lq5gohu0rv.jpg",
-//         public_id: "Igatha/Public/Meals/pqoihmlaz2lq5gohu0rv",
-//       },
-//       mealId: "6845a7eb2202231151429f28",
-//       title: "meal 0 from kitchen  0",
-//       slug: "meal-0-from-kitchen--0",
-//       price: 100,
-//       quantity: 10,
-//       note: "اي حاجة",
-//       _id: "6845b7eb6c97578a31b770c3",
-//       id: "6845b7eb6c97578a31b770c3",
-//     },
-//     {
-//       image: {
-//         secure_url:
-//           "https://res.cloudinary.com/dcgq0qrza/image/upload/v1749395435/Igatha/Public/Meals/pqoihmlaz2lq5gohu0rv.jpg",
-//         public_id: "Igatha/Public/Meals/pqoihmlaz2lq5gohu0rv",
-//       },
-//       mealId: "6845a7eb2202231151429f28",
-//       title: "meal 0 from kitchen  0",
-//       slug: "meal-0-from-kitchen--0",
-//       price: 100,
-//       quantity: 10,
-//       note: "اي حاجة",
-//       _id: "6845b7eb6c97578a31b770c33",
-//       id: "6845b7eb6c97578a31b770c33",
-//     },
-//   ],
-//   subtotalPrice: 1000,
-//   shippingPrice: 0,
-//   totalPrice: 2000,
-//   timeline: [
-//     {
-//       status: "pending",
-//       occuredAt: "2025-06-08T16:18:51.980Z",
-//       _id: "6845b7eb6c97578a31b770c4",
-//       id: "6845b7eb6c97578a31b770c4",
-//     },
-//     {
-//       status: "shipped",
-//       occuredAt: "2025-06-08T16:24:27.520Z",
-//       _id: "6845b93b160f9e85d49b4149",
-//       id: "6845b93b160f9e85d49b4149",
-//     },
-//     {
-//       status: "delivered",
-//       occuredAt: "2025-06-08T16:24:42.179Z",
-//       _id: "6845b94a160f9e85d49b4158",
-//       id: "6845b94a160f9e85d49b4158",
-//     },
-//   ],
-//   isPaid: false,
-//   createdAt: "2025-06-08T16:18:52.004Z",
-//   updatedAt: "2025-06-08T16:24:42.181Z",
-//   kitchenData: {
-//     _id: "682c5bc1d018cafe0a7a36ef",
-//     name: "Kitchen #0",
-//     role: "Kitchen",
-//     rating: 0,
-//   },
-//   campaignData: {
-//     _id: "6845ad832202231151429f4c",
-//     name: "Campaign #0",
-//     role: "Campaign",
-//   },
-//   shippingAddressData: {
-//     _id: "682c631f255386c6f86ed510",
-//     userId: "682c5bc1d018cafe0a7a36ef",
-//     first_name: "Abdelrahman",
-//     last_name: "Mohamad",
-//     phone_number: "01020187993",
-//     apartment: "1",
-//     floor: "2",
-//     building: "2",
-//     street: "2",
-//     city: "Mecca",
-//     state: "Mecca",
-//     postal_code: "45645",
-//     createdAt: "2025-05-20T11:10:23.057Z",
-//     updatedAt: "2025-06-08T06:47:13.238Z",
-//     id: "682c631f255386c6f86ed510",
-//   },
-//   id: "6845b7eb6c97578a31b770c2",
-// };
 
 export default async function Page({ params }) {
   const { orderCode } = await params;
@@ -167,18 +70,19 @@ export default async function Page({ params }) {
       {/* Header section */}
       <header className="bg-white rounded-lg shadow-sm p-6 mb-6">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between">
-          <div>
+        <div>
             <div className="flex flex-wrap items-center gap-3 mb-2">
-              <h1 className="text-2xl font-bold text-secondary-800">
+            <h1 className="text-2xl font-bold text-secondary-800">
                 طلب رقم #{order.orderCode}
-              </h1>
-              <span
+            </h1>
+            <span
                 className={`px-3 py-1 rounded-full text-xs font-medium flex items-center gap-1 ${statusInfo.color}`}
-              >
+            >
                 <FontAwesomeIcon icon={statusInfo.icon} />
                 {statusInfo.text}
-              </span>
-            </div>
+            </span>
+          </div>
+
             <div className="flex flex-wrap gap-4 text-sm text-gray-600">
               <div className="flex items-center gap-1">
                 <FontAwesomeIcon
@@ -190,6 +94,7 @@ export default async function Page({ params }) {
                   {format(new Date(order.createdAt), "MMM d, yyyy")}
                 </span>
               </div>
+
               <div className="flex items-center gap-1">
                 <FontAwesomeIcon icon={faClock} className="text-primary-500" />
                 <span>
@@ -197,26 +102,32 @@ export default async function Page({ params }) {
                 </span>
               </div>
             </div>
-          </div>
+        </div>
 
-          <div className="flex gap-2 mt-4 md:mt-0">
-            {latestStatus.status === "pending" && (
-              <Button
-                type="custom"
-                classes="bg-primary-500 text-white hover:bg-primary-600"
-              >
-                <FontAwesomeIcon icon={faThumbsUp} className="ml-2" />
-                الموافقة على الطلب
-              </Button>
+        <div className="flex gap-2 mt-4 md:mt-0">
+            {/* {latestStatus.status === "pending" && (
+          <Button
+            type="custom"
+            classes="bg-primary-500 text-white hover:bg-primary-600"
+          >
+            <FontAwesomeIcon icon={faThumbsUp} className="ml-2" />
+            الموافقة على الطلب
+          </Button>
             )}
 
-            <Button
-              type="custom"
-              classes="border border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white"
-            >
-              <FontAwesomeIcon icon={faFileInvoice} className="ml-2" />
-              عرض الفاتورة
-            </Button>
+          <Button
+            type="custom"
+            classes="border border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white"
+          >
+            <FontAwesomeIcon icon={faFileInvoice} className="ml-2" />
+            عرض الفاتورة
+            </Button> */}
+
+            <RequestStatusButton
+              orderType="meal"
+              orderID={order.id}
+              status={order.timeline[order.timeline.length - 1].status}
+            />
           </div>
         </div>
       </header>
@@ -241,9 +152,6 @@ export default async function Page({ params }) {
                 <h3 className="font-bold text-lg text-secondary-800">
                   {order.campaignData.name}
                 </h3>
-                {/* <p className="text-sm text-gray-600">
-                  {order.campaignData.role}
-                </p> */}
               </div>
             </div>
           </article>
@@ -407,7 +315,7 @@ export default async function Page({ params }) {
             </div>
           </article>
         </aside>
-      </div>
+    </div>
     </main>
   );
 }

@@ -5,6 +5,7 @@ import {
   faLocationDot,
   faSignOut,
   faUser,
+  faUserCircle,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
@@ -14,7 +15,6 @@ import { useFormStatus } from "react-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { resetUser } from "../_lib/_store/slices/authSlice";
 import { logoutAction } from "../_lib/actions/auth-action";
-import Avatar from "./Avatar";
 import Notification from "./Notification";
 import ProductsCart from "./ProductsCart";
 
@@ -112,7 +112,10 @@ function Header() {
                 profileMenuOpen ? "bg-gray-200" : "hover:bg-gray-100"
               }`}
             >
-              <Avatar classes="w-8 h-8 rounded-full border-2 border-primary-300" />
+              <span className="text-2xl rounded-full text-gray-400">
+                <FontAwesomeIcon icon={faUserCircle} />
+              </span>
+              {/* <Avatar classes="" /> */}
               <span className="text-sm font-medium hidden md:inline">
                 {user.name}
               </span>

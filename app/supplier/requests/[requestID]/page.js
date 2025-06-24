@@ -1,4 +1,4 @@
-import SupplierRequestStatusButton from "@/app/_components/SupplierRequestStatusButton";
+import RequestStatusButton from "@/app/_components/RequestStatusButton";
 import { getRequest } from "@/app/_lib/api/supplierRequestsAPI";
 import {
   faBoxesPacking,
@@ -64,7 +64,8 @@ export default async function Page({ params }) {
       case "pending":
         return (
           <>
-            <SupplierRequestStatusButton
+            <RequestStatusButton
+              orderType="product"
               status={status}
               orderID={request.orderId}
             />
@@ -81,7 +82,8 @@ export default async function Page({ params }) {
       case "shipped":
         return (
           <>
-            <SupplierRequestStatusButton
+            <RequestStatusButton
+              orderType="product"
               status={status}
               orderID={request.orderId}
             />

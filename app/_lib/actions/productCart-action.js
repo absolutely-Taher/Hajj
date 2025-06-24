@@ -20,8 +20,6 @@ export async function deleteKitchenCartAction() {
   revalidatePath("/kitchen/cart");
   revalidatePath("/kitchen/supplies");
 
-  console.log(resData.message);
-
   return {
     error: {},
     message: resData.message,
@@ -42,8 +40,6 @@ export async function deleteProductFromKitchenCartAction(_, formData) {
   if (slug) {
     revalidatePath(`/kitchen/supplies/${slug}`);
   }
-
-  console.log(resData.message);
 
   return {
     error: {},
@@ -94,8 +90,6 @@ export async function addEditKitchenCartAction(_, formData) {
   if (slug) {
     revalidatePath(`/kitchen/supplies/${slug}`);
   }
-
-  console.log(resData.message);
 
   return {
     note,

@@ -265,6 +265,7 @@ function SupplierRequestsListItem({ request }) {
                   </div>
                 </div>
               ))}
+
               {request.orderItems.length > 3 && (
                 <span className="text-xs text-gray-400 self-center">
                   +{request.orderItems.length - 3} منتج آخر
@@ -275,21 +276,16 @@ function SupplierRequestsListItem({ request }) {
         )}
 
         {/* Timeline Information */}
-        {orderData?.timeline && orderData.timeline.length > 0 && (
-          <div className="mt-3 pt-3 border-t border-gray-100">
-            <span className="text-xs text-gray-500 mb-1 block">آخر تحديث:</span>
-            <p className="text-sm text-secondary-800 bg-gray-50 p-2 rounded flex items-center gap-2">
-              <FontAwesomeIcon
-                icon={faClockRotateLeft}
-                className="text-primary-400"
-              />
-              {format(
-                new Date(orderData.timeline[0].occuredAt),
-                "d MMM, yyyy - HH:mm"
-              )}
-            </p>
-          </div>
-        )}
+        <div className="mt-3 pt-3 border-t border-gray-100">
+          <span className="text-xs text-gray-500 mb-1 block">آخر تحديث:</span>
+          <p className="text-sm text-secondary-800 bg-gray-50 p-2 rounded flex items-center gap-2">
+            <FontAwesomeIcon
+              icon={faClockRotateLeft}
+              className="text-primary-400"
+            />
+            {format(new Date(orderData.updatedAt), "MMM d, yyyy - HH:mm")}
+          </p>
+        </div>
       </div>
     </li>
   );

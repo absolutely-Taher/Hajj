@@ -52,7 +52,7 @@ function AddEditProductForm({ product }) {
         formState.message = "";
       }
     },
-    [message]
+    [message, formState]
   );
 
   function onAddSubmition(formState) {

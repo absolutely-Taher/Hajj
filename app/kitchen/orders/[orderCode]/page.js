@@ -14,6 +14,7 @@ import {
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { format } from "date-fns";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -43,13 +44,19 @@ const getStatusInfo = (status) => {
         icon: faClockRotateLeft,
         text: "قيد الانتظار",
       };
-    case "approved":
+    case "shipped":
+      return {
+        color: "bg-blue-100 text-blue-700",
+        icon: faTruck,
+        text: "خارج للتوصيل",
+      };
+    case "delivered":
       return {
         color: "bg-green-100 text-green-700",
         icon: faCheckCircle,
-        text: "تمت الموافقة",
+        text: "تم التسليم",
       };
-    case "rejected":
+    case "cancelled":
       return {
         color: "bg-red-100 text-red-700",
         icon: faBan,
@@ -64,22 +71,22 @@ const getStatusInfo = (status) => {
   }
 };
 
-function formatDate(dateString) {
-  return new Date(dateString).toLocaleDateString("ar-SA", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
-
 export default async function Page({ params }) {
   const { orderCode } = await params;
   const response = await getOrder(orderCode);
   const order = response.data;
 
-  const statusInfo = getStatusInfo(
-    order.timeline[order.timeline.length - 1].status
-  );
+  let status = "pending";
+  let event;
+
+  for (event = order.timeline.length - 1; event >= 0; event--) {
+    if (order.timeline[event].isComplete) {
+      status = order.timeline[event].status;
+      break;
+    }
+  }
+
+  const statusInfo = getStatusInfo(status);
   const paidStatusInfo = order.isPaid ? statusMap.paid : statusMap.unpaid;
 
   return (
@@ -192,26 +199,32 @@ export default async function Page({ params }) {
             <h2 className="text-xl font-semibold text-secondary-800 mb-4">
               سجل الطلب
             </h2>
-            <div className="space-y-4">
-              {order.timeline.map((event, index) => (
-                <div key={event._id} className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center">
-                    <FontAwesomeIcon
-                      icon={faClockRotateLeft}
-                      className="text-primary-500"
-                    />
-                  </div>
 
-                  <div className="flex-grow">
-                    <p className="font-medium text-secondary-800">
-                      {getStatusInfo(event.status).text}
-                    </p>
-                    <p className="text-sm text-gray-600">
-                      {formatDate(event.occuredAt)}
-                    </p>
+            <div className="space-y-4">
+              {order.timeline
+                .filter((event) => event.isComplete)
+                .map((event) => (
+                  <div key={event._id} className="flex items-start gap-4">
+                    <div
+                      className={`flex-shrink-0 w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center ${
+                        getStatusInfo(event.status).color
+                      }`}
+                    >
+                      <FontAwesomeIcon
+                        icon={getStatusInfo(event.status).icon}
+                      />
+                    </div>
+
+                    <div className="flex-grow">
+                      <p className="font-medium text-secondary-800">
+                        {getStatusInfo(event.status).text}
+                      </p>
+                      <p className="text-sm text-gray-600">
+                        {format(event.occuredAt, "MMM d, yyyy")}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
             </div>
           </section>
         </div>
@@ -319,10 +332,11 @@ export default async function Page({ params }) {
                 <div>
                   <p className="font-medium text-secondary-800">تاريخ الطلب</p>
                   <p className="text-sm text-gray-600">
-                    {formatDate(order.createdAt)}
+                    {format(order.createdAt, "d MMM, yyyy")}
                   </p>
                 </div>
               </div>
+
               <div className="flex items-center gap-3">
                 <FontAwesomeIcon
                   icon={faBuilding}

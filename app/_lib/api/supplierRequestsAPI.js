@@ -13,7 +13,6 @@ export async function getRequests(supplierId, searchParams = "") {
         },
       }
     );
-    console.log(response.data.data, supplierId);
 
     return response.data;
   } catch (error) {
@@ -41,7 +40,7 @@ export async function getRequest(requestId) {
   }
 }
 
-export async function updateRequestStatus(orderId) {
+export async function updateProductRequestStatus(orderId) {
   try {
     const token = await getCookies("token");
 

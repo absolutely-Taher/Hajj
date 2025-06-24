@@ -3,10 +3,10 @@
 import { faPenToSquare } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
-import { kitchenUpdateAction } from "../_lib/actions/auth-action";
+import { updateUserAction } from "../_lib/actions/auth-action";
 import Button from "./Button";
 import Input from "./Input";
 
@@ -22,17 +22,14 @@ export default function SupplierKitchenCharityProfile() {
   const [dateJoined, setDateJoined] = useState("");
   const [dateUpdated, setDateUpdated] = useState("");
 
-  const [formState, formAction, isPending] = useActionState(
-    kitchenUpdateAction,
-    {
-      name: name,
-      phone: phone,
-      address: address,
+  const [formState, formAction, isPending] = useActionState(updateUserAction, {
+    name: name,
+    phone: phone,
+    address: address,
 
-      error: {},
-      message: "",
-    }
-  );
+    error: {},
+    message: "",
+  });
 
   const { error, message } = formState;
 
@@ -58,21 +55,25 @@ export default function SupplierKitchenCharityProfile() {
         typeof error.message === "string" ? error.message : "حدث خطأ ما"
       );
     }
-    // Only run when message or error changes
-  }, [message, error]);
 
-  function handleCancel() {
-    setIsEditing(false);
+    handleCancel();
+  }, [message, error, handleCancel]);
 
-    setName(user.name);
-    setPhone(user.phone);
-    setAddress(user.address);
-  }
+  const handleCancel = useCallback(
+    function () {
+      setIsEditing(false);
+
+      setName(user.name);
+      setPhone(user.phone);
+      setAddress(user.address);
+    },
+    [setIsEditing, setPhone, setAddress, user]
+  );
 
   function onSubmit(formData) {
     formData.delete("email");
 
-    formData.append("role", user.role);
+    formData.append("role", user.role.toLowerCase());
 
     if (user.status === "pending") {
       toast.warn("لم يتم الموافقة علي الحساب بعد!");
@@ -81,8 +82,6 @@ export default function SupplierKitchenCharityProfile() {
       toast.error("تم رفض الموافقة علي الحساب!");
       handleCancel();
     } else formAction(formData);
-
-    setIsEditing(false);
   }
 
   return (
@@ -214,7 +213,15 @@ export default function SupplierKitchenCharityProfile() {
 
           <div className="flex flex-col">
             <span className="text-sm text-gray-500">حالة الحساب</span>
-            <span className="font-medium">
+            <span
+              className={`font-medium py-1 px-2 rounded-full w-fit ${
+                user.status === "approved"
+                  ? "bg-green-100 text-green-600"
+                  : user.status === "pending"
+                  ? "bg-yellow-100 text-yellow-600"
+                  : "bg-red-100 text-red-600"
+              }`}
+            >
               {isClient
                 ? user.status === "approved"
                   ? "مفعل"

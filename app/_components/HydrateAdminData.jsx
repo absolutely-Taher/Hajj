@@ -3,14 +3,19 @@
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { setUser } from "../_lib/_store/slices/authSlice";
-import { setLeftovers } from "../_lib/_store/slices/leftoversSlice";
+import { setMeals } from "../_lib/_store/slices/mealsSlice";
 import { setProducts } from "../_lib/_store/slices/productsSlice";
+import { setSurplus } from "../_lib/_store/slices/surplusSlice";
+import { setUserRequests } from "../_lib/_store/slices/userRequestsSlice";
+import { setUsers } from "../_lib/_store/slices/usersSlice";
 
 export default function HydrateAdminData({
   admin,
+  users,
+  userRequests,
   products,
   meals,
-  leftovers,
+  surplus,
 }) {
   const dispatch = useDispatch();
 
@@ -18,16 +23,22 @@ export default function HydrateAdminData({
     if (admin) {
       dispatch(setUser(admin)); // set Redux with server data
     }
+    if (users) {
+      dispatch(setUsers(users)); // set Redux with server data
+    }
+    if (userRequests) {
+      dispatch(setUserRequests(userRequests)); // set Redux with server data
+    }
     if (products) {
       dispatch(setProducts(products)); // set Redux with server data
     }
     if (meals) {
       dispatch(setMeals(meals)); // set Redux with server data
     }
-    if (leftovers) {
-      dispatch(setLeftovers(leftovers)); // set Redux with server data
+    if (surplus) {
+      dispatch(setSurplus(surplus)); // set Redux with server data
     }
-  }, [admin, products, meals, leftovers, dispatch]);
+  }, [users, admin, userRequests, products, meals, surplus, dispatch]);
 
   return null;
 }

@@ -485,9 +485,7 @@ const userSchemaUpdate = z.object({
 
   // workPermit: z.array(z.file()).min(1),
 });
-export async function kitchenUpdateAction(_, formData) {
-  // console.log("0--------------0", formData);
-
+export async function updateUserAction(_, formData) {
   const name = formData.get("name");
   const phone = formData.get("phone");
   const address = formData.get("address");
@@ -549,7 +547,7 @@ export async function kitchenUpdateAction(_, formData) {
     };
   }
 
-  revalidatePath("/kitchen/profile");
+  revalidatePath(`/${role}/profile`);
 
   return {
     name,

@@ -4,13 +4,19 @@ import { faThumbsUp, faTruck } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useActionState, useEffect } from "react";
 import { toast } from "react-toastify";
-import { updateRequestStatusAction } from "../_lib/actions/supplierRequests-action";
+import { updateMealRequestStatusAction } from "../_lib/actions/kitchenRequests-action";
+import { updateProductRequestStatusAction } from "../_lib/actions/supplierRequests-action";
+import { updateSurplusRequestStatusAction } from "../_lib/actions/surplus-action";
 import Button from "./Button";
 import Spinner from "./Spinner";
 
-function SupplierRequestStatusButton({ status, orderID }) {
+function RequestStatusButton({ status, orderID, orderType }) {
   const [formState, formAction, isPending] = useActionState(
-    updateRequestStatusAction,
+    orderType === "product"
+      ? updateProductRequestStatusAction
+      : orderType === "surplus"
+      ? updateSurplusRequestStatusAction
+      : updateMealRequestStatusAction,
     {
       error: "",
       message: "",
@@ -27,7 +33,7 @@ function SupplierRequestStatusButton({ status, orderID }) {
       formState.error = "";
       formState.message = "";
     },
-    [message, error]
+    [message, error, formState]
   );
 
   function onSubmit(formData) {
@@ -46,6 +52,8 @@ function SupplierRequestStatusButton({ status, orderID }) {
             ? "bg-gray-500 hover:bg-gray-600"
             : status === "pending"
             ? "bg-yellow-500 hover:bg-yellow-600"
+            : status === "shipped"
+            ? "bg-blue-500 hover:bg-blue-600"
             : "bg-emerald-500 hover:bg-emerald-600"
         }`}
       >
@@ -67,4 +75,4 @@ function SupplierRequestStatusButton({ status, orderID }) {
   );
 }
 
-export default SupplierRequestStatusButton;
+export default RequestStatusButton;

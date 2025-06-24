@@ -9,7 +9,7 @@ export async function getMeals(searchParams = "") {
   } catch (error) {
     console.error(error.response.data.message);
 
-    return { message: error.response.data.message };
+    return error.response.data;
   }
 }
 
@@ -110,8 +110,6 @@ export async function editMeal(newMeal, mealID) {
     });
 
     const token = await getCookies("token");
-
-    console.log(formData, mealID);
 
     const response = await axios.patch(`/meal/${mealID}`, formData, {
       headers: {

@@ -51,7 +51,6 @@ export default function Page() {
   let sortedProducts = filteredProducts;
   if (sortBy) {
     let [field, direction] = sortBy.split("-");
-    console.log(field);
 
     field = field === "price" ? "appliedPrice" : field;
 

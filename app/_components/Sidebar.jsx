@@ -40,7 +40,7 @@ function Sidebar({ links }) {
   }
 
   return (
-    <nav className="row-span-2 col-start-2 xl:w-70 transition-shadow shadow-sidebar-mobile lg:shadow-sidebar flex flex-col items-center gap-6 text-primary-500">
+    <nav className="row-span-2 col-start-2 xl:w-70 transition-shadow shadow-sidebar-mobile lg:shadow-sidebar flex flex-col items-center gap-6 text-primary-500 overflow-y-auto">
       <Logo classes="sm:w-[64px] md:w-[120px] lg:w-[190px]" />
       <ul className="flex-1 w-full flex flex-col">
         {links.map((link, index) => {

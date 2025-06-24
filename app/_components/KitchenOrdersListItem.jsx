@@ -9,6 +9,7 @@ import {
   faLocationDot,
   faMoneyBill,
   faReceipt,
+  faTruck,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -47,15 +48,21 @@ const getStatusInfo = (status) => {
       };
     case "shipped":
       return {
-        color: "bg-green-100 text-green-700",
-        icon: faCheckCircle,
+        color: "bg-blue-100 text-blue-700",
+        icon: faTruck,
         text: "خارج للتوصيل",
       };
     case "delivered":
       return {
+        color: "bg-green-100 text-green-700",
+        icon: faCheckCircle,
+        text: "تم التسليم",
+      };
+    case "cancelled":
+      return {
         color: "bg-red-100 text-red-700",
         icon: faBan,
-        text: "تم التسليم",
+        text: "تم الرفض",
       };
     default:
       return {
@@ -69,9 +76,18 @@ const getStatusInfo = (status) => {
 function KitchenOrdersListItem({ order }) {
   const paidStatusInfo = order.isPaid ? statusMap.paid : statusMap.unpaid;
 
-  const statusInfo = getStatusInfo(
-    order.timeline[order.timeline.length - 1].status
-  );
+  console.log(order);
+  let status = "pending";
+
+  for (let event = order.timeline.length - 1; event >= 0; event--) {
+    if (order.timeline[event].isComplete) {
+      status = order.timeline[event].status;
+      break;
+    }
+  }
+  console.log(status);
+
+  const statusInfo = getStatusInfo(status);
 
   return (
     <li

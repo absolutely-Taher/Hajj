@@ -41,7 +41,7 @@ function SurplusOrderButton({ surplusID }) {
       formState.error = "";
       formState.message = "";
     },
-    [error, message]
+    [error, message, formState, router]
   );
 
   function onSubmit(formData) {

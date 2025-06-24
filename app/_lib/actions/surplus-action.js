@@ -2,7 +2,12 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod/v4";
-import { addSurplus, deleteSurplus, editSurplus } from "../api/surplusAPI";
+import {
+  addSurplus,
+  deleteSurplus,
+  editSurplus,
+  updateSurplusRequestStatus,
+} from "../api/surplusAPI";
 
 const schemaAddSurplus = z.object({
   title: z.string().min(1, "هذا الحقل مطلوب"),
@@ -157,6 +162,27 @@ export async function editSurplusAction(_, formData) {
     description,
 
     error: {},
+    message: resData.message,
+  };
+}
+
+export async function updateSurplusRequestStatusAction(_, formData) {
+  const orderID = formData.get("orderID");
+
+  const resData = await updateSurplusRequestStatus(orderID);
+
+  if (!resData.success) {
+    return {
+      error: resData.message,
+      message: "",
+    };
+  }
+
+  revalidatePath(`/kitchen/requests/${orderID}`);
+  revalidatePath(`/supplier/requests/${orderID}`);
+
+  return {
+    error: "",
     message: resData.message,
   };
 }

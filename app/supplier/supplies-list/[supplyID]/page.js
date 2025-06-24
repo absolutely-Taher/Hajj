@@ -18,6 +18,7 @@ export default async function Page({ params }) {
 
   const response = await getProduct(supplyID);
   const supply = response.data;
+  console.log(supply);
 
   const imagesURLS = supply.images.map((image) => image.secure_url);
 
@@ -34,14 +35,14 @@ export default async function Page({ params }) {
         </Link>
       </nav>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Right Column - Images and Main Info */}
         <div className="lg:col-span-2">
           {/* Image Slider */}
           <ImageSlider images={imagesURLS} discount={supply.discount} />
 
           {/* Supply Description */}
-          <div className="bg-white rounded-lg shadow-sm mb-6">
+          <div className="bg-white rounded-lg shadow-sm mt-6">
             <h2 className="border-b border-gray-200 py-4 px-6 text-xl font-medium relative text-primary-500">
               وصف المنتج
               <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary-500"></span>
@@ -88,7 +89,7 @@ export default async function Page({ params }) {
         </div>
 
         {/* Supply Details Card */}
-        <div className="bg-white rounded-lg shadow-sm p-6 mb-6">
+        <div className="bg-white rounded-lg shadow-sm p-6">
           <div className="mb-4">
             <h1 className="text-2xl font-bold text-secondary-800 mb-2">
               {supply.title}
@@ -168,6 +169,17 @@ export default async function Page({ params }) {
             </div>
           </div>
         </div>
+
+        {supply.adminNotes && (
+          <div className="col-span-full bg-white rounded-lg shadow-sm p-6 mb-6">
+            <h3 className="border-b border-gray-200 py-3 px-6 text-xl font-medium relative text-primary-500">
+              ملاحظات الإدارة
+            </h3>
+            <p className="py-3 px-6 text-sm text-gray-600 font-bold">
+              {supply.adminNotes}
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

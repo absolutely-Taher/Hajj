@@ -1,190 +1,259 @@
 "use client";
 
-import Image from "next/image";
-
-import defaultImage from "@/public/default-image.svg";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faCalendar,
-  faCheck,
   faEnvelope,
   faEye,
+  faFilePdf,
+  faImage,
   faPhone,
   faUser,
-  faXmark,
 } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { format } from "date-fns";
 import Link from "next/link";
 import Button from "./Button";
+import UpdateUserRequestButton from "./UpdateUserRequestButton";
 
-function NewUserListItem({ request }) {
+function UserField({ label, value, icon }) {
   return (
-    <>
-      <>
-        {/* <h2 className="vertical-words shadow-lg rounded-lg p-2 bg-secondary-400 text-xl font-semibold">
-          طلب من {request.type}
-        </h2>
+    <div className="flex items-center gap-2 min-w-0">
+      <span className="flex items-center justify-center h-10 w-10 rounded-full bg-primary-400 text-white">
+        <FontAwesomeIcon icon={icon} />
+      </span>
+      <div className="flex flex-col min-w-0">
+        <span className="text-sm text-gray-500 mb-0.5">{label}</span>
+        <span className="text-base font-medium text-gray-700 truncate">
+          {value || "-"}
+        </span>
+      </div>
+    </div>
+  );
+}
 
-        <Link
-          href={`/admin/new-users/${request.id}`}
-          className="flex flex-col lg:flex-row flex-1 gap-4 shadow-lg rounded-lg p-4 bg-grey-200 hover:bg-grey-400 cursor-pointer"
-        >
-          <Image
-            src={request.image || defaultImage}
-            alt={`صورة ال${request.type}`}
-            // width={350}
-            // height={350}
-            className="lg:w-[350px] rounded-lg lg:p-1 max-w-full h-auto"
-          />
+function DocLink({ doc, label }) {
+  if (!doc) return null;
+  const url = doc.file?.secure_url || doc.image?.secure_url;
+  if (!url) return null;
+  const isPdf = url.endsWith(".pdf");
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-2 px-3 py-1 rounded bg-gray-100 hover:bg-gray-200 text-sm text-gray-700 border border-gray-200"
+    >
+      <FontAwesomeIcon
+        icon={isPdf ? faFilePdf : faImage}
+        className="text-primary-400"
+      />
+      <span>{label}</span>
+    </a>
+  );
+}
 
-          <section className="flex flex-col flex-1">
-            <div className="flex justify-between items-center">
-              <h3 className="text- sm:text-2xl font-bold text-secondary-800">
-                {request.name}
+function renderDocs(requestedData, currentData, role) {
+  // Show all relevant docs for the user type
+  const docs = [];
+  if (role === "Campaign") {
+    docs.push(
+      <DocLink
+        key="cr"
+        doc={
+          requestedData?.commercialRegister || currentData?.commercialRegister
+        }
+        label="السجل التجاري"
+      />,
+      <DocLink
+        key="hra"
+        doc={
+          requestedData?.hajjReferenceArabic || currentData?.hajjReferenceArabic
+        }
+        label="مرجع الحج (عربي)"
+      />,
+      <DocLink
+        key="hrf"
+        doc={
+          requestedData?.hajjReferenceForeign ||
+          currentData?.hajjReferenceForeign
+        }
+        label="مرجع الحج (أجنبي)"
+      />,
+      <DocLink
+        key="hr"
+        doc={requestedData?.hajjReference || currentData?.hajjReference}
+        label="مرجع الحج"
+      />
+    );
+  }
+  if (role === "Kitchen" || role === "Supplier") {
+    docs.push(
+      <DocLink
+        key="cr"
+        doc={
+          requestedData?.commercialRegister || currentData?.commercialRegister
+        }
+        label="السجل التجاري"
+      />,
+      <DocLink
+        key="wp"
+        doc={requestedData?.workPermit || currentData?.workPermit}
+        label="تصريح العمل"
+      />
+    );
+  }
+  if (role === "Charity") {
+    docs.push(
+      <DocLink
+        key="wp"
+        doc={requestedData?.workPermit || currentData?.workPermit}
+        label="تصريح العمل"
+      />
+    );
+  }
+  return (
+    <div className="flex flex-wrap gap-2 mt-2">{docs.filter(Boolean)}</div>
+  );
+}
+
+function renderFields(data, role) {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+      <UserField label="الاسم" value={data?.name} icon={faUser} />
+      <UserField
+        label="البريد الإلكتروني"
+        value={data?.email}
+        icon={faEnvelope}
+      />
+      <UserField label="رقم الجوال" value={data?.phone} icon={faPhone} />
+      <UserField label="نوع العضوية" value={role} icon={faUser} />
+      {data?.address && (
+        <UserField label="العنوان" value={data.address} icon={faUser} />
+      )}
+      {data?.country && (
+        <UserField label="الدولة" value={data.country} icon={faUser} />
+      )}
+      {data?.pilgrimsCount && (
+        <UserField
+          label="عدد الحجاج"
+          value={data.pilgrimsCount}
+          icon={faUser}
+        />
+      )}
+    </div>
+  );
+}
+
+function NewUserListItem({ user }) {
+  const {
+    status,
+    type,
+    role,
+    requestedData,
+    currentData,
+    createdAt,
+    updatedAt,
+  } = user;
+  const isUpdate = type === "update";
+  const statusLabel =
+    status === "pending"
+      ? "بانتظار الموافقة"
+      : status === "approved"
+      ? "تمت الموافقة"
+      : status === "rejected"
+      ? "مرفوض"
+      : status;
+  const statusColor =
+    status === "pending"
+      ? "bg-orange-100 text-orange-500"
+      : status === "approved"
+      ? "bg-green-100 text-green-600"
+      : "bg-red-100 text-red-600";
+
+  return (
+    <article className="flex flex-col lg:flex-row bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border border-gray-100">
+      <section className="flex-1 p-6 flex flex-col justify-between">
+        <header className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+          <div className="flex items-center gap-2">
+            <span
+              className={`px-4 py-1 rounded-full text-sm font-medium ${statusColor}`}
+            >
+              {statusLabel}
+            </span>
+            {/* <span
+              className={`px-4 py-1 rounded-full text-sm font-medium ${
+                user.isVerified
+                  ? "bg-green-100 text-green-600"
+                  : "bg-gray-100 text-gray-600"
+              }`}
+            >
+              {user.isVerified ? "موثق" : "غير موثق"}
+            </span> */}
+
+            <span className="text-xs text-gray-400">
+              {type === "update" ? "تحديث بيانات" : "مستخدم جديد"}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap gap-4">
+            <time className="text-xs text-gray-500" dateTime={createdAt}>
+              <span>تاريخ الإنشاء: </span>
+              {format(createdAt, "MMM dd, yyyy")}
+            </time>
+            <time className="text-xs text-gray-500" dateTime={updatedAt}>
+              <span>تاريخ التحديث: </span>
+              {format(updatedAt, "MMM dd, yyyy")}
+            </time>
+          </div>
+        </header>
+
+        {isUpdate ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <section
+              aria-label="البيانات الحالية"
+              className="bg-gray-50 rounded-lg p-4"
+            >
+              <h3 className="text-base font-semibold text-gray-700 mb-2">
+                البيانات الحالية
               </h3>
-              <p className="font-semibold text-[12px] sm:text-[15px]">
-                {request.date}
-              </p>
-            </div>
+              {renderFields(currentData, role)}
+              {renderDocs(null, currentData, role)}
+            </section>
 
-            <p className="flex-1 text-start bg-white p-3 rounded-xl  lg:text-xl font-light mt-4 mb-3 lg:mt-8 lg:mb-4">
-              {request.description}
-            </p>
+            <section
+              aria-label="البيانات المطلوبة"
+              className="bg-blue-50 rounded-lg p-4"
+            >
+              <h3 className="text-base font-semibold text-blue-700 mb-2">
+                البيانات المطلوبة
+              </h3>
+              {renderFields(requestedData, role)}
+              {renderDocs(requestedData, null, role)}
+            </section>
+          </div>
+        ) : (
+          <section aria-label="بيانات المستخدم الجديد" className="mb-4">
+            {renderFields(requestedData, role)}
+            {renderDocs(requestedData, null, role)}
+          </section>
+        )}
 
-            <p className="bg-primary-400 py-2 px-4 flex items-center justify-center gap-2 text-white rounded-lg hover:bg-primary-500">
-              <span>تفقد الهوية</span>
+        <footer className="flex flex-wrap gap-2 mt-4">
+          <UpdateUserRequestButton requestID={user._id} status={user.status} />
+
+          <Link href={`/admin/new-users/${user._id}`}>
+            <Button
+              type="custom"
+              classes="bg-blue-500 hover:bg-blue-700 text-white"
+            >
               <span>
                 <FontAwesomeIcon icon={faEye} />
               </span>
-            </p>
-          </section>
-        </Link> */}
-      </>
-
-      <li className="flex flex-col-reverse lg:flex-row bg-white rounded-xl shadow-md mb-6 overflow-auto transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg relative">
-        <div className="flex-3/4 p-6 relative">
-          <div className="absolute top-4 left-4 text-sm text-gray-500">
-            18-05-2023
-          </div>
-          <div className="absolute top-4 right-4 bg-orange-100 text-orange-500 px-4 py-1 rounded-full text-sm font-medium">
-            بانتظار الموافقة
-          </div>
-
-          <div className="my-6 pb-2 border-b border-gray-100">
-            <h2 className="text-2xl font-semibold text-gray-800 mb-3">
-              أحمد محمد العامري
-            </h2>
-            <div className="text-gray-500">طلب تسجيل كمستخدم جديد</div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
-            <div className="flex items-center gap-2">
-              <span className="flex items-center justify-center gap-2 min-h-10 min-w-10 rounded-full bg-primary-400 text-white">
-                <FontAwesomeIcon icon={faEnvelope} />
-              </span>
-              <div className="flex flex-col truncate">
-                <span className="text-sm text-gray-500 mb-0.5">
-                  البريد الإلكتروني
-                </span>
-                <span className="text-base font-medium text-gray-700 truncate">
-                  ahmed.alamri@example.com
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <span className="flex items-center justify-center gap-2 h-10 w-10 rounded-full bg-primary-400 text-white">
-                <FontAwesomeIcon icon={faPhone} />
-              </span>
-              <div className="flex flex-col">
-                <span className="text-sm text-gray-500 mb-0.5">رقم الجوال</span>
-                <span className="text-base font-medium text-gray-700">
-                  0512345678
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <span className="flex items-center justify-center gap-2 h-10 w-10 rounded-full bg-primary-400 text-white">
-                <FontAwesomeIcon icon={faUser} />
-              </span>
-              <div className="flex flex-col">
-                <span className="text-sm text-gray-500 mb-0.5">
-                  نوع العضوية
-                </span>
-                <span className="text-base font-medium text-gray-700">
-                  مستخدم عادي
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <span className="flex items-center justify-center gap-2 h-10 w-10 rounded-full bg-primary-400 text-white">
-                <FontAwesomeIcon icon={faCalendar} />
-              </span>
-              <div className="flex flex-col">
-                <span className="text-sm text-gray-500 mb-0.5">
-                  تاريخ الطلب
-                </span>
-                <span className="text-base font-medium text-gray-700">
-                  18 مايو 2023
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <p className="text-gray-600 leading-relaxed mb-6">
-            طلب تسجيل جديد للاستفادة من خدمات المنصة وإتمام معاملات إلكترونية.
-          </p>
-
-          <div className="flex flex-wrap gap-2 mt-4">
-            <Button>
-              <span>
-                <FontAwesomeIcon icon={faCheck} />
-              </span>
-              <span>موافقة</span>
+              <span>عرض التفاصيل</span>
             </Button>
-
-            <Button type="danger">
-              <span>
-                <FontAwesomeIcon icon={faXmark} />
-              </span>
-              <span>رفض</span>
-            </Button>
-
-            <Link href={`/admin/new-users/${request.id}`}>
-              <Button
-                type="custom"
-                classes="bg-blue-500 hover:bg-blue-700 text-white"
-              >
-                <span>
-                  <FontAwesomeIcon icon={faEye} />
-                </span>
-                <span>عرض التفاصيل</span>
-              </Button>
-            </Link>
-          </div>
-        </div>
-
-        <div className="flex-1/4 bg-gray-50 flex items-center justify-center">
-          <div className="flex items-center justify-center w-full h-full bg-gray-100">
-            <svg
-              className="w-1/2 h-1/2 text-gray-300"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-              <circle cx="8.5" cy="8.5" r="1.5"></circle>
-              <polyline points="21 15 16 10 5 21"></polyline>
-            </svg>
-          </div>
-        </div>
-      </li>
-    </>
+          </Link>
+        </footer>
+      </section>
+    </article>
   );
 }
 

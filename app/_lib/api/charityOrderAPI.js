@@ -22,11 +22,32 @@ export async function getOrders(charityId, searchParams = "") {
   }
 }
 
-export async function getOrder(code) {
+export async function getDonatorOrders(userId, searchParams = "") {
   try {
     const token = await getCookies("token");
 
-    const response = await axios.get(`/surplus-order/${code}`, {
+    const response = await axios.get(
+      `/surplus-order?userId=${userId}${searchParams}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    return response.data;
+  } catch (error) {
+    console.error(error.response.data.message);
+
+    return error.response.data;
+  }
+}
+
+export async function getOrder(orderID) {
+  try {
+    const token = await getCookies("token");
+
+    const response = await axios.get(`/surplus-order/${orderID}`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -41,7 +62,6 @@ export async function getOrder(code) {
 }
 
 export async function createOrder(shippingAddressId, surplusId) {
-  console.log(shippingAddressId, surplusId);
   try {
     const token = await getCookies("token");
 

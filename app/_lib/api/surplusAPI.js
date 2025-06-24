@@ -114,3 +114,25 @@ export async function editSurplus(newSurplus, surplusID) {
     return error.response.data;
   }
 }
+
+export async function updateSurplusRequestStatus(orderId) {
+  try {
+    const token = await getCookies("token");
+
+    const response = await axios.patch(
+      `/surplus-order/${orderId}`,
+      {},
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    return response.data;
+  } catch (error) {
+    console.error(error.response.data.message);
+
+    return error.response.data;
+  }
+}

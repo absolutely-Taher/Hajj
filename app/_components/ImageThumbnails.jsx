@@ -19,7 +19,6 @@ function ImageThumbnails({
     if (img?.public_id) oldImages.push(img);
     else newImages.push(img);
   });
-  // console.log(oldImages, newImages);
 
   useEffect(() => {
     // Convert File objects to data URLs

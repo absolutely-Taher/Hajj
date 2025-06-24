@@ -5,6 +5,7 @@ import { useDispatch } from "react-redux";
 import { setUser } from "../_lib/_store/slices/authSlice";
 import { setProducts } from "../_lib/_store/slices/productsSlice";
 import { setRequests } from "../_lib/_store/slices/requestsSlice";
+import { setSurplusRequests } from "../_lib/_store/slices/surplusRequestsSlice";
 import { setSurplus } from "../_lib/_store/slices/surplusSlice";
 
 export default function HydrateSupplierData({
@@ -12,6 +13,7 @@ export default function HydrateSupplierData({
   surplus,
   supplier,
   products,
+  surplusRequests,
 }) {
   const dispatch = useDispatch();
 
@@ -28,7 +30,10 @@ export default function HydrateSupplierData({
     if (requests) {
       dispatch(setRequests(requests)); // set Redux with server data
     }
-  }, [supplier, products, surplus, requests, dispatch]);
+    if (surplusRequests) {
+      dispatch(setSurplusRequests(surplusRequests)); // set Redux with server data
+    }
+  }, [supplier, products, surplus, requests, surplusRequests, dispatch]);
 
   return null;
 }

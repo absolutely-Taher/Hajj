@@ -14,7 +14,6 @@ export default function ImageSlider({
 }) {
   // Image slider state
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(false);
 
   // Function to cycle through the images with fade effect
   const showNextImage = useCallback(() => {

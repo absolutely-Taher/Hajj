@@ -9,7 +9,10 @@ import ordersReducer from "./slices/ordersSlice";
 import productsCartReducer from "./slices/productsCartSlice";
 import productsReducer from "./slices/productsSlice";
 import requestsReducer from "./slices/requestsSlice";
+import surplusRequestsReducer from "./slices/surplusRequestsSlice";
 import surplusReducer from "./slices/surplusSlice";
+import userRequestsReducer from "./slices/userRequestsSlice";
+import usersReducer from "./slices/usersSlice";
 
 export function makeStore(preloadedState) {
   return configureStore({
@@ -21,8 +24,11 @@ export function makeStore(preloadedState) {
       mealsOrder: mealsOrderReducer,
       productsCart: productsCartReducer,
       surplus: surplusReducer,
+      surplusRequests: surplusRequestsReducer,
       addresses: addressesReducer,
       requests: requestsReducer,
+      userRequests: userRequestsReducer,
+      users: usersReducer,
     },
     preloadedState,
   });

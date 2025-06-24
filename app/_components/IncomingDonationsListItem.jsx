@@ -54,7 +54,7 @@ function IncomingDonationsListItem({ donation }) {
   };
 
   const user = donation.userData;
-  const donorType = user?.name?.includes("Supplier") ? "مورد" : "مطبخ";
+  const donorType = user?.role === "Supplier" ? "مورد" : "مطبخ";
   const images = donation.images.map((image) => image.secure_url);
 
   return (

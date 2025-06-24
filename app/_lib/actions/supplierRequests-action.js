@@ -1,12 +1,12 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { updateRequestStatus } from "../api/supplierRequestsAPI";
+import { updateProductRequestStatus } from "../api/supplierRequestsAPI";
 
-export async function updateRequestStatusAction(_, formData) {
+export async function updateProductRequestStatusAction(_, formData) {
   const orderID = formData.get("orderID");
 
-  const resData = await updateRequestStatus(orderID);
+  const resData = await updateProductRequestStatus(orderID);
 
   if (!resData.success) {
     return {

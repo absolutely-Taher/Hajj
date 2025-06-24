@@ -2,40 +2,86 @@
 
 import { faPenToSquare } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useState } from "react";
+import { format } from "date-fns";
+import { useActionState, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import { toast } from "react-toastify";
+import { updateUserAction } from "../_lib/actions/auth-action";
 import Button from "./Button";
 import Input from "./Input";
 
 export default function ProfileDetails() {
   const user = useSelector((state) => state.auth.user);
 
+  const [isClient, setIsClient] = useState(false);
+
   const [isEditing, setIsEditing] = useState(false);
-  const [name, setName] = useState(user.name);
-  const [email, setEmail] = useState(user.email);
-  const [phone, setPhone] = useState(user.phone);
-  const [address, setAddress] = useState(user.address);
-  const [country, setCountry] = useState(user.country);
+  const [name, setName] = useState(user.name || "جاري التحميل ...");
+  const [phone, setPhone] = useState(user.phone || "جاري التحميل ...");
+  const [dateJoined, setDateJoined] = useState("");
+  const [dateUpdated, setDateUpdated] = useState("");
+
+  const [formState, formAction, isPending] = useActionState(updateUserAction, {
+    name: name,
+    phone: phone,
+
+    error: {},
+    message: "",
+  });
+
+  const { error, message } = formState;
+
+  useEffect(
+    function () {
+      setIsClient(true);
+
+      setDateJoined(
+        format(new Date(user.createdAt || Date.now()), "MMM d, yyyy")
+      );
+      setDateUpdated(
+        format(new Date(user.updatedAt || Date.now()), "MMM d, yyyy")
+      );
+    },
+    [user.createdAt, user.updatedAt]
+  );
+
+  useEffect(() => {
+    if (message && !Object.keys(error).length) {
+      toast.success(message);
+    } else if (error && Object.keys(error).length) {
+      toast.error(
+        typeof error.message === "string" ? error.message : "حدث خطأ ما"
+      );
+    }
+    // Only run when message or error changes
+  }, [message, error]);
 
   function handleCancel() {
     setIsEditing(false);
 
     setName(user.name);
-    setEmail(user.email);
     setPhone(user.phone);
-    setAddress(user.address);
-    setCountry(user.country);
   }
 
-  function handleEditSave() {
-    setIsEditing((pre) => !pre);
+  function onSubmit(formData) {
+    formData.delete("email");
 
-    if (!isEditing) return;
+    formData.append("role", user.role);
+
+    if (user.status === "pending") {
+      toast.warn("لم يتم الموافقة علي الحساب بعد!");
+      handleCancel();
+    } else if (user.status === "rejected") {
+      toast.error("تم رفض الموافقة علي الحساب!");
+      handleCancel();
+    } else formAction(formData);
+
+    setIsEditing(false);
   }
 
   return (
     <div className="bg-white rounded-xl shadow-md p-6 flex-2/3">
-      <div className="mb-8">
+      <form action={onSubmit} className="mb-8">
         <div className="flex justify-between items-center pb-3 mb-4 border-b border-gray-200">
           <h3 className="text-lg font-semibold text-primary">
             المعلومات الشخصية
@@ -43,7 +89,12 @@ export default function ProfileDetails() {
 
           <div className="flex gap-3">
             {isEditing && (
-              <Button type="danger" onClick={handleCancel}>
+              <Button
+                disabled={isPending}
+                buttonType="button"
+                type="danger"
+                onClick={handleCancel}
+              >
                 <span>
                   <FontAwesomeIcon icon={faPenToSquare} />
                 </span>
@@ -51,112 +102,112 @@ export default function ProfileDetails() {
               </Button>
             )}
 
-            <Button onClick={handleEditSave}>
-              <span>
-                <FontAwesomeIcon icon={faPenToSquare} />
-              </span>
-              <span>{isEditing ? "حفظ" : "تعديل"}</span>
-            </Button>
+            {!isEditing && (
+              <Button
+                disabled={isPending}
+                buttonType="button"
+                onClick={() => setIsEditing((pre) => !pre)}
+              >
+                <span>
+                  <FontAwesomeIcon icon={faPenToSquare} />
+                </span>
+                <span>تعديل</span>
+              </Button>
+            )}
+
+            {isEditing && (
+              <Button
+                disabled={isPending}
+                // buttonType={!isEditing ? "submit" : "button"}
+                // onClick={() => setIsEditing((pre) => !pre)}
+              >
+                <span>
+                  <FontAwesomeIcon icon={faPenToSquare} />
+                </span>
+                <span>حفظ</span>
+              </Button>
+            )}
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <Input
+            name="name"
             id="name"
             label="الإسم"
             placeholder="الإسم"
+            autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            disabled={false}
+            error={error?.name?.errors[0]}
+            disabled={isPending}
+            disabledNoStyle={!isEditing}
             classes={`font-medium ${
-              isEditing ? "" : "px-[0px] py-[0px] border-[0px]"
+              isEditing ? "" : "px-[0px] py-[0px] border-[0px] cursor-text"
             }`}
           />
 
           <Input
+            name="email"
             id="email"
+            autoComplete="email"
+            disabled={isPending}
             label="البريد الإلكتروني"
             placeholder="البريد الإلكتروني"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            disabled={false}
-            classes={`font-medium ${
-              isEditing ? "" : "px-[0px] py-[0px] border-[0px]"
-            }`}
+            value={user.email}
+            disabledNoStyle={!isEditing}
+            classes={`font-medium px-[0px] py-[0px] border-[0px] cursor-text`}
           />
 
           <Input
+            name="phone"
             id="phone"
             label="رقم الهاتف"
             placeholder="رقم الهاتف"
+            autoComplete="phone"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            disabled={false}
+            error={error?.phone?.errors[0]}
+            disabled={isPending}
+            disabledNoStyle={!isEditing}
             classes={`font-medium ${
-              isEditing ? "" : "px-[0px] py-[0px] border-[0px]"
+              isEditing ? "" : "px-[0px] py-[0px] border-[0px] cursor-text"
             }`}
           />
-
-          {address && (
-            <Input
-              id="address"
-              label="العنوان"
-              placeholder="العنوان"
-              value={address}
-              onChange={(e) => setAddress(e.target.value)}
-              disabled={false}
-              classes={`font-medium ${
-                isEditing ? "" : "px-[0px] py-[0px] border-[0px]"
-              }`}
-            />
-          )}
-
-          {/* {country && (
-            <Input
-              id="countery"
-              label="البلد"
-              placeholder="البلد"
-              value={country}
-              onChange={(e) => setCountry(e.target.value)}
-              disabled={false}
-              classes={`font-medium ${
-                isEditing ? "" : "px-[0px] py-[0px] border-[0px]"
-              }`}
-            />
-          )} */}
         </div>
-      </div>
+      </form>
 
       <div className="mb-8">
         <div className="flex justify-between items-center pb-3 mb-4 border-b border-gray-200">
           <h3 className="text-lg font-semibold text-primary">معلومات الحساب</h3>
-          {/* <Button onClick={() => setIsEditing((pre) => !pre)}>
-            <span>
-              <FontAwesomeIcon icon={faPenToSquare} />
-            </span>
-            <span>Edit</span>
-          </Button> */}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* <div className="flex flex-col">
-            <span className="text-sm text-gray-500">Username</span>
-            <span className="font-medium">johnsmith</span>
-          </div> */}
-
           <div className="flex flex-col">
-            <label className="text-sm text-gray-500">تاريخ الانضمام</label>
-            <span className="font-medium">March 12, 2023</span>
+            <span className="text-sm text-gray-500">تاريخ الانضمام</span>
+            <span className="font-medium">
+              {isClient ? dateJoined : "جاري التحميل ..."}
+            </span>
           </div>
 
           <div className="flex flex-col">
-            <label className="text-sm text-gray-500">حالة الحساب</label>
-            <span className="font-medium">مفعل</span>
+            <span className="text-sm text-gray-500">حالة الحساب</span>
+            <span className="font-medium">
+              {isClient
+                ? user.status === "approved"
+                  ? "مفعل"
+                  : user.status === "pending"
+                  ? "جاري المعاينة"
+                  : "غير مفعل"
+                : "جاري التحميل ..."}
+            </span>
           </div>
 
           <div className="flex flex-col">
-            <label className="text-sm text-gray-500">آخر تعديل</label>
-            <span className="font-medium">May 10, 2025</span>
+            <span className="text-sm text-gray-500">آخر تعديل</span>
+            <span className="font-medium">
+              {isClient ? dateUpdated : "جاري التحميل ..."}
+            </span>
           </div>
         </div>
       </div>

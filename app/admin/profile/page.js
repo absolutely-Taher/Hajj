@@ -1,18 +1,9 @@
 import ProfileDetails from "@/app/_components/ProfileDetails";
-import ProfileOverview from "@/app/_components/ProfileOverview";
 
 export default function Page() {
-  // const res = await fetch("https://igatha.up.railway.app/api/v1/user/all");
-  // const data = await res.json();
-
-  // const user = data.data[3];
-
-  // console.log(user);
-
   return (
-    <div className="flex flex-col-reverse lg:flex-row gap-6">
+    <div className="flex flex-col-reverse lg:flex-row gap-6 mt-4">
       <ProfileDetails /> {/* user={user} */}
-      <ProfileOverview /> {/* user={user} */}
     </div>
   );
   // return (

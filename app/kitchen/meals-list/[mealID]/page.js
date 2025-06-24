@@ -153,6 +153,17 @@ export default async function Page({ params }) {
             </div>
           </div>
         </div>
+
+        {meal.adminNotes && (
+          <div className="col-span-full bg-white rounded-lg shadow-sm p-6 mb-6">
+            <h3 className="border-b border-gray-200 py-3 px-6 text-xl font-medium relative text-primary-500">
+              ملاحظات الإدارة
+            </h3>
+            <p className="py-3 px-6 text-sm text-gray-600 font-bold">
+              {meal.adminNotes}
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );
