@@ -2,6 +2,7 @@
 
 import FiltersAndSoretrs from "@/app/_components/FiltersAndSorters";
 import KitchenOrdersList from "@/app/_components/KitchenOrdersList";
+import Pagination from "@/app/_components/Pagination";
 import { useSearchParams } from "next/navigation";
 import { useSelector } from "react-redux";
 
@@ -68,6 +69,14 @@ export default function Page() {
     }
   }
 
+  const itemsPerPage = 3;
+  const page = Number(searchParams.get("page")) || 1;
+  const totalPages = Math.ceil(filteredOrders.length / itemsPerPage);
+  const paginatedOrders = filteredOrders.slice(
+    (page - 1) * itemsPerPage,
+    page * itemsPerPage
+  );
+
   return (
     <div className="mb-8 mt-3">
       <FiltersAndSoretrs
@@ -98,7 +107,7 @@ export default function Page() {
         </span>
       </div>
 
-      {filteredOrders.length === 0 ? (
+      {paginatedOrders.length === 0 ? (
         <div className="bg-white rounded-lg p-8 text-center shadow-sm">
           <p className="text-lg text-secondary-800">لا توجد طلبات حتى الآن</p>
           <p className="text-sm text-gray-500 mt-2">
@@ -106,8 +115,15 @@ export default function Page() {
           </p>
         </div>
       ) : (
-        <KitchenOrdersList orders={filteredOrders} />
+        <KitchenOrdersList orders={paginatedOrders} />
       )}
+
+      <Pagination
+        totalPages={totalPages}
+        totalItems={filteredOrders.length}
+        itemsPerPage={itemsPerPage}
+        className="mt-4"
+      />
     </div>
   );
 }

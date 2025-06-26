@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import logo from "../../public/logo.svg";
 
-function Logo({ classes = "", onClick }) {
+function Logo({ classes = "", onClick, url = "/" }) {
   // let width, height; { size = "md" }
   // switch (size) {
   //   case "sm":
@@ -27,7 +27,7 @@ function Logo({ classes = "", onClick }) {
   return (
     <Link
       onClick={onClick}
-      href="/"
+      href={url}
       className="flex justify-center items-center"
     >
       <Image

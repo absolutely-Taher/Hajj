@@ -30,6 +30,15 @@ function FiltersAndSoretrs({
   // ]
 }) {
   const [openFilterMenu, setOpenFilterMenu] = useState("");
+  const [filters, setFilters] = useState({
+    searchTerm: "",
+    category: "all",
+    rating: null,
+    status: "all",
+    minPrice: price?.min || 0,
+    maxPrice: price?.max || 1000000,
+    sortBy: null,
+  });
 
   const [searchTerm, setSearchTerm] = useQueryState("search", {
     defaultValue: "",
@@ -47,12 +56,10 @@ function FiltersAndSoretrs({
   });
   const [sortBy, setSortBy] = useQueryState("sortBy");
 
-  // const searchParams = useSearchParams();
-  // const params = new URLSearchParams(searchParams);
-  // params.set("search", searchTerm);
-
   const handleSearchChange = (e) => {
-    setSearchTerm(e.target.value);
+    setFilters((pre) => {
+      return { ...pre, searchTerm: e.target.value };
+    });
   };
 
   const toggleFilterMenu = (menuName) => {
@@ -64,38 +71,72 @@ function FiltersAndSoretrs({
   };
 
   const handleCategoryFilterChange = (category) => {
-    setCategory(category);
+    setFilters((pre) => {
+      return { ...pre, category };
+    });
     setOpenFilterMenu("");
   };
 
   const handleStatusFilterChange = (status) => {
-    setStatus(status);
+    setFilters((pre) => {
+      return { ...pre, status };
+    });
     setOpenFilterMenu("");
   };
 
   const handleRatingFilterChange = (rating) => {
-    setRating(rating);
+    setFilters((pre) => {
+      return { ...pre, rating };
+    });
     setOpenFilterMenu("");
   };
 
   const handlePriceRangeChange = (range) => {
-    setMinPrice(range.min);
-    setMaxPrice(range.max);
+    setFilters((pre) => {
+      return { ...pre, minPrice: range.min };
+    });
+    setFilters((pre) => {
+      return { ...pre, maxPrice: range.max };
+    });
   };
 
   const handleSortChange = (sort) => {
-    setSortBy(sort);
+    setFilters((pre) => {
+      return { ...pre, sortBy: sort };
+    });
     setOpenFilterMenu("");
   };
 
+  function applyFilters() {
+    if (filters.searchTerm) setSearchTerm(filters.searchTerm);
+    if (filters.category) setCategory(filters.category);
+    if (filters.rating) setRating(filters.rating);
+    if (filters.status) setStatus(filters.status);
+    if (filters.minPrice) setMinPrice(filters.minPrice);
+    if (filters.maxPrice) setMaxPrice(filters.maxPrice);
+    if (filters.sortBy) setSortBy(filters.sortBy);
+  }
+
   const resetFilters = () => {
-    setCategory(null);
-    setMinPrice(null);
-    setMaxPrice(null);
+    setSearchTerm("");
+    setCategory("all");
     setRating(null);
+    setStatus("all");
+    setMinPrice(price?.min || 0);
+    setMaxPrice(price?.max || 1000000);
     setSortBy(null);
-    setSearchTerm(null);
-    setStatus(null);
+
+    setFilters((pre) => {
+      return {
+        searchTerm: "",
+        category: "all",
+        rating: null,
+        status: "all",
+        minPrice: price?.min || 0,
+        maxPrice: price?.max || 1000000,
+        sortBy: null,
+      };
+    });
   };
 
   return (
@@ -106,16 +147,18 @@ function FiltersAndSoretrs({
           <FontAwesomeIcon icon={faSearch} className="text-gray-400 mr-3" />
           <input
             type="text"
-            value={searchTerm || ""}
+            value={filters.searchTerm || ""}
             onChange={handleSearchChange}
             placeholder="ابحث عن اسم المنتج، المورد، أو الفئة..."
             className="flex-1 px-4 py-2 bg-transparent outline-none text-secondary-800"
             aria-label="بحث عن منتجات"
           />
-          {/* {searchTerm && <Button onClick={}>
-          بحث
-          <FontAwesomeIcon icon={faSearch}/>
-        </Button>} */}
+          {filters.searchTerm && (
+            <Button onClick={() => setSearchTerm(filters.searchTerm)}>
+              بحث
+              <FontAwesomeIcon icon={faSearch} />
+            </Button>
+          )}
         </div>
       )}
 
@@ -158,12 +201,12 @@ function FiltersAndSoretrs({
                     >
                       <span
                         className={`w-4 h-4 rounded-full border mr-2 inline-block relative ${
-                          category === cat.value
+                          filters.category === cat.value
                             ? "border-primary-500"
                             : "border-gray-400"
                         }`}
                       >
-                        {category === cat.value && (
+                        {filters.category === cat.value && (
                           <span className="absolute inset-0.5 rounded-full bg-primary-500"></span>
                         )}
                       </span>
@@ -216,12 +259,12 @@ function FiltersAndSoretrs({
                     >
                       <span
                         className={`w-4 h-4 rounded-full border mr-2 inline-block relative ${
-                          status === stus.value
+                          filters.status === stus.value
                             ? "border-primary-500"
                             : "border-gray-400"
                         }`}
                       >
-                        {status === stus.value && (
+                        {filters.status === stus.value && (
                           <span className="absolute inset-0.5 rounded-full bg-primary-500"></span>
                         )}
                       </span>
@@ -271,12 +314,12 @@ function FiltersAndSoretrs({
                     >
                       <span
                         className={`w-4 h-4 rounded-full border mr-2 inline-block relative ${
-                          rating === rate
+                          filters.rating === rate
                             ? "border-primary-500"
                             : "border-gray-400"
                         }`}
                       >
-                        {rating === rate && (
+                        {filters.rating === rate && (
                           <span className="absolute inset-0.5 rounded-full bg-primary-500"></span>
                         )}
                       </span>
@@ -317,17 +360,17 @@ function FiltersAndSoretrs({
                 <div className="space-y-4">
                   <div>
                     <label className="block text-sm mb-1">
-                      الحد الأدنى: {minPrice} ر.س
+                      الحد الأدنى: {filters.minPrice} ر.س
                     </label>
                     <input
                       type="range"
                       min={price.min}
                       max={price.max}
                       step="1"
-                      value={minPrice}
+                      value={filters.minPrice}
                       onChange={(e) =>
                         handlePriceRangeChange({
-                          max: maxPrice,
+                          max: filters.maxPrice,
                           min: Number(e.target.value),
                         })
                       }
@@ -338,17 +381,17 @@ function FiltersAndSoretrs({
 
                   <div>
                     <label className="block text-sm mb-1">
-                      الحد الأقصى: {maxPrice} ر.س
+                      الحد الأقصى: {filters.maxPrice} ر.س
                     </label>
                     <input
                       type="range"
                       min={price.min}
                       max={price.max}
                       step="1"
-                      value={maxPrice}
+                      value={filters.maxPrice}
                       onChange={(e) =>
                         handlePriceRangeChange({
-                          min: minPrice,
+                          min: filters.minPrice,
                           max: Number(e.target.value),
                         })
                       }
@@ -394,7 +437,7 @@ function FiltersAndSoretrs({
                     <button
                       onClick={() => handleSortChange(sort.value)}
                       className={`flex items-center gap-2 cursor-pointer text-sm py-1 px-2 rounded-md w-full ${
-                        sortBy === sort.value
+                        filters.sortBy === sort.value
                           ? "bg-primary-100 text-primary-500"
                           : "hover:bg-gray-100"
                       }`}
@@ -402,12 +445,12 @@ function FiltersAndSoretrs({
                     >
                       <span
                         className={`w-4 h-4 rounded-full border mr-2 inline-block relative ${
-                          sortBy === sort.value
+                          filters.sortBy === sort.value
                             ? "border-primary-500"
                             : "border-gray-400"
                         }`}
                       >
-                        {sortBy === sort.value && (
+                        {filters.sortBy === sort.value && (
                           <span className="absolute inset-0.5 rounded-full bg-primary-500"></span>
                         )}
                       </span>
@@ -431,13 +474,30 @@ function FiltersAndSoretrs({
         )}
 
         {/* Reset Button */}
-        <Button
-          onClick={resetFilters}
-          type="custom"
-          classes="border border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white"
-        >
-          إعادة ضبط الفلاتر
-        </Button>
+        <div className="flex gap-2">
+          <Button
+            disabled={
+              // filters.searchTerm === searchTerm &&
+              filters.category === category &&
+              filters.rating === rating &&
+              filters.status === status &&
+              filters.minPrice === minPrice &&
+              filters.maxPrice === maxPrice &&
+              filters.sortBy === sortBy
+            }
+            onClick={applyFilters}
+          >
+            تطبيق
+          </Button>
+
+          <Button
+            onClick={resetFilters}
+            type="regular_border"
+            classes="border border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white"
+          >
+            إعادة ضبط الفلاتر
+          </Button>
+        </div>
       </div>
 
       {/* Active Filters Display */}
@@ -453,7 +513,12 @@ function FiltersAndSoretrs({
             <div className="flex items-center gap-1 bg-primary-100 text-primary-500 text-xs px-2 py-1 rounded-full">
               <span>{category}</span>
               <button
-                onClick={() => setCategory(null)}
+                onClick={() => {
+                  setCategory(null);
+                  setFilters((pre) => {
+                    return { ...pre, category: "all" };
+                  });
+                }}
                 className="hover:text-primary-600"
                 title="إزالة فلتر الفئة"
                 aria-label="إزالة فلتر الفئة"
@@ -467,7 +532,12 @@ function FiltersAndSoretrs({
             <div className="flex items-center gap-1 bg-primary-100 text-primary-500 text-xs px-2 py-1 rounded-full">
               <span>{status}</span>
               <button
-                onClick={() => setStatus(null)}
+                onClick={() => {
+                  setStatus(null);
+                  setFilters((pre) => {
+                    return { ...pre, status: "all" };
+                  });
+                }}
                 className="hover:text-primary-600"
                 title="إزالة فلتر الحالة"
                 aria-label="إزالة فلتر الحالة"
@@ -481,7 +551,12 @@ function FiltersAndSoretrs({
             <div className="flex items-center gap-1 bg-primary-100 text-primary-500 text-xs px-2 py-1 rounded-full">
               <span>{rating}</span>
               <button
-                onClick={() => setRating(null)}
+                onClick={() => {
+                  setRating(null);
+                  setFilters((pre) => {
+                    return { ...pre, rating: null };
+                  });
+                }}
                 className="hover:text-primary-600"
                 title="إزالة فلتر التقييم"
                 aria-label="إزالة فلتر التقييم"
@@ -498,9 +573,16 @@ function FiltersAndSoretrs({
               </span>
 
               <button
-                onClick={() =>
-                  handlePriceRangeChange({ min: price.min, max: price.max })
-                }
+                onClick={() => {
+                  setMinPrice(null);
+                  setMaxPrice(null);
+                  setFilters((pre) => {
+                    return { ...pre, minPrice: price?.min || 0 };
+                  });
+                  setFilters((pre) => {
+                    return { ...pre, maxPrice: price?.max || 1000000 };
+                  });
+                }}
                 className="hover:text-primary-600"
                 title="إزالة فلتر السعر"
                 aria-label="إزالة فلتر السعر"

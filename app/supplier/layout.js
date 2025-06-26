@@ -31,7 +31,7 @@ const links = [
     icon: <FontAwesomeIcon icon={faFileMedical} />,
   },
   {
-    href: "/supplier/surplusRequests",
+    href: "/supplier/surplus-requests",
     label: "طلبات الفائض",
     icon: <FontAwesomeIcon icon={faFileMedical} />,
   },

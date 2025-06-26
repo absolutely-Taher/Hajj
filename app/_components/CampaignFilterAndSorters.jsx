@@ -1,0 +1,296 @@
+"use client";
+
+import {
+  faArrowRightArrowLeft,
+  faFilter,
+  faSliders,
+  faUtensils,
+  faXmark,
+} from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useQueryState } from "nuqs";
+import { useEffect, useState } from "react";
+import Button from "./Button";
+
+function CampaignFilterAndSorters({ openFilter, setOpenFilter, priceRange }) {
+  const [localFilters, setLocalFilters] = useState({
+    minPrice: priceRange?.min || 0,
+    maxPrice: priceRange?.max || 1000,
+    sortBy: "",
+    dietType: "all",
+  });
+
+  // URL state management
+  const [minPrice, setMinPrice] = useQueryState("minPrice", {
+    defaultValue: priceRange?.min || 0,
+  });
+  const [maxPrice, setMaxPrice] = useQueryState("maxPrice", {
+    defaultValue: priceRange?.max || 1000,
+  });
+  const [sortBy, setSortBy] = useQueryState("sortBy");
+  const [dietType, setDietType] = useQueryState("dietType", {
+    defaultValue: "all",
+  });
+
+  // Sync local state with URL state
+  useEffect(() => {
+    setLocalFilters({
+      minPrice: Number(minPrice) || priceRange?.min || 0,
+      maxPrice: Number(maxPrice) || priceRange?.max || 1000,
+      sortBy: sortBy || "",
+      dietType: dietType || "all",
+    });
+  }, [minPrice, maxPrice, sortBy, dietType, priceRange]);
+
+  const handlePriceRangeChange = (type, value) => {
+    const newValue = Number(value);
+    setLocalFilters((prev) => ({
+      ...prev,
+      [type]: newValue,
+    }));
+  };
+
+  const handleSortChange = (sortValue) => {
+    setLocalFilters((prev) => ({
+      ...prev,
+      sortBy: sortValue,
+    }));
+    setSortBy(sortValue);
+  };
+
+  const handleDietChange = (dietValue) => {
+    setLocalFilters((prev) => ({
+      ...prev,
+      dietType: dietValue,
+    }));
+    setDietType(dietValue);
+  };
+
+  const applyFilters = () => {
+    setMinPrice(localFilters.minPrice);
+    setMaxPrice(localFilters.maxPrice);
+    setSortBy(localFilters.sortBy);
+    setDietType(localFilters.dietType);
+  };
+
+  const resetFilters = () => {
+    const defaultMin = priceRange?.min || 0;
+    const defaultMax = priceRange?.max || 1000;
+
+    setLocalFilters({
+      minPrice: defaultMin,
+      maxPrice: defaultMax,
+      sortBy: "",
+      dietType: "all",
+    });
+
+    setMinPrice(defaultMin);
+    setMaxPrice(defaultMax);
+    setSortBy(null);
+    setDietType("all");
+  };
+
+  const sortOptions = [
+    { value: "price-asc", label: "السعر: من الأقل إلى الأعلى" },
+    { value: "price-desc", label: "السعر: من الأعلى إلى الأقل" },
+    { value: "rating-desc", label: "التقييم: من الأعلى إلى الأقل" },
+    { value: "rating-asc", label: "التقييم: من الأقل إلى الأعلى" },
+    { value: "name-asc", label: "الاسم: أ-ي" },
+    { value: "name-desc", label: "الاسم: ي-أ" },
+    { value: "date-desc", label: "الأحدث أولاً" },
+    { value: "date-asc", label: "الأقدم أولاً" },
+  ];
+
+  const dietOptions = [
+    { value: "all", label: "الكل" },
+    { value: "vegetarian", label: "نباتي" },
+    { value: "vegan", label: "نباتي صرف" },
+    { value: "halal", label: "حلال" },
+    { value: "low-fat", label: "قليل الدسم" },
+    { value: "spicy", label: "حار" },
+    { value: "gluten-free", label: "خالي من الجلوتين" },
+  ];
+
+  return (
+    <aside
+      aria-label="خيارات الفلترة"
+      className={`bg-white p-4 fixed z-87 top-0 right-0 md:translate-x-0 ${
+        openFilter ? "" : "translate-x-full"
+      } transition-transform transition-300 h-screen max-w-60 md:sticky md:top-24 md:h-screen shadow-md rounded-lg overflow-hidden overflow-y-auto`}
+      role="complementary"
+    >
+      <section className="flex items-center justify-between mb-3">
+        <h2
+          className="text-lg font-bold text-primary-500 flex gap-2 items-center"
+          id="filter-heading"
+        >
+          <FontAwesomeIcon icon={faFilter} />
+          فلترة حسب
+        </h2>
+
+        <button
+          aria-label="إغلاق الفلاتر"
+          onClick={() => setOpenFilter(false)}
+          className="flex justify-center md:hidden cursor-pointer items-center h-8 w-8 rounded-full hover:bg-gray-100"
+        >
+          <FontAwesomeIcon icon={faXmark} />
+        </button>
+      </section>
+
+      {/* Price Range Section */}
+      <section className="mb-6" aria-labelledby="price-range-heading">
+        <h3
+          id="price-range-heading"
+          className="flex gap-2 items-center font-semibold text-gray-800 mb-3"
+        >
+          <FontAwesomeIcon icon={faSliders} />
+          نطاق السعر
+        </h3>
+
+        <div className="py-3">
+          <input
+            type="range"
+            min={priceRange?.min || 0}
+            max={priceRange?.max || 1000}
+            value={localFilters.maxPrice}
+            onChange={(e) => handlePriceRangeChange("maxPrice", e.target.value)}
+            className="w-full accent-primary-500"
+            aria-valuemin={priceRange?.min || 0}
+            aria-valuemax={priceRange?.max || 1000}
+            aria-valuenow={localFilters.maxPrice}
+            aria-label="أقصى سعر"
+          />
+
+          <div className="flex mt-3 gap-3">
+            <div className="relative flex-1">
+              <input
+                type="number"
+                placeholder="0"
+                min={priceRange?.min || 0}
+                max={localFilters.maxPrice}
+                value={localFilters.minPrice}
+                onChange={(e) =>
+                  handlePriceRangeChange("minPrice", e.target.value)
+                }
+                className="w-full border border-gray-300 rounded-lg py-2 px-3 text-center"
+                aria-label="السعر الأدنى"
+              />
+              <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
+                ر.س
+              </span>
+            </div>
+
+            <div className="relative flex-1">
+              <input
+                type="number"
+                placeholder="1000"
+                min={localFilters.minPrice}
+                max={priceRange?.max || 1000}
+                value={localFilters.maxPrice}
+                onChange={(e) =>
+                  handlePriceRangeChange("maxPrice", e.target.value)
+                }
+                className="w-full border border-gray-300 rounded-lg py-2 px-3 text-center"
+                aria-label="السعر الأعلى"
+              />
+              <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
+                ر.س
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sorting Section */}
+      <section className="mb-6" aria-labelledby="sort-heading">
+        <h3
+          id="sort-heading"
+          className="flex gap-2 items-center font-semibold mb-3 text-gray-800"
+        >
+          <FontAwesomeIcon icon={faArrowRightArrowLeft} className="rotate-90" />
+          ترتيب حسب
+        </h3>
+
+        <div
+          className="space-y-2"
+          role="radiogroup"
+          aria-labelledby="sort-heading"
+        >
+          {sortOptions.map((option) => (
+            <label
+              key={option.value}
+              className="flex items-center gap-2 cursor-pointer"
+            >
+              <input
+                type="radio"
+                name="sort"
+                value={option.value}
+                checked={localFilters.sortBy === option.value}
+                onChange={() => handleSortChange(option.value)}
+                className="text-primary-500 focus:ring-primary-500"
+                aria-checked={localFilters.sortBy === option.value}
+              />
+              <span className="text-sm">{option.label}</span>
+            </label>
+          ))}
+        </div>
+      </section>
+
+      {/* Diet Options Section */}
+      <section className="mb-6" aria-labelledby="diet-options-heading">
+        <h3
+          id="diet-options-heading"
+          className="flex gap-2 items-center font-semibold mb-3 text-gray-800"
+        >
+          <FontAwesomeIcon icon={faUtensils} />
+          خيارات غذائية
+        </h3>
+
+        <div
+          className="flex flex-wrap gap-2"
+          role="group"
+          aria-labelledby="diet-options-heading"
+        >
+          {dietOptions.map((option) => (
+            <button
+              key={option.value}
+              className={`px-3 py-1 text-xs rounded-full transition-colors ${
+                localFilters.dietType === option.value
+                  ? "bg-primary-500 text-white"
+                  : "bg-primary-50 text-primary-500 hover:bg-primary-100"
+              }`}
+              aria-pressed={localFilters.dietType === option.value}
+              onClick={() => handleDietChange(option.value)}
+              type="button"
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Action Buttons */}
+      <div className="space-y-3">
+        <Button
+          type="custom"
+          classes="w-full bg-primary-500 hover:bg-primary-600 text-white"
+          onClick={applyFilters}
+          aria-label="تطبيق الفلاتر"
+        >
+          تطبيق الفلاتر
+        </Button>
+
+        <Button
+          type="custom"
+          classes="w-full border border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white"
+          onClick={resetFilters}
+          aria-label="إعادة ضبط الفلاتر"
+        >
+          إعادة ضبط الفلاتر
+        </Button>
+      </div>
+    </aside>
+  );
+}
+
+export default CampaignFilterAndSorters;

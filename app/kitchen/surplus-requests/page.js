@@ -1,7 +1,8 @@
 "use client";
 
 import FiltersAndSoretrs from "@/app/_components/FiltersAndSorters";
-import SurplusRequestsList from "@/app/_components/SurplusRequestsList";
+import Pagination from "@/app/_components/Pagination";
+import KitchenSurplusRequestsList from "@/app/_components/SurplusRequestsList";
 import { useSearchParams } from "next/navigation";
 import { useSelector } from "react-redux";
 
@@ -77,6 +78,14 @@ export default function Page() {
     });
   }
 
+  const itemsPerPage = 10;
+  const page = Number(searchParams.get("page")) || 1;
+  const totalPages = Math.ceil(filteredOrders.length / itemsPerPage);
+  const paginatedOrders = filteredOrders.slice(
+    (page - 1) * itemsPerPage,
+    page * itemsPerPage
+  );
+
   return (
     <div className="rtl mb-8 mt-3">
       <h1 className="text-2xl font-bold text-primary-500 mb-6">
@@ -102,8 +111,22 @@ export default function Page() {
         ]}
       />
 
+      <Pagination
+        totalPages={totalPages}
+        totalItems={filteredOrders.length}
+        itemsPerPage={itemsPerPage}
+        className="mb-4"
+      />
+
       {/* Surplus Requests List */}
-      <SurplusRequestsList requests={filteredOrders} />
+      <KitchenSurplusRequestsList requests={paginatedOrders} />
+
+      <Pagination
+        totalPages={totalPages}
+        totalItems={filteredOrders.length}
+        itemsPerPage={itemsPerPage}
+        className="mt-4"
+      />
     </div>
   );
 }

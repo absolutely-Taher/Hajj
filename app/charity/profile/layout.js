@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  faGear,
   faIdCard,
   faMapLocationDot,
   faUser,
@@ -64,7 +65,7 @@ export default function Layout({ children }) {
             </Link>
           </li>
 
-          <li className="flex-1 border-gray-500 ">
+          <li className="flex-1 border-l border-gray-500 ">
             <Link
               href="/charity/profile/licenses"
               className={`flex items-center gap-3 p-2.5 aspect-square md:aspect-auto justify-center lg:p-5 transition-all hover:bg-green-50 ${
@@ -86,10 +87,10 @@ export default function Layout({ children }) {
             </Link>
           </li>
 
-          {/* <li className="flex-1 ">
+          <li className="flex-1 border-gray-500 ">
             <Link
               href="/charity/profile/settings"
-              className={`flex aspect-square md:aspect-auto justify-center items-center gap-3 p-2.5 lg:p-5 transition-all hover:bg-green-50 ${
+              className={`flex items-center gap-3 p-2.5 aspect-square md:aspect-auto justify-center lg:p-5 transition-all hover:bg-green-50 ${
                 isActive("/charity/profile/settings")
                   ? "bg-green-100 text-green-600 font-medium"
                   : "text-secondary-700"
@@ -106,7 +107,7 @@ export default function Layout({ children }) {
               </span>
               <span className="hidden md:block">الإعدادات</span>
             </Link>
-          </li> */}
+          </li>
         </ul>
       </nav>
 

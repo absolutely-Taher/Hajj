@@ -1,27 +1,48 @@
 import CampaignHeader from "../_components/CampaignHeader";
 import HydrateCampaignData from "../_components/HydrateCampaignData";
 import { ReduxProvider } from "../_lib/_store/provider";
+import { getAddresses } from "../_lib/api/addressAPI";
 import { getUser } from "../_lib/api/authAPI";
+import { getOrders } from "../_lib/api/campaignOrderAPI";
+import { getCampaignCart } from "../_lib/api/mealCartAPI";
+import { getMeals } from "../_lib/api/mealsAPI";
 
 export const dynamic = "force-dynamic";
 
 export default async function Layout({ children }) {
   const campaign = await getUser();
-  // const meals = await getMeals();
+  const cart = await getCampaignCart();
+  const meals = await getMeals("?size=100");
+  const mealsData = meals.data.filter(
+    (meal) => meal.isActive && !meal.isDeleted
+  );
+
+  const orders = await getOrders(campaign._id);
+  const addresses = await getAddresses();
 
   return (
     <ReduxProvider
       initialState={{
-        // meals: { meals: meals.data, error: null },
+        meals: { meals: mealsData, error: null },
         auth: { user: campaign, error: null },
+        orders: { orders: orders.data, error: null },
+        addresses: { addresses: addresses.data, error: null },
+        mealsCart: { cart: cart.success ? cart.data : {}, error: null },
       }}
     >
-      <HydrateCampaignData campaign={campaign} />
+      <HydrateCampaignData
+        meals={mealsData}
+        campaign={campaign}
+        orders={orders.data}
+        addresses={addresses.data}
+        cart={cart.success ? cart.data : {}}
+      />
 
-      <div className="">
+      <div>
         <CampaignHeader />
 
-        <main className="rtl custom-container relative mx-auto mb-6 px-2 pt-5 sm:px-4 sm:pt-8">
+        <main className="rtl custom-container relative mx-auto mt-24 mb-6 px-2 ">
+          {/*  pt-5 sm:px-4 sm:pt-8 */}
           {children}
         </main>
       </div>

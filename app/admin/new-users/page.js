@@ -2,6 +2,7 @@
 
 import FiltersAndSoretrs from "@/app/_components/FiltersAndSorters";
 import NewUserList from "@/app/_components/NewUserList";
+import Pagination from "@/app/_components/Pagination";
 import { useSearchParams } from "next/navigation";
 import { useSelector } from "react-redux";
 
@@ -97,7 +98,13 @@ export default function Page() {
       });
     }
   }
-
+  const itemsPerPage = 3;
+  const page = Number(searchParams.get("page")) || 1;
+  const totalPages = Math.ceil(filteredUserRequests.length / itemsPerPage);
+  const paginatedUserRequests = filteredUserRequests.slice(
+    (page - 1) * itemsPerPage,
+    page * itemsPerPage
+  );
   return (
     <div className="mt-3">
       <FiltersAndSoretrs
@@ -148,7 +155,15 @@ export default function Page() {
           </p>
         </div>
       ) : (
-        <NewUserList users={filteredUserRequests} />
+        <>
+          <NewUserList users={paginatedUserRequests} />
+          <Pagination
+            totalPages={totalPages}
+            totalItems={filteredUserRequests.length}
+            itemsPerPage={itemsPerPage}
+            className="mt-4"
+          />
+        </>
       )}
     </div>
   );

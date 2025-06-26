@@ -89,17 +89,6 @@ function SurplusRequestsListItem({ order }) {
             <span className="font-medium">{order.orderCode}</span>
           </div>
 
-          {/* <div className="flex flex-col">
-            <span className="text-xs text-gray-500 flex items-center gap-1">
-              <FontAwesomeIcon
-                icon={faBoxesPacking}
-                className="text-primary-400"
-              />
-              نوع التبرع
-            </span>
-            <span className="font-medium">{order.title || "فائض غذائي"}</span>
-          </div> */}
-
           <div className="flex flex-col">
             <span className="text-xs text-gray-500 flex items-center gap-1">
               <FontAwesomeIcon
@@ -148,7 +137,7 @@ function SurplusRequestsListItem({ order }) {
         {/* Action Button */}
         <div className="w-full lg:w-auto flex justify-end">
           <Link
-            href={`/${user.role.toLowerCase()}/surplusRequests/${order.id}`}
+            href={`/${user.role.toLowerCase()}/surplus-requests/${order.id}`}
           >
             <Button type="regular" size="md" classes="whitespace-nowrap">
               <FontAwesomeIcon icon={faEye} />

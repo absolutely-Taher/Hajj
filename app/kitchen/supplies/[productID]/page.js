@@ -1,4 +1,4 @@
-import AddEditProductForm from "@/app/_components/AddEditProductForm";
+import AddItemToCart from "@/app/_components/AddItemToCart";
 import ImageSlider from "@/app/_components/ImageSlider";
 import { getProduct } from "@/app/_lib/api/productAPI";
 import {
@@ -148,8 +148,7 @@ export default async function Page({ params }) {
           </section>
 
           {/* Order Actions */}
-          {/* <AddProductToCart productID={product.id} /> */}
-          <AddEditProductForm product={product} />
+          <AddItemToCart item={product} role="kitchen" />
 
           {/* Payment Methods */}
           <section className="mt-1 pt-4 border-t border-gray-200">

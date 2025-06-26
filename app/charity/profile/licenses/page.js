@@ -1,5 +1,6 @@
 "use client";
 
+import ChangeFiles from "@/app/_components/ChangeFiles";
 import Modal from "@/app/_components/Modal";
 import {
   faBuilding,
@@ -20,6 +21,7 @@ import { useSelector } from "react-redux";
 
 export default function Page() {
   const user = useSelector((state) => state.auth.user);
+  const role = (user?.role ?? "").toLowerCase();
 
   const [openModal1, setOpenModal1] = useState(false);
   const [openModal2, setOpenModal2] = useState(false);
@@ -124,8 +126,7 @@ export default function Page() {
             <span>
               <h3 className="font-medium text-gray-800">تاريخ التسجيل</h3>
               <p className="text-sm text-gray-600">
-                {Object.keys(user).length &&
-                  format(user.createdAt, "MMM d, yyyy")}
+                {user.createdAt && format(user.createdAt, "MMM d, yyyy")}
               </p>
             </span>
           </div>
@@ -141,8 +142,7 @@ export default function Page() {
             <span>
               <h3 className="font-medium text-gray-800">تاريخ التعديل</h3>
               <p className="text-sm text-gray-600">
-                {Object.keys(user).length &&
-                  format(user.updatedAt, "MMM d, yyyy")}
+                {user.updatedAt && format(user.updatedAt, "MMM d, yyyy")}
               </p>
             </span>
           </div>
@@ -151,9 +151,11 @@ export default function Page() {
 
       {/* Documents Section */}
       <section className="bg-white rounded-2xl shadow-md p-6">
-        <h2 className="text-xl font-bold text-gray-800 mb-6">
-          الوثائق الرسمية
-        </h2>
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-xl font-bold text-gray-800">الوثائق الرسمية</h2>
+
+          <ChangeFiles role={role} />
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Commercial Register */}

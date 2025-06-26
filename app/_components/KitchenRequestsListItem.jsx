@@ -8,7 +8,6 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
-import Image from "next/image";
 import Link from "next/link";
 import Button from "./Button";
 
@@ -41,26 +40,14 @@ function KitchenRequestsListItem({ order }) {
     >
       <div className="flex items-start lg:items-center flex-col lg:flex-row gap-4">
         {/* Campaign Info */}
-        <div className="flex items-center gap-3">
-          <div className="relative h-16 w-16 rounded-full overflow-hidden border-2 border-primary-300">
-            <Image
-              src={order.orderItems[0].image.secure_url}
-              width={64}
-              height={64}
-              alt={`شعار ${order.campaignData.name}`}
-              className="object-cover"
-            />
-          </div>
-
-          <div>
-            <h3 className="font-bold text-lg text-secondary-800">
-              {order.campaignData.name}
-            </h3>
-            <div
-              className={`px-2 py-1 mt-1 rounded-full text-xs inline-flex items-center gap-1 ${statusInfo.color}`}
-            >
-              <span>{statusInfo.text}</span>
-            </div>
+        <div className="flex flex-col items-start">
+          <h3 className="font-bold text-lg text-secondary-800">
+            {order.campaignData.name}
+          </h3>
+          <div
+            className={`px-2 py-1 mt-1 rounded-full text-xs inline-flex items-center gap-1 ${statusInfo.color}`}
+          >
+            <span>{statusInfo.text}</span>
           </div>
         </div>
 

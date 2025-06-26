@@ -10,6 +10,10 @@ import { useActionState, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import {
+  addEditCampaignCartAction,
+  deleteMealFromCampaignCartAction,
+} from "../_lib/actions/mealCart-action";
+import {
   addEditKitchenCartAction,
   deleteProductFromKitchenCartAction,
 } from "../_lib/actions/productCart-action";
@@ -17,23 +21,31 @@ import Button from "./Button";
 import Spinner from "./Spinner";
 import TextArea from "./TextArea";
 
-function AddEditProductForm({ product }) {
-  const cart = useSelector((state) => state.productsCart.cart);
-  const productInCart = cart.products?.find(
-    (prod) => prod.productId === product.id
+function AddItemToCart({ item, role }) {
+  const cart = useSelector(
+    (state) => state[role === "kitchen" ? "productsCart" : "mealsCart"].cart
+  );
+  const itemtInCart = cart[role === "kitchen" ? "products" : "meals"]?.find(
+    (itm) => itm[role === "kitchen" ? "productId" : "mealId"] === item.id
   );
 
   const [quantity, setQuantity] = useState(
-    productInCart?.quantity || product?.minimumOrderQuantity
+    itemtInCart?.quantity || item?.minimumOrderQuantity
   );
-  const [note, setNote] = useState(productInCart?.note || "");
+  const [note, setNote] = useState(itemtInCart?.note || "");
 
   const [isDelete, setIsDelete] = useState(false);
 
   const [formState, formAction, isPending] = useActionState(
-    isDelete ? deleteProductFromKitchenCartAction : addEditKitchenCartAction,
+    role === "kitchen"
+      ? isDelete
+        ? deleteProductFromKitchenCartAction
+        : addEditKitchenCartAction
+      : isDelete
+      ? deleteMealFromCampaignCartAction
+      : addEditCampaignCartAction,
     {
-      id: product?.id || "",
+      id: item?.id || "",
       note: note,
       quantity: quantity,
 
@@ -50,6 +62,7 @@ function AddEditProductForm({ product }) {
         toast.success(message);
 
         formState.message = "";
+        setIsDelete((pre) => !pre);
       }
     },
     [message, formState]
@@ -61,26 +74,26 @@ function AddEditProductForm({ product }) {
 
     formState.append("note", note);
     formState.append("quantity", quantity);
-    formState.append("id", product.id);
-    formState.append("slug", product.slug);
+    formState.append("id", item.id);
+    formState.append("slug", item.slug);
 
     formAction(formState);
   }
 
   function onDeleteSubmition(formState) {
-    formState.append("id", product.id);
-    formState.append("slug", product.slug);
+    formState.append("id", item.id);
+    formState.append("slug", item.slug);
 
     formAction(formState);
 
     setIsDelete(false);
-    setQuantity(product?.minimumOrderQuantity);
+    setQuantity(item?.minimumOrderQuantity);
     setNote("");
   }
 
   return (
     <>
-      {productInCart?._id ? (
+      {itemtInCart?._id ? (
         <form
           className="flex flex-col gap-2"
           action={isDelete ? onDeleteSubmition : onAddSubmition}
@@ -89,8 +102,8 @@ function AddEditProductForm({ product }) {
             <input
               type="number"
               name="quantity"
-              min={product.minimumOrderQuantity}
-              max={product.stock ?? 100}
+              min={item.minimumOrderQuantity}
+              max={item.stock ?? 100}
               value={quantity}
               onChange={(e) => setQuantity(e.target.value)}
               disabled={isPending}
@@ -98,14 +111,14 @@ function AddEditProductForm({ product }) {
                 isPending ? "bg-gray-100 cursor-not-allowed" : ""
               } focus:border-primary-400`}
             />
-            {(+quantity !== productInCart.quantity ||
-              note !== productInCart.note) && (
+            {(+quantity !== itemtInCart.quantity ||
+              note !== itemtInCart.note) && (
               <Button size="sm" disabled={isPending}>
                 {isPending ? (
                   <Spinner />
                 ) : (
                   <>
-                    إضافة
+                    تحديث
                     <FontAwesomeIcon icon={faPlus} />
                   </>
                 )}
@@ -132,29 +145,71 @@ function AddEditProductForm({ product }) {
           />
         </form>
       ) : (
-        <form action={onAddSubmition}>
-          <Button
-            type="custom"
-            disabled={isPending}
-            classes={`w-full flex justify-center items-center gap-2 text-white font-bold py-2 rounded-full shadow-md transition-colors ${
-              isPending
-                ? "bg-gray-500 hover:bg-gray-600"
-                : "bg-primary-500 hover:bg-primary-600"
-            }`}
-          >
-            {isPending ? (
-              <Spinner />
-            ) : (
-              <>
-                <FontAwesomeIcon icon={faCartShopping} className="ml-2" />
-                <span>أضف المنتج إلى السلة</span>
-              </>
-            )}
-          </Button>
-        </form>
+        <AddItemButton item={item} role={role} />
       )}
     </>
   );
 }
 
-export default AddEditProductForm;
+function AddItemButton({ item, role }) {
+  const [formState, formAction, isPending] = useActionState(
+    role === "kitchen" ? addEditKitchenCartAction : addEditCampaignCartAction,
+    {
+      quantity: item?.minimumOrderQuantity,
+
+      error: {},
+      message: "",
+    }
+  );
+
+  const { message, error } = formState;
+
+  useEffect(
+    function () {
+      if (message) {
+        toast.success(message);
+
+        formState.message = "";
+      }
+      if (error.message) {
+        toast.error(error.message);
+        formState.error = {};
+      }
+    },
+    [message, formState]
+  );
+
+  function onAddSubmition(formState) {
+    formState.append("quantity", item?.minimumOrderQuantity);
+    formState.append("note", "");
+    formState.append("id", item.id);
+    formState.append("slug", item.slug);
+
+    formAction(formState);
+  }
+
+  return (
+    <form action={onAddSubmition}>
+      <Button
+        type="custom"
+        disabled={isPending}
+        classes={`w-full flex justify-center items-center gap-2 text-white font-bold py-2 rounded-full shadow-md transition-colors ${
+          isPending
+            ? "bg-gray-500 hover:bg-gray-600"
+            : "bg-primary-500 hover:bg-primary-600"
+        }`}
+      >
+        {isPending ? (
+          <Spinner />
+        ) : (
+          <>
+            <FontAwesomeIcon icon={faCartShopping} className="ml-2" />
+            <span>أضف المنتج إلى السلة</span>
+          </>
+        )}
+      </Button>
+    </form>
+  );
+}
+
+export default AddItemToCart;

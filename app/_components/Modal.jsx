@@ -52,7 +52,7 @@ const Modal = ({
 
   return createPortal(
     <ModalContext.Provider value={contextValue}>
-      <div className="fixed inset-0 flex items-center justify-center z-50 p-4 rtl">
+      <div className="fixed inset-0 flex items-center justify-center z-99 p-4 rtl">
         <div className="fixed inset-0 bg-[#000000aa]" onClick={onClose}></div>
         <div
           className={`${sizeClasses[size]} ${customClasses} bg-white rounded-lg shadow-xl z-10 overflow-hidden`}

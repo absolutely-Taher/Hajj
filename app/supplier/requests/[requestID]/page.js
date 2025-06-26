@@ -36,8 +36,9 @@ export default async function Page({ params }) {
   const getStatusBadgeClass = (status) => {
     switch (status) {
       case "pending":
-      case "shipped":
         return "bg-yellow-100 text-yellow-800";
+      case "shipped":
+        return "bg-blue-100 text-blue-800";
       case "delivered":
         return "bg-emerald-100 text-emerald-800";
       // return "bg-blue-100 text-blue-800";
@@ -135,10 +136,10 @@ export default async function Page({ params }) {
 
             <span
               className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusBadgeClass(
-                requestData.status
+                request.status
               )}`}
             >
-              {getStatusText(requestData.status)}
+              {getStatusText(request.status)}
             </span>
 
             {orderData?.isPaid !== undefined && (
@@ -332,42 +333,44 @@ export default async function Page({ params }) {
                 سجل حالة الطلب
               </h2>
               <div className="space-y-3">
-                {orderData.timeline.map((timeline, index) => (
+                {/* {orderData.timeline
+                  .filter((event) => event.isComplete)
+                  .map((timeline, index) => ( */}
+                <div
+                  key={request._id}
+                  className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg"
+                >
                   <div
-                    key={timeline._id}
-                    className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg"
-                  >
-                    <div
-                      className={`w-3 h-3 rounded-full ${
-                        timeline.status === "pending"
-                          ? "bg-yellow-500"
-                          : timeline.status === "shipped"
-                          ? "bg-green-500"
-                          : timeline.status === "delivered"
-                          ? "bg-red-500"
-                          : "bg-gray-500"
-                      }`}
-                    ></div>
+                    className={`w-3 h-3 rounded-full ${
+                      request.status === "pending"
+                        ? "bg-yellow-500"
+                        : request.status === "shipped"
+                        ? "bg-blue-500"
+                        : request.status === "delivered"
+                        ? "bg-emerald-500"
+                        : "bg-gray-500"
+                    }`}
+                  ></div>
 
-                    <div className="flex-1">
-                      <p className="font-medium text-secondary-800">
-                        {timeline.status === "pending"
-                          ? "قيد الانتظار"
-                          : timeline.status === "shipped"
-                          ? "تمت الموافقة"
-                          : timeline.status === "delivered"
-                          ? "تم الرفض"
-                          : timeline.status}
-                      </p>
-                      <p className="text-sm text-gray-500">
-                        {format(
-                          new Date(timeline.occuredAt),
-                          "MMM d, yyyy - HH:mm"
-                        )}
-                      </p>
-                    </div>
+                  <div className="flex-1">
+                    <p className="font-medium text-secondary-800">
+                      {request.status === "pending"
+                        ? "قيد الانتظار"
+                        : request.status === "shipped"
+                        ? "خارج للتوصيل"
+                        : request.status === "delivered"
+                        ? "تم التسليم"
+                        : request.status}
+                    </p>
+                    <p className="text-sm text-gray-500">
+                      {format(
+                        new Date(request.updatedAt),
+                        "MMM d, yyyy - HH:mm"
+                      )}
+                    </p>
                   </div>
-                ))}
+                </div>
+                {/* ))} */}
               </div>
             </section>
           )}
@@ -384,16 +387,6 @@ export default async function Page({ params }) {
 
             <div className="space-y-4">
               <div className="flex items-center gap-3 mb-4">
-                <div className="relative h-16 w-16 rounded-full overflow-hidden border-2 border-primary-300">
-                  <Image
-                    src="/default-user.svg"
-                    width={64}
-                    height={64}
-                    alt={`شعار ${kitchenData?.name}`}
-                    className="object-cover"
-                  />
-                </div>
-
                 <div>
                   <h3 className="font-bold text-lg text-secondary-800">
                     {kitchenData?.name || "مطبخ غير محدد"}

@@ -12,7 +12,7 @@ import {
 import Button from "./Button";
 import TextArea from "./TextArea";
 
-function CartListItem({ item }) {
+function CartListItem({ item, role }) {
   const [quantity, setQuantity] = useState(item.quantity || 1);
   const [note, setNote] = useState(item.note || "");
 
@@ -147,10 +147,12 @@ function EditProductForm({ item, quantity, setQuantity, note }) {
   }, [message]);
 
   return (
-    <form className="flex gap-2" action={onAddSubmition}>
+    <form className="flex items-center gap-2" action={onAddSubmition}>
+      <label htmlFor="quantity">الكمية:</label>
       <input
         type="number"
         name="quantity"
+        id="quantity"
         min={item.minimumOrderQuantity}
         max={item.stock ?? 100}
         value={quantity}

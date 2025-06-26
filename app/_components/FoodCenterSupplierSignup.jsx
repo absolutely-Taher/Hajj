@@ -76,14 +76,7 @@ export default function FoodCenterSupplierSignup({
       formData.append("commercialRegistery", file);
     });
 
-    const res = formAction(formData);
-
-    if (res && res.message && (!res.error || !Object.keys(res.error).length)) {
-      toast.success(res.message);
-    }
-    if (res && typeof res.redirect === "function") {
-      res.redirect();
-    }
+    formAction(formData);
   }
 
   return (

@@ -4,6 +4,7 @@ import AddEditMealForm from "@/app/_components/AddEditMealForm";
 import FiltersAndSoretrs from "@/app/_components/FiltersAndSorters";
 import KitchenMealsList from "@/app/_components/KitchenMealsList";
 import Modal from "@/app/_components/Modal";
+import Pagination from "@/app/_components/Pagination";
 import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useSearchParams } from "next/navigation";
@@ -60,6 +61,14 @@ export default function Page() {
           );
   }
 
+  const itemsPerPage = 3;
+  const page = Number(searchParams.get("page")) || 1;
+  const totalPages = Math.ceil(sortedMeals.length / itemsPerPage);
+  const paginatedMeals = sortedMeals.slice(
+    (page - 1) * itemsPerPage,
+    page * itemsPerPage
+  );
+
   return (
     <div className="rtl mb-8 mt-3">
       {/* Filters Header */}
@@ -79,7 +88,13 @@ export default function Page() {
 
       {/* Meals Grid */}
       <Optimizer>
-        <KitchenMealsList meals={sortedMeals} />
+        <KitchenMealsList meals={paginatedMeals} />
+        <Pagination
+          totalPages={totalPages}
+          totalItems={sortedMeals.length}
+          itemsPerPage={itemsPerPage}
+          className="mt-4"
+        />
       </Optimizer>
     </div>
   );

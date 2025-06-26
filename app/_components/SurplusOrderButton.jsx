@@ -1,5 +1,8 @@
 "use client";
 
+import { faAdd } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
@@ -11,6 +14,7 @@ import Modal from "./Modal";
 
 function SurplusOrderButton({ surplusID }) {
   const addresses = useSelector((state) => state.addresses.addresses);
+  const status = useSelector((state) => state.auth.user.status);
   const router = useRouter();
 
   const [formState, formAction, isPending] = useActionState(createOrderAction, {
@@ -47,6 +51,7 @@ function SurplusOrderButton({ surplusID }) {
   function onSubmit(formData) {
     formData.append("addressID", addressID);
     formData.append("surplusID", surplusID);
+    formData.append("status", status);
 
     formAction(formData);
   }
@@ -60,11 +65,23 @@ function SurplusOrderButton({ surplusID }) {
       <Modal isOpen={openModal} onClose={onCloseModal}>
         <Modal.Header>اختر عنوان للتوصيل</Modal.Header>
         <Modal.Body>
-          <AddressPicker
-            addresses={addresses}
-            addressID={addressID}
-            setAddressID={setAddressID}
-          />
+          {addresses.length ? (
+            <AddressPicker
+              addresses={addresses}
+              addressID={addressID}
+              setAddressID={setAddressID}
+            />
+          ) : (
+            <div className="flex flex-col items-center justify-center gap-3">
+              <h2 className="text-xl">لا يوجد أي عنوان تم إضافته</h2>
+              <Button onClick={onCloseModal}>
+                <Link href="/charity/profile/addresses" className="space-x-1">
+                  <span>إضافة عنوان</span>
+                  <FontAwesomeIcon icon={faAdd} />
+                </Link>
+              </Button>
+            </div>
+          )}
         </Modal.Body>
         <Modal.Footer>
           <form action={onSubmit} className="flex gap-2">

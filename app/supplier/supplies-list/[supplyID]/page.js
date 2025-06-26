@@ -1,4 +1,4 @@
-import AddProductToCart from "@/app/_components/AddProductToCart";
+import AddProductToCart from "@/app/_components/AddItemToCart";
 import Button from "@/app/_components/Button";
 import ImageSlider from "@/app/_components/ImageSlider";
 import { getProduct } from "@/app/_lib/api/productAPI";

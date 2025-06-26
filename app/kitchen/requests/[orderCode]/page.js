@@ -16,6 +16,184 @@ import { format } from "date-fns";
 import Image from "next/image";
 import Link from "next/link";
 
+// Order Example
+const order = {
+  _id: "685b2c7de96fec1ab26a8908",
+  orderCode: "688591",
+  kitchenId: "682c5bc1d018cafe0a7a36ef",
+  shippingAddressId: "682c631f255386c6f86ed510",
+  orderItems: [
+    {
+      image: {
+        secure_url:
+          "https://res.cloudinary.com/dcgq0qrza/image/upload/v1747735557/Igatha/Public/Products/beryqh5veakpbrarr0hh.jpg",
+        public_id: "Igatha/Public/Products/beryqh5veakpbrarr0hh",
+      },
+      productId: "682c5406d018cafe0a7a36cf",
+      supplierId: "682c4c8f4c5281f3f99843af",
+      title: "product 3 from supplier-2",
+      slug: "product-3-from-supplier-2",
+      price: 100,
+      quantity: 10,
+      note: "اي حاجة",
+      _id: "685b2c7de96fec1ab26a8909",
+      id: "685b2c7de96fec1ab26a8909",
+    },
+    {
+      image: {
+        secure_url:
+          "https://res.cloudinary.com/dcgq0qrza/image/upload/v1747733321/Igatha/Public/Products/s2y6fu34dqikuvw7gbqs.jpg",
+        public_id: "Igatha/Public/Products/s2y6fu34dqikuvw7gbqs",
+      },
+      productId: "682c4b4a4c5281f3f998438e",
+      supplierId: "6825a2d50d1c1398ecc68596",
+      title: "product 1 from supplier-0",
+      slug: "product-1-from-supplier-0",
+      price: 100,
+      quantity: 10,
+      note: "اي حاجة",
+      _id: "685b2c7de96fec1ab26a890a",
+      id: "685b2c7de96fec1ab26a890a",
+    },
+    {
+      image: {
+        secure_url:
+          "https://res.cloudinary.com/dcgq0qrza/image/upload/v1747734753/Igatha/Public/Products/fvkaplg9rxcerkvmnn5v.jpg",
+        public_id: "Igatha/Public/Products/fvkaplg9rxcerkvmnn5v",
+      },
+      productId: "682c50e2a5945c712e2a33f3",
+      supplierId: "682c4c774c5281f3f99843a5",
+      title: "product 1 from supplier-1",
+      slug: "product-1-from-supplier-1",
+      price: 100,
+      quantity: 10,
+      note: "اي حاجة",
+      _id: "685b2c7de96fec1ab26a890b",
+      id: "685b2c7de96fec1ab26a890b",
+    },
+    {
+      image: {
+        secure_url:
+          "https://res.cloudinary.com/dcgq0qrza/image/upload/v1747735540/Igatha/Public/Products/hphsyvbgp1m8hm4punzr.jpg",
+        public_id: "Igatha/Public/Products/hphsyvbgp1m8hm4punzr",
+      },
+      productId: "682c53f5d018cafe0a7a36c1",
+      supplierId: "682c4c8f4c5281f3f99843af",
+      title: "product 1 from supplier-2",
+      slug: "product-1-from-supplier-2",
+      price: 100,
+      quantity: 10,
+      note: "اي حاجة",
+      _id: "685b2c7de96fec1ab26a890c",
+      id: "685b2c7de96fec1ab26a890c",
+    },
+  ],
+  subtotalPrice: 4000,
+  shippingPrice: 0,
+  totalPrice: 4000,
+  suppliers: [
+    {
+      supplierId: "682c4c8f4c5281f3f99843af",
+      status: "delivered",
+      _id: "685c21f5b364a544ad0b4914",
+      id: "685c21f5b364a544ad0b4914",
+    },
+    {
+      supplierId: "6825a2d50d1c1398ecc68596",
+      status: "pending",
+      _id: "685c21f5b364a544ad0b4915",
+      id: "685c21f5b364a544ad0b4915",
+    },
+    {
+      supplierId: "682c4c774c5281f3f99843a5",
+      status: "shipped",
+      _id: "685c21f5b364a544ad0b4916",
+      id: "685c21f5b364a544ad0b4916",
+    },
+  ],
+  timeline: [
+    {
+      status: "pending",
+      occuredAt: "2025-06-24T22:53:49.468Z",
+      count: 3,
+      isComplete: true,
+      _id: "685c21f5b364a544ad0b4917",
+      id: "685c21f5b364a544ad0b4917",
+    },
+    {
+      status: "shipped",
+      occuredAt: "2025-06-24T22:53:49.468Z",
+      count: 2,
+      isComplete: false,
+      _id: "685c21f5b364a544ad0b4918",
+      id: "685c21f5b364a544ad0b4918",
+    },
+    {
+      status: "delivered",
+      occuredAt: "2025-06-24T22:53:49.468Z",
+      count: 1,
+      isComplete: false,
+      _id: "685c21f5b364a544ad0b4919",
+      id: "685c21f5b364a544ad0b4919",
+    },
+    {
+      status: "cancelled",
+      occuredAt: "2025-06-24T22:53:49.468Z",
+      count: 0,
+      isComplete: false,
+      _id: "685c21f5b364a544ad0b491a",
+      id: "685c21f5b364a544ad0b491a",
+    },
+  ],
+  isPaid: false,
+  createdAt: "2025-06-24T22:53:49.508Z",
+  updatedAt: "2025-06-25T16:21:09.429Z",
+  kitchenData: {
+    _id: "682c5bc1d018cafe0a7a36ef",
+    name: "Food Center 1",
+    role: "Kitchen",
+    rating: 0,
+  },
+  shippingAddressData: {
+    _id: "682c631f255386c6f86ed510",
+    userId: "682c5bc1d018cafe0a7a36ef",
+    first_name: "Abdelrahman",
+    last_name: "Mohamad",
+    phone_number: "01020187993",
+    apartment: "1",
+    floor: "2",
+    building: "2",
+    street: "2",
+    city: "Mecca",
+    state: "Mecca",
+    postal_code: "45645",
+    createdAt: "2025-05-20T11:10:23.057Z",
+    updatedAt: "2025-06-08T06:47:13.238Z",
+    id: "682c631f255386c6f86ed510",
+  },
+  suppliersData: [
+    {
+      _id: "682c4c8f4c5281f3f99843af",
+      name: "Supplierrrr",
+      role: "Supplier",
+      rating: 0,
+    },
+    {
+      _id: "6825a2d50d1c1398ecc68596",
+      name: "Supplier #0",
+      role: "Supplier",
+      rating: 0,
+    },
+    {
+      _id: "682c4c774c5281f3f99843a5",
+      name: "Supplier #1",
+      role: "Supplier",
+      rating: 0,
+    },
+  ],
+  id: "685b2c7de96fec1ab26a8908",
+};
+
 export default async function Page({ params }) {
   const { orderCode } = await params;
   const order = await getMealsOrder(orderCode);
@@ -70,18 +248,18 @@ export default async function Page({ params }) {
       {/* Header section */}
       <header className="bg-white rounded-lg shadow-sm p-6 mb-6">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between">
-        <div>
+          <div>
             <div className="flex flex-wrap items-center gap-3 mb-2">
-            <h1 className="text-2xl font-bold text-secondary-800">
+              <h1 className="text-2xl font-bold text-secondary-800">
                 طلب رقم #{order.orderCode}
-            </h1>
-            <span
+              </h1>
+              <span
                 className={`px-3 py-1 rounded-full text-xs font-medium flex items-center gap-1 ${statusInfo.color}`}
-            >
+              >
                 <FontAwesomeIcon icon={statusInfo.icon} />
                 {statusInfo.text}
-            </span>
-          </div>
+              </span>
+            </div>
 
             <div className="flex flex-wrap gap-4 text-sm text-gray-600">
               <div className="flex items-center gap-1">
@@ -102,9 +280,9 @@ export default async function Page({ params }) {
                 </span>
               </div>
             </div>
-        </div>
+          </div>
 
-        <div className="flex gap-2 mt-4 md:mt-0">
+          <div className="flex gap-2 mt-4 md:mt-0">
             {/* {latestStatus.status === "pending" && (
           <Button
             type="custom"
@@ -315,7 +493,7 @@ export default async function Page({ params }) {
             </div>
           </article>
         </aside>
-    </div>
+      </div>
     </main>
   );
 }

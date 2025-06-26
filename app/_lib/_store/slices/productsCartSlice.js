@@ -3,7 +3,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  cart: [],
+  cart: {},
   error: null,
 };
 
@@ -15,7 +15,7 @@ export const productsCart = createSlice({
       state.cart = action.payload;
     },
     resetProductsCart: function (state) {
-      state.cart = [];
+      state.cart = {};
     },
   },
 });

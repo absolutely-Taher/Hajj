@@ -1,8 +1,8 @@
 import CartListItem from "./CartListItem";
 
-function CartList({ cart }) {
-  const cartData = cart.products;
-  const productsData = cart.productsData;
+function CartList({ cart, role }) {
+  const cartData = cart?.products;
+  const itemsData = cart?.productsData;
 
   return (
     <ul className="col-span-2 space-y-6">
@@ -11,14 +11,14 @@ function CartList({ cart }) {
           key={item.id}
           item={{
             ...item,
-            supplierId: productsData[index].supplierId,
-            title: productsData[index].title,
-            slug: productsData[index].slug,
-            desc: productsData[index].desc,
-            appliedPrice: productsData[index].appliedPrice,
-            images: productsData[index].images,
-            minimumOrderQuantity: productsData[index].minimumOrderQuantity,
-            supplierData: productsData[index].supplierData,
+            supplierId: itemsData[index].supplierId,
+            title: itemsData[index].title,
+            slug: itemsData[index].slug,
+            desc: itemsData[index].desc,
+            appliedPrice: itemsData[index].appliedPrice,
+            images: itemsData[index].images,
+            minimumOrderQuantity: itemsData[index].minimumOrderQuantity,
+            supplierData: itemsData[index].supplierData,
           }}
         />
       ))}

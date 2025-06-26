@@ -7,11 +7,11 @@ import {
   faEdit,
   faFileAlt,
   faInfoCircle,
-  faStar,
+  faStore,
+  faTruck,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
-import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -19,7 +19,7 @@ export default async function Page({ params }) {
   const { surplusID } = await params;
   const surplus = await getSurplus(surplusID);
 
-  if (!surplus.success) return redirect("/charity");
+  if (!Object.keys(surplus).length) return redirect("/charity");
 
   const user = surplus.userData;
   const images = surplus.images.map((img) => img.secure_url);
@@ -106,36 +106,24 @@ export default async function Page({ params }) {
             </h2>
 
             <div className="flex items-center gap-4 mb-6">
-              <div className="relative h-16 w-16 rounded-full overflow-hidden border-2 border-primary-300">
-                <Image
-                  src="/default-user.svg"
-                  layout="fill"
-                  alt={`شعار ${user.name}`}
-                  className="object-cover"
-                />
-              </div>
-
               <div>
-                <h3 className="font-bold text-lg text-secondary-800">
+                <h3 className="font-bold text-xl text-secondary-800">
                   {user.name}
                 </h3>
-                <div className="flex items-center text-amber-500">
-                  <FontAwesomeIcon icon={faStar} />
-                  <span className="text-sm font-semibold ml-1">
-                    {user.rating.toFixed(1)}
+                <div
+                  className={`w-fit text-xs space-x-1 px-2 py-1 bg-green-100 text-green-700 rounded-full ${
+                    user.role === "supplier" ? "" : ""
+                  }`}
+                >
+                  <FontAwesomeIcon
+                    icon={user.role === "supplier" ? faTruck : faStore}
+                  />
+                  <span className="font-semibold ml-1">
+                    {user.role === "supplier" ? "مورد" : "مركز إعاشة"}
                   </span>
-                  <span className="text-xs text-gray-500">(تقييم)</span>
                 </div>
               </div>
             </div>
-
-            {/* <div className="space-y-3 text-sm flex items-center gap-2 text-gray-600">
-              <FontAwesomeIcon icon={faIdBadge} className="text-primary-400" />
-              <span>معرف المستخدم:</span>
-              <span className="font-mono text-xs bg-gray-100 p-1 rounded">
-                {user._id}
-              </span>
-            </div> */}
 
             <div className="mt-6 pt-6 border-t">
               <SurplusOrderButton surplusID={surplusID} />

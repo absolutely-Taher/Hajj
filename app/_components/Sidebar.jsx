@@ -5,14 +5,11 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useActionState, useEffect } from "react";
-import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
-import { resetUser } from "../_lib/_store/slices/authSlice";
 import { logoutAction } from "../_lib/actions/auth-action";
 import Logo from "./Logo";
 
 function Sidebar({ links }) {
-  const dispatch = useDispatch();
   const router = useRouter();
   const [formState, formAction, isPending] = useActionState(logoutAction, {
     message: "",
@@ -29,10 +26,9 @@ function Sidebar({ links }) {
       if (message) {
         toast.success(message);
         router.push("/");
-        dispatch(resetUser());
       }
     },
-    [message, dispatch, router]
+    [message, router]
   );
 
   function handleSubmit() {

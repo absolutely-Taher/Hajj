@@ -1,11 +1,11 @@
-import SupplierKitchenCharityProfile from "@/app/_components/SupplierKitchenCharityProfile";
+import UserProfile from "@/app/_components/UserProfile";
 
 export default function Page() {
   return (
     <div className="space-y-3">
       {/* <ProfileOverview /> */}
 
-      <SupplierKitchenCharityProfile />
+      <UserProfile />
     </div>
   );
 }

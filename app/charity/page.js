@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import { useSelector } from "react-redux";
 import FiltersAndSoretrs from "../_components/FiltersAndSorters";
 import IncomingDonationsList from "../_components/IncomingDonationsList";
+import Pagination from "../_components/Pagination";
 
 const surplus = [
   {
@@ -130,7 +131,13 @@ export default function Page() {
     { value: "rating_desc", label: "الأعلى تقييماً" },
     { value: "rating_asc", label: "الأقل تقييماً" },
   ];
-
+  const itemsPerPage = 3;
+  const page = Number(searchParams.get("page")) || 1;
+  const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+  const paginatedData = filteredData.slice(
+    (page - 1) * itemsPerPage,
+    page * itemsPerPage
+  );
   return (
     <div className="rtl mb-8 mt-3">
       {/* Header with filters */}
@@ -150,7 +157,13 @@ export default function Page() {
         </span>
       </div>
 
-      <IncomingDonationsList donations={filteredData} />
+      <IncomingDonationsList donations={paginatedData} />
+      <Pagination
+        totalPages={totalPages}
+        totalItems={filteredData.length}
+        itemsPerPage={itemsPerPage}
+        className="mt-4"
+      />
     </div>
   );
 }

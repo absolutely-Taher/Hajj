@@ -1,6 +1,7 @@
 "use client";
 
 import FiltersAndSoretrs from "@/app/_components/FiltersAndSorters";
+import Pagination from "@/app/_components/Pagination";
 import UserList from "@/app/_components/UserList";
 import { useSearchParams } from "next/navigation";
 import { useSelector } from "react-redux";
@@ -442,6 +443,14 @@ export default function Page() {
     }
   }
 
+  const itemsPerPage = 3;
+  const page = Number(searchParams.get("page")) || 1;
+  const totalPages = Math.ceil(filteredUsers.length / itemsPerPage);
+  const paginatedUsers = filteredUsers.slice(
+    (page - 1) * itemsPerPage,
+    page * itemsPerPage
+  );
+
   return (
     <div className="mt-3">
       <FiltersAndSoretrs
@@ -497,7 +506,16 @@ export default function Page() {
           </p>
         </div>
       ) : (
-        <UserList users={filteredUsers} />
+        <>
+          <UserList users={paginatedUsers} />
+
+          <Pagination
+            totalPages={totalPages}
+            totalItems={filteredUsers.length}
+            itemsPerPage={itemsPerPage}
+            className="mt-4"
+          />
+        </>
       )}
     </div>
   );

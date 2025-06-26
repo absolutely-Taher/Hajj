@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useMemo, useState } from "react";
 import { CountryDropdown } from "react-country-region-selector";
 
+import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { campaignSignupAction } from "../_lib/actions/auth-action";
 import Button from "./Button";
@@ -12,8 +13,10 @@ import SignupFormMessage from "./SignupFormMessage";
 import Spinner from "./Spinner";
 
 export default function CampainSignup({ currentStep, steps, setStep }) {
+  const router = useRouter();
   const [country, setCountry] = useState("Saudi Arabia");
-  const [documents, setDocuments] = useState(null);
+  const [commercialRegistery, setCommercialRegistery] = useState([]);
+  const [hajjReference, setHajjReference] = useState([]);
 
   const [formState, formAction, isPending] = useActionState(
     campaignSignupAction,
@@ -26,15 +29,27 @@ export default function CampainSignup({ currentStep, steps, setStep }) {
       phone: "01000000000",
       country: country,
       pilgrimsCount: 100,
-      documents: documents,
+      hajjReference: hajjReference,
+      commercialRegistery: commercialRegistery,
 
       error: {},
+      message: "",
     }
   );
 
-  const { error } = formState;
+  const { error, message } = formState;
 
   function onSubmit(formData) {
+    formData.delete("hajjReference");
+    formData.delete("commercialRegistery");
+
+    hajjReference.forEach((file) => {
+      formData.append("hajjReference", file);
+    });
+    commercialRegistery.forEach((file) => {
+      formData.append("commercialRegistery", file);
+    });
+
     formAction(formData);
   }
 
@@ -53,13 +68,17 @@ export default function CampainSignup({ currentStep, steps, setStep }) {
   );
 
   useEffect(() => {
-    if (!Object.keys(error).length) {
+    if (message) {
       toast.success("تم إنشاء حساب بنجاح");
-    } else if (error && Object.keys(error).length) {
-      toast.error(typeof error === "string" ? error : "حدث خطأ ما");
+      router.push("/campaign");
+    } else if (error.message) {
+      toast.error(
+        typeof error.message === "string" ? error.message : "حدث خطأ ما"
+      );
     }
-    // Only run when message or error changes
-  }, [error]);
+
+    formState.message = "";
+  }, [error, message, router, formState]);
 
   return (
     <>
@@ -75,8 +94,10 @@ export default function CampainSignup({ currentStep, steps, setStep }) {
             state={formState}
             country={country}
             setCountry={setCountry}
-            documents={documents}
-            setDocuments={setDocuments}
+            hajjReference={hajjReference}
+            setHajjReference={setHajjReference}
+            commercialRegistery={commercialRegistery}
+            setCommercialRegistery={setCommercialRegistery}
           />
         </div>
 
@@ -115,7 +136,9 @@ function PersonalInfo({ state }) {
           autoComplete="name"
           error={error?.name?.errors?.[0]}
           required
+          containerClasses="grow"
         />
+
         <Input
           type="text"
           name="email"
@@ -127,6 +150,7 @@ function PersonalInfo({ state }) {
           autoComplete="email"
           error={error?.email?.errors?.[0]}
           required
+          containerClasses="grow"
         />
       </div>
 
@@ -173,8 +197,10 @@ function PersonalInfo({ state }) {
 function LegalDocuments({
   country,
   setCountry,
-  documents,
-  setDocuments,
+  hajjReference,
+  setHajjReference,
+  commercialRegistery,
+  setCommercialRegistery,
   state,
 }) {
   const { pilgrimsCount, error } = state;
@@ -222,13 +248,33 @@ function LegalDocuments({
         priorityOptions={useMemo(() => ["SA"], [])}
       />
 
-      <FilePicker
-        documents={documents}
-        setDocuments={setDocuments}
-        name="documents"
-        id="documents"
-        error={error?.documents?.errors?.[0] || ""}
-      />
+      <div className="space-y-4">
+        <FilePicker
+          documents={hajjReference}
+          setDocuments={setHajjReference}
+          label="برجاء رفع تصريح من وزارة الحج"
+          name="hajjReference"
+          id="hajjReference"
+          size={32}
+          error={error?.hajjReference?.errors?.[0] || ""}
+        />
+
+        <FilePicker
+          documents={commercialRegistery}
+          setDocuments={setCommercialRegistery}
+          label="برجاء رفع السجل التجاري"
+          name="commercialRegistery"
+          id="commercialRegistery"
+          size={32}
+          error={error?.commercialRegistery?.errors?.[0] || ""}
+        />
+
+        {error?.documents?.errors?.[0] && (
+          <p className="text-sm px-3 py-1 bg-red-100 border-r-3 border-r-red-500 text-red-500 ">
+            {error?.documents?.errors?.[0]}
+          </p>
+        )}
+      </div>
     </>
   );
 }

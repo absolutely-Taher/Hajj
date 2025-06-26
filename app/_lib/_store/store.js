@@ -3,6 +3,7 @@
 import { configureStore } from "@reduxjs/toolkit";
 import addressesReducer from "./slices/addressesSlice";
 import autReducer from "./slices/authSlice";
+import mealsCartReducer from "./slices/mealsCartSlice";
 import mealsOrderReducer from "./slices/mealsOrderSlice";
 import mealsReducer from "./slices/mealsSlice";
 import ordersReducer from "./slices/ordersSlice";
@@ -23,6 +24,7 @@ export function makeStore(preloadedState) {
       meals: mealsReducer,
       mealsOrder: mealsOrderReducer,
       productsCart: productsCartReducer,
+      mealsCart: mealsCartReducer,
       surplus: surplusReducer,
       surplusRequests: surplusRequestsReducer,
       addresses: addressesReducer,

@@ -1,340 +1,218 @@
 "use client";
 
-import {
-  faArrowRightArrowLeft,
-  faChevronLeft,
-  faChevronRight,
-  faFilter,
-  faSearch,
-  faShoppingCart,
-  faSliders,
-  faUtensils,
-  faXmark,
-} from "@fortawesome/free-solid-svg-icons";
+import { faSearch, faSliders } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Button from "../_components/Button";
 
-import default_image from "@/public/default-image.svg";
-import Image from "next/image";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useQueryState } from "nuqs";
+import { useMemo, useState } from "react";
 import { useSelector } from "react-redux";
-
-// Dummy food centers for filter
-const foodCenters = [
-  { id: 1, name: "مركز إعاشة 1" },
-  { id: 2, name: "مركز إعاشة 2" },
-];
+import CampaignFilterAndSorters from "../_components/CampaignFilterAndSorters";
+import MealsList from "../_components/MealsList";
+import Pagination from "../_components/Pagination";
 
 export default function Page() {
   const [openFilter, setOpenFilter] = useState(false);
-  const [selectedFoodCenter, setSelectedFoodCenter] = useState(null);
-  const [cart, setCart] = useState([]);
+  const MEALS_PER_PAGE = 9;
 
-  const user = useSelector((state) => state.auth);
+  const meals = useSelector((state) => state.meals.meals);
+  const searchParams = useSearchParams();
 
-  const meals = Array.from({ length: 10 }).map((_, index) => ({
-    id: index + 1,
-    name: "وجبة غداء كاملة",
-    price: 20,
-    originalPrice: 25,
-    description:
-      "وجبة متكاملة مكونة من رز وصدر دجاج مطهو بالأعشاب مع سلطة خضراء طازجة...",
-    foodCenterId: index < 5 ? 1 : 2,
-    available: true,
-  }));
+  // Get filter parameters from URL
+  const searchTerm = searchParams.get("search") || "";
+  const minPriceFilter = searchParams.get("minPrice");
+  const maxPriceFilter = searchParams.get("maxPrice");
+  const sortBy = searchParams.get("sortBy");
+  const dietType = searchParams.get("dietType");
+  const currentPage = Number(searchParams.get("page")) || 1;
 
-  const [foodCenterFilter, setFoodCenterFilter] = useState(null);
+  // Calculate price range for filters
+  const priceRange = useMemo(() => {
+    if (meals.length === 0) return { min: 0, max: 1000 };
+    const prices = meals.map((meal) => meal.appliedPrice);
+    return {
+      min: Math.min(...prices),
+      max: Math.max(...prices),
+    };
+  }, [meals]);
 
-  // Filter meals based on selected food center
-  const filteredMeals = foodCenterFilter
-    ? meals.filter((meal) => meal.foodCenterId === foodCenterFilter)
-    : meals;
-
-  function handleAddToCart(meal) {
-    if (!selectedFoodCenter) {
-      setSelectedFoodCenter(meal.foodCenterId);
-      setCart((prev) => [...prev, meal]);
-    } else if (meal.foodCenterId === selectedFoodCenter) {
-      setCart((prev) => [...prev, meal]);
-    } else {
-      alert("يمكنك اختيار وجبات من مركز إعاشة واحد فقط في الحملة.");
+  // Filter and sort meals
+  const filteredMeals = useMemo(() => {
+    let result = [...meals];
+    // Apply search filter
+    if (searchTerm?.trim() !== "") {
+      const search = searchTerm.trim().toLowerCase();
+      result = result.filter(
+        (meal) =>
+          meal.title.toLowerCase().includes(search) ||
+          meal.desc.toLowerCase().includes(search) ||
+          meal.kitchenData.name.toLowerCase().includes(search)
+      );
     }
-  }
+    // Apply price range filter
+    if (minPriceFilter) {
+      result = result.filter(
+        (meal) => meal.appliedPrice >= Number(minPriceFilter)
+      );
+    }
+    if (maxPriceFilter) {
+      result = result.filter(
+        (meal) => meal.appliedPrice <= Number(maxPriceFilter)
+      );
+    }
+    // Apply diet type filter (placeholder - would need meal tags/diet info)
+    if (dietType && dietType !== "all") {
+      // This would filter based on meal tags or diet information
+      // For now, we'll skip this filter as the meal data doesn't include diet info
+      // result = result.filter(meal => meal.tags?.includes(dietType));
+    }
+    // Apply sorting
+    if (sortBy) {
+      switch (sortBy) {
+        case "price-asc":
+          result.sort((a, b) => a.appliedPrice - b.appliedPrice);
+          break;
+        case "price-desc":
+          result.sort((a, b) => b.appliedPrice - a.appliedPrice);
+          break;
+        case "rating-desc":
+          result.sort(
+            (a, b) => (b.kitchenData.rating || 0) - (a.kitchenData.rating || 0)
+          );
+          break;
+        case "rating-asc":
+          result.sort(
+            (a, b) => (a.kitchenData.rating || 0) - (b.kitchenData.rating || 0)
+          );
+          break;
+        case "name-asc":
+          result.sort((a, b) => a.title.localeCompare(b.title));
+          break;
+        case "name-desc":
+          result.sort((a, b) => b.title.localeCompare(a.title));
+          break;
+        case "date-desc":
+          result.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+          break;
+        case "date-asc":
+          result.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+          break;
+        default:
+          break;
+      }
+    }
+    return result;
+  }, [meals, searchTerm, minPriceFilter, maxPriceFilter, sortBy, dietType]);
+
+  // Calculate pagination
+  const totalPages = Math.ceil(filteredMeals.length / MEALS_PER_PAGE);
+  const startIndex = (currentPage - 1) * MEALS_PER_PAGE;
+  const endIndex = startIndex + MEALS_PER_PAGE;
+  const currentMeals = filteredMeals.slice(startIndex, endIndex);
+
+  // Reset to first page when filters change (except page param)
+  // useEffect(() => {
+  //   // Don't reset page if only page param changes
+  //   // Only reset if filters/search change
+  //   // This is now handled by the URL, so no need to reset local state
+  // }, [searchTerm, minPriceFilter, maxPriceFilter, sortBy, dietType]);
 
   return (
     <div className="flex flex-col gap-6 md:flex-row">
-      <aside
-        className={`bg-white p-4 fixed z-99 top-0 right-0 md:translate-x-0 ${
-          openFilter ? "" : "translate-x-full"
-        } transition-transform transition-300 h-screen max-w-60 md:sticky md:top-0 md:h-screen shadow-md rounded-lg overflow-hidden`}
-      >
-        <section className="flex items-center justify-between mb-3">
-          <h2 className="text-lg font-bold text-primary-500 flex gap-2 items-center">
-            <FontAwesomeIcon icon={faFilter} />
-            فلترة حسب
+      {/* Filters */}
+      <CampaignFilterAndSorters
+        openFilter={openFilter}
+        setOpenFilter={setOpenFilter}
+        priceRange={priceRange}
+      />
+
+      <main className="flex-1">
+        {/* Search Section */}
+        <SearchFilter openFilter={openFilter} setOpenFilter={setOpenFilter} />
+
+        {/* Results Header */}
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="text-lg font-bold text-secondary-800">
+            قائمة الوجبات
           </h2>
+          <span className="text-sm text-gray-500">
+            إجمالي: {filteredMeals.length}{" "}
+            {filteredMeals.length === 1 ? "وجبة" : "وجبات"}
+          </span>
+        </div>
 
-          <button
-            onClick={() => setOpenFilter(false)}
-            className="flex justify-center md:hidden cursor-pointer items-center h-8 w-8 rounded-full hover:bg-gray-100"
-          >
-            <FontAwesomeIcon icon={faXmark} />
-          </button>
-        </section>
-
-        <section className="mb-6">
-          <h3 className="flex gap-2 items-center font-semibold text-gray-800">
-            <FontAwesomeIcon icon={faSliders} />
-            نطاق السعر
-          </h3>
-
-          <div className="py-3">
-            <input
-              type="range"
-              min="0"
-              max="100"
-              className="w-full accent-primary-500"
-            />
-
-            <div className="flex mt-3 gap-3">
-              <div className="relative flex-1">
-                <input
-                  type="number"
-                  placeholder="0"
-                  min="0"
-                  className="w-full border border-gray-300 rounded-lg py-2 px-3 text-center"
-                />
-                <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
-                  ر.س
-                </span>
-              </div>
-
-              <div className="relative flex-1">
-                <input
-                  type="number"
-                  placeholder="100"
-                  min="0"
-                  className="w-full border border-gray-300 rounded-lg py-2 px-3 text-center"
-                />
-                <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
-                  ر.س
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="mb-6">
-          <h3 className="flex gap-2 items-center font-semibold mb-3 text-gray-800">
-            <FontAwesomeIcon
-              icon={faArrowRightArrowLeft}
-              className="rotate-90"
-            />
-            ترتيب حسب
-          </h3>
-
-          <div className="space-y-2">
-            <CustomRadio
-              label="السعر: من الأقل إلى الأعلى"
-              name="sort"
-              id="price-low-high"
-            />
-
-            <CustomRadio
-              label="السعر: من الأعلى إلى الأقل"
-              name="sort"
-              id="price-high-low"
-            />
-
-            <CustomRadio
-              label="الكمية: من الأعلى إلى الأقل"
-              name="sort"
-              id="amount-high-low"
-            />
-
-            <CustomRadio
-              label="الكمية: من الأعلى إلى الأقل"
-              name="sort"
-              id="amount-high-low"
-            />
-          </div>
-        </section>
-
-        {/* <section className="mb-6">
-          <h3 className="flex gap-2 items-center font-semibold mb-3 text-gray-800">
-            <FontAwesomeIcon icon={faList} />
-            التصنيفات
-          </h3>
-
-          <div className="space-y-2">
-            <CustomCheckbox id="category-main" label="وجبات رئيسية" />
-            <CustomCheckbox id="category-side" label="أطباق جانبية" />
-            <CustomCheckbox id="category-dessert" label="حلويات" />
-            <CustomCheckbox id="category-drinks" label="مشروبات" />
-          </div>
-        </section> */}
-
-        <section className="mb-6">
-          <h3 className="flex gap-2 items-center font-semibold mb-3 text-gray-800">
-            <FontAwesomeIcon icon={faUtensils} />
-            خيارات غذائية
-          </h3>
-
-          <div className="flex flex-wrap gap-2">
-            <span className="px-3 py-1 text-xs rounded-full bg-primary-500 text-white cursor-pointer">
-              الكل
+        {/* Meals Grid */}
+        {filteredMeals.length === 0 ? (
+          <div className="col-span-full flex flex-col items-center justify-center py-16">
+            <span className="text-lg text-secondary-800 font-semibold mb-2">
+              لا توجد وجبات مطابقة للبحث أو الفلاتر
             </span>
-            <span className="px-3 py-1 text-xs rounded-full bg-primary-50 text-primary-500 cursor-pointer hover:bg-primary-100 transition-colors">
-              نباتي
-            </span>
-            <span className="px-3 py-1 text-xs rounded-full bg-primary-50 text-primary-500 cursor-pointer hover:bg-primary-100 transition-colors">
-              قليل الدسم
-            </span>
-            <span className="px-3 py-1 text-xs rounded-full bg-primary-50 text-primary-500 cursor-pointer hover:bg-primary-100 transition-colors">
-              حار
+            <span className="text-gray-400">
+              جرّب تغيير معايير البحث أو الفلاتر
             </span>
           </div>
-        </section>
+        ) : (
+          <MealsList meals={currentMeals} />
+        )}
 
-        <Button
-          type="custom"
-          classes="w-full border border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white"
-        >
-          إعادة ضبط الفلاتر
-        </Button>
-      </aside>
-
-      <div
-        onClick={() => setOpenFilter(false)}
-        className={`absolute top-0 left-0 bottom-0 right-0 z-80 bg-black opacity-50 md:hidden ${
-          openFilter ? "" : "hidden"
-        }`}
-      ></div>
-
-      <main>
-        <section className="flex items-center bg-white rounded-lg shadow-sm p-2 mb-6 relative">
-          <Button>
-            <FontAwesomeIcon icon={faSearch} />
-            بحث
-          </Button>
-          <input
-            type="text"
-            placeholder="ابحث عن وجبة..."
-            className="flex-1 px-4 py-2 outline-none"
-          />
-          <Button
-            onClick={() => setOpenFilter((pre) => !pre)}
-            size="custom"
-            classes="p-2 absolute md:hidden top-1/2 left-2 -translate-y-1/2"
-          >
-            <FontAwesomeIcon icon={faSliders} />
-          </Button>
-        </section>
-
-        {/* Food Center Filter */}
-        <section className="mb-6 flex flex-wrap gap-2 items-center justify-start">
-          <span className="text-gray-700 font-medium mr-2">مراكز الإعاشة:</span>
-          <button
-            className={`px-4 py-1 rounded-full border transition-all text-sm font-semibold
-              ${
-                foodCenterFilter === null
-                  ? "bg-primary-500 text-white border-primary-500 shadow-md"
-                  : "bg-white text-primary-500 border-primary-200 hover:bg-primary-50"
-              }
-            `}
-            onClick={() => setFoodCenterFilter(null)}
-          >
-            الكل
-          </button>
-          {foodCenters.map((center) => (
-            <button
-              key={center.id}
-              className={`px-4 py-1 rounded-full border transition-all text-sm font-semibold
-                ${
-                  foodCenterFilter === center.id
-                    ? "bg-primary-500 text-white border-primary-500 shadow-md"
-                    : "bg-white text-primary-500 border-primary-200 hover:bg-primary-50"
-                }
-              `}
-              onClick={() => setFoodCenterFilter(center.id)}
-            >
-              {center.name}
-            </button>
-          ))}
-        </section>
-
-        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredMeals.map((meal) => (
-            <article
-              key={meal.id}
-              className="bg-white rounded-lg overflow-hidden shadow-md transition-transform hover:bg-gray-100 hover:-translate-y-1 hover:shadow-lg"
-            >
-              <div className="relative h-48 p-2">
-                <Image
-                  src={default_image}
-                  alt={meal.name}
-                  className="w-full h-full object-cover"
-                />
-                <span className="absolute top-3 left-3 bg-primary-500 text-white px-2 py-1 rounded-full text-xs font-semibold">
-                  متاح
-                </span>
-              </div>
-              <div className="p-4">
-                <h3 className="text-lg font-semibold mb-2">{meal.name}</h3>
-                <div className="flex justify-between text-sm text-gray-600 mb-3">
-                  <span className="font-bold text-primary-500">
-                    {meal.price} ر.س
-                  </span>
-                  <span>السعر الأصلي: {meal.originalPrice}</span>
-                </div>
-                <p className="text-gray-600 text-sm mb-4 line-clamp-2">
-                  {meal.description}
-                </p>
-                <div className="flex justify-between items-center flex-wrap gap-2">
-                  <Button
-                    type="custom"
-                    classes="bg-primary-500 hover:bg-green-700 text-white w-full"
-                    onClick={() => handleAddToCart(meal)}
-                  >
-                    إضافة للسلة
-                    <FontAwesomeIcon icon={faShoppingCart} />
-                  </Button>
-                </div>
-              </div>
-            </article>
-          ))}
-        </section>
-
-        <section className="flex justify-center mt-10 gap-2">
-          <button className="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 hover:bg-primary-50 hover:border-primary-500 transition-colors">
-            <FontAwesomeIcon icon={faChevronRight} />
-          </button>
-          <button className="w-10 h-10 flex items-center justify-center rounded-lg bg-primary-500 text-white">
-            1
-          </button>
-          <button className="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 hover:bg-primary-50 hover:border-primary-500 transition-colors">
-            2
-          </button>
-          <button className="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 hover:bg-primary-50 hover:border-primary-500 transition-colors">
-            3
-          </button>
-          <button className="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 hover:bg-primary-50 hover:border-primary-500 transition-colors">
-            <FontAwesomeIcon icon={faChevronLeft} />
-          </button>
-        </section>
+        {/* Pagination */}
+        <Pagination
+          totalPages={totalPages}
+          itemsPerPage={MEALS_PER_PAGE}
+          totalItems={filteredMeals.length}
+          showItemsCount={false}
+          className="mt-10"
+        />
       </main>
     </div>
   );
 }
 
-function CustomRadio({ label, name, id }) {
+function SearchFilter({ openFilter, setOpenFilter }) {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [searchFitler, setSearchFitler] = useQueryState("search", {
+    defaultValue: "",
+  });
+  // Handle search input
+  const handleSearchChange = (e) => {
+    setSearchTerm(e.target.value);
+
+    if (e.target.value === "") setSearchFitler(null);
+  };
+
   return (
-    <div className="custom-radio flex items-center gap-2">
-      <label className="cursor-pointer">
-        <input type="radio" name={name} id={id} />
-        <span></span>
-      </label>
-      <span className="">{label}</span>
-    </div>
+    <section className="flex items-center bg-white rounded-lg shadow-sm p-2 mb-6 relative">
+      <Button onClick={() => setSearchFitler(searchTerm)}>
+        <FontAwesomeIcon icon={faSearch} />
+        بحث
+      </Button>
+
+      <div
+        onClick={() => setOpenFilter(false)}
+        className={`fixed z-85 top-0 left-0 bottom-0 right-0 bg-black opacity-50 md:hidden ${
+          openFilter ? "" : "hidden"
+        }`}
+        aria-hidden={!openFilter}
+      ></div>
+
+      <input
+        type="text"
+        placeholder="ابحث عن وجبة..."
+        className="flex-1 px-4 py-2 outline-none"
+        value={searchTerm}
+        onChange={handleSearchChange}
+        aria-label="ابحث عن وجبة"
+      />
+
+      <Button
+        onClick={() => setOpenFilter((pre) => !pre)}
+        size="custom"
+        classes="p-2 absolute md:hidden top-1/2 left-2 -translate-y-1/2"
+        aria-label="عرض الفلاتر"
+      >
+        <FontAwesomeIcon icon={faSliders} />
+      </Button>
+    </section>
   );
 }

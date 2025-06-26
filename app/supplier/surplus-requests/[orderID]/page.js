@@ -25,7 +25,7 @@ export default async function Page({ params }) {
   const response = await getOrder(orderID);
 
   if (!response.success) {
-    return redirect("/supplier/surplusRequests");
+    return redirect("/supplier/surplus-requests");
   }
 
   const order = response.data;

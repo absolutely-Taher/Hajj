@@ -6,7 +6,7 @@ import { format } from "date-fns";
 import { useActionState, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
-import { updateUserAction } from "../_lib/actions/auth-action";
+import { updateUserInfoAction } from "../_lib/actions/auth-action";
 import Button from "./Button";
 import Input from "./Input";
 
@@ -21,40 +21,18 @@ export default function ProfileDetails() {
   const [dateJoined, setDateJoined] = useState("");
   const [dateUpdated, setDateUpdated] = useState("");
 
-  const [formState, formAction, isPending] = useActionState(updateUserAction, {
-    name: name,
-    phone: phone,
+  const [formState, formAction, isPending] = useActionState(
+    updateUserInfoAction,
+    {
+      name: name,
+      phone: phone,
 
-    error: {},
-    message: "",
-  });
-
-  const { error, message } = formState;
-
-  useEffect(
-    function () {
-      setIsClient(true);
-
-      setDateJoined(
-        format(new Date(user.createdAt || Date.now()), "MMM d, yyyy")
-      );
-      setDateUpdated(
-        format(new Date(user.updatedAt || Date.now()), "MMM d, yyyy")
-      );
-    },
-    [user.createdAt, user.updatedAt]
+      error: {},
+      message: "",
+    }
   );
 
-  useEffect(() => {
-    if (message && !Object.keys(error).length) {
-      toast.success(message);
-    } else if (error && Object.keys(error).length) {
-      toast.error(
-        typeof error.message === "string" ? error.message : "حدث خطأ ما"
-      );
-    }
-    // Only run when message or error changes
-  }, [message, error]);
+  const { error, message } = formState;
 
   function handleCancel() {
     setIsEditing(false);
@@ -78,6 +56,32 @@ export default function ProfileDetails() {
 
     setIsEditing(false);
   }
+
+  useEffect(
+    function () {
+      setIsClient(true);
+
+      setDateJoined(
+        format(new Date(user.createdAt || Date.now()), "MMM d, yyyy")
+      );
+      setDateUpdated(
+        format(new Date(user.updatedAt || Date.now()), "MMM d, yyyy")
+      );
+    },
+    [user.createdAt, user.updatedAt]
+  );
+
+  useEffect(() => {
+    if (message && !Object.keys(error).length) {
+      toast.success(message);
+    } else if (error && Object.keys(error).length) {
+      handleCancel();
+      toast.error(
+        typeof error.message === "string" ? error.message : "حدث خطأ ما"
+      );
+    }
+    // Only run when message or error changes
+  }, [message, error]);
 
   return (
     <div className="bg-white rounded-xl shadow-md p-6 flex-2/3">
@@ -143,7 +147,9 @@ export default function ProfileDetails() {
             disabled={isPending}
             disabledNoStyle={!isEditing}
             classes={`font-medium ${
-              isEditing ? "" : "px-[0px] py-[0px] border-[0px] cursor-text"
+              isEditing
+                ? ""
+                : "px-[0px] py-[0px] border-[0px] cursor-text rounded-none"
             }`}
           />
 
@@ -156,7 +162,7 @@ export default function ProfileDetails() {
             placeholder="البريد الإلكتروني"
             value={user.email}
             disabledNoStyle={!isEditing}
-            classes={`font-medium px-[0px] py-[0px] border-[0px] cursor-text`}
+            classes={`font-medium px-[0px] py-[0px] border-[0px] cursor-text rounded-none`}
           />
 
           <Input
@@ -171,7 +177,9 @@ export default function ProfileDetails() {
             disabled={isPending}
             disabledNoStyle={!isEditing}
             classes={`font-medium ${
-              isEditing ? "" : "px-[0px] py-[0px] border-[0px] cursor-text"
+              isEditing
+                ? ""
+                : "px-[0px] py-[0px] border-[0px] cursor-text rounded-none"
             }`}
           />
         </div>
@@ -192,7 +200,17 @@ export default function ProfileDetails() {
 
           <div className="flex flex-col">
             <span className="text-sm text-gray-500">حالة الحساب</span>
-            <span className="font-medium">
+            <span
+              className={`font-medium py-1 px-2 w-fit rounded-full ${
+                isClient
+                  ? user.status === "approved"
+                    ? "bg-green-100 text-green-600"
+                    : user.status === "pending"
+                    ? "bg-gray-100 text-gray-600"
+                    : "bg-red-100 text-red-600"
+                  : "جاري التحميل ..."
+              }`}
+            >
               {isClient
                 ? user.status === "approved"
                   ? "مفعل"

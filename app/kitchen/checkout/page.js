@@ -12,17 +12,38 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { useFormStatus } from "react-dom";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 
 export default function Page() {
+  const router = useRouter();
   const cart = useSelector((state) => state.productsCart.cart);
   const addresses = useSelector((state) => state.addresses.addresses);
 
   const [paymentMethod, setPaymentMethod] = useState("cash"); // 'cash' or 'card'
   const [addressID, setAddressID] = useState(addresses?.[0]?.id || "");
+
+  const [formState, formAction, isPending] = useActionState(createOrderAction, {
+    error: "",
+    message: "",
+  });
+
+  const { error, message } = formState;
+
+  useEffect(
+    function () {
+      if (message) {
+        toast.success(message);
+        router.push("/campaign/orders?sortBy=date_desc");
+      } else if (error) toast.error(error);
+
+      formState.message = "";
+      formState.error = "";
+    },
+    [message, error, formState]
+  );
 
   return (
     <main className="main-container py-8">
@@ -247,36 +268,25 @@ export default function Page() {
               </div>
 
               <form
-                onSubmit={async (e) => {
-                  e.preventDefault();
-
-                  let res;
+                action={(formData) => {
+                  formData.append("addressID", addressID);
 
                   if (!addressID) {
                     toast.error("يجب إضافة عنوان قبل إتمام الطلب");
                     return;
-                  } else res = await createOrderAction(addressID);
+                  }
 
-                  if (res.message) toast.success(res.message);
-                  if (res.error) toast.warning(res.error);
+                  formAction(formData);
                 }}
               >
-                <CreateOrderButton />
+                <Button size="lg" disabled={isPending} aria-label="طلب الآن">
+                  {isPending ? <Spinner /> : "طلب الآن"}
+                </Button>
               </form>
             </section>
           </div>
         </div>
       )}
     </main>
-  );
-}
-
-function CreateOrderButton() {
-  const { pending } = useFormStatus();
-
-  return (
-    <Button size="lg" disabled={pending} aria-label="طلب الآن">
-      {pending ? <Spinner /> : "طلب الآن"}
-    </Button>
   );
 }

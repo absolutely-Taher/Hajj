@@ -1,6 +1,7 @@
 "use client";
 
 import FiltersAndSoretrs from "@/app/_components/FiltersAndSorters";
+import Pagination from "@/app/_components/Pagination";
 import SupplierRequestsList from "@/app/_components/SupplierRequestsList";
 import { useSearchParams } from "next/navigation";
 import { useSelector } from "react-redux";
@@ -80,6 +81,14 @@ export default function Page() {
     max: Math.max(...prices),
   };
 
+  const itemsPerPage = 3;
+  const page = Number(searchParams.get("page")) || 1;
+  const totalPages = Math.ceil(filteredRequests.length / itemsPerPage);
+  const paginatedRequests = filteredRequests.slice(
+    (page - 1) * itemsPerPage,
+    page * itemsPerPage
+  );
+
   return (
     <div className="rtl mb-8 mt-3">
       <h1 className="text-2xl font-bold text-primary-500 mb-6">
@@ -105,7 +114,14 @@ export default function Page() {
       />
 
       {/* Supply Requests List */}
-      <SupplierRequestsList requests={filteredRequests} />
+      <SupplierRequestsList requests={paginatedRequests} />
+
+      <Pagination
+        totalPages={totalPages}
+        totalItems={filteredRequests.length}
+        itemsPerPage={itemsPerPage}
+        className="mt-4"
+      />
     </div>
   );
 }

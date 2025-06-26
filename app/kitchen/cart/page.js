@@ -12,6 +12,7 @@ import { toast } from "react-toastify";
 
 export default function CartPage() {
   const cart = useSelector((state) => state.productsCart.cart);
+  console.log(cart);
 
   const cartData = cart?.products ?? [];
 
@@ -64,11 +65,11 @@ export default function CartPage() {
         </section>
       ) : (
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Cart Items */}
+          {/* Cart Items role={} */}
           <CartList cart={cart} />
 
           {/* Cart Summary */}
-          <aside className="bg-white rounded-xl shadow-md p-6 h-fit flex flex-col gap-6 border border-gray-100">
+          <aside className="bg-white rounded-xl shadow-md p-6 h-fit flex flex-col gap-5 border border-gray-100">
             <h2 className="text-lg font-bold text-primary-500 mb-2">
               ملخص السلة
             </h2>
@@ -77,6 +78,23 @@ export default function CartPage() {
               <span>عدد العناصر:</span>
               <span>{cartData.length}</span>
             </div>
+
+            <ul className="border-b border-b-gray-700 pb-2">
+              {cart.products.map((product) => (
+                <li className="flex items-center justify-between">
+                  <span>
+                    {product.quantity === 1
+                      ? "منتج واحد"
+                      : product.quantity === 2
+                      ? "منتجان"
+                      : product.quantity <= 10
+                      ? `${product.quantity} منتجات`
+                      : `${product.quantity} منتج`}
+                  </span>
+                  <span>بسعر {product.price} ر.س</span>
+                </li>
+              ))}
+            </ul>
 
             <div className="flex items-center justify-between text-secondary-800 font-medium">
               <span>الإجمالي:</span>

@@ -4,21 +4,18 @@ import {
   faBoxesStacked,
   faCalendarDays,
   faClock,
-  faTruck,
+  faStore,
   faTruckLoading,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import avatar from "../../public/default-user.svg";
 import ImageSlider from "./ImageSlider";
 import SurplusOrderButton from "./SurplusOrderButton";
 
 function IncomingDonationsListItem({ donation }) {
   const [isExpanded, setIsExpanded] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
 
   // Calculate how long ago the donation was made
   const getTimeAgo = (dateString) => {
@@ -58,20 +55,11 @@ function IncomingDonationsListItem({ donation }) {
   const images = donation.images.map((image) => image.secure_url);
 
   return (
-    <li
-      className="bg-white rounded-lg overflow-hidden transition-all duration-300 border border-gray-100 hover:border-primary-300 group"
-      style={{
-        boxShadow: isHovered
-          ? "0 10px 20px rgba(38, 154, 96, 0.1)"
-          : "0 4px 6px rgba(0, 0, 0, 0.05)",
-      }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
+    <li className="bg-white rounded-lg overflow-hidden transition-all duration-300 border border-gray-100 hover:bg-gray-200 hover:border-primary-300 group">
       <ImageSlider images={images} showThumbnails={false} />
 
-      <div className="hover:bg-gray-200">
-        <Link href={`/charity/${donation.id}`}>
+      <div>
+        <Link href={`/charity/${donation._id}`}>
           {/* Donation header with donor info */}
           <div className="relative">
             {/* Time badge */}
@@ -80,57 +68,22 @@ function IncomingDonationsListItem({ donation }) {
               <span>{getTimeAgo(donation.createdAt)}</span>
             </div>
 
-            <div className="p-4 pb-0 flex items-center gap-3">
-              {/* Donor avatar with hover effect */}
-              <div className="relative">
-                <figure
-                  className={`h-16 w-16 rounded-full overflow-hidden border-2 transition-all duration-300 ${
-                    isHovered
-                      ? "border-primary-400 scale-105"
-                      : "border-primary-300"
-                  }`}
-                >
-                  <Image
-                    src={donation.images?.[0]?.secure_url || avatar}
-                    width={64}
-                    height={64}
-                    alt={`صورة ${user?.name}`}
-                    className="object-cover"
-                  />
-                </figure>
+            <div className="p-4 pb-0 space-y-1">
+              <h3 className="font-bold text-secondary-800 transition-all duration-300 text-lg">
+                {user?.name}
+              </h3>
 
-                <div
-                  className={`absolute -bottom-1 -right-1 h-5 w-5 flex items-center justify-center rounded-full transition-all duration-300 ${
-                    isHovered ? "bg-primary-400 scale-110" : "bg-primary-300"
-                  }`}
-                >
-                  <span className="text-white text-[8px] font-bold">
-                    {user?.rating?.toFixed(1) || "0.0"}
-                  </span>
-                </div>
+              <div className="flex items-center gap-2 text-xs text-gray-500 ">
+                <FontAwesomeIcon icon={faCalendarDays} />
+                <span>{format(donation.createdAt, "d MMM, yyyy")}</span>
               </div>
 
-              <div className="flex-1">
-                <h3
-                  className={`font-bold text-secondary-800 transition-all duration-300 ${
-                    isHovered ? "text-xl text-primary-500" : "text-lg"
-                  }`}
-                >
-                  {user?.name}
-                </h3>
-
-                <div className="flex items-center gap-2 text-xs text-gray-500 mb-1">
-                  <FontAwesomeIcon icon={faCalendarDays} />
-                  <span>{format(donation.createdAt, "d MMM, yyyy")}</span>
-                </div>
-
-                <div className="bg-primary-200 w-fit text-xs text-primary-500 px-2.5 py-1 rounded-full flex items-center gap-1 z-10">
-                  <FontAwesomeIcon
-                    icon={donorType === "مورد" ? faTruckLoading : faTruck}
-                    className="text-primary-500"
-                  />
-                  <span>{donorType}</span>
-                </div>
+              <div className="bg-primary-200 w-fit text-xs text-primary-500 px-2.5 py-1 rounded-full flex items-center gap-1 z-10">
+                <FontAwesomeIcon
+                  icon={donorType === "مورد" ? faTruckLoading : faStore}
+                  className="text-primary-500"
+                />
+                <span>{donorType}</span>
               </div>
             </div>
           </div>

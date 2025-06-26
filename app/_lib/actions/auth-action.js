@@ -2,9 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
-import { redirect } from "next/navigation";
 import { z } from "zod/v4";
-import { login, signup, updateUserData } from "../api/authAPI";
+import {
+  login,
+  signup,
+  updateUserData,
+  updateUserFiles,
+  updateUserPassword,
+} from "../api/authAPI";
 import { deleteCookies } from "../utils/cookies";
 
 const schemaLogin = z.object({
@@ -74,7 +79,7 @@ export async function logoutAction() {
   };
 }
 
-const schemaSignup = z.object({
+const campaignSchemaSignup = z.object({
   name: z.string(),
   email: z.email("أدخل الإميل بشكل صحيح"),
   phone: z
@@ -90,7 +95,8 @@ const schemaSignup = z.object({
   pilgrimsCount: z.number().min(10, "يجب ان يكون عدد الحجاج أكبر من 10"),
   role: z.string(),
   country: z.string(),
-  documents: z.array(z.file()).min(0),
+  hajjReference: z.array(z.file()).min(0),
+  commercialRegistery: z.array(z.file()).min(0),
 });
 export async function campaignSignupAction(_, formData) {
   const name = formData.get("name");
@@ -101,9 +107,11 @@ export async function campaignSignupAction(_, formData) {
   const pilgrimsCount = +formData.get("pilgrimsCount");
   const role = formData.get("role");
   const country = formData.get("country");
-  const documents = formData.getAll("documents");
 
-  const validInputs = schemaSignup.safeParse({
+  const hajjReference = formData.getAll("hajjReference");
+  const commercialRegistery = formData.getAll("commercialRegistery");
+
+  const validInputs = campaignSchemaSignup.safeParse({
     name,
     email,
     phone,
@@ -112,12 +120,12 @@ export async function campaignSignupAction(_, formData) {
     pilgrimsCount,
     role,
     country,
-    documents,
+    hajjReference,
+    commercialRegistery,
   });
 
   if (!validInputs.success) {
     return {
-      // ...preState,
       name,
       email,
       phone,
@@ -126,15 +134,17 @@ export async function campaignSignupAction(_, formData) {
       pilgrimsCount,
       role,
       country,
-      documents,
+
+      hajjReference,
+      commercialRegistery,
 
       error: z.treeifyError(validInputs.error).properties,
+      message: "",
     };
   }
 
   if (validInputs.data.password !== validInputs.data.confirmPassword) {
     return {
-      // ...preState,
       name,
       email,
       phone,
@@ -143,18 +153,23 @@ export async function campaignSignupAction(_, formData) {
       pilgrimsCount,
       role,
       country,
-      documents,
+
+      hajjReference,
+      commercialRegistery,
 
       error: {
         password: { errors: ["كلمة السر غير متطابقة"] },
         confirmPassword: { errors: ["كلمة السر غير متطابقة"] },
       },
+      message: "",
     };
   }
 
-  if (!validInputs.data.documents[0].size) {
+  if (
+    !validInputs.data.hajjReference.length ||
+    !validInputs.data.commercialRegistery.length
+  ) {
     return {
-      // ...preState,
       name,
       email,
       phone,
@@ -163,11 +178,14 @@ export async function campaignSignupAction(_, formData) {
       pilgrimsCount,
       role,
       country,
-      documents,
+
+      hajjReference,
+      commercialRegistery,
 
       error: {
         documents: { errors: ["برجاء رفع المستندات القانونية المطلوبة"] },
       },
+      message: "",
     };
   }
 
@@ -179,7 +197,8 @@ export async function campaignSignupAction(_, formData) {
     password: validInputs.data.password,
     country: validInputs.data.country,
     pilgrimsCount: validInputs.data.pilgrimsCount,
-    documents: validInputs.data.documents,
+    hajjReference: validInputs.data.hajjReference,
+    commercialRegistery: validInputs.data.commercialRegistery,
   });
 
   if (!resData.success) {
@@ -192,17 +211,18 @@ export async function campaignSignupAction(_, formData) {
       pilgrimsCount,
       role,
       country,
-      documents,
 
-      error: { message: resData.data.message },
+      hajjReference,
+      commercialRegistery,
+
+      error: { message: resData.message },
+      message: "",
     };
   }
 
-  const header = await headers();
-  const referer = header.get("referer");
-  const origin = referer ? new URL(referer).origin : "unknown";
-
-  redirect(new URL("/campaign", origin));
+  return {
+    message: resData.message,
+  };
 }
 
 const kitchenSupplierSchemaSignup = z.object({
@@ -248,7 +268,6 @@ export async function kitchenSupplierSignupAction(_, formData) {
 
   if (!validInputs.success) {
     return {
-      // ...preState,
       name,
       email,
       phone,
@@ -284,8 +303,8 @@ export async function kitchenSupplierSignupAction(_, formData) {
   }
 
   if (
-    !validInputs.data.workPermit[0].size ||
-    !validInputs.data.commercialRegistery[0].size
+    !validInputs.data.workPermit.length ||
+    !validInputs.data.commercialRegistery.length
   ) {
     return {
       // ...preState,
@@ -335,19 +354,13 @@ export async function kitchenSupplierSignupAction(_, formData) {
     };
   }
 
-  const header = await headers();
-  const referer = header.get("referer");
-  const origin = referer ? new URL(referer).origin : "unknown";
-
   if (resData?.data?.supplier?.role.toLowerCase() === "supplier")
     return {
       message: resData.message,
-      // redirect: redirect(new URL("/supplier", origin)),
     };
 
   return {
     message: resData.message,
-    // redirect: redirect(new URL("/kitchen", origin)),
   };
 }
 
@@ -391,7 +404,6 @@ export async function charitySignupAction(_, formData) {
 
   if (!validInputs.success) {
     return {
-      // ...preState,
       name,
       email,
       phone,
@@ -402,12 +414,12 @@ export async function charitySignupAction(_, formData) {
       workPermit,
 
       error: z.treeifyError(validInputs.error).properties,
+      message: "",
     };
   }
 
   if (validInputs.data.password !== validInputs.data.confirmPassword) {
     return {
-      // ...preState,
       name,
       email,
       phone,
@@ -421,12 +433,12 @@ export async function charitySignupAction(_, formData) {
         password: { errors: ["كلمة السر غير متطابقة"] },
         confirmPassword: { errors: ["كلمة السر غير متطابقة"] },
       },
+      message: "",
     };
   }
 
   if (!validInputs.data.workPermit[0].size) {
     return {
-      // ...preState,
       name,
       email,
       phone,
@@ -439,6 +451,7 @@ export async function charitySignupAction(_, formData) {
       error: {
         workPermit: { errors: ["برجاء رفع المستندات القانونية المطلوبة"] },
       },
+      message: "",
     };
   }
 
@@ -463,49 +476,80 @@ export async function charitySignupAction(_, formData) {
       address,
       workPermit,
 
-      error: { message: resData.data.message },
+      error: resData.message,
+      message: "",
     };
   }
 
-  const header = await headers();
-  const referer = header.get("referer");
-  const origin = referer ? new URL(referer).origin : "unknown";
-
-  redirect(new URL("/charity", origin));
+  return {
+    message: resData.message,
+  };
 }
 
-const userSchemaUpdate = z.object({
-  name: z.string(),
+const campaignSchemaUpdate = z.object({
+  name: z.string().min(1, "هذا الحقل مطلوب"),
+  country: z.string().min(1, "هذا الحقل مطلوب"),
   phone: z
     .string()
     .regex(/^\d+$/, "يجب أن يكون الهاتف مكون من أرقام فقط!")
     .min(11, "يجب أن يكون الهاتف مكون من 11 رقم علي الأقل")
     .max(11, "يجب ألا يكون الهاتف أكبر من 11 رقم"),
-  address: z.string(),
-
-  // workPermit: z.array(z.file()).min(1),
+  pilgrimsCount: z.number().min(1, "يجب ان يكون العدد 1 علي الأقل"),
 });
-export async function updateUserAction(_, formData) {
+const adminSchemaUpdate = z.object({
+  name: z.string().min(1, "هذا الحقل مطلوب"),
+  phone: z
+    .string()
+    .regex(/^\d+$/, "يجب أن يكون الهاتف مكون من أرقام فقط!")
+    .min(11, "يجب أن يكون الهاتف مكون من 11 رقم علي الأقل")
+    .max(11, "يجب ألا يكون الهاتف أكبر من 11 رقم"),
+});
+const userSchemaUpdate = z.object({
+  name: z.string().min(1, "هذا الحقل مطلوب"),
+  phone: z
+    .string()
+    .regex(/^\d+$/, "يجب أن يكون الهاتف مكون من أرقام فقط!")
+    .min(11, "يجب أن يكون الهاتف مكون من 11 رقم علي الأقل")
+    .max(11, "يجب ألا يكون الهاتف أكبر من 11 رقم"),
+  address: z.string().min(1, "هذا الحقل مطلوب"),
+});
+export async function updateUserInfoAction(_, formData) {
   const name = formData.get("name");
   const phone = formData.get("phone");
   const address = formData.get("address");
+  const country = formData.get("country");
+  const pilgrimsCount = +formData.get("pilgrimsCount");
 
-  const role = formData.get("role");
+  const role = formData.get("role").toLowerCase();
 
-  // const workPermit = formData.getAll("workPermit");
+  let validInputs;
 
-  const validInputs = userSchemaUpdate.safeParse({
-    name,
-    phone,
-    address,
-    // workPermit,
-  });
+  if (role === "campaign")
+    validInputs = campaignSchemaUpdate.safeParse({
+      name,
+      phone,
+      country,
+      pilgrimsCount,
+    });
+  else if (role === "admin")
+    validInputs = adminSchemaUpdate.safeParse({
+      name,
+      phone,
+    });
+  else
+    validInputs = userSchemaUpdate.safeParse({
+      name,
+      phone,
+      address,
+    });
 
   if (!validInputs.success) {
     return {
       name,
       phone,
       address,
+      pilgrimsCount,
+      country,
       // workPermit,
 
       error: z.treeifyError(validInputs.error).properties,
@@ -530,6 +574,8 @@ export async function updateUserAction(_, formData) {
       name: validInputs.data.name,
       phone: validInputs.data.phone,
       address: validInputs.data.address,
+      pilgrimsCount,
+      country,
       // workPermit: validInputs.data.workPermit,
     },
     role
@@ -540,6 +586,8 @@ export async function updateUserAction(_, formData) {
       name,
       phone,
       address,
+      pilgrimsCount,
+      country,
       // workPermit,
 
       error: { message: resData.message },
@@ -553,6 +601,133 @@ export async function updateUserAction(_, formData) {
     name,
     phone,
     address,
+    pilgrimsCount,
+    country,
+
+    error: {},
+    message: resData.message,
+  };
+}
+
+const campaignUpdateFilesSchema = z.object({
+  hajjReference: z.array(z.file()).min(0),
+  commercialRegistery: z.array(z.file()).min(0),
+});
+const charityUpdateFilesSchema = z.object({
+  workPermit: z.array(z.file()).min(1),
+});
+const kitchenSupplierUpdateFilesSchema = z.object({
+  workPermit: z.array(z.file()).min(1),
+  commercialRegistery: z.array(z.file()).min(1),
+});
+export async function updateUserFilesAction(_, formData) {
+  const role = formData.get("role");
+
+  const hajjReference = formData.getAll("hajjReference");
+  const commercialRegistery = formData.getAll("commercialRegistery");
+  const workPermit = formData.getAll("workPermit");
+
+  let validInputs;
+  if (role === "campaign") {
+    validInputs = campaignUpdateFilesSchema.safeParse({
+      hajjReference,
+      commercialRegistery,
+    });
+  } else if (role === "kitchen" || role === "supplier") {
+    validInputs = kitchenSupplierUpdateFilesSchema.safeParse({
+      workPermit,
+      commercialRegistery,
+    });
+  } else {
+    validInputs = charityUpdateFilesSchema.safeParse({
+      workPermit,
+    });
+  }
+
+  if (!validInputs.success) {
+    return {
+      hajjReference,
+      workPermit,
+      commercialRegistery,
+
+      error: "برجاء رفع المستندات القانونية المطلوبة",
+      message: "",
+    };
+  }
+
+  const newData = {};
+  if (role === "campaign") {
+    newData.hajjReference = hajjReference;
+    newData.commercialRegistery = commercialRegistery;
+  } else if (role === "charity") {
+    newData.workPermit = workPermit;
+  } else {
+    newData.workPermit = workPermit;
+    newData.commercialRegistery = commercialRegistery;
+  }
+
+  const resData = await updateUserFiles(newData, role);
+
+  if (!resData.success) {
+    return {
+      hajjReference,
+      workPermit,
+      commercialRegistery,
+
+      error: resData.message,
+    };
+  }
+
+  revalidatePath(`/${role}/profile/licenses`);
+
+  return {
+    hajjReference,
+    workPermit,
+    commercialRegistery,
+
+    error: "",
+    message: resData.message,
+  };
+}
+
+const passwordSchema = z.object({
+  oldPassword: z.string().min(8, "يجب أن تكون كلمة السر 8 حروف علي الأقل"),
+  newPassword: z.string().min(8, "يجب أن تكون كلمة السر 8 حروف علي الأقل"),
+});
+export async function updateUserPasswordAction(_, formData) {
+  const oldPassword = formData.get("oldPassword");
+  const newPassword = formData.get("newPassword");
+
+  const validInputs = passwordSchema.safeParse({
+    oldPassword,
+    newPassword,
+  });
+
+  if (!validInputs.success) {
+    return {
+      oldPassword,
+      newPassword,
+
+      error: z.treeifyError(validInputs.error).properties,
+    };
+  }
+
+  const resData = await updateUserPassword(oldPassword, newPassword);
+
+  if (!resData.success) {
+    return {
+      oldPassword,
+      newPassword,
+
+      error: { message: resData.message },
+    };
+  }
+
+  revalidatePath(`/*/profile`);
+
+  return {
+    oldPassword,
+    newPassword,
 
     error: {},
     message: resData.message,

@@ -6,30 +6,36 @@ import { format } from "date-fns";
 import { useActionState, useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
-import { updateUserAction } from "../_lib/actions/auth-action";
+import { updateUserInfoAction } from "../_lib/actions/auth-action";
 import Button from "./Button";
 import Input from "./Input";
 
-export default function SupplierKitchenCharityProfile() {
+export default function UserProfile() {
   const user = useSelector((state) => state.auth.user);
 
   const [isClient, setIsClient] = useState(false);
 
   const [isEditing, setIsEditing] = useState(false);
   const [name, setName] = useState(user.name || "جاري التحميل ...");
+  const [pilgrimsCount, setPilgrimsCount] = useState(
+    user.pilgrimsCount || "جاري التحميل ..."
+  );
   const [phone, setPhone] = useState(user.phone || "جاري التحميل ...");
-  const [address, setAddress] = useState(user.phone || "جاري التحميل ...");
+  const [address, setAddress] = useState(user.address || "جاري التحميل ...");
+  const [country, setCountry] = useState(user.country || "جاري التحميل ...");
   const [dateJoined, setDateJoined] = useState("");
   const [dateUpdated, setDateUpdated] = useState("");
 
-  const [formState, formAction, isPending] = useActionState(updateUserAction, {
-    name: name,
-    phone: phone,
-    address: address,
+  const [formState, formAction, isPending] = useActionState(
+    updateUserInfoAction,
+    {
+      name: name,
+      phone: phone,
 
-    error: {},
-    message: "",
-  });
+      error: {},
+      message: "",
+    }
+  );
 
   const { error, message } = formState;
 
@@ -47,6 +53,33 @@ export default function SupplierKitchenCharityProfile() {
     [user.createdAt, user.updatedAt]
   );
 
+  const handleCancel = useCallback(
+    function () {
+      setIsEditing(false);
+
+      setName(user.name);
+      setPhone(user.phone);
+      if (user.role === "Campaign") setAddress(user.address);
+      else setPilgrimsCount();
+    },
+    [setIsEditing, setPhone, setAddress, user]
+  );
+
+  function onSubmit(formData) {
+    formData.delete("email");
+
+    formData.append("role", user.role.toLowerCase());
+    if (user.role === "Campaign") {
+      formData.append("pilgrimsCount", pilgrimsCount);
+      formData.append("country", country);
+    } else formData.append("address", address);
+
+    if (user.status === "pending") {
+      toast.warn("لم يتم الموافقة علي الحساب بعد!");
+      handleCancel();
+    } else formAction(formData);
+  }
+
   useEffect(() => {
     if (message && !Object.keys(error).length) {
       toast.success(message);
@@ -57,32 +90,9 @@ export default function SupplierKitchenCharityProfile() {
     }
 
     handleCancel();
-  }, [message, error, handleCancel]);
-
-  const handleCancel = useCallback(
-    function () {
-      setIsEditing(false);
-
-      setName(user.name);
-      setPhone(user.phone);
-      setAddress(user.address);
-    },
-    [setIsEditing, setPhone, setAddress, user]
-  );
-
-  function onSubmit(formData) {
-    formData.delete("email");
-
-    formData.append("role", user.role.toLowerCase());
-
-    if (user.status === "pending") {
-      toast.warn("لم يتم الموافقة علي الحساب بعد!");
-      handleCancel();
-    } else if (user.status === "rejected") {
-      toast.error("تم رفض الموافقة علي الحساب!");
-      handleCancel();
-    } else formAction(formData);
-  }
+    formState.message = "";
+    formState.error = {};
+  }, [message, error, formState, handleCancel]);
 
   return (
     <div className="bg-white rounded-xl shadow-md p-6 flex-2/3">
@@ -148,9 +158,58 @@ export default function SupplierKitchenCharityProfile() {
             disabled={isPending}
             disabledNoStyle={!isEditing}
             classes={`font-medium ${
-              isEditing ? "" : "px-[0px] py-[0px] border-[0px] cursor-text"
+              isEditing
+                ? ""
+                : "px-[0px] py-[0px] border-[0px] cursor-text rounded-none"
             }`}
           />
+
+          {user.role === "Campaign" && (
+            <Input
+              name="pilgrimsCount"
+              id="pilgrimsCount"
+              type="number"
+              min={10}
+              label="عدد الحجاج/المعتمرين"
+              placeholder="عدد الحجاج/المعتمرين"
+              autoComplete="pilgrimsCount"
+              value={pilgrimsCount}
+              onChange={(e) => setPilgrimsCount(e.target.value)}
+              error={error?.pilgrimsCount?.errors[0]}
+              disabled={isPending}
+              disabledNoStyle={!isEditing}
+              classes={`font-medium ${
+                isEditing
+                  ? ""
+                  : "px-[0px] py-[0px] border-[0px] cursor-text rounded-none"
+              }`}
+            />
+          )}
+
+          {user.role === "Campaign" && (
+            <Input
+              name="country"
+              id="country"
+              label="البلد"
+              placeholder="البلد"
+              autoComplete="country"
+              value={country}
+              onChange={(e) => setCountry(e.target.value)}
+              error={error?.country?.errors[0]}
+              disabled={isPending}
+              disabledNoStyle={!isEditing}
+              classes={`font-medium ${
+                isEditing
+                  ? ""
+                  : "px-[0px] py-[0px] border-[0px] cursor-text rounded-none"
+              }`}
+            />
+          )}
+          {/* <CountryDropdownMenu
+              disabled={!isEditing}
+              country={country}
+              setCountry={setCountry}
+            /> */}
 
           <Input
             name="email"
@@ -161,7 +220,7 @@ export default function SupplierKitchenCharityProfile() {
             placeholder="البريد الإلكتروني"
             value={user.email}
             disabledNoStyle={!isEditing}
-            classes={`font-medium px-[0px] py-[0px] border-[0px] cursor-text`}
+            classes={`font-medium px-[0px] py-[0px] border-[0px] cursor-text rounded-none`}
           />
 
           <Input
@@ -176,25 +235,31 @@ export default function SupplierKitchenCharityProfile() {
             disabled={isPending}
             disabledNoStyle={!isEditing}
             classes={`font-medium ${
-              isEditing ? "" : "px-[0px] py-[0px] border-[0px] cursor-text"
+              isEditing
+                ? ""
+                : "px-[0px] py-[0px] border-[0px] cursor-text rounded-none"
             }`}
           />
 
-          <Input
-            name="address"
-            id="address"
-            label="العنوان"
-            placeholder="العنوان"
-            autoComplete="address"
-            value={address}
-            onChange={(e) => setAddress(e.target.value)}
-            error={error?.address?.errors[0]}
-            disabled={isPending}
-            disabledNoStyle={!isEditing}
-            classes={`font-medium ${
-              isEditing ? "" : "px-[0px] py-[0px] border-[0px] cursor-text"
-            }`}
-          />
+          {user.role !== "Campaign" && (
+            <Input
+              name="address"
+              id="address"
+              label="العنوان"
+              placeholder="العنوان"
+              autoComplete="address"
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              error={error?.address?.errors[0]}
+              disabled={isPending}
+              disabledNoStyle={!isEditing}
+              classes={`font-medium ${
+                isEditing
+                  ? ""
+                  : "px-[0px] py-[0px] border-[0px] cursor-text rounded-none"
+              }`}
+            />
+          )}
         </div>
       </form>
 

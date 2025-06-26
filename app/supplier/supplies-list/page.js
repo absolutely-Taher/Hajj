@@ -7,6 +7,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 // import dynamic from "next/dynamic";
 // import SuppliesList from "@/app/_components/SupplierProductsList";
 import FiltersAndSoretrs from "@/app/_components/FiltersAndSorters";
+import Pagination from "@/app/_components/Pagination";
 import SupplierProductsList from "@/app/_components/SupplierProductsList";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
@@ -17,6 +18,7 @@ import Button from "../../_components/Button";
 // });
 
 export default function Page() {
+  const [openModal, setOpenModal] = useState(false);
   const products = useSelector((state) => state.products.products);
 
   const minPrice = Math.min(...products.map((m) => m.appliedPrice));
@@ -59,6 +61,14 @@ export default function Page() {
     );
   }
 
+  const itemsPerPage = 3;
+  const page = Number(searchParams.get("page")) || 1;
+  const totalPages = Math.ceil(sortedProducts.length / itemsPerPage);
+  const paginatedProducts = sortedProducts.slice(
+    (page - 1) * itemsPerPage,
+    page * itemsPerPage
+  );
+
   return (
     <div className="rtl mb-8 mt-3">
       {/* Filters Header */}
@@ -76,36 +86,36 @@ export default function Page() {
 
       {/* This prevents the children compnents from rerendering when changing a state not used in it */}
       <Optimizer>
-        <SupplierProductsList products={sortedProducts} />
+        <div className="flex justify-end items-center mb-6">
+          <Button type="regular" size="md" onClick={() => setOpenModal(true)}>
+            <FontAwesomeIcon icon={faPlus} />
+            <span>إضافة توريد جديد</span>
+          </Button>
+        </div>
+
+        <Modal isOpen={openModal} onClose={() => setOpenModal(false)}>
+          <Modal.Header>
+            <h2 className="text-2xl font-bold text-primary-500 text-center">
+              إضافة منتج جديد
+            </h2>
+          </Modal.Header>
+          <Modal.Body>
+            <AddEditSupplyForm onSubmit={() => setOpenModal(false)} />
+          </Modal.Body>
+        </Modal>
+
+        <SupplierProductsList products={paginatedProducts} />
+        <Pagination
+          totalPages={totalPages}
+          totalItems={sortedProducts.length}
+          itemsPerPage={itemsPerPage}
+          className="mt-4"
+        />
       </Optimizer>
     </div>
   );
 }
 
 function Optimizer({ children }) {
-  const [openModal, setOpenModal] = useState(false);
-
-  return (
-    <>
-      <div className="flex justify-end items-center mb-6">
-        <Button type="regular" size="md" onClick={() => setOpenModal(true)}>
-          <FontAwesomeIcon icon={faPlus} />
-          <span>إضافة توريد جديد</span>
-        </Button>
-      </div>
-
-      <Modal isOpen={openModal} onClose={() => setOpenModal(false)}>
-        <Modal.Header>
-          <h2 className="text-2xl font-bold text-primary-500 text-center">
-            إضافة منتج جديد
-          </h2>
-        </Modal.Header>
-        <Modal.Body>
-          <AddEditSupplyForm onSubmit={() => setOpenModal(false)} />
-        </Modal.Body>
-      </Modal>
-
-      {children}
-    </>
-  );
+  return <>{children}</>;
 }

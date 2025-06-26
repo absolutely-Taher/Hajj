@@ -3,6 +3,7 @@
 import AddEditSurplusForm from "@/app/_components/AddEditSurplusForm";
 import FiltersAndSoretrs from "@/app/_components/FiltersAndSorters";
 import Modal from "@/app/_components/Modal";
+import Pagination from "@/app/_components/Pagination";
 import SurplusList from "@/app/_components/SurplusList";
 import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -13,6 +14,7 @@ import Button from "../../_components/Button";
 
 export default function Page() {
   const surplus = useSelector((state) => state.surplus.surplus);
+  const [openModal, setOpenModal] = useState(false);
 
   const searchParams = useSearchParams();
 
@@ -45,6 +47,14 @@ export default function Page() {
           );
   }
 
+  const itemsPerPage = 3;
+  const page = Number(searchParams.get("page")) || 1;
+  const totalPages = Math.ceil(sortedSurplus.length / itemsPerPage);
+  const paginatedSurplus = sortedSurplus.slice(
+    (page - 1) * itemsPerPage,
+    page * itemsPerPage
+  );
+
   return (
     <div className="rtl mb-8 mt-3">
       {/* Filters Header */}
@@ -59,7 +69,31 @@ export default function Page() {
       />
 
       <Optimizer>
-        <SurplusList leftovers={sortedSurplus} />
+        <div className="flex justify-end items-center mb-6">
+          <Button size="md" onClick={() => setOpenModal(true)}>
+            <FontAwesomeIcon icon={faPlus} />
+            <span>إضافة فائض جديد</span>
+          </Button>
+        </div>
+
+        <SurplusList leftovers={paginatedSurplus} />
+        <Pagination
+          totalPages={totalPages}
+          totalItems={sortedSurplus.length}
+          itemsPerPage={itemsPerPage}
+          className="mt-4"
+        />
+
+        <Modal size="sm" isOpen={openModal} onClose={() => setOpenModal(false)}>
+          <Modal.Header>
+            <h2 className="text-2xl font-bold text-primary-500 text-center">
+              إضافة فائض جديد
+            </h2>
+          </Modal.Header>
+          <Modal.Body>
+            <AddEditSurplusForm onSubmit={() => setOpenModal(false)} />
+          </Modal.Body>
+        </Modal>
       </Optimizer>
     </div>
   );
@@ -68,27 +102,5 @@ export default function Page() {
 function Optimizer({ children }) {
   const [openModal, setOpenModal] = useState(false);
 
-  return (
-    <>
-      <div className="flex justify-end items-center mb-6">
-        <Button size="md" onClick={() => setOpenModal(true)}>
-          <FontAwesomeIcon icon={faPlus} />
-          <span>إضافة فائض جديد</span>
-        </Button>
-      </div>
-
-      <Modal size="sm" isOpen={openModal} onClose={() => setOpenModal(false)}>
-        <Modal.Header>
-          <h2 className="text-2xl font-bold text-primary-500 text-center">
-            إضافة فائض جديد
-          </h2>
-        </Modal.Header>
-        <Modal.Body>
-          <AddEditSurplusForm onSubmit={() => setOpenModal(false)} />
-        </Modal.Body>
-      </Modal>
-
-      {children}
-    </>
-  );
+  return <>{children}</>;
 }

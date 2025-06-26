@@ -1,6 +1,7 @@
 "use client";
 
 import FiltersAndSorters from "@/app/_components/FiltersAndSorters";
+import Pagination from "@/app/_components/Pagination";
 import ProductsList from "@/app/_components/ProductsList";
 import { useSearchParams } from "next/navigation";
 import { useSelector } from "react-redux";
@@ -56,6 +57,14 @@ export default function Page() {
           );
   }
 
+  const itemsPerPage = 3;
+  const page = Number(searchParams.get("page")) || 1;
+  const totalPages = Math.ceil(sortedProducts.length / itemsPerPage);
+  const paginatedProducts = sortedProducts.slice(
+    (page - 1) * itemsPerPage,
+    page * itemsPerPage
+  );
+
   return (
     <div className="mb-8 mt-3">
       <FiltersAndSorters
@@ -72,7 +81,13 @@ export default function Page() {
         ratings={true}
       />
 
-      <ProductsList products={sortedProducts} />
+      <ProductsList products={paginatedProducts} />
+      <Pagination
+        totalPages={totalPages}
+        totalItems={sortedProducts.length}
+        itemsPerPage={itemsPerPage}
+        className="mt-4"
+      />
     </div>
   );
 }

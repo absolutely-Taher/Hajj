@@ -26,7 +26,7 @@ export async function getOrder(code) {
   try {
     const token = await getCookies("token");
 
-    const response = await axios.get(`/product-order/${code}`, {
+    const response = await axios.get(`/product-order/by-code/${code}`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

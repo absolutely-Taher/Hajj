@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useState } from "react";
 
+import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { charitySignupAction } from "../_lib/actions/auth-action";
 import Button from "./Button";
@@ -11,7 +12,8 @@ import SignupFormMessage from "./SignupFormMessage";
 import Spinner from "./Spinner";
 
 export default function CampainSignup({ currentStep, steps, setStep }) {
-  const [workPermit, setWorkPermit] = useState(null);
+  const router = useRouter();
+  const [workPermit, setWorkPermit] = useState([]);
 
   const [formState, formAction, isPending] = useActionState(
     charitySignupAction,
@@ -26,10 +28,20 @@ export default function CampainSignup({ currentStep, steps, setStep }) {
       workPermit: workPermit,
 
       error: {},
+      message: "",
     }
   );
 
-  const { error } = formState;
+  const { error, message } = formState;
+
+  function onSubmit(formData) {
+    formData.delete("workPermit");
+    workPermit.forEach((file) => {
+      formData.append("workPermit", file);
+    });
+
+    formAction(formData);
+  }
 
   useEffect(
     function () {
@@ -46,17 +58,17 @@ export default function CampainSignup({ currentStep, steps, setStep }) {
   );
 
   useEffect(() => {
-    if (!Object.keys(error).length) {
+    if (message) {
       toast.success("تم إنشاء حساب بنجاح");
+      router.push("/charity");
     } else if (error && Object.keys(error).length) {
-      toast.error(typeof error === "string" ? error : "حدث خطأ ما");
+      toast.error(
+        typeof error.message === "string" ? error.message : "حدث خطأ ما"
+      );
     }
-    // Only run when message or error changes
-  }, [error]);
 
-  function onSubmit(formData) {
-    formAction(formData);
-  }
+    formState.message = "";
+  }, [error, message, router, formState]);
 
   return (
     <>
@@ -111,6 +123,7 @@ function PersonalInfo({ state }) {
           classes="w-full"
           autoComplete="name"
           required
+          containerClasses="grow"
         />
         <Input
           type="text"
@@ -123,6 +136,7 @@ function PersonalInfo({ state }) {
           classes="w-full"
           autoComplete="email"
           required
+          containerClasses="grow"
         />
       </div>
 
