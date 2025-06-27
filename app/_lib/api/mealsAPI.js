@@ -53,6 +53,9 @@ export async function addMeal(meal) {
     meal.images.forEach((image) => {
       formData.append("images", image);
     });
+    meal.tags.forEach((tag) => {
+      formData.append("tags", tag);
+    });
 
     const token = await getCookies("token");
 
@@ -102,11 +105,11 @@ export async function editMeal(newMeal, mealID) {
     newMeal.newImages.forEach((image) => {
       formData.append("newImages", image);
     });
-    // newMeal.oldImages.forEach((image) => {
-    //   formData.append("updatedImages", image.public_id);
-    // });
     newMeal.deletedImages.forEach((image) => {
       formData.append("deletedImagesIds", image.public_id);
+    });
+    newMeal.tags.forEach((tag) => {
+      formData.append("tags", tag);
     });
 
     const token = await getCookies("token");

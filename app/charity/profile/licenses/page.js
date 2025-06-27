@@ -7,7 +7,6 @@ import {
   faCalendarAlt,
   faCheckCircle,
   faDownload,
-  faFileAlt,
   faIdCard,
   faInfoCircle,
   faShieldAlt,
@@ -23,8 +22,7 @@ export default function Page() {
   const user = useSelector((state) => state.auth.user);
   const role = (user?.role ?? "").toLowerCase();
 
-  const [openModal1, setOpenModal1] = useState(false);
-  const [openModal2, setOpenModal2] = useState(false);
+  const [openModal, setOpenModal] = useState(false);
 
   const getStatusColor = (status) => {
     switch (status) {
@@ -158,49 +156,6 @@ export default function Page() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Commercial Register */}
-          <article className="border border-gray-200 rounded-xl overflow-hidden">
-            <div className="bg-gray-50 p-4 border-b border-gray-200 flex items-center gap-3">
-              <span className="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center">
-                <FontAwesomeIcon
-                  icon={faFileAlt}
-                  className="text-primary-500"
-                />
-              </span>
-              <h3 className="font-bold text-gray-800">السجل التجاري</h3>
-            </div>
-
-            <div className="p-4">
-              {!Object.keys(user).length ? (
-                <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4"></div>
-              ) : !user?.commercialRegister?.file ? (
-                <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
-                  <iframe
-                    src={user?.commercialRegister?.file?.secure_url}
-                    className="w-full h-full"
-                    title="Commercial Register"
-                  />
-                </div>
-              ) : (
-                <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
-                  <button onClick={() => setOpenModal2(true)}>
-                    <Image
-                      src={user?.commercialRegister?.image?.secure_url}
-                      alt="Work Permit"
-                      fill
-                      className="object-cover hover:scale-110 transition cursor-pointer"
-                    />
-                  </button>
-                </div>
-              )}
-
-              <button className="w-full flex items-center justify-center gap-2 text-primary-400 hover:text-primary-800 transition-colors py-2 border border-primary-200 rounded-lg hover:bg-primary-100">
-                <FontAwesomeIcon icon={faDownload} />
-                <span>تحميل النسخة</span>
-              </button>
-            </div>
-          </article>
-
           {/* Work Permit */}
           <article className="border border-gray-200 rounded-xl overflow-hidden">
             <div className="bg-gray-50 p-4 border-b border-gray-200 flex items-center gap-3">
@@ -223,7 +178,7 @@ export default function Page() {
                 </div>
               ) : (
                 <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
-                  <button onClick={() => setOpenModal1(true)}>
+                  <button onClick={() => setOpenModal(true)}>
                     <Image
                       src={user?.workPermit?.image?.secure_url}
                       alt="Work Permit"
@@ -243,8 +198,8 @@ export default function Page() {
 
           <Modal
             size="xl"
-            isOpen={openModal1}
-            onClose={() => setOpenModal1(false)}
+            isOpen={openModal}
+            onClose={() => setOpenModal(false)}
             customClasses="overflow-y-auto"
           >
             <Modal.Body>
@@ -257,28 +212,6 @@ export default function Page() {
                     alt="Work Permit"
                     fill
                     className="object-cover object-bottom"
-                  />
-                )}
-              </div>
-            </Modal.Body>
-          </Modal>
-
-          <Modal
-            size="xl"
-            isOpen={openModal2}
-            onClose={() => setOpenModal2(false)}
-            customClasses=""
-          >
-            <Modal.Body>
-              <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
-                {!Object.keys(user).length ? (
-                  <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4"></div>
-                ) : (
-                  <Image
-                    src={user?.commercialRegister?.image?.secure_url}
-                    alt="Work Permit"
-                    fill
-                    className="object-cover"
                   />
                 )}
               </div>

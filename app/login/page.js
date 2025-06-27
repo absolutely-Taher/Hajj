@@ -14,7 +14,7 @@ import { loginAction } from "../_lib/actions/auth-action";
 export default function Page() {
   const router = useRouter();
   const [formState, formAction, isPending] = useActionState(loginAction, {
-    email: "supplier15@igatha.com",
+    email: "supplier2@igatha.com",
     password: "12345Aa$",
 
     error: null,
@@ -32,7 +32,10 @@ export default function Page() {
       toast.success(message);
       router.push(`/${role}`);
     }
-  }, [error, message, role, router]);
+
+    formState.message = "";
+    formState.error = "";
+  }, [error, message, formState, role, router]);
 
   function onSubmit(formData) {
     formAction(formData);

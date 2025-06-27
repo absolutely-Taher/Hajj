@@ -1,12 +1,12 @@
 "use client";
 
-import { useActionState, useEffect, useMemo, useState } from "react";
-import { CountryDropdown } from "react-country-region-selector";
+import { useActionState, useEffect, useState } from "react";
 
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { campaignSignupAction } from "../_lib/actions/auth-action";
 import Button from "./Button";
+import CountryDropdownInput from "./CountryDropdownInput";
 import FilePicker from "./FilePicker";
 import Input from "./Input";
 import SignupFormMessage from "./SignupFormMessage";
@@ -205,21 +205,6 @@ function LegalDocuments({
 }) {
   const { pilgrimsCount, error } = state;
 
-  const customRender = ({ options, customProps, ...selectProps }) => (
-    <select
-      className="custom-select"
-      name="country"
-      {...selectProps}
-      {...customProps}
-    >
-      {options.map(({ label, value, key }) => (
-        <option value={value} key={key}>
-          {label}
-        </option>
-      ))}
-    </select>
-  );
-
   return (
     <>
       <SignupFormMessage>المستندات القانونية</SignupFormMessage>
@@ -239,13 +224,10 @@ function LegalDocuments({
         required
       />
 
-      <CountryDropdown
-        name="country"
-        id="country"
-        customRender={customRender}
+      <CountryDropdownInput
         value={country}
-        onChange={(val) => setCountry(val)}
-        priorityOptions={useMemo(() => ["SA"], [])}
+        onChange={setCountry}
+        error={error?.country?.errors?.[0]}
       />
 
       <div className="space-y-4">

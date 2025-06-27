@@ -8,7 +8,7 @@ import LandingOurVisionSection from "./_components/LandingOurVisionSection";
 
 export default function Home() {
   return (
-    <main className="rtl">
+    <main className="rtl" dir="rtl" aria-label="الصفحة الرئيسية">
       <LandingNavbar />
       <LandingHeroSection />
       <LandingOurGoalsSection />

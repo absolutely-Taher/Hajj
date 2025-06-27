@@ -1,7 +1,6 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { headers } from "next/headers";
 import { z } from "zod/v4";
 import {
   login,
@@ -42,24 +41,9 @@ export async function loginAction(_, formData) {
       error: resData.error,
     };
 
-  const header = await headers();
-  const referer = header.get("referer");
-  const origin = referer ? new URL(referer).origin : "unknown";
-
-  // if (resData.data.user.role === "Kitchen")
-  //   action = () => redirect(new URL("/kitchen", origin));
-
-  // if (resData.data.user.role === "Admin")
-  //   action = () => redirect(new URL("/admin", origin));
-
-  // if (resData.data.user.role === "Supplier")
-  //   action = () => redirect(new URL("/supplier", origin));
-
-  // if (resData.data.user.role === "Charity")
-  //   action = () => redirect(new URL("/charity", origin));
-
-  // if (resData.data.user.role === "Campaign")
-  //   action = () => redirect(new URL("/campaign", origin));
+  // const header = await headers();
+  // const referer = header.get("referer");
+  // const origin = referer ? new URL(referer).origin : "unknown";
 
   return {
     email,

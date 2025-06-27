@@ -11,8 +11,9 @@ import green_dots_2 from "@/public/our-goals upper-side-image.png";
 export default function LandingOurGoalsSection() {
   return (
     <section
-      className="relative h-screen flex items-center overflow-hidden"
+      className="relative min-h-[60vh] py-16 flex items-center overflow-hidden bg-white"
       id="our-goals"
+      aria-label="أهداف المنصة"
     >
       <Image
         src={green_dots_1}
@@ -73,7 +74,7 @@ export default function LandingOurGoalsSection() {
             <Image
               src={image_1}
               fill
-              alt="our vision"
+              alt="هدفنا - صورة 1"
               className="object-cover"
             />
           </figure>
@@ -81,7 +82,7 @@ export default function LandingOurGoalsSection() {
             <Image
               src={image_2}
               fill
-              alt="our vision"
+              alt="هدفنا - صورة 2"
               className="object-cover object-bottom"
             />
           </figure>

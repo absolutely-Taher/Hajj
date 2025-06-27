@@ -8,6 +8,7 @@ import FilePicker from "./FilePicker";
 import ImageThumbnails from "./ImageThumbnails";
 import Input from "./Input";
 import Spinner from "./Spinner";
+import Tag from "./Tag";
 import TextArea from "./TextArea";
 
 function AddEditMealForm({ onSubmit, meal = null }) {
@@ -16,6 +17,8 @@ function AddEditMealForm({ onSubmit, meal = null }) {
   const [deletedImages, setDeletedImages] = useState([]);
   const [newImages, setNewImages] = useState([]);
   const [oldImages, setOldImages] = useState(isEditSession ? meal.images : []);
+  const [tags, setTags] = useState(isEditSession ? meal.tags : []);
+  const [tagInput, setTagInput] = useState("");
 
   const images = [...oldImages, ...newImages];
 
@@ -28,6 +31,7 @@ function AddEditMealForm({ onSubmit, meal = null }) {
       price: meal?.price || 10,
       stock: meal?.stock || 1050,
       minimumOrderQuantity: meal?.minimumOrderQuantity || 12,
+      tags: meal?.tags || [],
 
       error: {},
       message: "",
@@ -45,6 +49,17 @@ function AddEditMealForm({ onSubmit, meal = null }) {
   }, [message, onSubmit]);
 
   const handleSubmit = (formState) => {
+    const activeEl = document.activeElement;
+
+    if (activeEl?.name === "tag") {
+      if (tagInput === "") return;
+
+      setTags((prev) => [...prev, tagInput]);
+      setTagInput("");
+
+      return;
+    }
+
     formState.delete("images");
 
     newImages.forEach((image) => {
@@ -62,6 +77,9 @@ function AddEditMealForm({ onSubmit, meal = null }) {
 
       formState.append("slug", meal.slug);
     }
+    tags.forEach((tag) => {
+      formState.append("tags", tag);
+    });
 
     formAction(formState);
   };
@@ -91,7 +109,7 @@ function AddEditMealForm({ onSubmit, meal = null }) {
           placeholder="اكتب وصفًا مختصرًا للوجبة..."
           defaultValue={formState.desc}
           required
-          classes="h-24"
+          classes="h-20"
           disabled={isPending}
           error={error?.desc?.errors[0]}
         />
@@ -146,6 +164,33 @@ function AddEditMealForm({ onSubmit, meal = null }) {
             autoComplete="discount"
             disabled={isPending}
             error={error?.discount?.errors[0]}
+          />
+        </div>
+
+        <div className="flex items-center  border-1 border-gray-300 rounded-md">
+          <ul className="flex">
+            {tags.map((tag, index) => (
+              <li key={index} className="mr-1">
+                <Tag label={tag} />
+              </li>
+            ))}
+          </ul>
+          <input
+            name="tag"
+            onKeyDown={(e) => {
+              if (
+                e.key !== "Enter" ||
+                e.target.name !== "tag" ||
+                tagInput === ""
+              )
+                return;
+
+              setTags((pre) => [...pre, tagInput]);
+              setTagInput("");
+            }}
+            value={tagInput}
+            onChange={(e) => setTagInput(e.target.value)}
+            className="min-w-16 grow p-2 focus:outline-none"
           />
         </div>
 

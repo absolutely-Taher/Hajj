@@ -30,6 +30,7 @@ export async function addMealAction(_, formData) {
   const minimumOrderQuantity = Number(formData.get("minimumOrderQuantity"));
   const stock = Number(formData.get("stock"));
   const images = formData.getAll("images");
+  const tags = formData.getAll("tags");
 
   const validInputs = schemaAddMeal.safeParse({
     title,
@@ -39,6 +40,7 @@ export async function addMealAction(_, formData) {
     minimumOrderQuantity,
     stock,
     images,
+    tags,
   });
 
   if (!validInputs.success)
@@ -50,6 +52,7 @@ export async function addMealAction(_, formData) {
       minimumOrderQuantity,
       stock,
       images,
+      tags,
 
       error: z.treeifyError(validInputs.error).properties,
     };
@@ -62,6 +65,7 @@ export async function addMealAction(_, formData) {
     minimumOrderQuantity: validInputs.data.minimumOrderQuantity,
     stock: validInputs.data.stock,
     images: validInputs.data.images,
+    tags,
   });
 
   if (!resData.success) {
@@ -73,6 +77,7 @@ export async function addMealAction(_, formData) {
       minimumOrderQuantity,
       stock,
       images,
+      tags,
 
       error: { message: resData.message },
     };
@@ -89,6 +94,7 @@ export async function addMealAction(_, formData) {
     minimumOrderQuantity: 0,
     stock: 0,
     images,
+    tags,
 
     error: {},
     message: resData.message,
@@ -134,6 +140,7 @@ export async function editMealAction(_, formData) {
 
   const mealID = formData.get("slug");
 
+  const tags = formData.getAll("tags");
   const newImages = formData.getAll("images");
   const oldImages = formData.getAll("oldImages").map((img) => JSON.parse(img));
   const deletedImages = formData
@@ -147,6 +154,7 @@ export async function editMealAction(_, formData) {
     price,
     minimumOrderQuantity,
     stock,
+    tags,
     images: newImages?.[0]?.size ? newImages : [],
   });
 
@@ -158,6 +166,7 @@ export async function editMealAction(_, formData) {
       price,
       minimumOrderQuantity,
       stock,
+      tags,
 
       error: z.treeifyError(validInputs.error).properties,
     };
@@ -170,6 +179,7 @@ export async function editMealAction(_, formData) {
       price,
       minimumOrderQuantity,
       stock,
+      tags,
 
       error: { images: { errors: ["برجاء رفع صورة واحدة علي الأقل"] } },
     };
@@ -185,6 +195,7 @@ export async function editMealAction(_, formData) {
       newImages: validInputs.data.images,
       oldImages,
       deletedImages,
+      tags,
     },
     mealID
   );
@@ -197,6 +208,7 @@ export async function editMealAction(_, formData) {
       price,
       minimumOrderQuantity,
       stock,
+      tags,
 
       error: { message: resData.message },
     };
@@ -212,6 +224,7 @@ export async function editMealAction(_, formData) {
     price,
     minimumOrderQuantity,
     stock,
+    tags,
 
     error: {},
     message: resData.message,

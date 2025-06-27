@@ -36,15 +36,16 @@ export default function LandingOurServicesSection() {
 
   return (
     <section
-      className="bg-primary-600 h-screen flex items-center"
+      className="bg-primary-600 min-h-[40vh] py-16 flex items-center"
       id="our-services"
+      aria-label="ماذا نقدم"
     >
-      <div className="main-container py-10">
-        <h2 className="text-6xl font-bold mb-10 text-white text-center">
+      <div className="main-container py-10 w-full">
+        <h2 className="text-5xl font-bold mb-10 text-white text-center">
           ماذا نقدم
         </h2>
 
-        <div className="flex flex-col h-100 lg:flex-row gap-4">
+        <div className="flex flex-col lg:flex-row gap-4">
           <ul className="lg:max-w-64 grid grid-cols-3 lg:grid-cols-1 gap-4">
             <li>
               <button
@@ -54,6 +55,7 @@ export default function LandingOurServicesSection() {
                     ? "text-secondary-500 border-secondary-500 bg-primary-400"
                     : "bg-special-300 text-secondary-700 border-special-300"
                 } hover:text-secondary-500 hover:border-secondary-500 hover:bg-primary-400 cursor-pointer transition max-w-full relative h-full`}
+                aria-label="توفير منصة إلكترونية موحدة"
               >
                 <span className="truncate pl-3">
                   توفير منصة إلكترونية موحدة
@@ -71,6 +73,7 @@ export default function LandingOurServicesSection() {
                     ? "text-secondary-500 border-secondary-500 bg-primary-400"
                     : "bg-special-300 text-secondary-700 border-special-300"
                 } hover:text-secondary-500 hover:border-secondary-500 hover:bg-primary-400 cursor-pointer transition max-w-full relative h-full`}
+                aria-label="تنظيم العمليات الميدانية"
               >
                 <span className="truncate pl-3">تنظيم العمليات الميدانية</span>
                 <span className="absolute top-1/2 left-2 -translate-y-1/2">
@@ -86,6 +89,7 @@ export default function LandingOurServicesSection() {
                     ? "text-secondary-500 border-secondary-500 bg-primary-400"
                     : "bg-special-300 text-secondary-700 border-special-300"
                 } hover:text-secondary-500 hover:border-secondary-500 hover:bg-primary-400 cursor-pointer transition max-w-full relative h-full`}
+                aria-label="متابعة أداء الكوادر ورفع جودة الخدمات"
               >
                 <span className="truncate pl-3">
                   متابعة أداء الكوادر ورفع جودة الخدمات
