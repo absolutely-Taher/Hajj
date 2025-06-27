@@ -1,9 +1,9 @@
 "use client";
 
 import {
-  faCreditCard,
   faGear,
   faIdCard,
+  faMapLocationDot,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -59,7 +59,7 @@ export default function Layout({ children }) {
                     : "bg-green-100 text-primary-500"
                 }`}
               >
-                <FontAwesomeIcon icon={faCreditCard} className="text-lg" />
+                <FontAwesomeIcon icon={faMapLocationDot} className="text-lg" />
               </span>
               <span className="hidden md:block">العناوين</span>
             </Link>

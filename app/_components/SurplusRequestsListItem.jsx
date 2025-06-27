@@ -7,6 +7,7 @@ import {
   faEye,
   faLocationDot,
   faNoteSticky,
+  faTruck,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
@@ -14,7 +15,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSelector } from "react-redux";
 import Button from "./Button";
-import Rating from "./Rating";
 
 function SurplusRequestsListItem({ order }) {
   const user = useSelector((state) => state.auth.user);
@@ -25,13 +25,13 @@ function SurplusRequestsListItem({ order }) {
       text: "قيد الانتظار",
       color: "bg-amber-100 text-amber-600",
     },
-    approved: {
-      text: "تمت الموافقة",
-      color: "bg-green-100 text-green-600",
+    shipped: {
+      text: "خارج للتوصيل",
+      color: "bg-blue-100 text-blue-600",
     },
-    rejected: {
-      text: "تم الرفض",
-      color: "bg-red-100 text-red-600",
+    complete: {
+      text: "تم التسليم",
+      color: "bg-green-100 text-green-600",
     },
   };
 
@@ -43,13 +43,10 @@ function SurplusRequestsListItem({ order }) {
       <div className="flex items-start lg:items-center flex-col lg:flex-row gap-4">
         {/* Charity Info */}
         <div className="flex items-center gap-3">
-          <div className="relative h-16 w-16 rounded-full overflow-hidden border-2 border-primary-300">
-            <Image
-              src="/default-user.svg"
-              width={64}
-              height={64}
-              alt={`شعار ${order.userData.name}`}
-              className="object-cover"
+          <div className="flex justify-center items-center h-16 w-16 rounded-full overflow-hidden bg-green-100 border-1 border-primary-300">
+            <FontAwesomeIcon
+              icon={faTruck}
+              className="text-2xl text-green-600"
             />
           </div>
 
@@ -57,20 +54,11 @@ function SurplusRequestsListItem({ order }) {
             <h3 className="font-bold text-lg text-secondary-800">
               {order.userData.name}
             </h3>
-            <div className="flex items-center gap-2 mt-1">
-              <Rating
-                rating={order.userData.rating || 0}
-                classes="text-amber-400"
-              />
-              <span className="text-xs text-gray-500">
-                ({order.userData.rating || 0})
-              </span>
-            </div>
-            <div
-              className={`px-2 py-1 mt-1 rounded-full text-xs inline-flex items-center gap-1 ${statusInfo.color}`}
-            >
-              <span>{statusInfo.text}</span>
-            </div>
+
+            <span className="px-2 py-1 rounded-full bg-gray-100 text-xs text-gray-600 mt-1">
+              <FontAwesomeIcon icon={faTruck} className="ml-1" />
+              مورد
+            </span>
           </div>
         </div>
 

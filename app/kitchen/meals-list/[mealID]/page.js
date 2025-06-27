@@ -18,6 +18,7 @@ export default async function Page({ params }) {
 
   const response = await getMeal(mealID);
   const meal = response.data;
+  console.log(meal);
 
   const images = meal.images.map((image) => image.secure_url);
 
@@ -68,12 +69,6 @@ export default async function Page({ params }) {
             <h1 className="text-2xl font-bold text-secondary-800">
               {meal.title}
             </h1>
-            {/* <div className="flex items-center gap-1">
-              <Rating rating={meal.rating} classes="text-amber-400" />
-              <span className="text-gray-500 text-sm">
-                ({meal.reviewsCount})
-              </span>
-            </div> */}
           </div>
 
           {/* Pricing */}

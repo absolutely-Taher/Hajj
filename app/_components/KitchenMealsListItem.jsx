@@ -3,7 +3,6 @@
 import {
   faCalendarDay,
   faEdit,
-  faStar,
   faTrash,
   faUtensils,
 } from "@fortawesome/free-solid-svg-icons";
@@ -33,14 +32,6 @@ function KitchenMealsListItem({ meal }) {
       <div className="p-4 space-y-3">
         <div className="flex flex-wrap gap-2 justify-between items-center">
           <h3 className="font-bold text-lg text-secondary-800">{meal.title}</h3>
-
-          <span>
-            <FontAwesomeIcon
-              icon={faStar}
-              className="ml-1 text-sm text-amber-400"
-            />
-            {meal.kitchenData.rating}
-          </span>
         </div>
 
         <p className="text-sm text-gray-600 line-clamp-2">{meal.desc}</p>

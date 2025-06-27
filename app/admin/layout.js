@@ -13,6 +13,9 @@ import HydrateAdminData from "../_components/HydrateAdminData";
 import { ReduxProvider } from "../_lib/_store/provider";
 import { getUserRequests, getUsers } from "../_lib/api/adminAPI";
 import { getUser } from "../_lib/api/authAPI";
+import { getAllOrders as getAllMealOrders } from "../_lib/api/campaignOrderAPI";
+import { getAllOrders as getAllSurplusOrders } from "../_lib/api/charityOrderAPI";
+import { getAllOrders as getAllProductOrders } from "../_lib/api/kitchenOrderAPI";
 import { getMeals } from "../_lib/api/mealsAPI";
 import { getProducts } from "../_lib/api/productAPI";
 import { getAllSurplus } from "../_lib/api/surplusAPI";
@@ -60,6 +63,10 @@ export default async function Layout({ children }) {
   const userRequests = await getUserRequests("?size=100");
   const users = await getUsers();
 
+  const productsOrders = await getAllProductOrders();
+  const mealsOrders = await getAllMealOrders();
+  const surplusOrders = await getAllSurplusOrders();
+
   return (
     <ReduxProvider
       initialState={{
@@ -67,6 +74,14 @@ export default async function Layout({ children }) {
         userRequests: { userRequests: userRequests.data, error: null },
         products: { products: products.data, error: null },
         meals: { meals: meals.data, error: null },
+        orders: {
+          orders: {
+            mealsOrders: mealsOrders.data,
+            productsOrders: productsOrders.data,
+            surplusOrders: surplusOrders.data,
+          },
+          error: null,
+        },
         surplus: { surplus: surplus.data, error: null },
         auth: { user: admin, error: null },
       }}
@@ -77,6 +92,11 @@ export default async function Layout({ children }) {
         surplus={surplus.data}
         products={products.data}
         meals={meals.data}
+        order={{
+          mealsOrders: mealsOrders.data,
+          productsOrders: productsOrders.data,
+          surplusOrders: surplusOrders.data,
+        }}
         admin={admin}
       />
 

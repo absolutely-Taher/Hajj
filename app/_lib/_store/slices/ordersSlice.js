@@ -3,7 +3,11 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  orders: [],
+  orders: {
+    mealsOrders: [],
+    productsOrders: [],
+    surplusOrders: [],
+  },
   error: null,
 };
 
@@ -15,7 +19,11 @@ export const ordersSlice = createSlice({
       state.orders = action.payload;
     },
     resetOrders: function (state) {
-      state.orders = [];
+      state.orders = {
+        mealsOrders: [],
+        productsOrders: [],
+        surplusOrders: [],
+      };
     },
   },
 });

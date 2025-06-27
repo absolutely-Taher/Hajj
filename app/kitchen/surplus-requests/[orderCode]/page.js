@@ -1,8 +1,6 @@
-import Rating from "@/app/_components/Rating";
 import RequestStatusButton from "@/app/_components/RequestStatusButton";
 import { getOrder } from "@/app/_lib/api/charityOrderAPI";
 import {
-  faBan,
   faBoxesPacking,
   faBuilding,
   faCalendarAlt,
@@ -12,6 +10,8 @@ import {
   faClockRotateLeft,
   faLocationDot,
   faPhone,
+  faStore,
+  faTruck,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -39,17 +39,17 @@ export default async function Page({ params }) {
           color: "bg-amber-100 text-amber-600",
           icon: faClockRotateLeft,
         };
-      case "approved":
+      case "shipped":
         return {
-          text: "تمت الموافقة",
+          text: "خارج للتوصيل",
+          color: "bg-blue-100 text-blue-600",
+          icon: faTruck,
+        };
+      case "complete":
+        return {
+          text: "تم التسليم",
           color: "bg-green-100 text-green-600",
           icon: faCheckCircle,
-        };
-      case "rejected":
-        return {
-          text: "تم الرفض",
-          color: "bg-red-100 text-red-600",
-          icon: faBan,
         };
       default:
         return {
@@ -187,7 +187,7 @@ export default async function Page({ params }) {
                 return (
                   <div key={event.id} className="flex items-start gap-4">
                     <div
-                      className={`w-8 h-8 rounded-full flex items-center justify-center ${eventStatus.color}`}
+                      className={`w-9 h-9 rounded-full flex items-center justify-center ${eventStatus.color}`}
                     >
                       <FontAwesomeIcon icon={eventStatus.icon} />
                     </div>
@@ -219,28 +219,21 @@ export default async function Page({ params }) {
             </h2>
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <div className="relative h-12 w-12 rounded-full overflow-hidden border-2 border-primary-300">
-                  <Image
-                    src="/default-user.svg"
-                    width={48}
-                    height={48}
-                    alt={`شعار ${order.userData.name}`}
-                    className="object-cover"
+                <div className="flex justify-center items-center h-16 w-16 rounded-full overflow-hidden bg-green-100 border-1 border-primary-300">
+                  <FontAwesomeIcon
+                    icon={faStore}
+                    className="text-2xl text-green-600"
                   />
                 </div>
+
                 <div>
                   <p className="font-medium text-secondary-800">
                     {order.userData.name}
                   </p>
-                  <div className="flex items-center gap-1 mt-1">
-                    <Rating
-                      rating={order.userData.rating || 0}
-                      classes="text-amber-400"
-                    />
-                    <span className="text-sm text-gray-600">
-                      ({order.userData.rating || 0})
-                    </span>
-                  </div>
+                  <span className="px-2 py-1 rounded-full bg-gray-100 text-xs text-gray-600 mt-1">
+                    <FontAwesomeIcon icon={faStore} className="ml-1" />
+                    مركز إعاشة
+                  </span>
                 </div>
               </div>
             </div>

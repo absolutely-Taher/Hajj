@@ -1,8 +1,6 @@
-import Rating from "@/app/_components/Rating";
 import RequestStatusButton from "@/app/_components/RequestStatusButton";
 import { getOrder } from "@/app/_lib/api/charityOrderAPI";
 import {
-  faBan,
   faBoxesPacking,
   faBuilding,
   faCalendarAlt,
@@ -12,6 +10,7 @@ import {
   faClockRotateLeft,
   faLocationDot,
   faPhone,
+  faTruck,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -39,17 +38,17 @@ export default async function Page({ params }) {
           color: "bg-amber-100 text-amber-600",
           icon: faClockRotateLeft,
         };
-      case "approved":
+      case "shipped":
         return {
-          text: "تمت الموافقة",
+          text: "خارج للتوصيل",
+          color: "bg-blue-100 text-blue-600",
+          icon: faTruck,
+        };
+      case "complete":
+        return {
+          text: "تم التسليم",
           color: "bg-green-100 text-green-600",
           icon: faCheckCircle,
-        };
-      case "rejected":
-        return {
-          text: "تم الرفض",
-          color: "bg-red-100 text-red-600",
-          icon: faBan,
         };
       default:
         return {
@@ -69,7 +68,7 @@ export default async function Page({ params }) {
       {/* Breadcrumb and back button */}
       <nav className="flex items-center mb-6 text-sm">
         <Link
-          href="/supplier/surplusRequests"
+          href="/supplier/surplus-requests"
           className="text-primary-500 flex items-center gap-1 hover:underline"
         >
           <span>العودة إلى قائمة طلبات التبرعات</span>
@@ -217,31 +216,22 @@ export default async function Page({ params }) {
               <FontAwesomeIcon icon={faUser} className="text-primary-500" />
               معلومات المتبرع
             </h2>
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="relative h-12 w-12 rounded-full overflow-hidden border-2 border-primary-300">
-                  <Image
-                    src="/default-user.svg"
-                    width={48}
-                    height={48}
-                    alt={`شعار ${order.userData.name}`}
-                    className="object-cover"
-                  />
-                </div>
-                <div>
-                  <p className="font-medium text-secondary-800">
-                    {order.userData.name}
-                  </p>
-                  <div className="flex items-center gap-1 mt-1">
-                    <Rating
-                      rating={order.userData.rating || 0}
-                      classes="text-amber-400"
-                    />
-                    <span className="text-sm text-gray-600">
-                      ({order.userData.rating || 0})
-                    </span>
-                  </div>
-                </div>
+            <div className="flex items-center gap-3">
+              <div className="flex justify-center items-center h-16 w-16 rounded-full overflow-hidden bg-green-100 border-1 border-primary-300">
+                <FontAwesomeIcon
+                  icon={faTruck}
+                  className="text-2xl text-green-600"
+                />
+              </div>
+
+              <div>
+                <p className="text-xl font-medium text-secondary-800">
+                  {order.userData.name}
+                </p>
+                <span className="px-2 py-1 rounded-full bg-gray-100 text-xs text-gray-600 mt-1">
+                  <FontAwesomeIcon icon={faTruck} className="ml-1" />
+                  مورد
+                </span>
               </div>
             </div>
           </section>

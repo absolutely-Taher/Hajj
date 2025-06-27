@@ -1,4 +1,4 @@
-import { getOrder } from "@/app/_lib/api/campaignOrderAPI";
+import { getOrderByCode } from "@/app/_lib/api/campaignOrderAPI";
 import {
   faBan,
   faBuilding,
@@ -12,7 +12,6 @@ import {
   faMapPin,
   faPhone,
   faShieldAlt,
-  faStar,
   faTruck,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
@@ -90,7 +89,7 @@ export default async function Page({ params }) {
   const { orderCode } = await params;
 
   try {
-    const response = await getOrder(orderCode);
+    const response = await getOrderByCode(orderCode);
     const order = response.data;
 
     let currentStatus = order.timeline[order.timeline.length - 1].status;
@@ -402,16 +401,6 @@ export default async function Page({ params }) {
                       {order.kitchenData.name}
                     </p>
                     <p className="text-sm text-gray-600">المطبخ المقدم</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <FontAwesomeIcon icon={faStar} className="text-primary-500" />
-                  <div>
-                    <p className="font-medium text-secondary-800">
-                      {order.kitchenData.rating} / 5
-                    </p>
-                    <p className="text-sm text-gray-600">التقييم</p>
                   </div>
                 </div>
 

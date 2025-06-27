@@ -158,6 +158,7 @@ export default function Page() {
       </div>
 
       <IncomingDonationsList donations={paginatedData} />
+
       <Pagination
         totalPages={totalPages}
         totalItems={filteredData.length}

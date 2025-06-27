@@ -4,7 +4,6 @@ import {
   faBoxes,
   faBuilding,
   faShoppingCart,
-  faStar,
   faTrash,
   faUtensils,
 } from "@fortawesome/free-solid-svg-icons";
@@ -83,16 +82,9 @@ function MealsList({ meal }) {
         className="p-4 grow flex flex-col relative z-5"
       >
         <Link href={`/campaign/${meal.slug}`}>
-          <div className="flex items-center justify-between mb-2">
-            <h3 className="text-lg font-semibold" title={meal.title}>
-              {meal.title}
-            </h3>
-
-            <span className="text-sm flex items-center gap-1 px-1.5 py-1 rounded-full bg-amber-100">
-              <FontAwesomeIcon icon={faStar} className="text-amber-400" />
-              {meal.kitchenData.rating}
-            </span>
-          </div>
+          <h3 className="text-lg font-semibold mb-2" title={meal.title}>
+            {meal.title}
+          </h3>
 
           {/* Kitchen Name */}
           <div className="flex items-center gap-1 mb-2 text-sm text-gray-600">

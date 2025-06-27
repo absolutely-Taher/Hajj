@@ -171,9 +171,11 @@ export default function Page() {
             </div>
 
             <div className="p-4">
-              {!Object.keys(user).length ? (
+              {!Object.keys(user).length &&
+              (user.country === "Saudi Arabia" ||
+                user.country === "السعودية") ? (
                 <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4"></div>
-              ) : !user?.commercialRegister?.file ? (
+              ) : user?.commercialRegister?.file ? (
                 <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
                   <iframe
                     src={user?.commercialRegister?.file?.secure_url}
@@ -201,22 +203,22 @@ export default function Page() {
             </div>
           </article>
 
-          {/* Work Permit */}
+          {/* Hajj Reference */}
           <article className="border border-gray-200 rounded-xl overflow-hidden">
             <div className="bg-gray-50 p-4 border-b border-gray-200 flex items-center gap-3">
               <span className="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center">
                 <FontAwesomeIcon icon={faIdCard} className="text-primary-500" />
               </span>
-              <h3 className="font-bold text-gray-800">تصريح العمل</h3>
+              <h3 className="font-bold text-gray-800">تصريح وزارة الحج</h3>
             </div>
 
             <div className="p-4">
               {!Object.keys(user).length ? (
                 <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4"></div>
-              ) : !user?.workPermit?.file ? (
+              ) : user?.hajjReference?.file ? (
                 <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
                   <iframe
-                    src={user?.workPermit?.file?.secure_url}
+                    src={user?.hajjReference?.file?.secure_url}
                     className="w-full h-full"
                     title="Commercial Register"
                   />
@@ -225,7 +227,7 @@ export default function Page() {
                 <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
                   <button onClick={() => setOpenModal1(true)}>
                     <Image
-                      src={user?.workPermit?.image?.secure_url}
+                      src={user?.hajjReference?.image?.secure_url}
                       alt="Work Permit"
                       fill
                       className="object-cover hover:scale-110 transition cursor-pointer"
@@ -253,7 +255,7 @@ export default function Page() {
                   <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4"></div>
                 ) : (
                   <Image
-                    src={user?.workPermit?.image?.secure_url}
+                    src={user?.hajjReference?.image?.secure_url}
                     alt="Work Permit"
                     fill
                     className="object-cover object-bottom"

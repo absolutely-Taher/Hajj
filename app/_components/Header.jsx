@@ -2,6 +2,8 @@
 
 import {
   faChevronLeft,
+  faGear,
+  faIdBadge,
   faLocationDot,
   faSignOut,
   faUser,
@@ -25,6 +27,7 @@ const pages = {
   "admin/bills": "الفواتير والمعاملات",
   "admin/workers": "العمال",
   "admin/profile": "الحساب",
+  charity: "التبرعات المتاحة",
   charity: "التبرعات المتاحة",
   "charity/deals": "المعاملات",
   "charity/profile": "معلومات الحساب",
@@ -149,8 +152,32 @@ function Header() {
                         <FontAwesomeIcon icon={faLocationDot} />
                         <span>عناويني</span>
                       </Link>
+                      <hr className="my-1 border-gray-200" />
                     </>
                   )}
+
+                  {user.role !== "Admin" && (
+                    <>
+                      <Link
+                        href={`/${pageName.split("/")[0]}/profile/licenses`}
+                        className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary-500 transition-colors"
+                        onClick={closeProfileMenu}
+                      >
+                        <FontAwesomeIcon icon={faIdBadge} />
+                        <span>الرخص</span>
+                      </Link>
+                      <hr className="my-1 border-gray-200" />
+                    </>
+                  )}
+
+                  <Link
+                    href={`/${pageName.split("/")[0]}/profile/settings`}
+                    className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary-500 transition-colors"
+                    onClick={closeProfileMenu}
+                  >
+                    <FontAwesomeIcon icon={faGear} />
+                    <span>الإعدادات</span>
+                  </Link>
 
                   <hr className="my-1 border-gray-200" />
                   <form onSubmit={handleSubmit} className="">

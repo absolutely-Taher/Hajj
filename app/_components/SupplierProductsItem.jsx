@@ -22,20 +22,22 @@ function SupplierProductsItem({ supply }) {
   const images = supply.images.map((image) => image.secure_url);
 
   return (
-    <div
+    <li
       key={supply._id}
-      className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100"
+      className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 flex flex-col"
     >
       {/* Supply Image */}
       <ImageSlider images={images} showThumbnails={false} />
 
       {/* Supply Info */}
-      <div className="p-4">
+      <div className="p-4 grow flex flex-col">
         <h3 className="font-bold text-lg text-secondary-800 mb-2">
           {supply.title}
         </h3>
 
-        <p className="text-sm text-gray-600 mb-3 line-clamp-2">{supply.desc}</p>
+        <p className="grow text-sm text-gray-600 mb-3 line-clamp-2">
+          {supply.desc}
+        </p>
 
         {/* Price */}
         <div className="flex items-center gap-2 mb-2">
@@ -117,7 +119,7 @@ function SupplierProductsItem({ supply }) {
           </div>
         </div>
       </div>
-    </div>
+    </li>
   );
 }
 

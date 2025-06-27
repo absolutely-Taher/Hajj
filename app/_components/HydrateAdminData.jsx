@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { setUser } from "../_lib/_store/slices/authSlice";
 import { setMeals } from "../_lib/_store/slices/mealsSlice";
+import { setOrders } from "../_lib/_store/slices/ordersSlice";
 import { setProducts } from "../_lib/_store/slices/productsSlice";
 import { setSurplus } from "../_lib/_store/slices/surplusSlice";
 import { setUserRequests } from "../_lib/_store/slices/userRequestsSlice";
@@ -16,6 +17,7 @@ export default function HydrateAdminData({
   products,
   meals,
   surplus,
+  orders,
 }) {
   const dispatch = useDispatch();
 
@@ -38,7 +40,10 @@ export default function HydrateAdminData({
     if (surplus) {
       dispatch(setSurplus(surplus)); // set Redux with server data
     }
-  }, [users, admin, userRequests, products, meals, surplus, dispatch]);
+    if (orders) {
+      dispatch(setOrders(orders)); // set Redux with server data
+    }
+  }, [users, admin, userRequests, products, meals, surplus, orders, dispatch]);
 
   return null;
 }

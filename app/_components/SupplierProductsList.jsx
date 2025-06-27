@@ -25,11 +25,11 @@ function SupplierProductsList({ products }) {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {products.map((product) => (
             <SupplierProductsItem key={product.id} supply={product} />
           ))}
-        </div>
+        </ul>
       )}
     </div>
   );

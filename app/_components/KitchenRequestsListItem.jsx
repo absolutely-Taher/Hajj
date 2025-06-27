@@ -135,15 +135,21 @@ function KitchenRequestsListItem({ order }) {
       <div className="mt-3 pt-3 border-t border-gray-100">
         <span className="text-xs text-gray-500 mb-1 block">تفاصيل الطلب:</span>
 
-        <div className="text-sm text-secondary-800 bg-gray-50 p-2 rounded">
-          {order.orderItems.map((item) => (
-            <div key={item.id} className="flex justify-between items-center">
+        <ul className="text-sm text-secondary-800 bg-gray-50 p-2 rounded">
+          {order.orderItems.slice(0, 3).map((item) => (
+            <li key={item.id} className="flex justify-between items-center">
               <span>{item.title}</span>
               <span className="text-gray-600">
                 {item.quantity} × {item.price} ر.س
               </span>
-            </div>
+            </li>
           ))}
+          {order.orderItems.length > 3 && (
+            <li className="flex justify-between items-center">
+              <span>{order.orderItems.length}+</span>
+              <span className="text-gray-600">...</span>
+            </li>
+          )}
 
           <div className="flex justify-between items-center mt-2 pt-2 border-t border-gray-200">
             <span className="font-bold">الإجمالي</span>
@@ -151,7 +157,7 @@ function KitchenRequestsListItem({ order }) {
               {order.totalPrice} ر.س
             </span>
           </div>
-        </div>
+        </ul>
       </div>
     </li>
   );

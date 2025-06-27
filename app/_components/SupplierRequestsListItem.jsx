@@ -9,7 +9,7 @@ import {
   faLocationDot,
   faMoneyBill,
   faReceipt,
-  faTruck,
+  faStore,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -17,7 +17,6 @@ import { format } from "date-fns";
 import Image from "next/image";
 import Link from "next/link";
 import Button from "./Button";
-import Rating from "./Rating";
 import Tag from "./Tag";
 
 // Status badge colors and text
@@ -32,7 +31,7 @@ const getStatusInfo = (status) => {
     case "shipped":
       return {
         color: "bg-yellow-100 text-yellow-700",
-        icon: faTruck,
+        icon: faStore,
         text: "خارج للتوصيل",
       };
     case "delivered":
@@ -99,13 +98,10 @@ function SupplierRequestsListItem({ request }) {
         <div className="flex items-start lg:items-center flex-col lg:flex-row gap-4">
           {/* Kitchen Info */}
           <div className="flex items-center gap-3">
-            <div className="relative h-16 w-16 rounded-full overflow-hidden border-2 border-primary-300">
-              <Image
-                src="/default-user.svg"
-                width={64}
-                height={64}
-                alt={`شعار ${kitchenData?.name}`}
-                className="object-cover"
+            <div className="flex justify-center items-center h-16 w-16 rounded-full overflow-hidden bg-green-100 border-1 border-primary-300">
+              <FontAwesomeIcon
+                icon={faStore}
+                className="text-2xl text-green-600"
               />
             </div>
 
@@ -113,15 +109,10 @@ function SupplierRequestsListItem({ request }) {
               <h3 className="font-bold text-lg text-secondary-800">
                 {kitchenData?.name || "مطبخ غير محدد"}
               </h3>
-              <div className="flex items-center gap-2 mt-1">
-                <Rating
-                  rating={kitchenData?.rating || 0}
-                  classes="text-amber-400"
-                />
-                <span className="text-xs text-gray-500">
-                  ({kitchenData?.rating || 0})
-                </span>
-              </div>
+              <span className="px-2 py-1 rounded-full bg-gray-100 text-xs text-gray-600 mt-1">
+                <FontAwesomeIcon icon={faStore} className="ml-1" />
+                مركز إعاشة
+              </span>
             </div>
           </div>
 

@@ -2,7 +2,6 @@
 
 import {
   faBasketShopping,
-  faStar,
   faTrash,
   faWarehouse,
   faWeightScale,
@@ -79,12 +78,6 @@ function ProductsItem({ product }) {
             <h3 className="font-bold text-lg text-secondary-800 leading-tight">
               {product.title}
             </h3>
-            <div className="flex items-center gap-1 bg-amber-50 text-amber-600 px-2 py-1 rounded-full">
-              <FontAwesomeIcon icon={faStar} className="text-xs" />
-              <span className="text-xs font-medium">
-                {product.supplierData.rating}
-              </span>
-            </div>
           </div>
 
           <p className="text-sm text-gray-600 mb-3 line-clamp-2">

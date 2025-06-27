@@ -17,7 +17,6 @@ import { format } from "date-fns";
 import Image from "next/image";
 import Link from "next/link";
 import Button from "./Button";
-import Rating from "./Rating";
 import Tag from "./Tag";
 
 const statusMap = {
@@ -76,7 +75,6 @@ const getStatusInfo = (status) => {
 function KitchenOrdersListItem({ order }) {
   const paidStatusInfo = order.isPaid ? statusMap.paid : statusMap.unpaid;
 
-  console.log(order);
   let status = "pending";
 
   for (let event = order.timeline.length - 1; event >= 0; event--) {
@@ -85,7 +83,6 @@ function KitchenOrdersListItem({ order }) {
       break;
     }
   }
-  console.log(status);
 
   const statusInfo = getStatusInfo(status);
 
@@ -137,10 +134,6 @@ function KitchenOrdersListItem({ order }) {
                 <span className="font-bold text-secondary-800">
                   {order.suppliersData[0].name}
                 </span>
-                <Rating
-                  rating={order.suppliersData[0].rating || 0}
-                  classes="text-amber-400"
-                />
               </>
             ) : (
               <ul className="space-y-1">
@@ -152,10 +145,6 @@ function KitchenOrdersListItem({ order }) {
                     <span className="font-bold text-secondary-800">
                       {supplier.name}
                     </span>
-                    <Rating
-                      rating={supplier.rating || 0}
-                      classes="text-amber-400"
-                    />
                   </li>
                 ))}
                 {order.suppliersData.length > 2 && (

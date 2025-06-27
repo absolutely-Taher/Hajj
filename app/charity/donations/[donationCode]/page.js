@@ -1,16 +1,14 @@
-import Rating from "@/app/_components/Rating";
-import { getOrder } from "@/app/_lib/api/charityOrderAPI";
+import { getOrderByCode } from "@/app/_lib/api/charityOrderAPI";
 import {
-  faBan,
   faBoxesPacking,
   faBuilding,
-  faCalendarAlt,
   faCheckCircle,
   faChevronLeft,
   faClockRotateLeft,
-  faInfoCircle,
   faLocationDot,
   faPhone,
+  faStore,
+  faTruck,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -27,17 +25,17 @@ const getStatusInfo = (status) => {
         icon: faClockRotateLeft,
         text: "قيد الانتظار",
       };
-    case "approved":
+    case "shipped":
+      return {
+        color: "bg-blue-100 text-blue-700",
+        icon: faTruck,
+        text: "خارج للتوصيل",
+      };
+    case "complete":
       return {
         color: "bg-green-100 text-green-700",
         icon: faCheckCircle,
-        text: "تمت الموافقة",
-      };
-    case "rejected":
-      return {
-        color: "bg-red-100 text-red-700",
-        icon: faBan,
-        text: "تم الرفض",
+        text: "تم التسليم",
       };
     default:
       return {
@@ -50,7 +48,7 @@ const getStatusInfo = (status) => {
 
 export default async function Page({ params }) {
   const { donationCode } = await params;
-  const response = await getOrder(donationCode);
+  const response = await getOrderByCode(donationCode);
 
   if (!response.success) {
     return redirect("/charity/donations");
@@ -148,11 +146,12 @@ export default async function Page({ params }) {
             <div className="space-y-4">
               {order.timeline.map((event, index) => (
                 <div key={event._id} className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center">
-                    <FontAwesomeIcon
-                      icon={getStatusInfo(event.status).icon}
-                      className="text-primary-500"
-                    />
+                  <div
+                    className={`flex-shrink-0 w-9 h-9 rounded-full ${
+                      getStatusInfo(event.status).color
+                    } flex items-center justify-center`}
+                  >
+                    <FontAwesomeIcon icon={getStatusInfo(event.status).icon} />
                   </div>
 
                   <div className="flex-grow">
@@ -160,7 +159,7 @@ export default async function Page({ params }) {
                       {getStatusInfo(event.status).text}
                     </p>
                     <p className="text-sm text-gray-600">
-                      {format(event.occuredAt, "d MMM, yyyy")}
+                      {format(event.occuredAt, "MMM d, yyyy")}
                     </p>
                   </div>
                 </div>
@@ -179,28 +178,28 @@ export default async function Page({ params }) {
             </h2>
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <div className="relative h-12 w-12 rounded-full overflow-hidden border-2 border-primary-300">
-                  <Image
-                    src="/default-user.svg"
-                    width={48}
-                    height={48}
-                    alt={`شعار ${order.userData.name}`}
-                    className="object-cover"
+                <div className="flex justify-center items-center h-16 w-16 rounded-full overflow-hidden bg-green-100 border-1 border-primary-300">
+                  <FontAwesomeIcon
+                    icon={
+                      order.userData.role === "Supplier" ? faTruck : faStore
+                    }
+                    className="text-2xl text-green-600"
                   />
                 </div>
+
                 <div>
                   <p className="font-medium text-secondary-800">
                     {order.userData.name}
                   </p>
-                  <div className="flex items-center gap-1 mt-1">
-                    <Rating
-                      rating={order.userData.rating || 0}
-                      classes="text-amber-400"
+                  <span className="px-2 py-1 rounded-full bg-gray-100 text-xs text-gray-600 mt-1">
+                    <FontAwesomeIcon
+                      icon={
+                        order.userData.role === "Supplier" ? faTruck : faStore
+                      }
+                      className="ml-1"
                     />
-                    <span className="text-sm text-gray-600">
-                      ({order.userData.rating || 0})
-                    </span>
-                  </div>
+                    {order.userData.role === "Supplier" ? "مورد" : "مركز إعاشة"}
+                  </span>
                 </div>
               </div>
             </div>
@@ -280,7 +279,7 @@ export default async function Page({ params }) {
           </section>
 
           {/* Order Details */}
-          <section className="bg-white rounded-lg shadow-sm p-6">
+          {/* <section className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-xl font-semibold text-secondary-800 mb-4 flex items-center gap-2">
               <FontAwesomeIcon
                 icon={faInfoCircle}
@@ -297,7 +296,7 @@ export default async function Page({ params }) {
                 <div>
                   <p className="font-medium text-secondary-800">تاريخ الطلب</p>
                   <p className="text-sm text-gray-600">
-                    {format(order.createdAt, "d MMM, yyyy")}
+                    {format(order.createdAt, "MMM d, yyyy")}
                   </p>
                 </div>
               </div>
@@ -309,12 +308,12 @@ export default async function Page({ params }) {
                 <div>
                   <p className="font-medium text-secondary-800">آخر تحديث</p>
                   <p className="text-sm text-gray-600">
-                    {format(order.updatedAt, "d MMM, yyyy")}
+                    {format(order.updatedAt, "MMM d, yyyy")}
                   </p>
                 </div>
               </div>
             </div>
-          </section>
+          </section> */}
         </div>
       </main>
     </div>

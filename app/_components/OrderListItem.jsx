@@ -7,7 +7,6 @@ import {
   faEye,
   faHourglassHalf,
   faMapMarkerAlt,
-  faReceipt,
   faShoppingBag,
   faTruck,
   faUser,
@@ -293,29 +292,16 @@ function OrderListItem({ order }) {
             </span>
           </div>
 
-          <div className="flex gap-2">
-            <Link href={`/campaign/orders/${order.orderCode}`}>
-              <Button
-                type="custom"
-                size="sm"
-                classes="bg-primary-500 hover:bg-primary-600 text-white"
-              >
-                <FontAwesomeIcon icon={faEye} className="mr-1" />
-                عرض التفاصيل
-              </Button>
-            </Link>
-
-            {!order.isPaid && (
-              <Button
-                type="custom"
-                size="sm"
-                classes="bg-green-500 hover:bg-green-600 text-white"
-              >
-                <FontAwesomeIcon icon={faReceipt} className="mr-1" />
-                دفع الآن
-              </Button>
-            )}
-          </div>
+          <Link href={`/campaign/orders/${order.orderCode}`}>
+            <Button
+              type="custom"
+              size="sm"
+              classes="bg-primary-500 hover:bg-primary-600 text-white"
+            >
+              <FontAwesomeIcon icon={faEye} className="mr-1" />
+              عرض التفاصيل
+            </Button>
+          </Link>
         </div>
       </div>
     </li>

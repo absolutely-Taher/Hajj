@@ -1,7 +1,6 @@
 "use client";
 
 import Button from "@/app/_components/Button";
-import Rating from "@/app/_components/Rating";
 import Tag from "@/app/_components/Tag";
 import {
   faBan,
@@ -13,11 +12,12 @@ import {
   faClockRotateLeft,
   faEye,
   faLocationDot,
+  faStore,
+  faTruck,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
-import Image from "next/image";
 import Link from "next/link";
 
 const getStatusInfo = (status) => {
@@ -80,13 +80,10 @@ function DonationsOrderListItem({ order }) {
       <div className="flex items-start lg:items-center flex-col lg:flex-row gap-4">
         {/* Donor Info */}
         <div className="flex items-center gap-3">
-          <div className="relative h-16 w-16 rounded-full overflow-hidden border-2 border-primary-300">
-            <Image
-              src="/default-user.svg"
-              width={64}
-              height={64}
-              alt={`شعار ${userData?.name}`}
-              className="object-cover"
+          <div className="flex justify-center items-center h-16 w-16 rounded-full overflow-hidden bg-green-100 border-1 border-primary-300">
+            <FontAwesomeIcon
+              icon={userData.role === "Supplier" ? faTruck : faStore}
+              className="text-2xl text-green-600"
             />
           </div>
 
@@ -95,12 +92,13 @@ function DonationsOrderListItem({ order }) {
               {userData?.name || "مستخدم غير محدد"}
             </h3>
 
-            <div className="flex items-center gap-2 mt-1">
-              <Rating rating={userData?.rating || 0} classes="text-amber-400" />
-              <span className="text-xs text-gray-500">
-                ({userData?.rating || 0})
-              </span>
-            </div>
+            <span className="px-2 py-1 rounded-full bg-gray-100 text-xs text-gray-600 mt-1">
+              <FontAwesomeIcon
+                icon={userData.role === "Supplier" ? faTruck : faStore}
+                className="ml-1"
+              />
+              {userData.role === "Supplier" ? "مورد" : "مركز إعاشة"}
+            </span>
           </div>
         </div>
 

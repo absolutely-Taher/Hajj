@@ -1,4 +1,4 @@
-import { getOrder } from "@/app/_lib/api/kitchenOrderAPI";
+import { getOrderByCode } from "@/app/_lib/api/kitchenOrderAPI";
 import {
   faBan,
   faBuilding,
@@ -72,7 +72,7 @@ const getStatusInfo = (status) => {
 
 export default async function Page({ params }) {
   const { orderCode } = await params;
-  const response = await getOrder(orderCode);
+  const response = await getOrderByCode(orderCode);
   const order = response.data;
 
   // Defensive: fallback if order or suppliersData is missing

@@ -77,6 +77,7 @@ export default function Page() {
         </div>
 
         <SurplusList leftovers={paginatedSurplus} />
+
         <Pagination
           totalPages={totalPages}
           totalItems={sortedSurplus.length}
@@ -100,7 +101,5 @@ export default function Page() {
 }
 
 function Optimizer({ children }) {
-  const [openModal, setOpenModal] = useState(false);
-
   return <>{children}</>;
 }

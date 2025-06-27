@@ -3,7 +3,6 @@
 import {
   faCalendarDay,
   faEdit,
-  faStar,
   faTrash,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -33,14 +32,6 @@ function SurplusListItem({ leftover }) {
           <h3 className="font-bold text-lg text-secondary-800">
             {leftover.title ?? "Title"}
           </h3>
-
-          <span>
-            <FontAwesomeIcon
-              icon={faStar}
-              className="ml-1 text-sm text-amber-400"
-            />
-            {leftover.userData.rating}
-          </span>
         </div>
 
         <p className="text-sm text-gray-600 line-clamp-2">

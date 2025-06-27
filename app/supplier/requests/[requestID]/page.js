@@ -11,6 +11,7 @@ import {
   faMoneyBill,
   faPhone,
   faReceipt,
+  faStore,
   faTruck,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
@@ -19,7 +20,6 @@ import { format } from "date-fns";
 import Image from "next/image";
 import Link from "next/link";
 import Button from "../../../_components/Button";
-import Rating from "../../../_components/Rating";
 
 export default async function Page({ params }) {
   const { requestID } = await params;
@@ -387,19 +387,21 @@ export default async function Page({ params }) {
 
             <div className="space-y-4">
               <div className="flex items-center gap-3 mb-4">
+                <div className="flex justify-center items-center h-16 w-16 rounded-full overflow-hidden bg-green-100 border-1 border-primary-300">
+                  <FontAwesomeIcon
+                    icon={faStore}
+                    className="text-2xl text-green-600"
+                  />
+                </div>
+
                 <div>
                   <h3 className="font-bold text-lg text-secondary-800">
                     {kitchenData?.name || "مطبخ غير محدد"}
                   </h3>
-                  <div className="flex items-center gap-2">
-                    <Rating
-                      rating={kitchenData?.rating || 0}
-                      classes="text-amber-400"
-                    />
-                    <span className="text-sm text-gray-500">
-                      ({kitchenData?.rating || 0})
-                    </span>
-                  </div>
+                  <span className="px-2 py-1 rounded-full bg-gray-100 text-xs text-gray-600 mt-1">
+                    <FontAwesomeIcon icon={faStore} className="ml-1" />
+                    مركز إعاشة
+                  </span>
                 </div>
               </div>
 

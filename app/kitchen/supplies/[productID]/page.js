@@ -8,7 +8,6 @@ import {
   faCalendar,
   faCreditCard,
   faSackDollar,
-  faStar,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -109,12 +108,6 @@ export default async function Page({ params }) {
             <div className="flex items-center gap-2 text-sm text-gray-600 mb-2">
               <FontAwesomeIcon icon={faUser} className="text-primary-400" />
               <span>{supplier?.name || "مورد مجهول"}</span>
-              {supplier?.rating !== undefined && (
-                <span className="flex items-center gap-1 text-yellow-500 ml-2">
-                  <FontAwesomeIcon icon={faStar} />
-                  <span className="text-xs">{supplier.rating.toFixed(1)}</span>
-                </span>
-              )}
             </div>
             <div className="text-xs text-gray-500 flex items-center gap-1">
               <FontAwesomeIcon icon={faCalendar} />

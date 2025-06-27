@@ -2,6 +2,9 @@
 
 import {
   faChevronDown,
+  faGear,
+  faIdBadge,
+  faMapLocationDot,
   faReceipt,
   faRightFromBracket,
   faUser,
@@ -118,7 +121,7 @@ function CampaignHeader() {
 
             {/* Dropdown Menu */}
             {isProfileMenuOpen && (
-              <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-89">
+              <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-89 rtl">
                 <Link
                   href="/campaign/profile"
                   className="flex items-center gap-3 px-4 py-2 text-gray-700 hover:bg-gray-200 transition-colors duration-200"
@@ -141,6 +144,39 @@ function CampaignHeader() {
                     className="text-primary-500"
                   />
                   <span className="text-sm font-medium">الطلبات</span>
+                </Link>
+
+                <Link
+                  href="/campaign/profile/addresses"
+                  className="flex items-center gap-3 px-4 py-2 text-gray-700 hover:bg-gray-200 transition-colors duration-200"
+                  onClick={() => setIsProfileMenuOpen(false)}
+                >
+                  <FontAwesomeIcon
+                    icon={faMapLocationDot}
+                    className="text-primary-500"
+                  />
+                  <span className="text-sm font-medium">العناوين</span>
+                </Link>
+
+                <Link
+                  href="/campaign/profile/licenses"
+                  className="flex items-center gap-3 px-4 py-2 text-gray-700 hover:bg-gray-200 transition-colors duration-200"
+                  onClick={() => setIsProfileMenuOpen(false)}
+                >
+                  <FontAwesomeIcon
+                    icon={faIdBadge}
+                    className="text-primary-500"
+                  />
+                  <span className="text-sm font-medium">الرخص</span>
+                </Link>
+
+                <Link
+                  href="/campaign/profile/settings"
+                  className="flex items-center gap-3 px-4 py-2 text-gray-700 hover:bg-gray-200 transition-colors duration-200"
+                  onClick={() => setIsProfileMenuOpen(false)}
+                >
+                  <FontAwesomeIcon icon={faGear} className="text-primary-500" />
+                  <span className="text-sm font-medium">الإعدادات</span>
                 </Link>
               </div>
             )}

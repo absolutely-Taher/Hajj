@@ -171,7 +171,7 @@ export default function Page() {
             <div className="p-4">
               {!Object.keys(user).length ? (
                 <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4"></div>
-              ) : !user?.commercialRegister?.file ? (
+              ) : user?.commercialRegister?.file ? (
                 <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
                   <iframe
                     src={user?.commercialRegister?.file?.secure_url}
@@ -211,7 +211,7 @@ export default function Page() {
             <div className="p-4">
               {!Object.keys(user).length ? (
                 <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4"></div>
-              ) : !user?.workPermit?.file ? (
+              ) : user?.workPermit?.file ? (
                 <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
                   <iframe
                     src={user?.workPermit?.file?.secure_url}
