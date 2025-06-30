@@ -89,7 +89,7 @@ export default function Page() {
             label="البريد الإلكتروني"
             placeholder="example@email.com"
             defaultValue={email}
-            error={error?.email}
+            error={error?.email?.errors?.[0] ?? ""}
             classes="w-full"
             autoComplete="email"
             disabled={isPending}
@@ -102,7 +102,7 @@ export default function Page() {
             label="كلمة المرور"
             placeholder="••••••••"
             defaultValue={password}
-            error={error?.password}
+            error={error?.password?.errors?.[0] ?? ""}
             classes="w-full"
             autoComplete="current-password"
             disabled={isPending}

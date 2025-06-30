@@ -27,7 +27,7 @@ export async function loginAction(_, formData) {
     return {
       email,
       password,
-      error: validInputs.error.flatten().fieldErrors,
+      error: z.treeifyError(validInputs.error).properties,
     };
 
   const resData = await login(
