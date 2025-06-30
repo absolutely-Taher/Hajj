@@ -14,11 +14,11 @@ import { format } from "date-fns";
 import Link from "next/link";
 
 export default async function Page({ params }) {
-  const { mealID } = await params;
+  const resolvedParams = await params;
+  const { mealID } = resolvedParams;
 
   const response = await getMeal(mealID);
   const meal = response.data;
-  console.log(meal);
 
   const images = meal.images.map((image) => image.secure_url);
 

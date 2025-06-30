@@ -17,6 +17,7 @@ import { format } from "date-fns";
 import Image from "next/image";
 import Link from "next/link";
 import Button from "./Button";
+import PayButton from "./PayButton";
 import Tag from "./Tag";
 
 const statusMap = {
@@ -260,16 +261,19 @@ function KitchenOrdersListItem({ order }) {
           </div>
         </div>
 
-        {/* Details Button */}
-        <Link
-          href={`/kitchen/orders/${order.orderCode}`}
-          className="flex justify-end mt-2"
-        >
-          <Button type="regular" size="md" classes="whitespace-nowrap">
-            <FontAwesomeIcon icon={faEye} />
-            <span>عرض التفاصيل</span>
-          </Button>
-        </Link>
+        {/* Action Button */}
+        <div className="flex justify-end mt-2 gap-2">
+          <Link href={`/kitchen/orders/${order.orderCode}`}>
+            <Button type="regular_border" size="md" classes="whitespace-nowrap">
+              <FontAwesomeIcon icon={faEye} />
+              <span>عرض التفاصيل</span>
+            </Button>
+          </Link>
+
+          {!order.isPaid && (
+            <PayButton orderType="productOrder" orderID={order.id} />
+          )}
+        </div>
       </div>
     </li>
   );

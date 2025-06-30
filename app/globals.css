@@ -99,6 +99,9 @@ html {
 .rtl {
   direction: rtl;
 }
+.ltr {
+  direction: ltr;
+}
 
 .donations-list {
   display: grid;

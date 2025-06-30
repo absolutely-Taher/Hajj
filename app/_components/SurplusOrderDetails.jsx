@@ -5,7 +5,6 @@ import {
   faHandHoldingHeart,
   faMapMarkerAlt,
   faPhone,
-  faShippingFast,
   faStore,
   faUsers,
 } from "@fortawesome/free-solid-svg-icons";
@@ -13,41 +12,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
 import { ar } from "date-fns/locale";
 import Image from "next/image";
-
-const getStatusInfo = (status) => {
-  switch (status) {
-    case "pending":
-      return {
-        color: "bg-yellow-100 text-yellow-700 border-yellow-200",
-        icon: faClock,
-        text: "قيد الانتظار",
-      };
-    case "shipped":
-      return {
-        color: "bg-blue-100 text-blue-700 border-blue-200",
-        icon: faShippingFast,
-        text: "تم الشحن",
-      };
-    case "delivered":
-      return {
-        color: "bg-green-100 text-green-700 border-green-200",
-        icon: faGift,
-        text: "تم التوصيل",
-      };
-    case "cancelled":
-      return {
-        color: "bg-red-100 text-red-700 border-red-200",
-        icon: faClock,
-        text: "ملغي",
-      };
-    default:
-      return {
-        color: "bg-gray-100 text-gray-700 border-gray-200",
-        icon: faClock,
-        text: "غير محدد",
-      };
-  }
-};
+import { getStatusInfo } from "../_lib/utils/helpers";
 
 function SurplusOrderDetails({ order }) {
   const currentStatus =
@@ -55,7 +20,7 @@ function SurplusOrderDetails({ order }) {
   const statusInfo = getStatusInfo(currentStatus);
 
   return (
-    <article className="max-w-6xl mx-auto p-6 space-y-8">
+    <article className="max-w-6xl mx-auto mt-5 space-y-8">
       {/* Header Section */}
       <header className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">

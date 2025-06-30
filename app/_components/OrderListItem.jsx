@@ -17,6 +17,7 @@ import { format } from "date-fns";
 import Link from "next/link";
 import { useState } from "react";
 import Button from "./Button";
+import PayButton from "./PayButton";
 
 function OrderListItem({ order }) {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -292,16 +293,18 @@ function OrderListItem({ order }) {
             </span>
           </div>
 
-          <Link href={`/campaign/orders/${order.orderCode}`}>
-            <Button
-              type="custom"
-              size="sm"
-              classes="bg-primary-500 hover:bg-primary-600 text-white"
-            >
-              <FontAwesomeIcon icon={faEye} className="mr-1" />
-              عرض التفاصيل
-            </Button>
-          </Link>
+          <div className="flex gap-2">
+            <Link href={`/campaign/orders/${order.orderCode}`}>
+              <Button type="regular_border">
+                <FontAwesomeIcon icon={faEye} className="mr-1" />
+                عرض التفاصيل
+              </Button>
+            </Link>
+
+            {!order.isPaid && (
+              <PayButton orderID={order.id} orderType="mealOrder" />
+            )}
+          </div>
         </div>
       </div>
     </li>

@@ -68,8 +68,6 @@ const noteSchema = z.object({
   note: z.string().min(1, "هذا الحقل مطلوب"),
 });
 export async function addNoteAction(_, formData) {
-  console.log(formData);
-
   const itemID = formData.get("itemID");
   const itemType = formData.get("itemType");
   const note = formData.get("note");

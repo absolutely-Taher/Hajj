@@ -12,6 +12,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
 import Image from "next/image";
 import Link from "next/link";
+import { useSelector } from "react-redux";
 import Button from "./Button";
 
 const getStatusInfo = (status) => {
@@ -73,7 +74,10 @@ function ProductsOrdersListItem({ order }) {
         order.shippingAddressData.state || ""
       }، ${order.shippingAddressData.street || ""}`
     : "-";
-  const profit = Math.round(total * 0.15 * 100) / 100;
+  const profitPercent = useSelector(
+    (state) => state.system.system.profitPercent
+  );
+  const profit = Math.round(total * profitPercent) / 100;
 
   return (
     <li className="bg-white rounded-lg shadow-lg p-6 border border-gray-100 flex flex-col">
@@ -132,7 +136,7 @@ function ProductsOrdersListItem({ order }) {
             <p className="font-bold text-gray-800 text-lg flex items-center gap-2">
               {total} ر.س
               <span className="text-xs font-normal text-green-600 bg-green-50 px-2 py-1 rounded-full ml-2">
-                ربح: {profit} ر.س (15%)
+                ربح: {profit} ر.س ({profitPercent}%)
               </span>
             </p>
           </div>

@@ -1,12 +1,10 @@
 "use client";
 
 import ChangeFiles from "@/app/_components/ChangeFiles";
-import Modal from "@/app/_components/Modal";
 import {
   faBuilding,
   faCalendarAlt,
   faCheckCircle,
-  faDownload,
   faFileAlt,
   faIdCard,
   faInfoCircle,
@@ -15,16 +13,11 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
-import Image from "next/image";
-import { useState } from "react";
 import { useSelector } from "react-redux";
 
 export default function Page() {
   const user = useSelector((state) => state.auth.user);
   const role = (user?.role ?? "").toLowerCase();
-
-  const [openModal1, setOpenModal1] = useState(false);
-  const [openModal2, setOpenModal2] = useState(false);
 
   const getStatusColor = (status) => {
     switch (status) {
@@ -164,7 +157,7 @@ export default function Page() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Commercial Register */}
-          <article className="border border-gray-200 rounded-xl overflow-hidden">
+          <article className="border border-gray-200 rounded-xl overflow-hidden flex flex-col">
             <div className="bg-gray-50 p-4 border-b border-gray-200 flex items-center gap-3">
               <span className="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center">
                 <FontAwesomeIcon
@@ -175,39 +168,64 @@ export default function Page() {
               <h3 className="font-bold text-gray-800">السجل التجاري</h3>
             </div>
 
-            <div className="p-4">
-              {!Object.keys(user).length ? (
-                <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4"></div>
-              ) : !user?.commercialRegister?.file ? (
-                <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
-                  <iframe
-                    src={user?.commercialRegister?.file?.secure_url}
-                    className="w-full h-full"
-                    title="Commercial Register"
-                  />
+            <div className="p-6 flex-grow flex flex-col items-center justify-center text-center bg-white">
+              {user?.commercialRegister?.file?.secure_url ||
+              user?.commercialRegister?.image?.secure_url ? (
+                <div className="w-full space-y-6">
+                  {user?.commercialRegister?.file?.secure_url && (
+                    <div>
+                      <h4 className="font-semibold text-gray-700 mb-2">
+                        ملف السجل
+                      </h4>
+                      <div className="flex items-center justify-center gap-4">
+                        <a
+                          href={user.commercialRegister.file.secure_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-center gap-2 text-white bg-primary-500 hover:bg-primary-600 transition-colors py-2 px-4 rounded-lg font-semibold text-sm"
+                        >
+                          <span>فتح الملف</span>
+                        </a>
+                      </div>
+                    </div>
+                  )}
+                  {user?.commercialRegister?.image?.secure_url && (
+                    <div>
+                      <h4 className="font-semibold text-gray-700 mb-2">
+                        صورة السجل
+                      </h4>
+                      <div className="flex items-center justify-center gap-4">
+                        <a
+                          href={user.commercialRegister.image.secure_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-center gap-2 text-white bg-primary-500 hover:bg-primary-600 transition-colors py-2 px-4 rounded-lg font-semibold text-sm"
+                        >
+                          <span>فتح الصورة</span>
+                        </a>
+                      </div>
+                    </div>
+                  )}
                 </div>
               ) : (
-                <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
-                  <button onClick={() => setOpenModal2(true)}>
-                    <Image
-                      src={user?.commercialRegister?.image?.secure_url}
-                      alt="Work Permit"
-                      fill
-                      className="object-cover hover:scale-110 transition cursor-pointer"
-                    />
-                  </button>
-                </div>
+                <>
+                  <FontAwesomeIcon
+                    icon={faInfoCircle}
+                    className="text-5xl text-gray-300 mb-4"
+                  />
+                  <h4 className="font-semibold text-gray-700">
+                    لم يتم رفع الوثيقة
+                  </h4>
+                  <p className="text-sm text-gray-500 mt-1">
+                    يرجى رفع نسخة من السجل التجاري.
+                  </p>
+                </>
               )}
-
-              <button className="w-full flex items-center justify-center gap-2 text-primary-400 hover:text-primary-800 transition-colors py-2 border border-primary-200 rounded-lg hover:bg-primary-100">
-                <FontAwesomeIcon icon={faDownload} />
-                <span>تحميل النسخة</span>
-              </button>
             </div>
           </article>
 
           {/* Work Permit */}
-          <article className="border border-gray-200 rounded-xl overflow-hidden">
+          <article className="border border-gray-200 rounded-xl overflow-hidden flex flex-col">
             <div className="bg-gray-50 p-4 border-b border-gray-200 flex items-center gap-3">
               <span className="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center">
                 <FontAwesomeIcon icon={faIdCard} className="text-primary-500" />
@@ -215,80 +233,61 @@ export default function Page() {
               <h3 className="font-bold text-gray-800">تصريح العمل</h3>
             </div>
 
-            <div className="p-4">
-              {!Object.keys(user).length ? (
-                <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4"></div>
-              ) : !user?.workPermit?.file ? (
-                <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
-                  <iframe
-                    src={user?.workPermit?.file?.secure_url}
-                    className="w-full h-full"
-                    title="Commercial Register"
-                  />
+            <div className="p-6 flex-grow flex flex-col items-center justify-center text-center bg-white">
+              {user?.workPermit?.file?.secure_url ||
+              user?.workPermit?.image?.secure_url ? (
+                <div className="w-full space-y-6">
+                  {user?.workPermit?.file?.secure_url && (
+                    <div>
+                      <h4 className="font-semibold text-gray-700 mb-2">
+                        ملف التصريح
+                      </h4>
+                      <div className="flex items-center justify-center gap-4">
+                        <a
+                          href={user.workPermit.file.secure_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-center gap-2 text-white bg-primary-500 hover:bg-primary-600 transition-colors py-2 px-4 rounded-lg font-semibold text-sm"
+                        >
+                          <span>فتح الملف</span>
+                        </a>
+                      </div>
+                    </div>
+                  )}
+                  {user?.workPermit?.image?.secure_url && (
+                    <div>
+                      <h4 className="font-semibold text-gray-700 mb-2">
+                        صورة التصريح
+                      </h4>
+                      <div className="flex items-center justify-center gap-4">
+                        <a
+                          href={user.workPermit.image.secure_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-center gap-2 text-white bg-primary-500 hover:bg-primary-600 transition-colors py-2 px-4 rounded-lg font-semibold text-sm"
+                        >
+                          <span>فتح الصورة</span>
+                        </a>
+                      </div>
+                    </div>
+                  )}
                 </div>
               ) : (
-                <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
-                  <button onClick={() => setOpenModal1(true)}>
-                    <Image
-                      src={user?.workPermit?.image?.secure_url}
-                      alt="Work Permit"
-                      fill
-                      className="object-cover hover:scale-110 transition cursor-pointer"
-                    />
-                  </button>
-                </div>
+                <>
+                  <FontAwesomeIcon
+                    icon={faInfoCircle}
+                    className="text-5xl text-gray-300 mb-4"
+                  />
+                  <h4 className="font-semibold text-gray-700">
+                    لم يتم رفع الوثيقة
+                  </h4>
+                  <p className="text-sm text-gray-500 mt-1">
+                    يرجى رفع نسخة من تصريح العمل.
+                  </p>
+                </>
               )}
-
-              <button className="w-full flex items-center justify-center gap-2 text-primary-400 hover:text-primary-800 transition-colors py-2 border border-primary-200 rounded-lg hover:bg-primary-100">
-                <FontAwesomeIcon icon={faDownload} />
-                <span>تحميل النسخة</span>
-              </button>
             </div>
           </article>
-
-          <Modal
-            size="xl"
-            isOpen={openModal1}
-            onClose={() => setOpenModal1(false)}
-            customClasses="overflow-y-auto"
-          >
-            <Modal.Body>
-              <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
-                {!Object.keys(user).length ? (
-                  <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4"></div>
-                ) : (
-                  <Image
-                    src={user?.workPermit?.image?.secure_url}
-                    alt="Work Permit"
-                    fill
-                    className="object-cover object-bottom"
-                  />
-                )}
-              </div>
-            </Modal.Body>
-          </Modal>
-
-          <Modal
-            size="xl"
-            isOpen={openModal2}
-            onClose={() => setOpenModal2(false)}
-            customClasses=""
-          >
-            <Modal.Body>
-              <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4">
-                {!Object.keys(user).length ? (
-                  <div className="aspect-[4/3] relative rounded-lg overflow-hidden bg-gray-100 mb-4"></div>
-                ) : (
-                  <Image
-                    src={user?.commercialRegister?.image?.secure_url}
-                    alt="Work Permit"
-                    fill
-                    className="object-cover"
-                  />
-                )}
-              </div>
-            </Modal.Body>
-          </Modal>
         </div>
       </section>
     </main>

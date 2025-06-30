@@ -106,7 +106,7 @@ function CampaignHeader() {
               aria-haspopup="true"
             >
               <p className="text-secondary-800 font-medium text-sm hidden sm:block">
-                {user.name}
+                {user?.name}
               </p>
               <span className="flex justify-center items-center w-7 h-7 bg-secondary-800 text-white rounded-full">
                 <FontAwesomeIcon icon={faUser} className="text-sm" />

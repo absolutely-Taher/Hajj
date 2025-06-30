@@ -9,13 +9,13 @@ import {
   faImage,
   faMapMarkerAlt,
   faPhone,
-  faStar,
   faUser,
   faUsers,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
 import Link from "next/link";
+import { useCountryList } from "../_lib/hooks/useCountryList";
 import Button from "./Button";
 
 const roleMap = {
@@ -31,10 +31,10 @@ const statusMap = {
   rejected: { label: "مرفوض", color: "bg-red-100 text-red-800" },
 };
 
-const verificationMap = {
-  true: { label: "موثق", color: "bg-blue-100 text-blue-800" },
-  false: { label: "غير موثق", color: "bg-gray-100 text-gray-600" },
-};
+// const verificationMap = {
+//   true: { label: "موثق", color: "bg-blue-100 text-blue-800" },
+//   false: { label: "غير موثق", color: "bg-gray-100 text-gray-600" },
+// };
 
 function DocPreview({ doc, label }) {
   if (!doc) return null;
@@ -54,6 +54,8 @@ function DocPreview({ doc, label }) {
 }
 
 function UserListItem({ user }) {
+  const countryList = useCountryList();
+
   const {
     _id,
     name,
@@ -65,9 +67,9 @@ function UserListItem({ user }) {
     address,
     pilgrimsCount,
     country,
-    rating,
     sales,
-    balance,
+    currentBalance,
+    totalBalance,
     donations,
     commercialRegister,
     hajjReference,
@@ -76,12 +78,17 @@ function UserListItem({ user }) {
     updatedAt,
   } = user;
 
+  const countryLabel = countryList.find((opt) => opt.value === country);
+  // console.log(countryList);
+  // console.log(country);
+  // console.log(countryLabel);
+
   const roleLabel = roleMap[role] || role;
   const statusInfo = statusMap[status] || {
     label: status,
     color: "bg-gray-100 text-gray-800",
   };
-  const verificationInfo = verificationMap[isVerified] || verificationMap.false;
+  // const verificationInfo = verificationMap[isVerified] || verificationMap.false;
 
   return (
     <article className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
@@ -97,11 +104,11 @@ function UserListItem({ user }) {
               >
                 {statusInfo.label}
               </span>
-              <span
+              {/* <span
                 className={`px-3 py-1 rounded-full text-xs font-medium ${verificationInfo.color}`}
               >
                 {verificationInfo.label}
-              </span>
+              </span> */}
             </div>
 
             <div className="flex flex-wrap gap-4">
@@ -192,7 +199,8 @@ function UserListItem({ user }) {
                     <div>
                       <div className="text-xs text-gray-500">الدولة</div>
                       <div className="text-sm font-medium text-gray-700">
-                        {country}
+                        {/* {country} */}
+                        {countryLabel?.label ?? country}
                       </div>
                     </div>
                   </div>
@@ -202,7 +210,7 @@ function UserListItem({ user }) {
 
             {(role === "Kitchen" || role === "Supplier") && (
               <>
-                {rating !== undefined && (
+                {/* {rating !== undefined && (
                   <div className="flex items-center gap-2">
                     <span className="flex items-center justify-center w-8 h-8 rounded-full bg-yellow-100 text-yellow-600">
                       <FontAwesomeIcon icon={faStar} className="text-sm" />
@@ -214,7 +222,7 @@ function UserListItem({ user }) {
                       </div>
                     </div>
                   </div>
-                )}
+                )} */}
                 {sales !== undefined && (
                   <div className="flex items-center gap-2">
                     <span className="flex items-center justify-center w-8 h-8 rounded-full bg-green-100 text-green-600">
@@ -231,7 +239,7 @@ function UserListItem({ user }) {
                     </div>
                   </div>
                 )}
-                {balance !== undefined && (
+                {totalBalance !== undefined && (
                   <div className="flex items-center gap-2">
                     <span className="flex items-center justify-center w-8 h-8 rounded-full bg-purple-100 text-purple-600">
                       <FontAwesomeIcon
@@ -242,7 +250,25 @@ function UserListItem({ user }) {
                     <div>
                       <div className="text-xs text-gray-500">الرصيد</div>
                       <div className="text-sm font-medium text-gray-700">
-                        {balance}
+                        {totalBalance}
+                      </div>
+                    </div>
+                  </div>
+                )}
+                {currentBalance !== undefined && (
+                  <div className="flex items-center gap-2">
+                    <span className="flex items-center justify-center w-8 h-8 rounded-full bg-purple-100 text-purple-600">
+                      <FontAwesomeIcon
+                        icon={faDollarSign}
+                        className="text-sm"
+                      />
+                    </span>
+                    <div>
+                      <div className="text-xs text-gray-500">
+                        القيمة المستحقة
+                      </div>
+                      <div className="text-sm font-medium text-gray-700">
+                        {currentBalance}
                       </div>
                     </div>
                   </div>

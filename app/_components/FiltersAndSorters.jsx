@@ -40,6 +40,7 @@ function FiltersAndSoretrs({
     sortBy: null,
   });
 
+  const [page, setPage] = useQueryState("page");
   const [searchTerm, setSearchTerm] = useQueryState("search", {
     defaultValue: "",
   });
@@ -115,6 +116,8 @@ function FiltersAndSoretrs({
     if (filters.minPrice) setMinPrice(filters.minPrice);
     if (filters.maxPrice) setMaxPrice(filters.maxPrice);
     if (filters.sortBy) setSortBy(filters.sortBy);
+
+    setPage(1);
   }
 
   const resetFilters = () => {
@@ -125,6 +128,8 @@ function FiltersAndSoretrs({
     setMinPrice(price?.min || 0);
     setMaxPrice(price?.max || 1000000);
     setSortBy(null);
+
+    setPage(1);
 
     setFilters((pre) => {
       return {

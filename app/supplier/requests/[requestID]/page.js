@@ -22,7 +22,8 @@ import Link from "next/link";
 import Button from "../../../_components/Button";
 
 export default async function Page({ params }) {
-  const { requestID } = await params;
+  const resolvedParams = await params;
+  const { requestID } = resolvedParams;
 
   const request = await getRequest(requestID);
 

@@ -18,7 +18,7 @@ export default function Page() {
   const sortBy = searchParams.get("sortBy");
 
   // Filter and sort the requests
-  let filteredRequests = requests;
+  let filteredRequests = [...requests];
 
   // Filter by status
   if (statusFilter && statusFilter !== "all") {
@@ -82,7 +82,8 @@ export default function Page() {
   };
 
   const itemsPerPage = 3;
-  const page = Number(searchParams.get("page")) || 1;
+  const currentPage = searchParams.get("page");
+  const page = Number(currentPage) || 1;
   const totalPages = Math.ceil(filteredRequests.length / itemsPerPage);
   const paginatedRequests = filteredRequests.slice(
     (page - 1) * itemsPerPage,

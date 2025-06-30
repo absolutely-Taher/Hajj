@@ -4,9 +4,13 @@ import SurplusOrderDetails from "@/app/_components/SurplusOrderDetails";
 import { getOrderByCode as getMealOrderByCode } from "@/app/_lib/api/campaignOrderAPI";
 import { getOrderByCode as getSurplusOrderByCode } from "@/app/_lib/api/charityOrderAPI";
 import { getOrderByCode as getProductOrderByCode } from "@/app/_lib/api/kitchenOrderAPI";
+import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Link from "next/link";
 
 export default async function Page({ params }) {
-  const { type, billCode } = await params;
+  const resolvedParams = await params;
+  const { type, billCode } = resolvedParams;
 
   let order;
   if (type === "meal-order") order = (await getMealOrderByCode(billCode)).data;
@@ -15,7 +19,18 @@ export default async function Page({ params }) {
   else if (type === "surplus-order")
     order = (await getSurplusOrderByCode(billCode)).data;
 
-  if (type === "meal-order") return <MealOrderDetails order={order} />;
-  if (type === "product-order") return <ProductOrderDetails order={order} />;
-  if (type === "surplus-order") return <SurplusOrderDetails order={order} />;
+  return (
+    <div className="mt-3">
+      <nav className="text-green-600 hover:underline text-sm">
+        <Link href="/admin/bills">
+          <span className="ml-1">رجوع لقائمة الفواتير</span>
+          <FontAwesomeIcon icon={faChevronLeft} />
+        </Link>
+      </nav>
+
+      {type === "meal-order" && <MealOrderDetails order={order} />}
+      {type === "product-order" && <ProductOrderDetails order={order} />}
+      {type === "surplus-order" && <SurplusOrderDetails order={order} />}
+    </div>
+  );
 }

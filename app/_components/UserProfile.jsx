@@ -8,6 +8,7 @@ import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { updateUserInfoAction } from "../_lib/actions/auth-action";
 import Button from "./Button";
+import CountryDropdownInput from "./CountryDropdownInput";
 import Input from "./Input";
 
 export default function UserProfile() {
@@ -187,29 +188,12 @@ export default function UserProfile() {
           )}
 
           {user.role === "Campaign" && (
-            <Input
-              name="country"
-              id="country"
-              label="البلد"
-              placeholder="البلد"
-              autoComplete="country"
+            <CountryDropdownInput
               value={country}
-              onChange={(e) => setCountry(e.target.value)}
-              error={error?.country?.errors[0]}
-              disabled={isPending}
-              disabledNoStyle={!isEditing}
-              classes={`font-medium ${
-                isEditing
-                  ? ""
-                  : "px-[0px] py-[0px] border-[0px] cursor-text rounded-none"
-              }`}
+              onChange={setCountry}
+              error={error?.country?.errors?.[0]}
             />
           )}
-          {/* <CountryDropdownMenu
-              disabled={!isEditing}
-              country={country}
-              setCountry={setCountry}
-            /> */}
 
           <Input
             name="email"

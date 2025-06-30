@@ -1,14 +1,10 @@
 "use client";
 
-import { faSearch, faSliders } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import Button from "../_components/Button";
-
 import { useSearchParams } from "next/navigation";
-import { useQueryState } from "nuqs";
 import { useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import CampaignFilterAndSorters from "../_components/CampaignFilterAndSorters";
+import CampaignSearchFilter from "../_components/CampaignSearchFilter";
 import MealsList from "../_components/MealsList";
 import Pagination from "../_components/Pagination";
 
@@ -25,7 +21,9 @@ export default function Page() {
   const maxPriceFilter = searchParams.get("maxPrice");
   const sortBy = searchParams.get("sortBy");
   const dietType = searchParams.get("dietType");
-  const currentPage = Number(searchParams.get("page")) || 1;
+
+  const page = searchParams.get("page");
+  const currentPage = Number(page) || 1;
 
   // Calculate price range for filters
   const priceRange = useMemo(() => {
@@ -129,7 +127,10 @@ export default function Page() {
 
       <main className="flex-1">
         {/* Search Section */}
-        <SearchFilter openFilter={openFilter} setOpenFilter={setOpenFilter} />
+        <CampaignSearchFilter
+          openFilter={openFilter}
+          setOpenFilter={setOpenFilter}
+        />
 
         {/* Results Header */}
         <div className="flex justify-between items-center mb-4">
@@ -166,53 +167,5 @@ export default function Page() {
         />
       </main>
     </div>
-  );
-}
-
-function SearchFilter({ openFilter, setOpenFilter }) {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [searchFitler, setSearchFitler] = useQueryState("search", {
-    defaultValue: "",
-  });
-  // Handle search input
-  const handleSearchChange = (e) => {
-    setSearchTerm(e.target.value);
-
-    if (e.target.value === "") setSearchFitler(null);
-  };
-
-  return (
-    <section className="flex items-center bg-white rounded-lg shadow-sm p-2 mb-6 relative">
-      <Button onClick={() => setSearchFitler(searchTerm)}>
-        <FontAwesomeIcon icon={faSearch} />
-        بحث
-      </Button>
-
-      <div
-        onClick={() => setOpenFilter(false)}
-        className={`fixed z-85 top-0 left-0 bottom-0 right-0 bg-black opacity-50 md:hidden ${
-          openFilter ? "" : "hidden"
-        }`}
-        aria-hidden={!openFilter}
-      ></div>
-
-      <input
-        type="text"
-        placeholder="ابحث عن وجبة..."
-        className="flex-1 px-4 py-2 outline-none"
-        value={searchTerm}
-        onChange={handleSearchChange}
-        aria-label="ابحث عن وجبة"
-      />
-
-      <Button
-        onClick={() => setOpenFilter((pre) => !pre)}
-        size="custom"
-        classes="p-2 absolute md:hidden top-1/2 left-2 -translate-y-1/2"
-        aria-label="عرض الفلاتر"
-      >
-        <FontAwesomeIcon icon={faSliders} />
-      </Button>
-    </section>
   );
 }

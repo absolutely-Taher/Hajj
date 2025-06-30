@@ -47,7 +47,8 @@ const getStatusInfo = (status) => {
 };
 
 export default async function Page({ params }) {
-  const { donationCode } = await params;
+  const resolvedParams = await params;
+  const { donationCode } = resolvedParams;
   const response = await getOrderByCode(donationCode);
 
   if (!response.success) {

@@ -1,8 +1,9 @@
 "use client";
 
 import Button from "@/app/_components/Button";
-import CartList from "@/app/_components/CartList";
+import CartListItem from "@/app/_components/CartListItem";
 import { deleteKitchenCartAction } from "@/app/_lib/actions/productCart-action";
+import { groupCartItemsBySupplier } from "@/app/_lib/utils/helpers";
 import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
@@ -12,9 +13,9 @@ import { toast } from "react-toastify";
 
 export default function CartPage() {
   const cart = useSelector((state) => state.productsCart.cart);
-  console.log(cart);
 
   const cartData = cart?.products ?? [];
+  const groupedSuppliers = groupCartItemsBySupplier(cart);
 
   return (
     <main className="main-container py-8 rtl">
@@ -65,8 +66,30 @@ export default function CartPage() {
         </section>
       ) : (
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Cart Items role={} */}
-          <CartList cart={cart} />
+          {/* Cart Items grouped by supplier */}
+          <div className="col-span-2 space-y-6">
+            {groupedSuppliers.map((supplierGroup) => (
+              <div key={supplierGroup.supplier._id} className="space-y-4">
+                {/* Supplier Header */}
+                <div className="flex items-center gap-2 pb-2 border-b-2 border-b-gray-200">
+                  <span className="text-lg font-semibold text-primary-700">
+                    {supplierGroup.supplier.name}
+                  </span>
+                  <span className="text-sm text-gray-500">
+                    ({supplierGroup.items.length}{" "}
+                    {supplierGroup.items.length === 1 ? "منتج" : "منتجات"})
+                  </span>
+                </div>
+
+                {/* Supplier Items */}
+                <ul className="space-y-4">
+                  {supplierGroup.items.map((item) => (
+                    <CartListItem key={item.id} item={item} />
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
 
           {/* Cart Summary */}
           <aside className="bg-white rounded-xl shadow-md p-6 h-fit flex flex-col gap-5 border border-gray-100">
@@ -81,7 +104,10 @@ export default function CartPage() {
 
             <ul className="border-b border-b-gray-700 pb-2">
               {cart.products.map((product) => (
-                <li className="flex items-center justify-between">
+                <li
+                  key={product.id}
+                  className="flex items-center justify-between"
+                >
                   <span>
                     {product.quantity === 1
                       ? "منتج واحد"

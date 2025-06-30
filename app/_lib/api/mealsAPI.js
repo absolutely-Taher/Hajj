@@ -23,7 +23,7 @@ export async function getKitchenMeals(kitchenID, searchParams = "") {
 
     return { ...response.data, data: prods };
   } catch (error) {
-    console.error(error.response.data.message);
+    console.error(error.response);
 
     return { message: error.response.data.message };
   }

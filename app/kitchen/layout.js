@@ -72,25 +72,27 @@ export const dynamic = "force-dynamic";
 
 export default async function Layout({ children }) {
   const kitchen = await getUser();
-  const meals = await getKitchenMeals(kitchen._id);
-  const kitchenSurplus = await getUserSurplus(kitchen._id);
-  const surplusRequests = await getDonatorOrders(kitchen._id);
+  const meals = await getKitchenMeals(kitchen?.data?._id);
+  const kitchenSurplus = await getUserSurplus(kitchen?.data?._id);
+  const surplusRequests = await getDonatorOrders(kitchen?.data?._id);
   const products = await getProducts("?size=100");
   const productsData = products.data.filter(
     (product) => product.isActive && !product.isDeleted
   );
 
-  const orders = await getOrders(kitchen._id);
+  const orders = await getOrders(kitchen?.data?._id);
   const addresses = await getAddresses();
   const cart = await getKitchenCart();
-  const mealsOrder = await getMealsOrdersByKitchenId(kitchen._id);
+  const mealsOrder = await getMealsOrdersByKitchenId(kitchen?.data?._id);
+
+  const mealsOrderData = mealsOrder.data.filter((request) => request.isPaid);
 
   return (
     <ReduxProvider
       initialState={{
-        auth: { user: kitchen, error: null },
+        auth: { user: kitchen.data, token: kitchen.token, error: null },
         meals: { meals: meals.data, error: null },
-        mealsOrder: { mealsOrder: mealsOrder.data, error: null },
+        mealsOrder: { mealsOrder: mealsOrderData, error: null },
         surplus: { surplus: kitchenSurplus.data, error: null },
         surplusRequests: { surplusRequests: surplusRequests.data, error: null },
         products: { products: productsData, error: null },
@@ -104,7 +106,7 @@ export default async function Layout({ children }) {
         surplus={kitchenSurplus.data}
         surplusRequests={surplusRequests.data}
         meals={meals.data}
-        mealsOrder={mealsOrder.data}
+        mealsOrder={mealsOrderData}
         products={productsData}
         addresses={addresses.data}
         orders={orders.data}

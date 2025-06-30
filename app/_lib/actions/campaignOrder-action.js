@@ -13,6 +13,8 @@ export async function createOrderAction(_, formData) {
   if (!resData.success) {
     return {
       error: resData.message,
+      message: "",
+      orderCode: "",
     };
   }
 
@@ -22,5 +24,8 @@ export async function createOrderAction(_, formData) {
 
   return {
     message: resData.message,
+    error: "",
+
+    orderCode: resData.data.orderCode,
   };
 }

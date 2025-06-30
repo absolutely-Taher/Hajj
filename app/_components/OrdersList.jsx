@@ -1,19 +1,20 @@
 "use client";
 
-import { useQueryState } from "nuqs";
+import { useSearchParams } from "next/navigation";
 import MealsOrdersListItem from "./MealsOrdersListItem";
 import Pagination from "./Pagination";
 import ProductsOrdersListItem from "./ProductsOrdersListItem";
 import SurplusOrdersListItem from "./SurplusOrdersListItem";
 
-function OrdersList({ orders }) {
+export default function OrdersList({ orders }) {
   // Get filter and sort parameters from URL
-  const [searchTerm] = useQueryState("search", { defaultValue: "" });
-  const [category] = useQueryState("category", { defaultValue: "all" });
-  const [status] = useQueryState("status", { defaultValue: "all" });
-  const [minPrice] = useQueryState("minPrice", { defaultValue: 0 });
-  const [maxPrice] = useQueryState("maxPrice", { defaultValue: 10000 });
-  const [sortBy] = useQueryState("sortBy");
+  const searchParams = useSearchParams();
+  const searchTerm = searchParams.get("search");
+  const category = searchParams.get("category");
+  const status = searchParams.get("status");
+  const minPrice = Number(searchParams.get("minPrice")) || 0;
+  const maxPrice = Number(searchParams.get("maxPrice")) || 10000;
+  const sortBy = searchParams.get("sortBy");
 
   // Pagination settings
   const itemsPerPage = 6;
@@ -151,7 +152,8 @@ function OrdersList({ orders }) {
   const totalPages = Math.ceil(totalItems / itemsPerPage);
 
   // Get current page from URL or default to 1
-  const [currentPage] = useQueryState("page", { defaultValue: "1" });
+  const page = searchParams.get("page");
+  const currentPage = Number(page) || 1;
   const pageNumber = parseInt(currentPage) || 1;
 
   // Get items for current page
@@ -219,5 +221,3 @@ function OrdersList({ orders }) {
     </div>
   );
 }
-
-export default OrdersList;

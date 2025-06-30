@@ -14,7 +14,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 
 export default async function Page({ params }) {
-  const { productID } = await params;
+  const resolvedParams = await params;
+  const { productID } = resolvedParams;
 
   const response = await getProduct(productID);
   const product = response.data;

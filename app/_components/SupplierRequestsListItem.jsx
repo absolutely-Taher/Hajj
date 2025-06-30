@@ -2,7 +2,6 @@ import {
   faBoxesPacking,
   faBoxOpen,
   faCalendarDay,
-  faCheckCircle,
   faClock,
   faClockRotateLeft,
   faEye,
@@ -16,38 +15,9 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
 import Image from "next/image";
 import Link from "next/link";
+import { getStatusInfo } from "../_lib/utils/helpers";
 import Button from "./Button";
 import Tag from "./Tag";
-
-// Status badge colors and text
-const getStatusInfo = (status) => {
-  switch (status) {
-    case "pending":
-      return {
-        color: "bg-yellow-100 text-yellow-700",
-        icon: faClockRotateLeft,
-        text: "قيد الانتظار",
-      };
-    case "shipped":
-      return {
-        color: "bg-yellow-100 text-yellow-700",
-        icon: faStore,
-        text: "خارج للتوصيل",
-      };
-    case "delivered":
-      return {
-        color: "bg-green-100 text-green-700",
-        icon: faCheckCircle,
-        text: "تم التسليم",
-      };
-    default:
-      return {
-        color: "bg-gray-100 text-gray-700",
-        icon: faClockRotateLeft,
-        text: "قيد الانتظار",
-      };
-  }
-};
 
 function SupplierRequestsListItem({ request }) {
   const statusInfo = getStatusInfo(request.status);

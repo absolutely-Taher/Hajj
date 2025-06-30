@@ -1,11 +1,7 @@
 "use client";
 
 import {
-  faBan,
-  faCheckCircle,
-  faClockRotateLeft,
   faPeopleGroup,
-  faTruck,
   faTruckRampBox,
   faUtensils,
 } from "@fortawesome/free-solid-svg-icons";
@@ -13,42 +9,9 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
 import Image from "next/image";
 import Link from "next/link";
+import { useSelector } from "react-redux";
+import { getStatusInfo } from "../_lib/utils/helpers";
 import Button from "./Button";
-
-const getStatusInfo = (status) => {
-  switch (status) {
-    case "pending":
-      return {
-        color: "bg-yellow-100 text-yellow-700",
-        icon: faClockRotateLeft,
-        text: "جاري التجهيز",
-      };
-    case "shipped":
-      return {
-        color: "bg-blue-100 text-blue-700",
-        icon: faTruck,
-        text: "خارج للتوصيل",
-      };
-    case "delivered":
-      return {
-        color: "bg-green-100 text-green-700",
-        icon: faCheckCircle,
-        text: "تم التسليم",
-      };
-    case "cancelled":
-      return {
-        color: "bg-red-100 text-red-700",
-        icon: faBan,
-        text: "تم الرفض",
-      };
-    default:
-      return {
-        color: "bg-gray-100 text-gray-700",
-        icon: faClockRotateLeft,
-        text: "قيد الانتظار",
-      };
-  }
-};
 
 function MealsOrdersListItem({ order }) {
   // Order summary
@@ -67,7 +30,11 @@ function MealsOrdersListItem({ order }) {
         order.shippingAddressData.state || ""
       }، ${order.shippingAddressData.street || ""}`
     : "-";
-  const profit = Math.round(total * 0.15 * 100) / 100;
+
+  const profitPercent = useSelector(
+    (state) => state.system.system.profitPercent
+  );
+  const profit = Math.round(total * profitPercent) / 100;
 
   return (
     <li className="bg-white rounded-lg shadow-lg p-6 border border-gray-100 flex flex-col">
@@ -118,7 +85,7 @@ function MealsOrdersListItem({ order }) {
             <p className="font-bold text-gray-800 text-lg flex items-center gap-2">
               {total} ر.س
               <span className="text-xs font-normal text-green-600 bg-green-50 px-2 py-1 rounded-full ml-2">
-                ربح: {profit} ر.س (15%)
+                ربح: {profit} ر.س ({profitPercent}%)
               </span>
             </p>
           </div>

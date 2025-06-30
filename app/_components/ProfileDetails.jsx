@@ -16,8 +16,8 @@ export default function ProfileDetails() {
   const [isClient, setIsClient] = useState(false);
 
   const [isEditing, setIsEditing] = useState(false);
-  const [name, setName] = useState(user.name || "جاري التحميل ...");
-  const [phone, setPhone] = useState(user.phone || "جاري التحميل ...");
+  const [name, setName] = useState(user?.name || "جاري التحميل ...");
+  const [phone, setPhone] = useState(user?.phone || "جاري التحميل ...");
   const [dateJoined, setDateJoined] = useState("");
   const [dateUpdated, setDateUpdated] = useState("");
 
@@ -74,7 +74,7 @@ export default function ProfileDetails() {
   useEffect(() => {
     if (message && !Object.keys(error).length) {
       toast.success(message);
-    } else if (error && Object.keys(error).length) {
+    } else if (error.message) {
       handleCancel();
       toast.error(
         typeof error.message === "string" ? error.message : "حدث خطأ ما"

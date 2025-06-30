@@ -4,16 +4,13 @@ import AddressPicker from "@/app/_components/AddressPicker";
 import Button from "@/app/_components/Button";
 import Spinner from "@/app/_components/Spinner";
 import { createOrderAction } from "@/app/_lib/actions/kitchenOrder-action";
-import {
-  faChevronLeft,
-  faCreditCard,
-  faMoneyBill,
-} from "@fortawesome/free-solid-svg-icons";
+import { groupCartItemsBySupplier } from "@/app/_lib/utils/helpers";
+import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 
@@ -22,28 +19,32 @@ export default function Page() {
   const cart = useSelector((state) => state.productsCart.cart);
   const addresses = useSelector((state) => state.addresses.addresses);
 
-  const [paymentMethod, setPaymentMethod] = useState("cash"); // 'cash' or 'card'
+  // const [paymentMethod, setPaymentMethod] = useState("cash"); // 'cash' or 'card'
   const [addressID, setAddressID] = useState(addresses?.[0]?.id || "");
 
   const [formState, formAction, isPending] = useActionState(createOrderAction, {
     error: "",
     message: "",
+
+    orderCode: "",
   });
 
-  const { error, message } = formState;
+  const { error, message, orderCode } = formState;
 
   useEffect(
     function () {
       if (message) {
         toast.success(message);
-        router.push("/campaign/orders?sortBy=date_desc");
+        router.push(`/kitchen/orders/${orderCode}`);
       } else if (error) toast.error(error);
 
       formState.message = "";
       formState.error = "";
     },
-    [message, error, formState]
+    [message, error, orderCode, formState]
   );
+
+  const groupedSuppliers = groupCartItemsBySupplier(cart);
 
   return (
     <main className="main-container py-8">
@@ -81,69 +82,82 @@ export default function Page() {
       ) : (
         <div className="flex flex-col gap-8">
           <div className="space-y-6">
-            {/* Cart Items */}
+            {/* Cart Items grouped by supplier */}
             <section className="bg-white rounded-lg shadow-sm p-6">
               <h2 className="text-xl font-semibold text-secondary-800 mb-4">
                 المنتجات المطلوبة
               </h2>
 
-              <div className="space-y-4">
-                {cart?.productsData.map((product) => {
-                  const cartItem = cart?.products.find(
-                    (item) => item.productId === product._id
-                  );
-                  return (
-                    <Link
-                      key={product._id}
-                      href={`/kitchen/supplies/${product.slug}`}
-                      className="flex flex-wrap gap-4 p-4 bg-gray-50 rounded-lg hover:bg-gray-200 transition-colors"
-                    >
-                      <div className="relative w-24 h-24 shrink-0">
-                        <Image
-                          src={product.images[0].secure_url}
-                          alt={product.title}
-                          fill
-                          className="object-cover rounded-lg"
-                        />
-                      </div>
+              <div className="space-y-8">
+                {groupedSuppliers.map((supplierGroup) => (
+                  <div key={supplierGroup.supplier._id} className="space-y-4">
+                    {/* Supplier Header */}
+                    <div className="flex items-center gap-2 pb-2 border-b-2 border-b-gray-200">
+                      <span className="text-lg font-semibold text-primary-700">
+                        {supplierGroup.supplier.name}
+                      </span>
+                      <span className="text-sm text-gray-500">
+                        ({supplierGroup.items.length}{" "}
+                        {supplierGroup.items.length === 1 ? "منتج" : "منتجات"})
+                      </span>
+                    </div>
 
-                      <div className="grow-0 order-last md:grow md:order-2">
-                        <div className="flex-wrap flex items-center gap-2 mb-1">
-                          <h3 className="font-medium text-secondary-800">
-                            {product.title}
-                          </h3>
+                    {/* Supplier Items */}
+                    <div className="space-y-4">
+                      {supplierGroup.items.map((item) => (
+                        <Link
+                          key={item._id}
+                          href={`/kitchen/supplies/${item.slug}`}
+                          className="flex flex-wrap gap-4 p-4 bg-gray-50 rounded-lg hover:bg-gray-200 transition-colors"
+                        >
+                          <div className="relative w-24 h-24 shrink-0">
+                            <Image
+                              src={item.images[0].secure_url}
+                              alt={item.title}
+                              fill
+                              className="object-cover rounded-lg"
+                            />
+                          </div>
 
-                          <span className="text-sm text-gray-500">•</span>
-                          <span className="text-sm text-primary-500">
-                            {product.supplierData.name}
-                          </span>
-                        </div>
+                          <div className="grow-0 order-last md:grow md:order-2">
+                            <div className="flex-wrap flex items-center gap-2 mb-1">
+                              <h3 className="font-medium text-secondary-800">
+                                {item.title}
+                              </h3>
 
-                        <div className="text-sm text-gray-600">
-                          <p>الكمية: {cartItem.quantity}</p>
-                          <p>السعر: {cartItem.price} ريال</p>
-                          {cartItem.note && (
-                            <p className="mt-2 text-gray-700">
-                              <span className="font-medium">ملاحظات:</span>{" "}
-                              {cartItem.note}
+                              <span className="text-sm text-gray-500">•</span>
+                              <span className="text-sm text-primary-500">
+                                {item.supplierData.name}
+                              </span>
+                            </div>
+
+                            <div className="text-sm text-gray-600">
+                              <p>الكمية: {item.quantity}</p>
+                              <p>السعر: {item.price} ريال</p>
+                              {item.note && (
+                                <p className="mt-2 text-gray-700">
+                                  <span className="font-medium">ملاحظات:</span>{" "}
+                                  {item.note}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+
+                          <div className="grow order-2 md:grow-0 md:order-last text-left">
+                            <p className="font-medium text-primary-500">
+                              {item.price * item.quantity} ريال
                             </p>
-                          )}
-                        </div>
-                      </div>
-
-                      <div className="grow order-2 md:grow-0 md:order-last text-left">
-                        <p className="font-medium text-primary-500">
-                          {cartItem.price * cartItem.quantity} ريال
-                        </p>
-                      </div>
-                    </Link>
-                  );
-                })}
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
             </section>
 
             {/* Payment Method Selection */}
-            <section className="bg-white rounded-lg shadow-sm p-6">
+            {/* <section className="bg-white rounded-lg shadow-sm p-6">
               <h2 className="text-xl font-semibold text-secondary-800 mb-4">
                 اختر طريقة الدفع
               </h2>
@@ -211,7 +225,7 @@ export default function Page() {
                   </span>
                 </label>
               </div>
-            </section>
+            </section> */}
           </div>
 
           <div className="space-y-6">

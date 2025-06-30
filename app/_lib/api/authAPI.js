@@ -1,5 +1,5 @@
-import axios from "@/app/_lib/api/axios";
 import { getCookies, setCookies } from "../utils/cookies";
+import axios from "./axios";
 
 export async function login(email, password) {
   try {
@@ -37,12 +37,6 @@ export async function signup(user) {
     }
 
     if (user.role === "Campaign") {
-      const commercialRegisterFile = user.commercialRegistery.filter((file) =>
-        file.type.includes("application")
-      );
-      const commercialRegisterImage = user.commercialRegistery.filter((file) =>
-        file.type.includes("image")
-      );
       const hajjReferenceFile = user.hajjReference.filter((file) =>
         file.type.includes("application")
       );
@@ -50,8 +44,6 @@ export async function signup(user) {
         file.type.includes("image")
       );
 
-      formData.append("commercialRegisterImage", commercialRegisterImage[0]);
-      formData.append("commercialRegisterFile", commercialRegisterFile[0]);
       formData.append("hajjReferenceImage", hajjReferenceImage[0]);
       formData.append("hajjReferenceFile", hajjReferenceFile[0]);
     } else if (user.role === "kitchen" || user.role === "supplier") {
@@ -100,9 +92,12 @@ export async function signup(user) {
 
     return response.data;
   } catch (error) {
-    console.error("From Error Signup: ", error.response.data);
+    console.error(
+      "From Error Signup: ",
+      error?.response?.data ?? error.message
+    );
 
-    return error.response.data;
+    return error?.response?.data ?? error.message;
   }
 }
 
@@ -122,7 +117,7 @@ export async function getUser() {
       },
     });
 
-    return response.data.data;
+    return { data: response.data.data, token: token };
   } catch (error) {
     console.error(error.message);
 
@@ -159,7 +154,7 @@ export async function updateUserData(newData, role) {
 
     return response.data;
   } catch (error) {
-    console.error(error.message);
+    console.error(error.response.data);
 
     return error;
   }
@@ -248,8 +243,6 @@ export async function updateUserFiles(newData, role) {
 export async function updateUserPassword(oldPassword, newPassword) {
   try {
     const token = await getCookies("token");
-    console.log(oldPassword, newPassword);
-    console.log(token);
 
     const response = await axios.put(
       "/user",
@@ -266,8 +259,59 @@ export async function updateUserPassword(oldPassword, newPassword) {
 
     return response.data;
   } catch (error) {
-    console.error(error.message);
+    console.error(error.response);
 
-    return error;
+    return error.response.data;
+  }
+}
+
+/**
+ * Request password reset by sending email
+ * @param {string} email - User's email address
+ * @returns {object} Response data
+ */
+export async function forgotPassword(email) {
+  try {
+    const response = await axios.post("/auth/forgot-password", {
+      email: email,
+    });
+
+    return response.data;
+  } catch (error) {
+    console.error("Forgot password error:", error.response?.data);
+
+    return {
+      error: {
+        message:
+          error.response?.data?.message ||
+          "حدث خطأ في إرسال طلب إعادة تعيين كلمة المرور",
+      },
+    };
+  }
+}
+
+/**
+ * Reset password using reset token
+ * @param {string} token - Reset token from email
+ * @param {string} password - New password
+ * @returns {object} Response data
+ */
+export async function resetPassword(otp, password) {
+  try {
+    const response = await axios.post("/auth/reset-password", {
+      otp: otp,
+      password: password,
+    });
+
+    return response.data;
+  } catch (error) {
+    console.error("Reset password error:", error.response?.data);
+
+    return {
+      error: {
+        message:
+          error.response?.data?.message || "حدث خطأ في إعادة تعيين كلمة المرور",
+      },
+    };
   }
 }

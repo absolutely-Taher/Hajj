@@ -9,7 +9,6 @@ import { useSelector } from "react-redux";
 export default function Page() {
   const userRequests = useSelector((state) => state.userRequests.userRequests);
 
-  // Use mock data for now, but you can switch to Redux data later
   const allUserRequests = userRequests;
 
   const searchParams = useSearchParams();
@@ -66,11 +65,11 @@ export default function Page() {
   if (sortBy) {
     if (sortBy === "date_desc") {
       filteredUserRequests = filteredUserRequests.sort(
-        (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+        (a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)
       );
     } else if (sortBy === "date_asc") {
       filteredUserRequests = filteredUserRequests.sort(
-        (a, b) => new Date(a.createdAt) - new Date(b.createdAt)
+        (a, b) => new Date(a.updatedAt) - new Date(b.updatedAt)
       );
     } else if (sortBy === "name_asc") {
       filteredUserRequests = filteredUserRequests.sort((a, b) => {
@@ -98,8 +97,10 @@ export default function Page() {
       });
     }
   }
+
   const itemsPerPage = 3;
-  const page = Number(searchParams.get("page")) || 1;
+  const currentPage = searchParams.get("page");
+  const page = Number(currentPage) || 1;
   const totalPages = Math.ceil(filteredUserRequests.length / itemsPerPage);
   const paginatedUserRequests = filteredUserRequests.slice(
     (page - 1) * itemsPerPage,

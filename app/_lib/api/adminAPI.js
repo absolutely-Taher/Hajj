@@ -1,6 +1,24 @@
 import { getCookies } from "../utils/cookies";
 import axios from "./axios";
 
+export async function getSystemInfo() {
+  try {
+    const token = await getCookies("token");
+
+    const response = await axios.get("/system", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    return response.data;
+  } catch (error) {
+    console.error(error);
+
+    return error.response.data;
+  }
+}
+
 export async function getUserRequests(searchParams = "") {
   try {
     const token = await getCookies("token");

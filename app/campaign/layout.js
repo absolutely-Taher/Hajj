@@ -17,14 +17,14 @@ export default async function Layout({ children }) {
     (meal) => meal.isActive && !meal.isDeleted
   );
 
-  const orders = await getOrders(campaign._id);
+  const orders = await getOrders(campaign?.data?._id);
   const addresses = await getAddresses();
 
   return (
     <ReduxProvider
       initialState={{
         meals: { meals: mealsData, error: null },
-        auth: { user: campaign, error: null },
+        auth: { user: campaign.data, token: campaign.token, error: null },
         orders: { orders: orders.data, error: null },
         addresses: { addresses: addresses.data, error: null },
         mealsCart: { cart: cart.success ? cart.data : {}, error: null },

@@ -20,7 +20,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 export default async function Page({ params }) {
-  const { orderID } = await params;
+  const resolvedParams = await params;
+  const { orderID } = resolvedParams;
   const response = await getOrder(orderID);
 
   if (!response.success) {

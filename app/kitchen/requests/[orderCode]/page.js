@@ -1,14 +1,12 @@
 import RequestStatusButton from "@/app/_components/RequestStatusButton";
 import { getMealsOrder } from "@/app/_lib/api/mealsAPI";
+import { getStatusInfo } from "@/app/_lib/utils/helpers";
 import {
-  faBox,
   faCalendarAlt,
-  faCheckCircle,
   faChevronLeft,
   faClock,
   faMapMarkerAlt,
   faPhone,
-  faTruck,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -17,38 +15,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 export default async function Page({ params }) {
-  const { orderCode } = await params;
+  const resolvedParams = await params;
+  const { orderCode } = resolvedParams;
   const order = await getMealsOrder(orderCode);
-
-  // Status badge color and text
-  const getStatusInfo = (status) => {
-    switch (status) {
-      case "pending":
-        return {
-          text: "قيد الانتظار",
-          color: "bg-amber-100 text-amber-600",
-          icon: faBox,
-        };
-      case "shipped":
-        return {
-          text: "تم الشحن",
-          color: "bg-blue-100 text-blue-600",
-          icon: faTruck,
-        };
-      case "delivered":
-        return {
-          text: "تم التوصيل",
-          color: "bg-green-100 text-green-600",
-          icon: faCheckCircle,
-        };
-      default:
-        return {
-          text: "غير معروف",
-          color: "bg-gray-100 text-gray-600",
-          icon: faBox,
-        };
-    }
-  };
 
   // Get the latest status from timeline
   const latestStatus = order.timeline[order.timeline.length - 1];
@@ -68,68 +37,49 @@ export default async function Page({ params }) {
       </nav>
 
       {/* Header section */}
-      <header className="bg-white rounded-lg shadow-sm p-6 mb-6">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between">
-          <div>
-            <div className="flex flex-wrap items-center gap-3 mb-2">
-              <h1 className="text-2xl font-bold text-secondary-800">
-                طلب رقم #{order.orderCode}
-              </h1>
-              <span
-                className={`px-3 py-1 rounded-full text-xs font-medium flex items-center gap-1 ${statusInfo.color}`}
-              >
-                <FontAwesomeIcon icon={statusInfo.icon} />
-                {statusInfo.text}
+      <header className="bg-white rounded-lg shadow-sm p-6 mb-6 flex flex-col md:flex-row md:items-center md:justify-between">
+        <div>
+          <div className="flex flex-wrap items-center gap-3 mb-2">
+            <h1 className="text-2xl font-bold text-secondary-800">
+              طلب رقم #{order.orderCode}
+            </h1>
+            <span
+              className={`px-3 py-1 rounded-full text-xs font-medium flex items-center gap-1 ${statusInfo.color}`}
+            >
+              <FontAwesomeIcon icon={statusInfo.icon} />
+              {statusInfo.text}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap gap-4 text-sm text-gray-600">
+            <div className="flex items-center gap-1">
+              <FontAwesomeIcon
+                icon={faCalendarAlt}
+                className="text-primary-500"
+              />
+              <span>
+                تاريخ الطلب: {format(new Date(order.createdAt), "MMM d, yyyy")}
               </span>
             </div>
 
-            <div className="flex flex-wrap gap-4 text-sm text-gray-600">
-              <div className="flex items-center gap-1">
-                <FontAwesomeIcon
-                  icon={faCalendarAlt}
-                  className="text-primary-500"
-                />
-                <span>
-                  تاريخ الطلب:{" "}
-                  {format(new Date(order.createdAt), "MMM d, yyyy")}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-1">
-                <FontAwesomeIcon icon={faClock} className="text-primary-500" />
-                <span>
-                  آخر تحديث: {format(new Date(order.updatedAt), "MMM d, yyyy")}
-                </span>
-              </div>
+            <div className="flex items-center gap-1">
+              <FontAwesomeIcon icon={faClock} className="text-primary-500" />
+              <span>
+                آخر تحديث: {format(new Date(order.updatedAt), "MMM d, yyyy")}
+              </span>
             </div>
           </div>
+        </div>
 
+        {latestStatus.status !== "delivered" && (
           <div className="flex gap-2 mt-4 md:mt-0">
-            {/* {latestStatus.status === "pending" && (
-          <Button
-            type="custom"
-            classes="bg-primary-500 text-white hover:bg-primary-600"
-          >
-            <FontAwesomeIcon icon={faThumbsUp} className="ml-2" />
-            الموافقة على الطلب
-          </Button>
-            )}
-
-          <Button
-            type="custom"
-            classes="border border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white"
-          >
-            <FontAwesomeIcon icon={faFileInvoice} className="ml-2" />
-            عرض الفاتورة
-            </Button> */}
-
             <RequestStatusButton
               orderType="meal"
               orderID={order.id}
               status={order.timeline[order.timeline.length - 1].status}
             />
           </div>
-        </div>
+        )}
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

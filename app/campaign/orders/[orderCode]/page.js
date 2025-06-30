@@ -1,3 +1,4 @@
+import PayButton from "@/app/_components/PayButton";
 import { getOrderByCode } from "@/app/_lib/api/campaignOrderAPI";
 import {
   faBan,
@@ -86,7 +87,8 @@ const timelineSteps = [
 ];
 
 export default async function Page({ params }) {
-  const { orderCode } = await params;
+  const resolvedParams = await params;
+  const { orderCode } = resolvedParams;
 
   try {
     const response = await getOrderByCode(orderCode);
@@ -146,6 +148,9 @@ export default async function Page({ params }) {
               <FontAwesomeIcon icon={paidStatusInfo.icon} />
               <span>{paidStatusInfo.text}</span>
             </span>
+            {!order.isPaid && (
+              <PayButton orderID={order.id} orderType="mealOrder" />
+            )}
           </div>
         </header>
 
@@ -211,7 +216,8 @@ export default async function Page({ params }) {
         </section>
 
         {/* Action Buttons */}
-        {/* <section className="bg-white rounded-lg shadow-sm p-6 mb-8">
+        <>
+          {/* <section className="bg-white rounded-lg shadow-sm p-6 mb-8">
           <h2 className="text-xl font-semibold text-secondary-800 mb-4">
             إجراءات الطلب
           </h2>
@@ -252,6 +258,7 @@ export default async function Page({ params }) {
             </a>
           </div>
         </section> */}
+        </>
 
         {/* Main Content Grid */}
         <main className="grid grid-cols-1 lg:grid-cols-3 gap-8">

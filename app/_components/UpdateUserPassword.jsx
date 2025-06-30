@@ -29,24 +29,17 @@ function UpdateUserPassword() {
       toast.error(
         typeof error.message === "string" ? error.message : "حدث خطأ ما"
       );
+      setOldPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
     }
     if (message) {
       toast.success(message);
     }
+
     formState.error = {};
     formState.message = "";
-
-    setOldPassword("");
-    setNewPassword("");
-    setConfirmPassword("");
-  }, [
-    error,
-    message,
-    formState,
-    setOldPassword,
-    setNewPassword,
-    setConfirmPassword,
-  ]);
+  }, [error, message, formState]);
 
   function onSubmit(formData) {
     setConfirmError("");
@@ -56,62 +49,53 @@ function UpdateUserPassword() {
       return;
     }
 
-    formData.append("oldPassword", oldPassword);
-    formData.append("newPassword", newPassword);
-
     formAction(formData);
   }
 
   return (
-    <section className="flex items-center">
-      <div className="w-full bg-white rounded-xl shadow-lg p-8 text-right">
-        <header className="mb-6 flex flex-col items-center gap-2">
-          <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary-100 text-primary-500 mb-2">
-            <FontAwesomeIcon icon={faLock} size="lg" />
-          </span>
-          <h1 className="text-2xl font-bold text-primary-600">
-            تغيير كلمة المرور
-          </h1>
-          <p className="text-gray-500 text-sm">
-            قم بتحديث كلمة المرور الخاصة بك للحفاظ على أمان حسابك.
-          </p>
-        </header>
+    <div className="w-full bg-white rounded-xl shadow-lg p-8 text-right">
+      <header className="mb-6 flex flex-col items-center gap-2">
+        <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary-100 text-primary-500 mb-2">
+          <FontAwesomeIcon icon={faLock} size="lg" />
+        </span>
+        <h1 className="text-2xl font-bold text-primary-600">
+          تغيير كلمة المرور
+        </h1>
+        <p className="text-gray-500 text-sm">
+          قم بتحديث كلمة المرور الخاصة بك للحفاظ على أمان حسابك.
+        </p>
+      </header>
 
-        <form
-          action={onSubmit}
-          className="space-y-6"
-          aria-label="نموذج تغيير كلمة المرور"
-        >
-          <OldPasswordField
-            oldPassword={oldPassword}
-            setOldPassword={setOldPassword}
-            error={error}
-          />
+      <form
+        action={onSubmit}
+        className="space-y-6"
+        aria-label="نموذج تغيير كلمة المرور"
+      >
+        <OldPasswordField
+          oldPassword={oldPassword}
+          setOldPassword={setOldPassword}
+          error={error?.oldPassword?.errors?.[0] ?? ""}
+        />
 
-          <NewPasswordField
-            newPassword={newPassword}
-            setNewPassword={setNewPassword}
-            error={error}
-          />
+        <NewPasswordField
+          newPassword={newPassword}
+          setNewPassword={setNewPassword}
+          error={error?.newPassword?.errors?.[0] ?? ""}
+        />
 
-          <ConfirmPasswordField
-            ConfirmPassword={confirmPassword}
-            setConfirmPassword={setConfirmPassword}
-            confirmError={confirmError}
-          />
+        <ConfirmPasswordField
+          confirmPassword={confirmPassword}
+          setConfirmPassword={setConfirmPassword}
+          confirmError={confirmError}
+        />
 
-          <div className="pt-2">
-            <Button
-              className="w-full"
-              disabled={isPending}
-              aria-busy={isPending}
-            >
-              {isPending ? <Spinner size="sm" /> : "تحديث كلمة المرور"}
-            </Button>
-          </div>
-        </form>
-      </div>
-    </section>
+        <div className="pt-2">
+          <Button className="w-full" disabled={isPending} aria-busy={isPending}>
+            {isPending ? <Spinner size="sm" /> : "تحديث كلمة المرور"}
+          </Button>
+        </div>
+      </form>
+    </div>
   );
 }
 
@@ -139,7 +123,7 @@ function OldPasswordField({ oldPassword, setOldPassword, error }) {
           onChange={(e) => setOldPassword(e.target.value)}
           required
           aria-invalid={!!error.oldPassword}
-          aria-describedby={error.oldPassword ? "oldPassword-error" : undefined}
+          aria-describedby={error ? "oldPassword-error" : undefined}
         />
         <button
           type="button"
@@ -148,15 +132,15 @@ function OldPasswordField({ oldPassword, setOldPassword, error }) {
           onClick={() => setShowOld((v) => !v)}
           aria-label={showOld ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"}
         >
-          <FontAwesomeIcon icon={showOld ? faEyeSlash : faEye} />
+          <FontAwesomeIcon icon={!showOld ? faEyeSlash : faEye} />
         </button>
       </div>
-      {error.oldPassword && (
+      {error && (
         <span
           id="oldPassword-error"
           className="text-xs text-red-500 mt-1 block"
         >
-          {error.oldPassword}
+          {error}
         </span>
       )}
     </div>
@@ -186,9 +170,9 @@ function NewPasswordField({ newPassword, setNewPassword, error }) {
           value={newPassword}
           onChange={(e) => setNewPassword(e.target.value)}
           required
-          minLength={8}
+          // minLength={8}
           aria-invalid={!!error.newPassword}
-          aria-describedby={error.newPassword ? "newPassword-error" : undefined}
+          aria-describedby={error ? "newPassword-error" : undefined}
         />
         <button
           type="button"
@@ -197,15 +181,15 @@ function NewPasswordField({ newPassword, setNewPassword, error }) {
           onClick={() => setShowNew((v) => !v)}
           aria-label={showNew ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"}
         >
-          <FontAwesomeIcon icon={showNew ? faEyeSlash : faEye} />
+          <FontAwesomeIcon icon={!showNew ? faEyeSlash : faEye} />
         </button>
       </div>
-      {error.newPassword && (
+      {error && (
         <span
           id="newPassword-error"
           className="text-xs text-red-500 mt-1 block"
         >
-          {error.newPassword}
+          {error}
         </span>
       )}
     </div>
@@ -239,7 +223,7 @@ function ConfirmPasswordField({
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
           required
-          minLength={8}
+          // minLength={8}
           aria-invalid={!!confirmError}
           aria-describedby={confirmError ? "confirmPassword-error" : undefined}
         />
@@ -250,7 +234,7 @@ function ConfirmPasswordField({
           onClick={() => setShowConfirm((v) => !v)}
           aria-label={showConfirm ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"}
         >
-          <FontAwesomeIcon icon={showConfirm ? faEyeSlash : faEye} />
+          <FontAwesomeIcon icon={!showConfirm ? faEyeSlash : faEye} />
         </button>
       </div>
       {confirmError && (

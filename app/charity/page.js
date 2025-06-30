@@ -7,65 +7,6 @@ import FiltersAndSoretrs from "../_components/FiltersAndSorters";
 import IncomingDonationsList from "../_components/IncomingDonationsList";
 import Pagination from "../_components/Pagination";
 
-const surplus = [
-  {
-    _id: "68459d37746bf9d1f13997be",
-    description: "فائض جديد جدا: 5 كيلو أرز - 5 كيلو طماطم",
-    title: "فائض أرز وطماطم",
-    userId: "6825a2d50d1c1398ecc68596",
-    images: [
-      {
-        secure_url:
-          "https://res.cloudinary.com/dcgq0qrza/image/upload/v1749392695/Igatha/Public/Surpluses/cv2nf0amiiqcruqkvdzb.jpg",
-        public_id: "Igatha/Public/Surpluses/cv2nf0amiiqcruqkvdzb",
-        _id: "68459d37746bf9d1f13997bf",
-        id: "68459d37746bf9d1f13997bf",
-      },
-      {
-        secure_url:
-          "https://res.cloudinary.com/dcgq0qrza/image/upload/v1749392826/Igatha/Public/Surpluses/ybcf7bcedgye7jj1aqsr.jpg",
-        public_id: "Igatha/Public/Surpluses/ybcf7bcedgye7jj1aqsr",
-        _id: "68459dba746bf9d1f13997c8",
-        id: "68459dba746bf9d1f13997c8",
-      },
-    ],
-    isActive: true,
-    createdAt: "2025-06-08T14:24:55.207Z",
-    updatedAt: "2025-06-08T14:32:01.321Z",
-    adminNotes: "انا عايز اقولك حاجة",
-    userData: {
-      _id: "6825a2d50d1c1398ecc68596",
-      name: "Supplier #0",
-      rating: 4.5,
-    },
-    id: "68459d37746bf9d1f13997be",
-  },
-  {
-    _id: "6855d5f3416b9eb22cc13a98",
-    title: "فائض لحوم وخضروات",
-    description: "كمية كبيرة من اللحوم الطازجة والخضروات المتنوعة",
-    userId: "682c5bc1d018cafe0a7a36ef",
-    images: [
-      {
-        secure_url:
-          "https://res.cloudinary.com/dcgq0qrza/image/upload/v1750455794/Igatha/Public/Surpluses/wuzmfujdcavbxdzacsal.png",
-        public_id: "Igatha/Public/Surpluses/wuzmfujdcavbxdzacsal",
-        _id: "6855d5f3416b9eb22cc13a99",
-        id: "6855d5f3416b9eb22cc13a99",
-      },
-    ],
-    isActive: true,
-    createdAt: "2025-06-20T21:43:15.183Z",
-    updatedAt: "2025-06-20T21:43:15.183Z",
-    userData: {
-      _id: "682c5bc1d018cafe0a7a36ef",
-      name: "Kitchen #0",
-      rating: 3.8,
-    },
-    id: "6855d5f3416b9eb22cc13a98",
-  },
-];
-
 export default function Page() {
   const surplus = useSelector((state) => state.surplus.surplus);
 
@@ -132,7 +73,8 @@ export default function Page() {
     { value: "rating_asc", label: "الأقل تقييماً" },
   ];
   const itemsPerPage = 3;
-  const page = Number(searchParams.get("page")) || 1;
+  const currentPage = searchParams.get("page");
+  const page = Number(currentPage) || 1;
   const totalPages = Math.ceil(filteredData.length / itemsPerPage);
   const paginatedData = filteredData.slice(
     (page - 1) * itemsPerPage,

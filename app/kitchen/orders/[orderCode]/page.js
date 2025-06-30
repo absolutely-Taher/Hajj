@@ -1,3 +1,4 @@
+import PayButton from "@/app/_components/PayButton";
 import { getOrderByCode } from "@/app/_lib/api/kitchenOrderAPI";
 import {
   faBan,
@@ -71,7 +72,8 @@ const getStatusInfo = (status) => {
 };
 
 export default async function Page({ params }) {
-  const { orderCode } = await params;
+  const resolvedParams = await params;
+  const { orderCode } = resolvedParams;
   const response = await getOrderByCode(orderCode);
   const order = response.data;
 
@@ -145,6 +147,9 @@ export default async function Page({ params }) {
             <FontAwesomeIcon icon={paidStatusInfo.icon} />
             <span>{paidStatusInfo.text}</span>
           </span>
+          {!order.isPaid && (
+            <PayButton orderType="productOrder" orderID={order.id} />
+          )}
         </div>
       </header>
 

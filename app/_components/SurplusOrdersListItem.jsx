@@ -67,7 +67,6 @@ function SurplusOrdersListItem({ order }) {
         order.shippingAddressData.state || ""
       }، ${order.shippingAddressData.street || ""}`
     : "-";
-  const profit = Math.round(total * 0.15 * 100) / 100;
 
   return (
     <li className="bg-white rounded-lg shadow-lg p-6 border border-gray-100 flex flex-col">
@@ -127,9 +126,6 @@ function SurplusOrdersListItem({ order }) {
             </p>
             <p className="font-bold text-gray-800 text-lg flex items-center gap-2">
               {total} ر.س
-              <span className="text-xs font-normal text-green-600 bg-green-50 px-2 py-1 rounded-full ml-2">
-                ربح: {profit} ر.س (15%)
-              </span>
             </p>
           </div>
 
@@ -199,18 +195,22 @@ function SurplusOrdersListItem({ order }) {
         <div className="mb-6 grow">
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-sm font-semibold text-gray-700">
-              تفاصيل الفائض
+              عنوان الفائض:
             </h3>
-            <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
-              {order.title || "فائض"}
-            </span>
+            <p className="space-x-1">
+              <span className="text-xs"></span>
+              <span className="text-sm text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
+                {order.title || "فائض"}
+              </span>
+            </p>
           </div>
 
           <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl p-4 border border-gray-200">
             {/* Description */}
             {order.description && (
               <div className="mb-4 p-3 bg-white rounded-lg border border-gray-100">
-                <p className="text-sm text-gray-700 leading-relaxed">
+                <span className="text-xs text-gray-700">وصف الفائض:</span>
+                <p className="text-sm line-clamp-2 font-medium text-gray-700 leading-relaxed">
                   {order.description}
                 </p>
               </div>

@@ -7,11 +7,13 @@ import { setMeals } from "../_lib/_store/slices/mealsSlice";
 import { setOrders } from "../_lib/_store/slices/ordersSlice";
 import { setProducts } from "../_lib/_store/slices/productsSlice";
 import { setSurplus } from "../_lib/_store/slices/surplusSlice";
+import { setSystem } from "../_lib/_store/slices/systemSlice";
 import { setUserRequests } from "../_lib/_store/slices/userRequestsSlice";
 import { setUsers } from "../_lib/_store/slices/usersSlice";
 
 export default function HydrateAdminData({
   admin,
+  system,
   users,
   userRequests,
   products,
@@ -24,6 +26,9 @@ export default function HydrateAdminData({
   useEffect(() => {
     if (admin) {
       dispatch(setUser(admin)); // set Redux with server data
+    }
+    if (system) {
+      dispatch(setSystem(system)); // set Redux with server data
     }
     if (users) {
       dispatch(setUsers(users)); // set Redux with server data
@@ -43,7 +48,17 @@ export default function HydrateAdminData({
     if (orders) {
       dispatch(setOrders(orders)); // set Redux with server data
     }
-  }, [users, admin, userRequests, products, meals, surplus, orders, dispatch]);
+  }, [
+    users,
+    admin,
+    system,
+    userRequests,
+    products,
+    meals,
+    surplus,
+    orders,
+    dispatch,
+  ]);
 
   return null;
 }

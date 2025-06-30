@@ -1,10 +1,11 @@
+"use client";
+
 import {
   faCalendarAlt,
   faClock,
   faCreditCard,
   faMapMarkerAlt,
   faPhone,
-  faShippingFast,
   faStore,
   faUsers,
   faUtensils,
@@ -13,49 +14,21 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
 import { ar } from "date-fns/locale";
 import Image from "next/image";
-
-const getStatusInfo = (status) => {
-  switch (status) {
-    case "pending":
-      return {
-        color: "bg-yellow-100 text-yellow-700 border-yellow-200",
-        icon: faClock,
-        text: "قيد الانتظار",
-      };
-    case "shipped":
-      return {
-        color: "bg-blue-100 text-blue-700 border-blue-200",
-        icon: faShippingFast,
-        text: "تم الشحن",
-      };
-    case "delivered":
-      return {
-        color: "bg-green-100 text-green-700 border-green-200",
-        icon: faStore,
-        text: "تم التوصيل",
-      };
-    case "cancelled":
-      return {
-        color: "bg-red-100 text-red-700 border-red-200",
-        icon: faClock,
-        text: "ملغي",
-      };
-    default:
-      return {
-        color: "bg-gray-100 text-gray-700 border-gray-200",
-        icon: faClock,
-        text: "غير محدد",
-      };
-  }
-};
+import { useSelector } from "react-redux";
+import { getStatusInfo } from "../_lib/utils/helpers";
 
 function MealOrderDetails({ order }) {
   const currentStatus =
     order.timeline[order.timeline.length - 1]?.status || "pending";
   const statusInfo = getStatusInfo(currentStatus);
 
+  const profitPercent = useSelector(
+    (state) => state.system.system.profitPercent
+  );
+  const profit = Math.round(order.totalPrice * profitPercent) / 100;
+
   return (
-    <article className="max-w-6xl mx-auto p-6 space-y-8">
+    <article className="max-w-6xl mx-auto mt-5 space-y-8">
       {/* Header Section */}
       <header className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
@@ -239,13 +212,18 @@ function MealOrderDetails({ order }) {
                 </span>
               </div>
 
-              <div className="flex justify-between items-center py-3 border-t-2 border-gray-200">
+              <div className="flex flex-wrap justify-between items-center py-3 border-t-2 border-gray-200">
                 <span className="text-lg font-semibold text-gray-900">
                   الإجمالي:
                 </span>
-                <span className="text-lg font-bold text-primary-600">
-                  {order.totalPrice.toFixed(2)} ر.س
-                </span>
+                <p className="flex flex-wrap gap-0.5 items-center">
+                  <span className="text-lg font-bold text-primary-600">
+                    {order.totalPrice.toFixed(2)} ر.س
+                  </span>
+                  <span className="text-xs font-boldd bg-primary-100 p-1 rounded-full text-primary-500">
+                    ربح: {profit} ر.س ({profitPercent}%)
+                  </span>
+                </p>
               </div>
 
               <div

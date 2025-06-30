@@ -3,7 +3,9 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod/v4";
 import {
+  forgotPassword,
   login,
+  resetPassword,
   signup,
   updateUserData,
   updateUserFiles,
@@ -23,7 +25,6 @@ export async function loginAction(_, formData) {
 
   if (!validInputs.success)
     return {
-      // ...preState,
       email,
       password,
       error: validInputs.error.flatten().fieldErrors,
@@ -63,7 +64,86 @@ export async function logoutAction() {
   };
 }
 
-const campaignSchemaSignup = z.object({
+// Forgot Password Action
+const schemaForgotPassword = z.object({
+  email: z.email("أدخل الإميل بشكل صحيح"),
+});
+export async function forgotPasswordAction(_, formData) {
+  const email = formData.get("email");
+
+  const validInputs = schemaForgotPassword.safeParse({ email });
+
+  if (!validInputs.success)
+    return {
+      email,
+      error: validInputs.error.flatten().fieldErrors,
+    };
+
+  const resData = await forgotPassword(validInputs.data.email);
+
+  if (!resData?.success)
+    return {
+      email,
+      error: resData.error,
+    };
+
+  return {
+    email,
+    error: null,
+    message: resData.message || "تم إرسال رمز التحقق إلى بريدك الإلكتروني",
+  };
+}
+
+// Reset Password Action
+const schemaResetPassword = z.object({
+  otp: z.string().length(6, "رمز التحقق يجب أن يكون 6 أرقام"),
+  password: z.string().min(8, "كلمة المرور يجب أن تكون 8 خانات أو أطول"),
+  confirmPassword: z
+    .string()
+    .min(8, "تأكيد كلمة المرور يجب أن يكون 8 خانات أو أطول"),
+});
+export async function resetPasswordAction(_, formData) {
+  const otp = formData.get("otp");
+  const password = formData.get("password");
+  const confirmPassword = formData.get("confirmPassword");
+
+  const validInputs = schemaResetPassword.safeParse({
+    otp,
+    password,
+    confirmPassword,
+  });
+
+  if (!validInputs.success)
+    return {
+      error: validInputs.error.flatten().fieldErrors,
+    };
+
+  if (validInputs.data.password !== validInputs.data.confirmPassword) {
+    return {
+      error: {
+        password: { errors: ["كلمة المرور غير متطابقة"] },
+        confirmPassword: { errors: ["كلمة المرور غير متطابقة"] },
+      },
+    };
+  }
+
+  const resData = await resetPassword(
+    validInputs.data.otp,
+    validInputs.data.password
+  );
+
+  if (!resData?.success)
+    return {
+      error: resData.error,
+    };
+
+  return {
+    error: null,
+    message: resData.message || "تم إعادة تعيين كلمة المرور بنجاح",
+  };
+}
+
+const saudiCampaignSchemaSignup = z.object({
   name: z.string(),
   email: z.email("أدخل الإميل بشكل صحيح"),
   phone: z
@@ -82,6 +162,24 @@ const campaignSchemaSignup = z.object({
   hajjReference: z.array(z.file()).min(0),
   commercialRegistery: z.array(z.file()).min(0),
 });
+const nonSaudiCampaignSchemaSignup = z.object({
+  name: z.string(),
+  email: z.email("أدخل الإميل بشكل صحيح"),
+  phone: z
+    .string()
+    .regex(/^\d+$/, "يجب أن يكون الهاتف مكون من أرقام فقط!")
+    .min(11, "يجب أن يكون الهاتف مكون من 11 رقم علي الأقل")
+    .max(11, "يجب ألا يكون الهاتف أكبر من 11 رقم"),
+  password: z.string().min(8, "كلمة المرور يجب أن تكون 8 خانات أو أطول").trim(),
+  confirmPassword: z
+    .string()
+    .min(8, "كلمة المرور يجب أن تكون 8 خانات أو أطول")
+    .trim(),
+  pilgrimsCount: z.number().min(10, "يجب ان يكون عدد الحجاج أكبر من 10"),
+  role: z.string(),
+  country: z.string(),
+  hajjReference: z.array(z.file()).min(0),
+});
 export async function campaignSignupAction(_, formData) {
   const name = formData.get("name");
   const email = formData.get("email");
@@ -95,18 +193,32 @@ export async function campaignSignupAction(_, formData) {
   const hajjReference = formData.getAll("hajjReference");
   const commercialRegistery = formData.getAll("commercialRegistery");
 
-  const validInputs = campaignSchemaSignup.safeParse({
-    name,
-    email,
-    phone,
-    password,
-    confirmPassword,
-    pilgrimsCount,
-    role,
-    country,
-    hajjReference,
-    commercialRegistery,
-  });
+  let validInputs;
+  if (country === "SA")
+    validInputs = saudiCampaignSchemaSignup.safeParse({
+      name,
+      email,
+      phone,
+      password,
+      confirmPassword,
+      pilgrimsCount,
+      role,
+      country,
+      hajjReference,
+      commercialRegistery,
+    });
+  else
+    validInputs = nonSaudiCampaignSchemaSignup.safeParse({
+      name,
+      email,
+      phone,
+      password,
+      confirmPassword,
+      pilgrimsCount,
+      role,
+      country,
+      hajjReference,
+    });
 
   if (!validInputs.success) {
     return {
@@ -151,7 +263,7 @@ export async function campaignSignupAction(_, formData) {
 
   if (
     !validInputs.data.hajjReference.length ||
-    !validInputs.data.commercialRegistery.length
+    (!validInputs?.data?.commercialRegistery?.length && country === "SA")
   ) {
     return {
       name,
@@ -199,12 +311,27 @@ export async function campaignSignupAction(_, formData) {
       hajjReference,
       commercialRegistery,
 
-      error: { message: resData.message },
+      error: resData.error,
       message: "",
     };
   }
 
+  revalidatePath("/signup");
+
   return {
+    name,
+    email,
+    phone,
+    password,
+    confirmPassword,
+    pilgrimsCount,
+    role,
+    country,
+
+    hajjReference,
+    commercialRegistery,
+
+    error: {},
     message: resData.message,
   };
 }
@@ -224,8 +351,8 @@ const kitchenSupplierSchemaSignup = z.object({
     .trim(),
   role: z.string(),
   address: z.string(),
-  workPermit: z.array(z.file()).min(1),
-  commercialRegistery: z.array(z.file()).min(1),
+  workPermit: z.array(z.file()).min(0),
+  commercialRegistery: z.array(z.file()).min(0),
 });
 export async function kitchenSupplierSignupAction(_, formData) {
   const name = formData.get("name");
@@ -235,6 +362,7 @@ export async function kitchenSupplierSignupAction(_, formData) {
   const confirmPassword = formData.get("confirmPassword");
   const role = formData.get("role");
   const address = formData.get("address");
+
   const workPermit = formData.getAll("workPermit");
   const commercialRegistery = formData.getAll("commercialRegistery");
 
@@ -259,16 +387,17 @@ export async function kitchenSupplierSignupAction(_, formData) {
       confirmPassword,
       role,
       address,
+
       workPermit,
       commercialRegistery,
 
       error: z.treeifyError(validInputs.error).properties,
+      message: "",
     };
   }
 
   if (validInputs.data.password !== validInputs.data.confirmPassword) {
     return {
-      // ...preState,
       name,
       email,
       phone,
@@ -276,6 +405,7 @@ export async function kitchenSupplierSignupAction(_, formData) {
       confirmPassword,
       role,
       address,
+
       workPermit,
       commercialRegistery,
 
@@ -283,6 +413,7 @@ export async function kitchenSupplierSignupAction(_, formData) {
         password: { errors: ["كلمة السر غير متطابقة"] },
         confirmPassword: { errors: ["كلمة السر غير متطابقة"] },
       },
+      message: "",
     };
   }
 
@@ -291,7 +422,6 @@ export async function kitchenSupplierSignupAction(_, formData) {
     !validInputs.data.commercialRegistery.length
   ) {
     return {
-      // ...preState,
       name,
       email,
       phone,
@@ -299,15 +429,14 @@ export async function kitchenSupplierSignupAction(_, formData) {
       confirmPassword,
       role,
       address,
+
       workPermit,
       commercialRegistery,
 
       error: {
-        workPermit: { errors: ["برجاء رفع المستندات القانونية المطلوبة"] },
-        commercialRegistery: {
-          errors: ["برجاء رفع المستندات القانونية المطلوبة"],
-        },
+        documents: { errors: ["برجاء رفع المستندات القانونية المطلوبة"] },
       },
+      message: "",
     };
   }
 
@@ -331,19 +460,30 @@ export async function kitchenSupplierSignupAction(_, formData) {
       confirmPassword,
       role,
       address,
+
       workPermit,
       commercialRegistery,
 
-      error: { message: resData.data.message },
+      error: resData.error,
+      message: "",
     };
   }
 
-  if (resData?.data?.supplier?.role.toLowerCase() === "supplier")
-    return {
-      message: resData.message,
-    };
+  revalidatePath("/signup");
 
   return {
+    name,
+    email,
+    phone,
+    password,
+    confirmPassword,
+    role,
+    address,
+
+    workPermit,
+    commercialRegistery,
+
+    error: {},
     message: resData.message,
   };
 }
@@ -363,7 +503,7 @@ const charitySchemaSignup = z.object({
     .trim(),
   role: z.string(),
   address: z.string(),
-  workPermit: z.array(z.file()).min(1),
+  workPermit: z.array(z.file()).min(0),
 });
 export async function charitySignupAction(_, formData) {
   const name = formData.get("name");
@@ -373,6 +513,7 @@ export async function charitySignupAction(_, formData) {
   const confirmPassword = formData.get("confirmPassword");
   const role = formData.get("role");
   const address = formData.get("address");
+
   const workPermit = formData.getAll("workPermit");
 
   const validInputs = charitySchemaSignup.safeParse({
@@ -395,6 +536,7 @@ export async function charitySignupAction(_, formData) {
       confirmPassword,
       role,
       address,
+
       workPermit,
 
       error: z.treeifyError(validInputs.error).properties,
@@ -411,6 +553,7 @@ export async function charitySignupAction(_, formData) {
       confirmPassword,
       role,
       address,
+
       workPermit,
 
       error: {
@@ -421,7 +564,7 @@ export async function charitySignupAction(_, formData) {
     };
   }
 
-  if (!validInputs.data.workPermit[0].size) {
+  if (!validInputs.data.workPermit.length) {
     return {
       name,
       email,
@@ -430,10 +573,11 @@ export async function charitySignupAction(_, formData) {
       confirmPassword,
       role,
       address,
+
       workPermit,
 
       error: {
-        workPermit: { errors: ["برجاء رفع المستندات القانونية المطلوبة"] },
+        documents: { errors: ["برجاء رفع المستندات القانونية المطلوبة"] },
       },
       message: "",
     };
@@ -458,21 +602,34 @@ export async function charitySignupAction(_, formData) {
       confirmPassword,
       role,
       address,
+
       workPermit,
 
-      error: resData.message,
+      error: resData.error,
       message: "",
     };
   }
 
+  revalidatePath("/signup");
+
   return {
+    name,
+    email,
+    phone,
+    password,
+    confirmPassword,
+    role,
+    address,
+
+    workPermit,
+
+    error: {},
     message: resData.message,
   };
 }
 
 const campaignSchemaUpdate = z.object({
   name: z.string().min(1, "هذا الحقل مطلوب"),
-  country: z.string().min(1, "هذا الحقل مطلوب"),
   phone: z
     .string()
     .regex(/^\d+$/, "يجب أن يكون الهاتف مكون من أرقام فقط!")
@@ -700,8 +857,9 @@ export async function updateUserPasswordAction(_, formData) {
 
   if (!resData.success) {
     return {
-      oldPassword,
-      newPassword,
+      oldPassword: "",
+      newPassword: "",
+      confirmPassword: "",
 
       error: { message: resData.message },
     };

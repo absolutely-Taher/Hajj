@@ -4,6 +4,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   user: {},
+  token: null,
   error: null,
 };
 
@@ -12,10 +13,12 @@ export const authSlice = createSlice({
   initialState,
   reducers: {
     setUser: function (state, action) {
-      state.user = action.payload;
+      state.user = action.payload.data;
+      state.token = action.payload.token;
     },
     resetUser: function (state) {
       state.user = {};
+      state.token = null;
     },
   },
 });

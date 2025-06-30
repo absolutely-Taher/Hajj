@@ -145,7 +145,8 @@ function DataSection({ title, data, role, highlightData = {} }) {
 }
 
 export default async function Page({ params }) {
-  const { userID } = await params;
+  const resolvedParams = await params;
+  const { userID } = resolvedParams;
   const response = await getUserRequest(userID);
 
   const user = response.data;

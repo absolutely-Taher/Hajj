@@ -17,7 +17,8 @@ export async function getCookies(name) {
   const cookieStore = await cookies();
   const token = cookieStore.get(name);
 
-  if (!token) throw new Error("انتهت مهلة تسجيل الدخول");
+  if (!token) return null;
+  // if (!token) throw new Error("انتهت مهلة تسجيل الدخول");
 
   return await token.value;
 }

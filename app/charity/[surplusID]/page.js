@@ -16,7 +16,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 export default async function Page({ params }) {
-  const { surplusID } = await params;
+  const resolvedParams = await params;
+  const { surplusID } = resolvedParams;
   const surplus = await getSurplus(surplusID);
 
   if (!Object.keys(surplus).length) return redirect("/charity");

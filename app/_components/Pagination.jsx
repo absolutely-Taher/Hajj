@@ -62,8 +62,13 @@ function Pagination({
   // Handle page change by updating the URL
   const handlePageChange = (page) => {
     if (page >= 1 && page <= totalPages) {
-      const params = new URLSearchParams(Array.from(searchParams.entries()));
+      // Create new URLSearchParams from current URL to avoid enumerating searchParams object
+      const currentUrl = new URL(window.location.href);
+      const params = new URLSearchParams(currentUrl.search);
+
+      // Update only the page parameter
       params.set(pageParam, page);
+
       router.push(`${pathname}?${params.toString()}`);
       // Optionally call onPageChange for legacy support
       if (onPageChange) onPageChange(page);

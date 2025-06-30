@@ -62,7 +62,8 @@ export default function Page() {
   }
 
   const itemsPerPage = 3;
-  const page = Number(searchParams.get("page")) || 1;
+  const currentPage = searchParams.get("page");
+  const page = Number(currentPage) || 1;
   const totalPages = Math.ceil(sortedMeals.length / itemsPerPage);
   const paginatedMeals = sortedMeals.slice(
     (page - 1) * itemsPerPage,

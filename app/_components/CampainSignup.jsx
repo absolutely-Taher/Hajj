@@ -14,7 +14,7 @@ import Spinner from "./Spinner";
 
 export default function CampainSignup({ currentStep, steps, setStep }) {
   const router = useRouter();
-  const [country, setCountry] = useState("Saudi Arabia");
+  const [country, setCountry] = useState({ value: "SA", label: "السعودية" });
   const [commercialRegistery, setCommercialRegistery] = useState([]);
   const [hajjReference, setHajjReference] = useState([]);
 
@@ -27,7 +27,7 @@ export default function CampainSignup({ currentStep, steps, setStep }) {
       confirmPassword: "12345Aa$",
       role: "Campaign",
       phone: "01000000000",
-      country: country,
+      country: country.value,
       pilgrimsCount: 100,
       hajjReference: hajjReference,
       commercialRegistery: commercialRegistery,
@@ -241,15 +241,17 @@ function LegalDocuments({
           error={error?.hajjReference?.errors?.[0] || ""}
         />
 
-        <FilePicker
-          documents={commercialRegistery}
-          setDocuments={setCommercialRegistery}
-          label="برجاء رفع السجل التجاري"
-          name="commercialRegistery"
-          id="commercialRegistery"
-          size={32}
-          error={error?.commercialRegistery?.errors?.[0] || ""}
-        />
+        {country.value === "SA" && (
+          <FilePicker
+            documents={commercialRegistery}
+            setDocuments={setCommercialRegistery}
+            label="برجاء رفع السجل التجاري"
+            name="commercialRegistery"
+            id="commercialRegistery"
+            size={32}
+            error={error?.commercialRegistery?.errors?.[0] || ""}
+          />
+        )}
 
         {error?.documents?.errors?.[0] && (
           <p className="text-sm px-3 py-1 bg-red-100 border-r-3 border-r-red-500 text-red-500 ">

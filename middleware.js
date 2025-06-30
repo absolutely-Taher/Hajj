@@ -1,12 +1,16 @@
 import { NextResponse } from "next/server";
-import { getCookies } from "./app/_lib/utils/cookies";
+import { getUser } from "./app/_lib/api/authAPI";
 
 export async function middleware(request) {
-  const token = await getCookies("token");
+  // const token = await getCookies("token");
 
+  const user = await getUser();
   const pathname = request.nextUrl.pathname;
 
-  if (!token) return NextResponse.redirect(new URL("/login", request.url));
+  // if (!token) return NextResponse.redirect(new URL("/login", request.url));
+
+  if (!user || !pathname.startsWith(`/${user?.data?.role?.toLowerCase()}`))
+    return NextResponse.redirect(new URL("/login", request.url));
 
   return NextResponse.next();
 }

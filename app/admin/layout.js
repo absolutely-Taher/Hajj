@@ -11,7 +11,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Header from "../_components/Header";
 import HydrateAdminData from "../_components/HydrateAdminData";
 import { ReduxProvider } from "../_lib/_store/provider";
-import { getUserRequests, getUsers } from "../_lib/api/adminAPI";
+import { getSystemInfo, getUserRequests, getUsers } from "../_lib/api/adminAPI";
 import { getUser } from "../_lib/api/authAPI";
 import { getAllOrders as getAllMealOrders } from "../_lib/api/campaignOrderAPI";
 import { getAllOrders as getAllSurplusOrders } from "../_lib/api/charityOrderAPI";
@@ -21,6 +21,7 @@ import { getProducts } from "../_lib/api/productAPI";
 import { getAllSurplus } from "../_lib/api/surplusAPI";
 
 export const dynamic = "force-dynamic";
+// export const revalidate = 5; // 5 * 60; // 5 minutes
 
 const links = [
   {
@@ -57,11 +58,13 @@ const links = [
 
 export default async function Layout({ children }) {
   const admin = await getUser();
+
+  const system = await getSystemInfo();
   const products = await getProducts();
   const meals = await getMeals();
   const surplus = await getAllSurplus();
-  const userRequests = await getUserRequests("?size=100");
-  const users = await getUsers();
+  const userRequests = await getUserRequests("?size=100"); //
+  const users = await getUsers("?size=100");
 
   const productsOrders = await getAllProductOrders();
   const mealsOrders = await getAllMealOrders();
@@ -71,6 +74,7 @@ export default async function Layout({ children }) {
     <ReduxProvider
       initialState={{
         users: { users: users.data, error: null },
+        system: { system: system.data, error: null },
         userRequests: { userRequests: userRequests.data, error: null },
         products: { products: products.data, error: null },
         meals: { meals: meals.data, error: null },
@@ -88,6 +92,7 @@ export default async function Layout({ children }) {
     >
       <HydrateAdminData
         users={users.data}
+        system={system.data}
         userRequests={userRequests.data}
         surplus={surplus.data}
         products={products.data}

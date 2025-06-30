@@ -116,7 +116,7 @@ export default function CartPage() {
               classes="w-full mt-2"
               aria-label="الدفع الآن"
             >
-              <Link href="/campaign/checkout">الدفع الآن</Link>
+              <Link href="/campaign/checkout">إتمام الطلب</Link>
             </Button>
           </aside>
         </section>

@@ -19,7 +19,9 @@ export default function Page() {
   const statusFilter = searchParams.get("status");
   const searchFilter = searchParams.get("search");
   const sortBy = searchParams.get("sortBy");
-  const currentPage = Number(searchParams.get("page")) || 1;
+
+  const page = searchParams.get("page");
+  const currentPage = Number(page) || 1;
 
   // Memoize filtered and sorted orders for performance
   const filteredOrders = useMemo(() => {

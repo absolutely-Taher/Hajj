@@ -4,11 +4,7 @@ import AddressPicker from "@/app/_components/AddressPicker";
 import Button from "@/app/_components/Button";
 import Spinner from "@/app/_components/Spinner";
 import { createOrderAction } from "@/app/_lib/actions/campaignOrder-action";
-import {
-  faChevronLeft,
-  faCreditCard,
-  faMoneyBill,
-} from "@fortawesome/free-solid-svg-icons";
+import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,31 +18,34 @@ export default function Page() {
   const cart = useSelector((state) => state.mealsCart.cart);
   const addresses = useSelector((state) => state.addresses.addresses);
 
-  const [paymentMethod, setPaymentMethod] = useState("cash"); // 'cash' or 'card'
   const [addressID, setAddressID] = useState(addresses?.[0]?.id || "");
 
   // Selection state
-  const [selectedKitchenId, setSelectedKitchenId] = useState(null);
+  const [selectedKitchenId, setSelectedKitchenId] = useState(
+    cart?.meals?.[0]?.kitchenId ?? null
+  );
   const [selectedMeals, setSelectedMeals] = useState(new Set());
 
   const [formState, formAction, isPending] = useActionState(createOrderAction, {
     error: "",
     message: "",
+
+    orderCode: "",
   });
 
-  const { error, message } = formState;
+  const { error, message, orderCode } = formState;
 
   useEffect(
     function () {
       if (message) {
         toast.success(message);
-        router.push("/campaign/orders?sortBy=date_desc");
+        router.push(`/campaign/orders/${orderCode}`);
       } else if (error) toast.error(error);
 
       formState.message = "";
       formState.error = "";
     },
-    [message, error, formState]
+    [message, error, orderCode, formState]
   );
 
   // Group meals by kitchen
@@ -154,77 +153,75 @@ export default function Page() {
         </section>
       ) : (
         <div className="flex flex-col gap-8">
-          <div className="space-y-6">
-            {/* Cart Items - Grouped by Kitchen with Kitchen Selection */}
-            <section className="bg-white rounded-lg shadow-sm p-6">
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-xl font-semibold text-secondary-800">
-                  المنتجات المطلوبة
-                </h2>
-                <div className="text-sm text-gray-600">
-                  تم اختيار {selectedMealsCount} من {cart?.meals?.length || 0}{" "}
-                  وجبة
-                </div>
+          {/* Cart Items - Grouped by Kitchen with Kitchen Selection */}
+          <section className="bg-white rounded-lg shadow-sm p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-xl font-semibold text-secondary-800">
+                المنتجات المطلوبة
+              </h2>
+              <div className="text-sm text-gray-600">
+                تم اختيار {selectedMealsCount} من {cart?.meals?.length || 0}{" "}
+                وجبة
               </div>
+            </div>
 
-              <ul className="space-y-6">
-                {kitchenGroups.map((group) => {
-                  const isKitchenSelected =
-                    selectedKitchenId === group.kitchenId;
-                  {
-                    /* const selectedMealsInKitchen = group.meals.filter(
+            <ul className="space-y-6">
+              {kitchenGroups.map((group) => {
+                const isKitchenSelected = selectedKitchenId === group.kitchenId;
+                {
+                  /* const selectedMealsInKitchen = group.meals.filter(
                     ({ meal }) => selectedMeals.has(meal._id)
                   ).length; */
-                  }
+                }
 
-                  return (
-                    <li
-                      key={group.kitchenId}
-                      className={`border rounded-lg overflow-hidden  ${
+                return (
+                  <li
+                    key={group.kitchenId}
+                    className={`border rounded-lg overflow-hidden  ${
+                      isKitchenSelected
+                        ? "border-primary-400 shadow-md"
+                        : "border-gray-200 hover:border-gray-300"
+                    }`}
+                  >
+                    {/* Kitchen Header with Selection */}
+                    <div
+                      className={`px-4 py-3 border-b  flex items-center justify-between ${
                         isKitchenSelected
-                          ? "border-primary-400 shadow-md"
-                          : "border-gray-200 hover:border-gray-300"
+                          ? "bg-primary-50 border-primary-200"
+                          : "bg-gray-50 border-gray-200"
                       }`}
                     >
-                      {/* Kitchen Header with Selection */}
-                      <div
-                        className={`px-4 py-3 border-b  flex items-center justify-between ${
-                          isKitchenSelected
-                            ? "bg-primary-50 border-primary-200"
-                            : "bg-gray-50 border-gray-200"
-                        }`}
-                      >
-                        <div className="flex items-center gap-3">
-                          <label className="flex items-center gap-2 cursor-pointer">
-                            <input
-                              type="radio"
-                              name="kitchen-selection"
-                              checked={isKitchenSelected}
-                              onChange={() =>
-                                handleKitchenSelection(group.kitchenId)
-                              }
-                              className="w-4 h-4 text-primary-600 bg-gray-100 border-gray-300"
-                            />
-                            <h4
-                              className={`font-medium text-sm  ${
-                                isKitchenSelected
-                                  ? "text-primary-700"
-                                  : "text-gray-700"
-                              }`}
-                            >
-                              {group.kitchenName}
-                              {isKitchenSelected && (
-                                <span className="ml-2 text-xs bg-primary-100 text-primary-700 px-2 py-1 rounded-full">
-                                  مختار
-                                </span>
-                              )}
-                            </h4>
-                          </label>
-                        </div>
+                      <div className="flex items-center gap-3">
+                        <label className="flex items-center gap-2 cursor-pointer">
+                          <input
+                            type="radio"
+                            name="kitchen-selection"
+                            checked={isKitchenSelected}
+                            onChange={() =>
+                              handleKitchenSelection(group.kitchenId)
+                            }
+                            className="w-4 h-4 text-primary-600 bg-gray-100 border-gray-300"
+                          />
+                          <h4
+                            className={`font-medium text-sm  ${
+                              isKitchenSelected
+                                ? "text-primary-700"
+                                : "text-gray-700"
+                            }`}
+                          >
+                            {group.kitchenName}
+                            {isKitchenSelected && (
+                              <span className="ml-2 text-xs bg-primary-100 text-primary-700 px-2 py-1 rounded-full">
+                                مختار
+                              </span>
+                            )}
+                          </h4>
+                        </label>
+                      </div>
 
-                        <div className="flex justify-between items-center gap-4">
-                          <>
-                            {/* <span
+                      <div className="flex justify-between items-center gap-4">
+                        <>
+                          {/* <span
                             className={`text-xs transition-colors duration-200 ${
                               isKitchenSelected
                                 ? "text-primary-600"
@@ -235,179 +232,107 @@ export default function Page() {
                             وجبة
                             {isKitchenSelected ? " مختارة" : ""}
                           </span> */}
-                          </>
+                        </>
 
-                          <span
-                            className={`text-xs font-medium transition-colors duration-200 ${
-                              isKitchenSelected
-                                ? "text-primary-700"
-                                : "text-primary-600"
+                        <span
+                          className={`text-xs font-medium transition-colors duration-200 ${
+                            isKitchenSelected
+                              ? "text-primary-700"
+                              : "text-primary-600"
+                          }`}
+                        >
+                          {group.subtotal.toFixed(2)} ر.س
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Meals List */}
+                    <ul
+                      className={`divide-y   ${
+                        isKitchenSelected
+                          ? "divide-primary-100"
+                          : "divide-gray-100"
+                      }`}
+                    >
+                      {group.meals.map(({ meal, cartItem }) => {
+                        const isMealSelected = selectedMeals.has(meal._id);
+
+                        return (
+                          <li
+                            key={meal._id}
+                            className={`flex items-center gap-4 p-4 ${
+                              isMealSelected
+                                ? "bg-primary-50 border-r-2 border-primary-400"
+                                : isKitchenSelected
+                                ? "hover:bg-primary-25"
+                                : "hover:bg-gray-50"
                             }`}
                           >
-                            {group.subtotal.toFixed(2)} ر.س
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Meals List */}
-                      <ul
-                        className={`divide-y   ${
-                          isKitchenSelected
-                            ? "divide-primary-100"
-                            : "divide-gray-100"
-                        }`}
-                      >
-                        {group.meals.map(({ meal, cartItem }) => {
-                          const isMealSelected = selectedMeals.has(meal._id);
-
-                          return (
-                            <li
-                              key={meal._id}
-                              className={`flex items-center gap-4 p-4 ${
-                                isMealSelected
-                                  ? "bg-primary-50 border-r-2 border-primary-400"
-                                  : isKitchenSelected
-                                  ? "hover:bg-primary-25"
-                                  : "hover:bg-gray-50"
-                              }`}
+                            <Link
+                              href={`/campaign/${meal.slug}`}
+                              className="flex flex-wrap gap-4 flex-1"
                             >
-                              <Link
-                                href={`/campaign/${meal.slug}`}
-                                className="flex flex-wrap gap-4 flex-1"
-                              >
-                                <div className="relative w-24 h-24 shrink-0">
-                                  <Image
-                                    src={meal.images[0].secure_url}
-                                    alt={meal.title}
-                                    fill
-                                    className={`object-cover rounded-lg ${
+                              <div className="relative w-24 h-24 shrink-0">
+                                <Image
+                                  src={meal.images[0].secure_url}
+                                  alt={meal.title}
+                                  fill
+                                  className={`object-cover rounded-lg ${
+                                    isMealSelected
+                                      ? "ring-2 ring-primary-400"
+                                      : ""
+                                  }`}
+                                />
+                              </div>
+
+                              <div className="grow-0 order-last md:grow md:order-2">
+                                <div className="flex-wrap flex items-center gap-2 mb-1">
+                                  <h3
+                                    className={`font-medium ${
                                       isMealSelected
-                                        ? "ring-2 ring-primary-400"
-                                        : ""
-                                    }`}
-                                  />
-                                </div>
-
-                                <div className="grow-0 order-last md:grow md:order-2">
-                                  <div className="flex-wrap flex items-center gap-2 mb-1">
-                                    <h3
-                                      className={`font-medium ${
-                                        isMealSelected
-                                          ? "text-primary-800"
-                                          : "text-secondary-800"
-                                      }`}
-                                    >
-                                      {meal.title}
-                                    </h3>
-                                  </div>
-
-                                  <div className="text-sm text-gray-600">
-                                    <p>الكمية: {cartItem.quantity}</p>
-                                    <p>السعر: {cartItem.price} ريال</p>
-                                    {cartItem.note && (
-                                      <p className="mt-2 text-gray-700">
-                                        <span className="font-medium">
-                                          ملاحظات:
-                                        </span>{" "}
-                                        {cartItem.note}
-                                      </p>
-                                    )}
-                                  </div>
-                                </div>
-
-                                <div className="grow order-2 md:grow-0 md:order-last text-left">
-                                  <p
-                                    className={`font-medium  ${
-                                      isMealSelected
-                                        ? "text-primary-600"
-                                        : "text-primary-500"
+                                        ? "text-primary-800"
+                                        : "text-secondary-800"
                                     }`}
                                   >
-                                    {cartItem.price * cartItem.quantity} ريال
-                                  </p>
+                                    {meal.title}
+                                  </h3>
                                 </div>
-                              </Link>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
 
-            {/* Payment Method Selection */}
-            <section className="bg-white rounded-lg shadow-sm p-6">
-              <h2 className="text-xl font-semibold text-secondary-800 mb-4">
-                اختر طريقة الدفع
-              </h2>
+                                <div className="text-sm text-gray-600">
+                                  <p>الكمية: {cartItem.quantity}</p>
+                                  <p>السعر: {cartItem.price} ريال</p>
+                                  {cartItem.note && (
+                                    <p className="mt-2 text-gray-700">
+                                      <span className="font-medium">
+                                        ملاحظات:
+                                      </span>{" "}
+                                      {cartItem.note}
+                                    </p>
+                                  )}
+                                </div>
+                              </div>
 
-              <div className="flex flex-col sm:flex-row gap-4">
-                <label className="custom-role-pick grow">
-                  <input
-                    type="radio"
-                    name="payment"
-                    value="cash"
-                    checked={paymentMethod === "cash"}
-                    onChange={() => setPaymentMethod("cash")}
-                    className="appearance-none absolute"
-                  />
-                  <span
-                    className={`flex items-center gap-3 border border-gray-300 rounded-lg p-2 cursor-pointer hover:bg-primary-100 ${
-                      paymentMethod === "cash"
-                        ? "bg-primary-100 border-primary-400"
-                        : ""
-                    }`}
-                  >
-                    <span className="h-10 w-10 flex items-center justify-center rounded-full bg-primary-400 text-white">
-                      <FontAwesomeIcon icon={faMoneyBill} />
-                    </span>
-
-                    <div>
-                      <h3 className="font-medium text-secondary-800">
-                        الدفع عند الاستلام
-                      </h3>
-                      <p className="text-sm text-gray-600">
-                        ادفع نقداً عند وصول الطلب
-                      </p>
-                    </div>
-                  </span>
-                </label>
-
-                <label className="custom-role-pick grow">
-                  <input
-                    type="radio"
-                    name="payment"
-                    value="card"
-                    checked={paymentMethod === "card"}
-                    onChange={() => setPaymentMethod("card")}
-                    className="appearance-none absolute"
-                  />
-                  <span
-                    className={`flex items-center gap-3 border border-gray-300 rounded-lg p-2 cursor-pointer hover:bg-primary-100 ${
-                      paymentMethod === "card"
-                        ? "bg-primary-100 border-primary-400"
-                        : ""
-                    }`}
-                  >
-                    <span className="h-10 w-10 flex items-center justify-center rounded-full bg-primary-400 text-white">
-                      <FontAwesomeIcon icon={faCreditCard} />
-                    </span>
-
-                    <div>
-                      <h3 className="font-medium text-secondary-800">
-                        الدفع بالبطاقة
-                      </h3>
-                      <p className="text-sm text-gray-600">
-                        ادفع باستخدام بطاقة الائتمان
-                      </p>
-                    </div>
-                  </span>
-                </label>
-              </div>
-            </section>
-          </div>
+                              <div className="grow order-2 md:grow-0 md:order-last text-left">
+                                <p
+                                  className={`font-medium  ${
+                                    isMealSelected
+                                      ? "text-primary-600"
+                                      : "text-primary-500"
+                                  }`}
+                                >
+                                  {cartItem.price * cartItem.quantity} ريال
+                                </p>
+                              </div>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
 
           <div className="space-y-6">
             {/* Address Selection */}
@@ -477,7 +402,7 @@ export default function Page() {
               >
                 <Button
                   size="lg"
-                  disabled={isPending || selectedMealsCount === 0}
+                  disabled={isPending || !selectedKitchenId}
                   aria-label="طلب الآن"
                 >
                   {isPending ? <Spinner /> : "طلب الآن"}

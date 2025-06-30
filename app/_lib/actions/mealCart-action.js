@@ -29,7 +29,6 @@ export async function deleteCampaignCartAction() {
 export async function deleteMealFromCampaignCartAction(_, formData) {
   const mealID = formData.get("id");
   const slug = formData.get("slug");
-  console.log("WHAAAAAAAAT!");
 
   const resData = await deleteMealFromCampaignCart(mealID);
 

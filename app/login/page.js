@@ -14,9 +14,8 @@ import { loginAction } from "../_lib/actions/auth-action";
 export default function Page() {
   const router = useRouter();
   const [formState, formAction, isPending] = useActionState(loginAction, {
-    email: "supplier2@igatha.com",
-    password: "12345Aa$",
-
+    email: "",
+    password: "",
     error: null,
     message: "",
     role: "",
@@ -109,6 +108,16 @@ export default function Page() {
             disabled={isPending}
             required
           />
+
+          <div className="text-left text-sm">
+            <Link
+              href="/forgot-password"
+              className="text-primary-500 font-bold hover:underline"
+            >
+              نسيت كلمة المرور؟
+            </Link>
+          </div>
+
           <Button size="lg" classes="w-full mt-2" disabled={isPending}>
             {isPending ? <Spinner /> : "دخول"}
           </Button>

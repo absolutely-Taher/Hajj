@@ -9,7 +9,8 @@ import { format } from "date-fns";
 import Link from "next/link";
 
 export default async function Page({ params }) {
-  const { itemID, type, userID } = await params;
+  const resolvedParams = await params;
+  const { itemID, type, userID } = resolvedParams;
 
   let item;
   let itemType;
@@ -84,16 +85,16 @@ export default async function Page({ params }) {
                 محذوف
               </span>
             )}
-            {item.saleCounter !== undefined && (
+            {item.sales !== undefined && (
               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">
-                مبيعات: {item.saleCounter}
+                مبيعات: {item.sales}
               </span>
             )}
-            {item.rating !== undefined && (
+            {/* {item.rating !== undefined && (
               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-700">
                 تقييم: {item.rating}
               </span>
-            )}
+            )} */}
           </div>
         </div>
 

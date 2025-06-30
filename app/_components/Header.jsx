@@ -28,8 +28,6 @@ const pages = {
   "admin/workers": "العمال",
   "admin/profile": "الحساب",
   charity: "التبرعات المتاحة",
-  charity: "التبرعات المتاحة",
-  "charity/deals": "المعاملات",
   "charity/profile": "معلومات الحساب",
   kitchen: "لوحة التحكم",
   "kitchen/requests": "الطلبات",
@@ -105,7 +103,7 @@ function Header() {
           <Notification />
 
           {/* Shoping Cart */}
-          {user.role === "Kitchen" && <ProductsCart />}
+          {user?.role === "Kitchen" && <ProductsCart />}
 
           {/* Profile */}
           <div className="relative">
@@ -120,7 +118,7 @@ function Header() {
               </span>
               {/* <Avatar classes="" /> */}
               <span className="text-sm font-medium hidden md:inline">
-                {user.name}
+                {user?.name}
               </span>
             </button>
 
@@ -141,7 +139,7 @@ function Header() {
                     <span>الملف الشخصي</span>
                   </Link>
 
-                  {user.role === "Kitchen" && (
+                  {user?.role === "Kitchen" && (
                     <>
                       <hr className="my-1 border-gray-200" />
                       <Link
@@ -156,7 +154,7 @@ function Header() {
                     </>
                   )}
 
-                  {user.role !== "Admin" && (
+                  {user?.role !== "Admin" && (
                     <>
                       <Link
                         href={`/${pageName.split("/")[0]}/profile/licenses`}

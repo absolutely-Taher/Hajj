@@ -4,7 +4,6 @@ import { faCheck, faTimes } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useActionState, useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import { io } from "socket.io-client";
 import {
   approveUserRequestsAction,
   rejectUserRequestsAction,
@@ -37,18 +36,10 @@ function ApproveButton({ requestID }) {
 
   const { message, error } = formState;
 
-  const sendNotification = (message) => {
-    const socket = io("http://localhost:3000");
-    socket.emit("profileRequest");
-    toast("Notification Sent");
-  };
-
   useEffect(
     function () {
-      if (message) {
-        toast.success(message);
-        // sendNotification();
-      } else if (error) toast.error(error);
+      if (message) toast.success(message);
+      else if (error) toast.error(error);
 
       formState.error = "";
       formState.message = "";

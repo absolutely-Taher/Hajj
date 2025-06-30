@@ -54,19 +54,23 @@ const links = [
 
 export default async function Layout({ children }) {
   const supplier = await getUser();
-  const products = await getSupplierProducts(supplier._id);
-  const surplus = await getUserSurplus(supplier._id);
-  const surplusRequests = await getDonatorOrders(supplier._id);
-  const requests = await getRequests(supplier._id);
+
+  const products = await getSupplierProducts(supplier?.data?._id);
+  const surplus = await getUserSurplus(supplier?.data?._id);
+  const surplusRequests = await getDonatorOrders(supplier?.data?._id);
+  const requests = await getRequests(supplier?.data?._id);
+  const requestsData = requests?.data?.filter(
+    (request) => request?.orderData?.isPaid
+  );
 
   return (
     <ReduxProvider
       initialState={{
         products: { products: products.data, error: null },
-        auth: { user: supplier, error: null },
+        auth: { user: supplier.data, token: supplier.token, error: null },
         surplus: { surplus: surplus.data, error: null },
         surplusRequests: { surplusRequests: surplusRequests.data, error: null },
-        requests: { requests: requests.data, error: null },
+        requests: { requests: requestsData, error: null },
       }}
     >
       <HydrateSupplierData
@@ -74,7 +78,7 @@ export default async function Layout({ children }) {
         surplusRequests={surplusRequests.data}
         supplier={supplier}
         products={products.data}
-        requests={requests.data}
+        requests={requestsData}
       />
 
       <div className="grid grid-cols-[1fr_auto] grid-rows-[auto_1fr] h-screen">
