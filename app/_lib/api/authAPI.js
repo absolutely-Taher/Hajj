@@ -12,7 +12,10 @@ export async function login(email, password) {
 
     return response.data;
   } catch (error) {
-    console.error("From Error login: ", error.response.data);
+    console.error(
+      "From Error login: ",
+      error?.response?.data || error?.message || error
+    );
 
     return {
       error: { message: error.response.data.message },
