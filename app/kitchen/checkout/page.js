@@ -41,7 +41,7 @@ export default function Page() {
       formState.message = "";
       formState.error = "";
     },
-    [message, error, orderCode, formState]
+    [message, error, orderCode, formState, router]
   );
 
   const groupedSuppliers = groupCartItemsBySupplier(cart);

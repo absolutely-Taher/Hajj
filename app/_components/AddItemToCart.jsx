@@ -176,7 +176,7 @@ function AddItemButton({ item, role }) {
         formState.error = {};
       }
     },
-    [message, formState]
+    [message, error, formState]
   );
 
   function onAddSubmition(formState) {

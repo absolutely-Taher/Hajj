@@ -18,7 +18,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { use } from "react";
 
 export default async function Page({ params }) {
   const resolvedParams = await params;
@@ -283,7 +282,7 @@ export default async function Page({ params }) {
 
 export async function generateMetadata({ params }) {
   try {
-    const resolvedParams = use(params);
+    const resolvedParams = await params;
     const { mealID } = resolvedParams;
     const response = await getMeal(mealID);
 

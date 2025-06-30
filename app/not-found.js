@@ -1,5 +1,6 @@
 import { faExclamation } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Link from "next/link";
 
 function NotFound() {
   return (
@@ -21,12 +22,12 @@ function NotFound() {
           عذراً، لم نتمكن من العثور على الصفحة التي تبحث عنها. قد يكون الرابط
           غير صحيح أو تم حذف الصفحة.
         </p>
-        <a
+        <Link
           href="/"
           className="inline-block px-6 py-2 rounded-lg bg-primary-600 text-white font-semibold shadow hover:bg-primary-700 transition-colors text-base"
         >
           العودة إلى الصفحة الرئيسية
-        </a>
+        </Link>
       </div>
     </main>
   );

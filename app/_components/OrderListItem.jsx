@@ -14,6 +14,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import Button from "./Button";
@@ -187,10 +188,11 @@ function OrderListItem({ order }) {
                 key={item.id}
                 className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg"
               >
-                <div className="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
-                  <img
+                <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+                  <Image
                     src={item.image.secure_url}
                     alt={item.title}
+                    fill
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -225,10 +227,11 @@ function OrderListItem({ order }) {
                 key={item.id}
                 className="flex items-center gap-2 p-2 bg-gray-50 rounded-lg"
               >
-                <div className="w-10 h-10 rounded overflow-hidden flex-shrink-0">
-                  <img
+                <div className="relative w-10 h-10 rounded overflow-hidden flex-shrink-0">
+                  <Image
                     src={item.image.secure_url}
                     alt={item.title}
+                    fill
                     className="w-full h-full object-cover"
                   />
                 </div>

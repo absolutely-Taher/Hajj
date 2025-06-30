@@ -3,7 +3,7 @@
 import { faPenToSquare } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { updateUserInfoAction } from "../_lib/actions/auth-action";
@@ -34,12 +34,15 @@ export default function ProfileDetails() {
 
   const { error, message } = formState;
 
-  function handleCancel() {
-    setIsEditing(false);
+  const handleCancel = useCallback(
+    function () {
+      setIsEditing(false);
 
-    setName(user.name);
-    setPhone(user.phone);
-  }
+      setName(user.name);
+      setPhone(user.phone);
+    },
+    [user]
+  );
 
   function onSubmit(formData) {
     formData.delete("email");
@@ -81,7 +84,7 @@ export default function ProfileDetails() {
       );
     }
     // Only run when message or error changes
-  }, [message, error]);
+  }, [message, error, handleCancel]);
 
   return (
     <div className="bg-white rounded-xl shadow-md p-6 flex-2/3">

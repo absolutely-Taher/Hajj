@@ -87,7 +87,7 @@ export default function CartPage() {
 
             <ul className="border-b border-b-gray-700 pb-2">
               {cart.meals.map((meal) => (
-                <li className="flex items-center justify-between">
+                <li key={meal.id} className="flex items-center justify-between">
                   <span>
                     {meal.quantity === 1
                       ? "وجبة واحد"
