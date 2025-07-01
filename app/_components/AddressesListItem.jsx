@@ -58,12 +58,12 @@ function AddressesListItem({ address }) {
         </div>
 
         <div className="text-gray-600 text-sm mt-2">
-          <span>
+          {/* <span>
             مبنى: {address.building}, شقة: {address.apartment}, طابق:{" "}
             {address.floor}
-          </span>
+          </span> */}
           <br />
-          <span>شارع: {address.street}</span>
+          <span>الشارع: {address.street}</span>
           <br />
           <span>الرمز البريدي: {address.postal_code}</span>
         </div>

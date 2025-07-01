@@ -212,7 +212,7 @@ export default async function Page({ params }) {
           >
             {statusMap[status].label}
           </span>
-          <span
+          {/* <span
             className={`px-4 py-1.5 rounded-full text-sm font-semibold ${
               user.isVerified
                 ? "bg-green-200 text-green-600"
@@ -220,7 +220,7 @@ export default async function Page({ params }) {
             }`}
           >
             {user.isVerified ? "موثق" : "غير موثق"}
-          </span>
+          </span> */}
 
           <UpdateUserRequestButton requestID={userID} status={user.status} />
         </div>

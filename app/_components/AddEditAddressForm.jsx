@@ -15,9 +15,9 @@ function AddEditAddressForm({ onSubmit, address = null }) {
       first_name: address?.first_name || "عبدالرحمن",
       last_name: address?.last_name || "محمد",
       phone_number: address?.phone_number || "01020348458",
-      building: address?.building || "",
-      apartment: address?.apartment || "",
-      floor: address?.floor || "",
+      // building: address?.building || "",
+      // apartment: address?.apartment || "",
+      // floor: address?.floor || "",
       street: address?.street || "البوابة",
       city: address?.city || "المدينة",
       state: address?.state || "مكة",
@@ -111,7 +111,7 @@ function AddEditAddressForm({ onSubmit, address = null }) {
         <h3 className="text-lg font-semibold text-secondary-800 mb-2 mt-4">
           تفاصيل العنوان
         </h3>
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        {/* <section className="grid grid-cols-1 md:grid-cols-3 gap-3">
           <Input
             name="building"
             label="المبنى"
@@ -139,7 +139,7 @@ function AddEditAddressForm({ onSubmit, address = null }) {
             disabled={isPending}
             error={error?.floor?.errors?.[0]}
           />
-        </section>
+        </section> */}
 
         <section className="flex flex-wrap gap-3">
           <Input

@@ -127,15 +127,15 @@ function renderFields(data, role) {
       <UserField label="رقم الجوال" value={data?.phone} icon={faPhone} />
       <UserField label="نوع العضوية" value={role} icon={faUser} />
       {data?.address && (
-        <UserField label="العنوان" value={data.address} icon={faUser} />
+        <UserField label="العنوان" value={data?.address} icon={faUser} />
       )}
       {data?.country && (
-        <UserField label="الدولة" value={data.country} icon={faUser} />
+        <UserField label="الدولة" value={data?.country} icon={faUser} />
       )}
       {data?.pilgrimsCount && (
         <UserField
           label="عدد الحجاج"
-          value={data.pilgrimsCount}
+          value={data?.pilgrimsCount}
           icon={faUser}
         />
       )}
@@ -153,6 +153,7 @@ function NewUserListItem({ user }) {
     createdAt,
     updatedAt,
   } = user;
+
   const isUpdate = type === "update";
   const statusLabel =
     status === "pending"
@@ -179,15 +180,6 @@ function NewUserListItem({ user }) {
             >
               {statusLabel}
             </span>
-            {/* <span
-              className={`px-4 py-1 rounded-full text-sm font-medium ${
-                user.isVerified
-                  ? "bg-green-100 text-green-600"
-                  : "bg-gray-100 text-gray-600"
-              }`}
-            >
-              {user.isVerified ? "موثق" : "غير موثق"}
-            </span> */}
 
             <span className="text-xs text-gray-400">
               {type === "update" ? "تحديث بيانات" : "مستخدم جديد"}

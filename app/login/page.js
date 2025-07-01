@@ -53,7 +53,7 @@ export default function Page() {
 
         <p className="flex flex-wrap justify-end gap-1 text-left text-[10px]">
           <span className="flex  flex-col border-1 p-4 flex-1">
-            Supplyer <span className="ml-10">supplier15@igatha.com</span>
+            Supplyer <span className="ml-10">supplier0@igatha.com</span>
             <span className="ml-10">12345Aa$</span>
           </span>
 
@@ -63,17 +63,17 @@ export default function Page() {
           </span>
 
           <span className="flex  flex-col border-1 p-4 flex-1">
-            Charity <span className="ml-10">charity15@igatha.com</span>
+            Charity <span className="ml-10">charity0@igatha.com</span>
             <span className="ml-10">12345Aa$</span>
           </span>
 
           <span className="flex  flex-col border-1 p-4 flex-1">
-            Campaign <span className="ml-10">campaign15@igatha.com</span>
+            Campaign <span className="ml-10">campaign0@igatha.com</span>
             <span className="ml-10">12345Aa$</span>
           </span>
 
           <span className="flex  flex-col border-1 p-4 flex-1">
-            Admin <span className="ml-10">super.admin@gmail.com</span>
+            Admin <span className="ml-10">admin@igatha.com</span>
             <span className="ml-10">12345Aa$</span>
           </span>
         </p>

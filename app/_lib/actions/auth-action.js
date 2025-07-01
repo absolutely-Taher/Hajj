@@ -7,6 +7,7 @@ import {
   login,
   resetPassword,
   signup,
+  updateCampaignProfile,
   updateUserData,
   updateUserFiles,
   updateUserPassword,
@@ -697,19 +698,6 @@ export async function updateUserInfoAction(_, formData) {
     };
   }
 
-  // if (!validInputs.data.workPermit[0].size) {
-  //   return {
-  //     name,
-  //     phone,
-  //     address,
-  //     // workPermit,
-
-  //     error: {
-  //       workPermit: { errors: ["برجاء رفع المستندات القانونية المطلوبة"] },
-  //     },
-  //   };
-  // }
-
   const resData = await updateUserData(
     {
       name: validInputs.data.name,
@@ -827,6 +815,92 @@ export async function updateUserFilesAction(_, formData) {
     commercialRegistery,
 
     error: "",
+    message: resData.message,
+  };
+}
+
+const campaignUpdateProfilesSchema = z.object({
+  name: z.string().min(1, "هذا الحقل مطلوب"),
+  phone: z
+    .string()
+    .regex(/^\d+$/, "يجب أن يكون الهاتف مكون من أرقام فقط!")
+    .min(11, "يجب أن يكون الهاتف مكون من 11 رقم علي الأقل")
+    .max(11, "يجب ألا يكون الهاتف أكبر من 11 رقم"),
+  pilgrimsCount: z.number().min(1, "يجب ان يكون العدد 1 علي الأقل"),
+
+  commercialRegistery: z.array(z.file()).min(0),
+});
+export async function updateCampaignProfileAction(_, formData) {
+  const name = formData.get("name");
+  const phone = formData.get("phone");
+  const country = formData.get("country");
+  const pilgrimsCount = Number(formData.get("pilgrimsCount"));
+
+  const isChangingToSaudi = Boolean(formData.get("isChangingToSaudi"));
+
+  const commercialRegistery = formData.getAll("commercialRegistery");
+
+  let validInputs;
+  if (isChangingToSaudi)
+    validInputs = campaignUpdateProfilesSchema.safeParse({
+      name,
+      phone,
+      pilgrimsCount,
+
+      commercialRegistery,
+    });
+  else
+    validInputs = campaignSchemaUpdate.safeParse({
+      name,
+      phone,
+      pilgrimsCount,
+    });
+
+  if (!validInputs.success) {
+    return {
+      name,
+      phone,
+      pilgrimsCount,
+      country,
+      commercialRegistery,
+
+      error: z.treeifyError(validInputs.error).properties,
+      message: "",
+    };
+  }
+
+  const resData = await updateCampaignProfile(
+    {
+      name: validInputs.data.name,
+      phone: validInputs.data.phone,
+      pilgrimsCount,
+      country,
+
+      commercialRegistery: validInputs.data.commercialRegistery,
+    },
+    isChangingToSaudi
+  );
+
+  if (!resData.success) {
+    return {
+      name,
+      phone,
+      pilgrimsCount,
+
+      error: { message: resData.message },
+      message: "",
+    };
+  }
+
+  revalidatePath("/campaign/profile");
+
+  return {
+    name,
+    phone,
+    pilgrimsCount,
+    country,
+
+    error: {},
     message: resData.message,
   };
 }

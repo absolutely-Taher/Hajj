@@ -8,22 +8,17 @@ import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { updateUserInfoAction } from "../_lib/actions/auth-action";
 import Button from "./Button";
-import CountryDropdownInput from "./CountryDropdownInput";
 import Input from "./Input";
 
 export default function UserProfile() {
-  const user = useSelector((state) => state.auth.user);
+  const user = useSelector((state) => state.auth.user) ?? {};
 
   const [isClient, setIsClient] = useState(false);
 
   const [isEditing, setIsEditing] = useState(false);
-  const [name, setName] = useState(user.name || "جاري التحميل ...");
-  const [pilgrimsCount, setPilgrimsCount] = useState(
-    user.pilgrimsCount || "جاري التحميل ..."
-  );
-  const [phone, setPhone] = useState(user.phone || "جاري التحميل ...");
-  const [address, setAddress] = useState(user.address || "جاري التحميل ...");
-  const [country, setCountry] = useState(user.country || "جاري التحميل ...");
+  const [name, setName] = useState(user?.name || "جاري التحميل ...");
+  const [phone, setPhone] = useState(user?.phone || "جاري التحميل ...");
+  const [address, setAddress] = useState(user?.address || "جاري التحميل ...");
   const [dateJoined, setDateJoined] = useState("");
   const [dateUpdated, setDateUpdated] = useState("");
 
@@ -45,23 +40,22 @@ export default function UserProfile() {
       setIsClient(true);
 
       setDateJoined(
-        format(new Date(user.createdAt || Date.now()), "MMM d, yyyy")
+        format(new Date(user?.createdAt || Date.now()), "MMM d, yyyy")
       );
       setDateUpdated(
-        format(new Date(user.updatedAt || Date.now()), "MMM d, yyyy")
+        format(new Date(user?.updatedAt || Date.now()), "MMM d, yyyy")
       );
     },
-    [user.createdAt, user.updatedAt]
+    [user?.createdAt, user?.updatedAt]
   );
 
   const handleCancel = useCallback(
     function () {
       setIsEditing(false);
 
-      setName(user.name);
-      setPhone(user.phone);
-      if (user.role === "Campaign") setAddress(user.address);
-      else setPilgrimsCount();
+      setName(user?.name);
+      setPhone(user?.phone);
+      setAddress(user?.address);
     },
     [setIsEditing, setPhone, setAddress, user]
   );
@@ -69,11 +63,8 @@ export default function UserProfile() {
   function onSubmit(formData) {
     formData.delete("email");
 
-    formData.append("role", user.role.toLowerCase());
-    if (user.role === "Campaign") {
-      formData.append("pilgrimsCount", pilgrimsCount);
-      formData.append("country", country);
-    } else formData.append("address", address);
+    formData.append("role", user?.role?.toLowerCase());
+    formData.append("address", address);
 
     if (user.status === "pending") {
       toast.warn("لم يتم الموافقة علي الحساب بعد!");
@@ -86,7 +77,7 @@ export default function UserProfile() {
       toast.success(message);
     } else if (error && Object.keys(error).length) {
       toast.error(
-        typeof error.message === "string" ? error.message : "حدث خطأ ما"
+        typeof error?.message === "string" ? error?.message : "حدث خطأ ما"
       );
     }
 
@@ -165,36 +156,6 @@ export default function UserProfile() {
             }`}
           />
 
-          {user.role === "Campaign" && (
-            <Input
-              name="pilgrimsCount"
-              id="pilgrimsCount"
-              type="number"
-              min={10}
-              label="عدد الحجاج/المعتمرين"
-              placeholder="عدد الحجاج/المعتمرين"
-              autoComplete="pilgrimsCount"
-              value={pilgrimsCount}
-              onChange={(e) => setPilgrimsCount(e.target.value)}
-              error={error?.pilgrimsCount?.errors[0]}
-              disabled={isPending}
-              disabledNoStyle={!isEditing}
-              classes={`font-medium ${
-                isEditing
-                  ? ""
-                  : "px-[0px] py-[0px] border-[0px] cursor-text rounded-none"
-              }`}
-            />
-          )}
-
-          {user.role === "Campaign" && (
-            <CountryDropdownInput
-              value={country}
-              onChange={setCountry}
-              error={error?.country?.errors?.[0]}
-            />
-          )}
-
           <Input
             name="email"
             id="email"
@@ -202,7 +163,7 @@ export default function UserProfile() {
             disabled={isPending}
             label="البريد الإلكتروني"
             placeholder="البريد الإلكتروني"
-            value={user.email}
+            value={user?.email}
             disabledNoStyle={!isEditing}
             classes={`font-medium px-[0px] py-[0px] border-[0px] cursor-text rounded-none`}
           />
@@ -224,26 +185,6 @@ export default function UserProfile() {
                 : "px-[0px] py-[0px] border-[0px] cursor-text rounded-none"
             }`}
           />
-
-          {user.role !== "Campaign" && (
-            <Input
-              name="address"
-              id="address"
-              label="العنوان"
-              placeholder="العنوان"
-              autoComplete="address"
-              value={address}
-              onChange={(e) => setAddress(e.target.value)}
-              error={error?.address?.errors[0]}
-              disabled={isPending}
-              disabledNoStyle={!isEditing}
-              classes={`font-medium ${
-                isEditing
-                  ? ""
-                  : "px-[0px] py-[0px] border-[0px] cursor-text rounded-none"
-              }`}
-            />
-          )}
         </div>
       </form>
 
@@ -264,17 +205,17 @@ export default function UserProfile() {
             <span className="text-sm text-gray-500">حالة الحساب</span>
             <span
               className={`font-medium py-1 px-2 rounded-full w-fit ${
-                user.status === "approved"
+                user?.status === "approved"
                   ? "bg-green-100 text-green-600"
-                  : user.status === "pending"
+                  : user?.status === "pending"
                   ? "bg-yellow-100 text-yellow-600"
                   : "bg-red-100 text-red-600"
               }`}
             >
               {isClient
-                ? user.status === "approved"
+                ? user?.status === "approved"
                   ? "مفعل"
-                  : user.status === "pending"
+                  : user?.status === "pending"
                   ? "جاري المعاينة"
                   : "غير مفعل"
                 : "جاري التحميل ..."}

@@ -18,7 +18,14 @@ export async function login(email, password) {
     );
 
     return {
-      error: { message: error.response.data.message },
+      error: {
+        message:
+          error?.response?.data?.message ||
+          error?.response?.data ||
+          error?.response ||
+          error?.message ||
+          error,
+      },
     };
   }
 }
@@ -238,6 +245,52 @@ export async function updateUserFiles(newData, role) {
     return response.data;
   } catch (error) {
     console.error(error.message);
+
+    return error;
+  }
+}
+
+export async function updateCampaignProfile(newData, isChangingToSaudi) {
+  try {
+    const formData = new FormData();
+    if (isChangingToSaudi) {
+      const commercialRegisterFile = newData.commercialRegistery.filter(
+        (file) => file.type.includes("application")
+      );
+      const commercialRegisterImage = newData.commercialRegistery.filter(
+        (file) => file.type.includes("image")
+      );
+
+      commercialRegisterFile.forEach((file) => {
+        formData.append("commercialRegisterFile", file);
+      });
+      commercialRegisterImage.forEach((file) => {
+        formData.append("commercialRegisterImage", file);
+      });
+    }
+
+    formData.append("name", newData.name);
+    formData.append("phone", newData.phone);
+    formData.append("country", newData.country);
+    formData.append("pilgrimsCount", newData.pilgrimsCount);
+
+    const token = await getCookies("token");
+
+    const response = await axios.patch("/campaign", formData, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "multipart/form-data",
+      },
+    });
+
+    return response.data;
+  } catch (error) {
+    console.error(
+      error?.response?.data?.message ||
+        error?.response?.data ||
+        error?.response ||
+        error
+    );
 
     return error;
   }

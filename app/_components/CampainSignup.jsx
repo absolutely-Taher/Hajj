@@ -71,7 +71,7 @@ export default function CampainSignup({ currentStep, steps, setStep }) {
     if (message) {
       toast.success("تم إنشاء حساب بنجاح");
       router.push("/campaign");
-    } else if (error.message) {
+    } else if (error?.message) {
       toast.error(
         typeof error.message === "string" ? error.message : "حدث خطأ ما"
       );
