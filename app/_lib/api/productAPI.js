@@ -65,7 +65,7 @@ export async function addProduct(product) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response);
+    console.error(error.response.data);
 
     return error.response.data;
   }

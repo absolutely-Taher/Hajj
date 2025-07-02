@@ -6,6 +6,7 @@ import { useCountryList } from "../_lib/hooks/useCountryList";
 export default function CountryDropdownInput({ value, onChange, error }) {
   const countryList = useCountryList();
   const selectedOption = countryList.find((opt) => opt.value === value);
+  console.log(value.label);
 
   return (
     <div className="w-full my-4">
@@ -17,7 +18,7 @@ export default function CountryDropdownInput({ value, onChange, error }) {
         name="country"
         options={countryList}
         value={selectedOption}
-        defaultValue="SA"
+        defaultValue={value}
         onChange={(option) => onChange(option)}
         classNamePrefix="react-select"
         placeholder="برجاء اختيار الدولة"

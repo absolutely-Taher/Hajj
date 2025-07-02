@@ -10,12 +10,11 @@ import Link from "next/link";
 import { useSelector } from "react-redux";
 import Button from "./Button";
 
-function SupplierRecentProductsSurplusRequestsTables() {
+function SupplierActivitiesTables() {
   const requests = useSelector((state) => state.requests.requests);
   const surplusRequests = useSelector(
     (state) => state.surplusRequests.surplusRequests
   );
-  console.log(surplusRequests);
 
   return (
     <>
@@ -32,7 +31,7 @@ function SupplierRecentProductsSurplusRequestsTables() {
             <thead className="bg-gray-50">
               <tr>
                 <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  المستخدم
+                  المركز
                 </th>
                 <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
                   السعر
@@ -123,10 +122,10 @@ function SupplierRecentProductsSurplusRequestsTables() {
             <thead className="bg-gray-50">
               <tr>
                 <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  المستخدم
+                  الجمعية
                 </th>
                 <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  إسم الفائض
+                  الإسم{" "}
                 </th>
                 <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
                   الحالة
@@ -204,4 +203,4 @@ function SupplierRecentProductsSurplusRequestsTables() {
   );
 }
 
-export default SupplierRecentProductsSurplusRequestsTables;
+export default SupplierActivitiesTables;

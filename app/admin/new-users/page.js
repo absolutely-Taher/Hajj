@@ -3,6 +3,7 @@
 import FiltersAndSoretrs from "@/app/_components/FiltersAndSorters";
 import NewUserList from "@/app/_components/NewUserList";
 import Pagination from "@/app/_components/Pagination";
+import { useCountryList } from "@/app/_lib/hooks/useCountryList";
 import { useSearchParams } from "next/navigation";
 import { useSelector } from "react-redux";
 
@@ -106,6 +107,9 @@ export default function Page() {
     (page - 1) * itemsPerPage,
     page * itemsPerPage
   );
+
+  const countryList = useCountryList();
+
   return (
     <div className="mt-3">
       <FiltersAndSoretrs
@@ -120,7 +124,6 @@ export default function Page() {
         statuses={[
           { value: "all", label: "جميع الحالات" },
           { value: "pending", label: "قيد الانتظار" },
-          { value: "approved", label: "تم الموافقة" },
           { value: "rejected", label: "مرفوض" },
         ]}
         sorters={[
@@ -157,7 +160,10 @@ export default function Page() {
         </div>
       ) : (
         <>
-          <NewUserList users={paginatedUserRequests} />
+          <NewUserList
+            users={paginatedUserRequests}
+            countryList={countryList}
+          />
           <Pagination
             totalPages={totalPages}
             totalItems={filteredUserRequests.length}

@@ -17,7 +17,6 @@ import { useSelector } from "react-redux";
 
 export default function Page() {
   const user = useSelector((state) => state.auth.user);
-  const role = (user?.role ?? "").toLowerCase();
 
   const getStatusColor = (status) => {
     switch (status) {
@@ -82,7 +81,9 @@ export default function Page() {
 
         {user.rejectionReason && (
           <div className="flex items-center flex-wrap gap-2 py-2 px-3 rounded-lg bg-gray-100 ">
-            <h3 className="text-sm text-gray-600">سبب الرفض:</h3>
+            <h3 className="text-sm text-gray-600">
+              سبب رفض إخر طلب تعديل علي الحساب:
+            </h3>
             <p className="text-red-600">{user.rejectionReason}</p>
           </div>
         )}
@@ -152,7 +153,7 @@ export default function Page() {
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-xl font-bold text-gray-800">الوثائق الرسمية</h2>
 
-          <ChangeFiles role={role} />
+          <ChangeFiles user={user} />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

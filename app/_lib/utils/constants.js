@@ -1,0 +1,15 @@
+export const SAUDI_STATES = [
+  { value: "SA-01", label: "الرياض" },
+  { value: "SA-02", label: "مكة المكرمة" },
+  { value: "SA-03", label: "المدينة المنورة" },
+  { value: "SA-04", label: "القصيم" },
+  { value: "SA-05", label: "المنطقة الشرقية" },
+  { value: "SA-06", label: "عسير" },
+  { value: "SA-07", label: "تبوك" },
+  { value: "SA-08", label: "حائل" },
+  { value: "SA-09", label: "الحدود الشمالية" },
+  { value: "SA-10", label: "جازان" },
+  { value: "SA-11", label: "نجران" },
+  { value: "SA-12", label: "الباحة" },
+  { value: "SA-13", label: "الجوف" },
+];

@@ -13,13 +13,16 @@ const schemaAddSurplus = z.object({
   title: z.string().min(1, "هذا الحقل مطلوب"),
   description: z.string().min(1, "هذا الحقل مطلوب"),
 
-  images: z.array(
-    z
-      .file()
-      .min(1, "برجاء رفع صورة واحدة علي الأقل")
-      .max(1024 * 1024 * 5, "يجب ألا تزيد الصورة الواحدة عن 5MB")
-      .mime(["image/jpg", "image/jpeg"], "يجب أن تكون الصورة بامتداد jpg")
-  ),
+  images: z
+    .array(
+      z
+        .file()
+        .min(1, "برجاء رفع صورة واحدة علي الأقل")
+        .max(1024 * 1024 * 5, "يجب ألا تزيد الصورة الواحدة عن 5MB")
+        .mime(["image/jpg", "image/jpeg"], "يجب أن تكون الصورة بامتداد jpg")
+    )
+    .min(1, "برجاء رفع صورة واحدة علي الأقل")
+    .max(5, "الحد الأقصي للصور 5"),
 });
 export async function addSurplusAction(_, formData) {
   const title = formData.get("title");
@@ -59,9 +62,9 @@ export async function addSurplusAction(_, formData) {
     };
   }
 
-  revalidatePath("/charity");
-  revalidatePath("/kitchen/leftovers");
-  revalidatePath("/kitchen/leftovers/[leftoverID]");
+  revalidatePath("/charity", "page");
+  revalidatePath("/kitchen/leftovers", "page");
+  revalidatePath("/kitchen/leftovers/[leftoverID]", "page");
 
   return {
     title: "",
@@ -73,12 +76,14 @@ export async function addSurplusAction(_, formData) {
   };
 }
 
-export async function deleteSurplusAction(surplusID) {
+export async function deleteSurplusAction(_, formData) {
+  const surplusID = formData.get("surplusID");
+
   const resData = await deleteSurplus(surplusID);
 
   if (!resData.success) return { error: resData.message };
 
-  revalidatePath("/kitchen/leftovers");
+  revalidatePath("/kitchen/leftovers", "page");
 
   return {
     message: resData.message,
@@ -154,8 +159,8 @@ export async function editSurplusAction(_, formData) {
     };
   }
 
-  revalidatePath("/kitchen/leftovers");
-  revalidatePath("/kitchen/leftovers/[leftoverID]");
+  revalidatePath("/kitchen/leftovers", "page");
+  revalidatePath("/kitchen/leftovers/[leftoverID]", "page");
 
   return {
     title,
@@ -178,8 +183,8 @@ export async function updateSurplusRequestStatusAction(_, formData) {
     };
   }
 
-  revalidatePath(`/kitchen/requests/${orderID}`);
-  revalidatePath(`/supplier/requests/${orderID}`);
+  revalidatePath(`/kitchen/requests/${orderID}`, "page");
+  revalidatePath(`/supplier/requests/${orderID}`, "page");
 
   return {
     error: "",

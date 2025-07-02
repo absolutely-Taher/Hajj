@@ -1,6 +1,10 @@
 "use client";
 
-import { faSearch, faSliders } from "@fortawesome/free-solid-svg-icons";
+import {
+  faSearch,
+  faSliders,
+  faXmark,
+} from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Button from "../_components/Button";
 
@@ -20,11 +24,26 @@ function CampaignSearchFilter({ openFilter, setOpenFilter }) {
   };
 
   return (
-    <section className="flex items-center bg-white rounded-lg shadow-sm p-2 mb-6 relative">
-      <Button onClick={() => setSearchFitler(searchTerm)}>
+    <form
+      onSubmit={(e) => e.preventDefault()}
+      className="flex items-center bg-white rounded-lg shadow-sm p-2 mb-6 relative"
+    >
+      <Button classes="ml-2" onClick={() => setSearchFitler(searchTerm)}>
         <FontAwesomeIcon icon={faSearch} />
         بحث
       </Button>
+
+      {searchTerm && (
+        <button
+          onClick={() => {
+            setSearchTerm("");
+            setSearchFitler(null);
+          }}
+          className="w-6 h-6 flex justify-center items-center text-sm bg-white rounded-full hover:bg-gray-200 ml-2"
+        >
+          <FontAwesomeIcon icon={faXmark} />
+        </button>
+      )}
 
       <div
         onClick={() => setOpenFilter(false)}
@@ -37,7 +56,7 @@ function CampaignSearchFilter({ openFilter, setOpenFilter }) {
       <input
         type="text"
         placeholder="ابحث عن وجبة..."
-        className="flex-1 px-4 py-2 outline-none"
+        className="flex-1 pl-4 py-2 outline-none"
         value={searchTerm}
         onChange={handleSearchChange}
         aria-label="ابحث عن وجبة"
@@ -51,7 +70,7 @@ function CampaignSearchFilter({ openFilter, setOpenFilter }) {
       >
         <FontAwesomeIcon icon={faSliders} />
       </Button>
-    </section>
+    </form>
   );
 }
 

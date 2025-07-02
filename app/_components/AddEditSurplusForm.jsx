@@ -148,10 +148,10 @@ function AddEditSurplusForm({ onSubmit, leftover = null }) {
               size="lg"
               rounded="full"
               disabled={isPending}
-              onClick={() => {}}
+              onClick={onSubmit}
               classes="w-full max-w-xs"
             >
-              {isPending ? <Spinner /> : "إالغاء"}
+              {isPending ? <Spinner /> : "إلغاء"}
             </Button>
           )}
         </div>

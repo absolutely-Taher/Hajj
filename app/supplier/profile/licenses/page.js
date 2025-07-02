@@ -13,15 +13,11 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
-import { useState } from "react";
 import { useSelector } from "react-redux";
 
 export default function Page() {
   const user = useSelector((state) => state.auth.user);
   const role = (user?.role ?? "").toLowerCase();
-
-  const [openModal1, setOpenModal1] = useState(false);
-  const [openModal2, setOpenModal2] = useState(false);
 
   const getStatusColor = (status) => {
     switch (status) {
@@ -71,8 +67,8 @@ export default function Page() {
   return (
     <main className="space-y-6">
       {/* Account Status Section */}
-      <section className="bg-white rounded-2xl shadow-md p-6">
-        <div className="flex items-center justify-between mb-6">
+      <section className="bg-white rounded-2xl shadow-md p-6 space-y-6">
+        <div className="flex items-center justify-between">
           <h1 className="text-xl font-bold text-gray-800">حالة الحساب</h1>
           <span
             className={`px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2 ${getStatusColor(
@@ -83,6 +79,15 @@ export default function Page() {
             {getStatusText(user.status)}
           </span>
         </div>
+
+        {user.rejectionReason && (
+          <div className="flex items-center flex-wrap gap-2 py-2 px-3 rounded-lg bg-gray-100 ">
+            <h3 className="text-sm text-gray-600">
+              سبب رفض إخر طلب تعديل علي الحساب:
+            </h3>
+            <p className="text-red-600">{user.rejectionReason}</p>
+          </div>
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="bg-gray-50 rounded-xl p-4 flex items-center gap-3 mb-2">
@@ -149,7 +154,7 @@ export default function Page() {
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-xl font-bold text-gray-800">الوثائق الرسمية</h2>
 
-          <ChangeFiles role={role} />
+          <ChangeFiles user={user} />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

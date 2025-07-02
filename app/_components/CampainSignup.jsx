@@ -21,12 +21,12 @@ export default function CampainSignup({ currentStep, steps, setStep }) {
   const [formState, formAction, isPending] = useActionState(
     campaignSignupAction,
     {
-      name: "Campaign $1",
-      email: "campaign1@gatha.com",
+      name: "Campaign 0",
+      email: "campaign0@igatha.com",
       password: "12345Aa$",
       confirmPassword: "12345Aa$",
       role: "Campaign",
-      phone: "01000000000",
+      phone: "01020304050",
       country: country.value,
       pilgrimsCount: 100,
       hajjReference: hajjReference,
@@ -42,6 +42,10 @@ export default function CampainSignup({ currentStep, steps, setStep }) {
   function onSubmit(formData) {
     formData.delete("hajjReference");
     formData.delete("commercialRegistery");
+
+    // ONLY FOR TESTING
+    formData.delete("country");
+    formData.append("country", country.value + " ");
 
     hajjReference.forEach((file) => {
       formData.append("hajjReference", file);
@@ -135,7 +139,6 @@ function PersonalInfo({ state }) {
           classes="w-full"
           autoComplete="name"
           error={error?.name?.errors?.[0]}
-          required
           containerClasses="grow"
         />
 
@@ -149,7 +152,6 @@ function PersonalInfo({ state }) {
           classes="w-full"
           autoComplete="email"
           error={error?.email?.errors?.[0]}
-          required
           containerClasses="grow"
         />
       </div>
@@ -164,7 +166,6 @@ function PersonalInfo({ state }) {
         classes="w-full"
         autoComplete="phone"
         error={error?.phone?.errors?.[0]}
-        required
       />
       <Input
         type="password"
@@ -176,7 +177,6 @@ function PersonalInfo({ state }) {
         classes="w-full"
         autoComplete="new-password"
         error={error?.password?.errors?.[0]}
-        required
       />
       <Input
         type="password"
@@ -188,7 +188,6 @@ function PersonalInfo({ state }) {
         classes="w-full"
         autoComplete="new-password"
         error={error?.confirmPassword?.errors?.[0]}
-        required
       />
     </>
   );

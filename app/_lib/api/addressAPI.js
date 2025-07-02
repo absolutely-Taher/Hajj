@@ -43,17 +43,19 @@ export async function addEditAddress(newAddress, addressID = "") {
   try {
     const token = await getCookies("token");
 
+    const test = { ...newAddress, country: "" };
+
     let response;
 
     if (isEditSession)
-      response = await axios.patch(`/address/${addressID}`, newAddress, {
+      response = await axios.patch(`/address/${addressID}`, test, {
         headers: {
           Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
         },
       });
     else
-      response = await axios.post("/address", newAddress, {
+      response = await axios.post("/address", test, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

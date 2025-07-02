@@ -84,6 +84,16 @@ function FilePicker({
           </div>
         </div>
       </div>
+      {documents.length > 0 && (
+        <button
+          onClick={() => {
+            setDocuments([]);
+          }}
+          className="-mt-2 mx-auto p-2 rounded-full text-xs cursor-pointer hover:text-red-600 transition-colors duration-300"
+        >
+          حذف المستندات المرفوعة
+        </button>
+      )}
       {error && (
         <p className="text-sm px-3 py-1 bg-red-100 border-r-3 border-r-red-500 text-red-500 ">
           {error}

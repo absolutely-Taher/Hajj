@@ -7,7 +7,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { useSelector } from "react-redux";
 import StatCard from "../_components/StatCard";
-import SupplierRecentProductsSurplusRequestsTables from "../_components/SupplierRecentProductsSurplusRequestsTables";
+import SupplierActivitiesTables from "../_components/SupplierActivitiesTables";
 import SupplierSalesPurchesesChart from "../_components/SupplierSalesPurchesesChart";
 
 export default function Page() {
@@ -58,7 +58,7 @@ export default function Page() {
 
       <SupplierSalesPurchesesChart />
 
-      <SupplierRecentProductsSurplusRequestsTables />
+      <SupplierActivitiesTables />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import RequestStatusButton from "@/app/_components/RequestStatusButton";
 import { getRequest } from "@/app/_lib/api/supplierRequestsAPI";
+import { getStatusInfo } from "@/app/_lib/utils/helpers";
 import {
   faBoxesPacking,
   faBoxOpen,
@@ -45,19 +46,6 @@ export default async function Page({ params }) {
       // return "bg-blue-100 text-blue-800";
       default:
         return "bg-gray-100 text-gray-800";
-    }
-  };
-
-  const getStatusText = (status) => {
-    switch (status) {
-      case "pending":
-        return "يتم تجهيزه";
-      case "shipped":
-        return "خارج للتوصيل";
-      case "delivered":
-        return "تم التسليم";
-      default:
-        return "غير معروف";
     }
   };
 
@@ -140,7 +128,7 @@ export default async function Page({ params }) {
                 request.status
               )}`}
             >
-              {getStatusText(request.status)}
+              {getStatusInfo(request.status)}
             </span>
 
             {orderData?.isPaid !== undefined && (

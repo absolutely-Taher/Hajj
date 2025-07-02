@@ -7,18 +7,23 @@ import {
   faUtensils,
 } from "@fortawesome/free-solid-svg-icons";
 import { useSelector } from "react-redux";
-import KitchenRecentMealsSurplusRequestsTables from "../_components/KitchenRecentMealsSurplusRequestsTables";
+import KitchenActivityTables from "../_components/KitchenActivityTables";
 import KitchenSalesPurchesesChart from "../_components/KitchenSalesPurchesesChart";
 import StatCard from "../_components/StatCard";
 
 export default function Page() {
-  const orders = useSelector((state) => state.orders.orders);
+  const productsOrder = useSelector(
+    (state) => state.productsOrder.productsOrder
+  );
   const mealsOrders = useSelector((state) => state.mealsOrder.mealsOrder);
   const meals = useSelector((state) => state.meals.meals);
   const surplus = useSelector((state) => state.surplus.surplus);
 
   const totalSales = mealsOrders.reduce((acc, cur) => acc + cur.totalPrice, 0);
-  const totalPurchases = orders.reduce((acc, cur) => acc + cur.totalPrice, 0);
+  const totalPurchases = productsOrder.reduce(
+    (acc, cur) => acc + cur.totalPrice,
+    0
+  );
 
   const statCards = [
     {
@@ -67,7 +72,7 @@ export default function Page() {
 
       <KitchenSalesPurchesesChart />
 
-      <KitchenRecentMealsSurplusRequestsTables />
+      <KitchenActivityTables />
     </div>
   );
 }

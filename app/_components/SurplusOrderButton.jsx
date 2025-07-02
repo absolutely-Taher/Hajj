@@ -73,8 +73,8 @@ function SurplusOrderButton({ surplusID }) {
             />
           ) : (
             <div className="flex flex-col items-center justify-center gap-3">
-              <h2 className="text-xl">لا يوجد أي عنوان تم إضافته</h2>
-              <Button onClick={onCloseModal}>
+              <h2 className="text-xl mb-4">لا يوجد أي عنوان تم إضافته</h2>
+              <Button size="lg" onClick={onCloseModal}>
                 <Link href="/charity/profile/addresses" className="space-x-1">
                   <span>إضافة عنوان</span>
                   <FontAwesomeIcon icon={faAdd} />

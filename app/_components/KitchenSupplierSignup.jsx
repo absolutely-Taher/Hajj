@@ -10,7 +10,7 @@ import Input from "./Input";
 import SignupFormMessage from "./SignupFormMessage";
 import Spinner from "./Spinner";
 
-export default function FoodCenterSupplierSignup({
+export default function KitchenSupplierSignup({
   currentStep,
   steps,
   setStep,
@@ -24,12 +24,12 @@ export default function FoodCenterSupplierSignup({
   const [formState, formAction, isPending] = useActionState(
     kitchenSupplierSignupAction,
     {
-      name: "Supplyer 1",
-      email: "supplyer1@igatha.com",
+      name: "Supplier 0",
+      email: "supplier0@igatha.com",
       password: "12345Aa$",
       confirmPassword: "12345Aa$",
       role: role,
-      phone: "01000000000",
+      phone: "01020304050",
       address: "مكة ,السعودية",
       workPermit: workPermit,
       commercialRegistery: commercialRegistery,
@@ -57,7 +57,9 @@ export default function FoodCenterSupplierSignup({
 
   useEffect(() => {
     if (error && Object.keys(error).length) {
-      toast.error(typeof error === "string" ? error : "حدث خطأ ما");
+      toast.error(
+        typeof error.message === "string" ? error.message : "حدث خطأ ما"
+      );
     }
     if (message) {
       toast.success(message);
@@ -123,7 +125,7 @@ function PersonalInfo({ state }) {
       <SignupFormMessage>معلومات الحملة</SignupFormMessage>
 
       <div className="flex flex-col md:flex-row gap-4">
-        <div className="grow">
+        <span className="grow">
           <Input
             type="text"
             name="name"
@@ -136,8 +138,8 @@ function PersonalInfo({ state }) {
             autoComplete="name"
             required
           />
-        </div>
-        <div className="grow">
+        </span>
+        <span className="grow">
           <Input
             type="text"
             name="email"
@@ -150,7 +152,7 @@ function PersonalInfo({ state }) {
             autoComplete="email"
             required
           />
-        </div>
+        </span>
       </div>
 
       <Input

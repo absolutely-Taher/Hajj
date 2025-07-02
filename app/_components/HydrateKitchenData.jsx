@@ -5,8 +5,8 @@ import { useDispatch } from "react-redux";
 import { setAddresses } from "../_lib/_store/slices/addressesSlice";
 import { setUser } from "../_lib/_store/slices/authSlice";
 import { setMeals } from "../_lib/_store/slices/mealsSlice";
-import { setOrders } from "../_lib/_store/slices/ordersSlice";
 import { setProductsCart } from "../_lib/_store/slices/productsCartSlice";
+import { setProductsOrder } from "../_lib/_store/slices/productsOrderSlice";
 import { setProducts } from "../_lib/_store/slices/productsSlice";
 import { setSurplusRequests } from "../_lib/_store/slices/surplusRequestsSlice";
 import { setSurplus } from "../_lib/_store/slices/surplusSlice";
@@ -18,7 +18,7 @@ export default function HydrateKitchenData({
   surplusRequests,
   products,
   addresses,
-  orders,
+  productsOrder,
   cart,
 }) {
   const dispatch = useDispatch();
@@ -39,8 +39,8 @@ export default function HydrateKitchenData({
     if (products) {
       dispatch(setProducts(products)); // set Redux with server data
     }
-    if (orders) {
-      dispatch(setOrders(orders)); // set Redux with server data
+    if (productsOrder) {
+      dispatch(setProductsOrder(productsOrder)); // set Redux with server data
     }
     if (addresses) {
       dispatch(setAddresses(addresses)); // set Redux with server data
@@ -54,7 +54,7 @@ export default function HydrateKitchenData({
     addresses,
     cart,
     meals,
-    orders,
+    productsOrder,
     surplus,
     surplusRequests,
     dispatch,

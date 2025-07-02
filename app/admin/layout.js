@@ -64,7 +64,13 @@ export default async function Layout({ children }) {
   const meals = await getMeals();
   const surplus = await getAllSurplus();
   const userRequests = await getUserRequests("?size=100"); //
-  const users = await getUsers("?size=100");
+
+  // const users = await getUsers("?size=100");
+  const usersData = await getUsers("?size=100");
+  const users = {
+    ...usersData,
+    data: usersData.data.filter((user) => user.role !== "Admin"),
+  };
 
   const productsOrders = await getAllProductOrders();
   const mealsOrders = await getAllMealOrders();

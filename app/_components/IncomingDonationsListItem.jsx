@@ -1,5 +1,3 @@
-"use client";
-
 import {
   faBoxesStacked,
   faCalendarDays,
@@ -10,13 +8,10 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
 import Link from "next/link";
-import { useState } from "react";
 import ImageSlider from "./ImageSlider";
 import SurplusOrderButton from "./SurplusOrderButton";
 
 function IncomingDonationsListItem({ donation }) {
-  const [isExpanded, setIsExpanded] = useState(false);
-
   // Calculate how long ago the donation was made
   const getTimeAgo = (dateString) => {
     const donationDate = new Date(dateString);
@@ -99,48 +94,10 @@ function IncomingDonationsListItem({ donation }) {
               <span>محتويات التبرع</span>
             </div>
 
-            <div
-              className={`grow bg-gray-50 rounded-lg p-3 text-secondary-800 transition-all duration-300 ${
-                isExpanded ? "max-h-60" : "max-h-16 overflow-hidden"
-              }`}
-            >
+            <div className="grow line-clamp-2 bg-gray-50 rounded-lg p-3 text-secondary-800 transition-all duration-300">
               {donation.description}
-              {!isExpanded && donation.description?.length > 60 && (
-                <div className="absolute bottom-0 left-0 right-0 h-4 bg-gradient-to-t from-gray-50 to-transparent"></div>
-              )}
             </div>
-
-            {donation.description?.length > 60 && (
-              <button
-                onClick={() => setIsExpanded(!isExpanded)}
-                className="text-primary-400 text-xs mt-2 hover:text-primary-500 flex items-center gap-1 font-medium"
-              >
-                {isExpanded ? "عرض أقل" : "عرض المزيد"}
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className={`transition-transform duration-300 ${
-                    isExpanded ? "rotate-180" : ""
-                  }`}
-                >
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </button>
-            )}
           </div>
-
-          {/* Action button 
-        
-         mt-4 cursor-pointer flex items-center justify-center gap-2 rounded-lg py-2.5 text-white transition-all duration-300 hover:bg-primary-500 hover:shadow-md hover:shadow-primary-100 bg-primary-400
-
-         */}
         </div>
       </Link>
 

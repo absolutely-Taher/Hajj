@@ -148,9 +148,13 @@ function FiltersAndSoretrs({
     <section className="bg-white rounded-lg shadow-sm p-4 mb-6">
       {/* Search Bar */}
       {includeSearch && (
-        <div className="flex items-center bg-gray-100 rounded-lg p-2 mb-4">
+        <form
+          onSubmit={(e) => e.preventDefault()}
+          className="flex items-center bg-gray-100 rounded-lg p-2 mb-4"
+        >
           <FontAwesomeIcon icon={faSearch} className="text-gray-400 mr-3" />
           <input
+            name="search"
             type="text"
             value={filters.searchTerm || ""}
             onChange={handleSearchChange}
@@ -164,7 +168,7 @@ function FiltersAndSoretrs({
               <FontAwesomeIcon icon={faSearch} />
             </Button>
           )}
-        </div>
+        </form>
       )}
 
       {/* Filter Controls */}
@@ -516,7 +520,9 @@ function FiltersAndSoretrs({
 
           {category !== "all" && (
             <div className="flex items-center gap-1 bg-primary-100 text-primary-500 text-xs px-2 py-1 rounded-full">
-              <span>{category}</span>
+              <span>
+                {categories.find((cat) => cat.value === category)?.label}
+              </span>
               <button
                 onClick={() => {
                   setCategory(null);
@@ -535,7 +541,9 @@ function FiltersAndSoretrs({
 
           {status !== "all" && (
             <div className="flex items-center gap-1 bg-primary-100 text-primary-500 text-xs px-2 py-1 rounded-full">
-              <span>{status}</span>
+              <span>
+                {statuses.find((stat) => stat.value === status)?.label}
+              </span>
               <button
                 onClick={() => {
                   setStatus(null);
@@ -552,7 +560,7 @@ function FiltersAndSoretrs({
             </div>
           )}
 
-          {rating && (
+          {/* {rating && (
             <div className="flex items-center gap-1 bg-primary-100 text-primary-500 text-xs px-2 py-1 rounded-full">
               <span>{rating}</span>
               <button
@@ -569,7 +577,7 @@ function FiltersAndSoretrs({
                 <FontAwesomeIcon icon={faXmark} />
               </button>
             </div>
-          )}
+          )} */}
 
           {(minPrice > price?.min || maxPrice < price?.max) && (
             <div className="flex items-center gap-1 bg-primary-100 text-primary-500 text-xs px-2 py-1 rounded-full">

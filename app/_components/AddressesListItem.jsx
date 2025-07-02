@@ -1,6 +1,6 @@
 import {
-  faBuilding,
   faEdit,
+  faLocationDot,
   faPhone,
   faTrash,
   faUser,
@@ -9,7 +9,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
 import { useState } from "react";
 import { useFormStatus } from "react-dom";
-import { toast } from "react-toastify";
 import AddEditAddressForm from "./AddEditAddressForm";
 import Modal from "./Modal";
 
@@ -22,7 +21,7 @@ function AddressesListItem({ address }) {
       <div className="p-4 border-b border-gray-200 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <FontAwesomeIcon
-            icon={faBuilding}
+            icon={faLocationDot}
             className="text-primary-400 text-lg"
           />
           <span className="font-bold text-gray-800">
@@ -57,15 +56,18 @@ function AddressesListItem({ address }) {
           <span>{address.phone_number}</span>
         </div>
 
-        <div className="text-gray-600 text-sm mt-2">
-          {/* <span>
-            مبنى: {address.building}, شقة: {address.apartment}, طابق:{" "}
-            {address.floor}
-          </span> */}
-          <br />
+        <div className="text-gray-600 text-sm mt-2 flex gap-x-3 gap-y-1 flex-wrap">
           <span>الشارع: {address.street}</span>
           <br />
           <span>الرمز البريدي: {address.postal_code}</span>
+          <br />
+          <span>المنطقة: {address.state}</span>
+          <br />
+          <span>المدينة: {address.city}</span>
+          <br />
+          <span>الحي: {address.district}</span>
+          <br />
+          <span>الشارع: {address.street}</span>
         </div>
 
         <div className="flex justify-between flex-wrap text-xs text-gray-400 mt-2">
@@ -119,10 +121,7 @@ function EditAddressButton({ address }) {
         <Modal.Body>
           <AddEditAddressForm
             address={address}
-            onSubmit={() => {
-              setOpenModal(false);
-              toast.success("تم التعديل علي العنوان بنجاح");
-            }}
+            onSubmit={() => setOpenModal(false)}
           />
         </Modal.Body>
       </Modal>

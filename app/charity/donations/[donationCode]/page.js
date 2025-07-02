@@ -1,11 +1,14 @@
+import OrderProgressTimeline from "@/app/_components/OrderProgressTimeline";
 import { getOrderByCode } from "@/app/_lib/api/charityOrderAPI";
+import { getStatusInfo } from "@/app/_lib/utils/helpers";
 import {
   faBoxesPacking,
   faBuilding,
-  faCheckCircle,
   faChevronLeft,
   faClockRotateLeft,
+  faComment,
   faLocationDot,
+  faMailBulk,
   faPhone,
   faStore,
   faTruck,
@@ -17,35 +20,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
-const getStatusInfo = (status) => {
-  switch (status) {
-    case "pending":
-      return {
-        color: "bg-yellow-100 text-yellow-700",
-        icon: faClockRotateLeft,
-        text: "قيد الانتظار",
-      };
-    case "shipped":
-      return {
-        color: "bg-blue-100 text-blue-700",
-        icon: faTruck,
-        text: "خارج للتوصيل",
-      };
-    case "complete":
-      return {
-        color: "bg-green-100 text-green-700",
-        icon: faCheckCircle,
-        text: "تم التسليم",
-      };
-    default:
-      return {
-        color: "bg-gray-100 text-gray-700",
-        icon: faClockRotateLeft,
-        text: "قيد الانتظار",
-      };
-  }
-};
-
 export default async function Page({ params }) {
   const resolvedParams = await params;
   const { donationCode } = resolvedParams;
@@ -56,19 +30,20 @@ export default async function Page({ params }) {
   }
 
   const order = response.data;
-  const statusInfo = getStatusInfo(
-    order.timeline[order.timeline.length - 1].status
-  );
+  const status = order.timeline[order.timeline.length - 1].status;
+  const statusInfo = getStatusInfo(status);
 
   return (
     <div className="px-4 ssm:px-0 py-6">
-      <Link
-        href="/charity/donations"
-        className="flex items-center gap-1 mb-2 text-primary-400 hover:underline text-sm"
-      >
-        <span>رجوع لقائمة التبرعات</span>
-        <FontAwesomeIcon icon={faChevronLeft} />
-      </Link>
+      <nav>
+        <Link
+          href="/charity/donations"
+          className="flex items-center gap-1 mb-2 text-primary-400 hover:underline text-sm"
+        >
+          <span>رجوع لقائمة التبرعات</span>
+          <FontAwesomeIcon icon={faChevronLeft} />
+        </Link>
+      </nav>
 
       {/* Header Section */}
       <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
@@ -86,6 +61,8 @@ export default async function Page({ params }) {
         </div>
       </header>
 
+      <OrderProgressTimeline currentStatus={status} />
+
       {/* Main Content Grid */}
       <main className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Order Details Section */}
@@ -95,10 +72,7 @@ export default async function Page({ params }) {
             <p className="mb-4 text-lg">{order.title}</p>
 
             <h2 className="text-xl font-semibold text-secondary-800 mb-2 flex items-center gap-2">
-              <FontAwesomeIcon
-                icon={faBoxesPacking}
-                className="text-primary-500"
-              />
+              <FontAwesomeIcon icon={faComment} className="text-primary-500" />
               وصف التبرع
             </h2>
 
@@ -239,13 +213,14 @@ export default async function Page({ params }) {
               />
               عنوان التوصيل
             </h2>
+
             <div className="space-y-4">
               <div className="flex items-start gap-3">
                 <FontAwesomeIcon
                   icon={faLocationDot}
                   className="text-primary-500 mt-1"
                 />
-                <div>
+                <span>
                   <p className="font-medium text-secondary-800">
                     {order.shippingAddressData.first_name}{" "}
                     {order.shippingAddressData.last_name}
@@ -254,67 +229,39 @@ export default async function Page({ params }) {
                     {order.shippingAddressData.street}
                   </p>
                   <p className="text-sm text-gray-600">
-                    مبنى {order.shippingAddressData.building} - طابق{" "}
-                    {order.shippingAddressData.floor} - شقة{" "}
-                    {order.shippingAddressData.apartment}
+                    {order.shippingAddressData.district}
                   </p>
                   <p className="text-sm text-gray-600">
-                    {order.shippingAddressData.city},{" "}
-                    {order.shippingAddressData.state}
+                    {order.shippingAddressData.state},{" "}
+                    {order.shippingAddressData.city}
                   </p>
-                  <p className="text-sm text-gray-600">
-                    {order.shippingAddressData.postal_code}
-                  </p>
-                </div>
+                </span>
               </div>
+
               <div className="flex items-center gap-3">
                 <FontAwesomeIcon icon={faPhone} className="text-primary-500" />
-                <div>
+                <span>
                   <p className="font-medium text-secondary-800">
                     {order.shippingAddressData.phone_number}
                   </p>
                   <p className="text-sm text-gray-600">رقم الهاتف</p>
-                </div>
+                </span>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <FontAwesomeIcon
+                  icon={faMailBulk}
+                  className="text-primary-500"
+                />
+                <span>
+                  <p className="font-medium text-secondary-800">
+                    {order.shippingAddressData.postal_code}
+                  </p>
+                  <p className="text-sm text-gray-600">الرمز البريدي</p>
+                </span>
               </div>
             </div>
           </section>
-
-          {/* Order Details */}
-          {/* <section className="bg-white rounded-lg shadow-sm p-6">
-            <h2 className="text-xl font-semibold text-secondary-800 mb-4 flex items-center gap-2">
-              <FontAwesomeIcon
-                icon={faInfoCircle}
-                className="text-primary-500"
-              />
-              تفاصيل إضافية
-            </h2>
-            <div className="space-y-3">
-              <div className="flex items-center gap-3">
-                <FontAwesomeIcon
-                  icon={faCalendarAlt}
-                  className="text-primary-500"
-                />
-                <div>
-                  <p className="font-medium text-secondary-800">تاريخ الطلب</p>
-                  <p className="text-sm text-gray-600">
-                    {format(order.createdAt, "MMM d, yyyy")}
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <FontAwesomeIcon
-                  icon={faCalendarAlt}
-                  className="text-primary-500"
-                />
-                <div>
-                  <p className="font-medium text-secondary-800">آخر تحديث</p>
-                  <p className="text-sm text-gray-600">
-                    {format(order.updatedAt, "MMM d, yyyy")}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section> */}
         </div>
       </main>
     </div>

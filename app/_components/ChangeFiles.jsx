@@ -10,7 +10,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useActionState, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
-function ChangeFiles({ role }) {
+function ChangeFiles({ user }) {
   const [openModal, setOpenModal] = useState(false);
 
   const [commercialRegistery, setCommercialRegistery] = useState([]);
@@ -32,7 +32,13 @@ function ChangeFiles({ role }) {
   const { error, message } = formState;
 
   function onSubmit(formData) {
-    formData.append("role", role);
+    if (user.status === "pending") {
+      toast.warning("لم يتم الموافقة علي الحساب بعد!");
+      return;
+    }
+
+    formData.append("role", user?.role);
+    formData.append("country", user?.country);
 
     formData.delete("workPermit");
     formData.delete("hajjReference");
@@ -91,7 +97,7 @@ function ChangeFiles({ role }) {
         <form action={onSubmit}>
           <Modal.Body>
             <div className="space-y-4">
-              {role === "campaign" && (
+              {user.role === "Campaign" && user.country === "SA" && (
                 <FilePicker
                   documents={hajjReference}
                   setDocuments={setHajjReference}
@@ -103,7 +109,7 @@ function ChangeFiles({ role }) {
                 />
               )}
 
-              {role !== "charity" && (
+              {user.role !== "Charity" && (
                 <FilePicker
                   documents={commercialRegistery}
                   setDocuments={setCommercialRegistery}
@@ -115,7 +121,7 @@ function ChangeFiles({ role }) {
                 />
               )}
 
-              {role !== "campaign" && (
+              {user.role !== "Campaign" && (
                 <FilePicker
                   documents={workPermit}
                   setDocuments={setWorkPermit}

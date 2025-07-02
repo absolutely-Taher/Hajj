@@ -145,7 +145,7 @@ export async function resetPasswordAction(_, formData) {
 }
 
 const saudiCampaignSchemaSignup = z.object({
-  name: z.string(),
+  name: z.string().min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
   email: z.email("أدخل الإميل بشكل صحيح"),
   phone: z
     .string()
@@ -160,11 +160,15 @@ const saudiCampaignSchemaSignup = z.object({
   pilgrimsCount: z.number().min(10, "يجب ان يكون عدد الحجاج أكبر من 10"),
   role: z.string(),
   country: z.string(),
-  hajjReference: z.array(z.file()).min(0),
-  commercialRegistery: z.array(z.file()).min(0),
+  hajjReference: z
+    .array(z.file())
+    .min(1, "برجاء لافع المستندات القانونية المطلوبة"),
+  commercialRegistery: z
+    .array(z.file())
+    .min(1, "برجاء لافع المستندات القانونية المطلوبة"),
 });
 const nonSaudiCampaignSchemaSignup = z.object({
-  name: z.string(),
+  name: z.string().min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
   email: z.email("أدخل الإميل بشكل صحيح"),
   phone: z
     .string()
@@ -179,7 +183,9 @@ const nonSaudiCampaignSchemaSignup = z.object({
   pilgrimsCount: z.number().min(10, "يجب ان يكون عدد الحجاج أكبر من 10"),
   role: z.string(),
   country: z.string(),
-  hajjReference: z.array(z.file()).min(0),
+  hajjReference: z
+    .array(z.file())
+    .min(1, "برجاء لافع المستندات القانونية المطلوبة"),
 });
 export async function campaignSignupAction(_, formData) {
   const name = formData.get("name");
@@ -193,9 +199,12 @@ export async function campaignSignupAction(_, formData) {
 
   const hajjReference = formData.getAll("hajjReference");
   const commercialRegistery = formData.getAll("commercialRegistery");
+  console.log(formData);
 
   let validInputs;
-  if (country === "SA")
+  // if (country === "SA")
+  // ONLY FOR TESTING
+  if (country === "SA ")
     validInputs = saudiCampaignSchemaSignup.safeParse({
       name,
       email,
@@ -338,7 +347,7 @@ export async function campaignSignupAction(_, formData) {
 }
 
 const kitchenSupplierSchemaSignup = z.object({
-  name: z.string(),
+  name: z.string().min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
   email: z.email("أدخل الإميل بشكل صحيح"),
   phone: z
     .string()
@@ -352,8 +361,10 @@ const kitchenSupplierSchemaSignup = z.object({
     .trim(),
   role: z.string(),
   address: z.string(),
-  workPermit: z.array(z.file()).min(0),
-  commercialRegistery: z.array(z.file()).min(0),
+  workPermit: z.array(z.file()).min(1, "برجاء رفع المستندات القانونية"),
+  commercialRegistery: z
+    .array(z.file())
+    .min(1, "برجاء رفع المستندات القانونية"),
 });
 export async function kitchenSupplierSignupAction(_, formData) {
   const name = formData.get("name");
@@ -418,29 +429,6 @@ export async function kitchenSupplierSignupAction(_, formData) {
     };
   }
 
-  if (
-    !validInputs.data.workPermit.length ||
-    !validInputs.data.commercialRegistery.length
-  ) {
-    return {
-      name,
-      email,
-      phone,
-      password,
-      confirmPassword,
-      role,
-      address,
-
-      workPermit,
-      commercialRegistery,
-
-      error: {
-        documents: { errors: ["برجاء رفع المستندات القانونية المطلوبة"] },
-      },
-      message: "",
-    };
-  }
-
   const resData = await signup({
     name: validInputs.data.name,
     email: validInputs.data.email,
@@ -465,7 +453,7 @@ export async function kitchenSupplierSignupAction(_, formData) {
       workPermit,
       commercialRegistery,
 
-      error: resData.error,
+      error: { message: resData.message },
       message: "",
     };
   }
@@ -490,7 +478,7 @@ export async function kitchenSupplierSignupAction(_, formData) {
 }
 
 const charitySchemaSignup = z.object({
-  name: z.string(),
+  name: z.string().min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
   email: z.email("أدخل الإميل بشكل صحيح"),
   phone: z
     .string()
@@ -503,8 +491,10 @@ const charitySchemaSignup = z.object({
     .min(8, "كلمة المرور يجب أن تكون 8 خانات أو أطول")
     .trim(),
   role: z.string(),
-  address: z.string(),
-  workPermit: z.array(z.file()).min(0),
+  address: z.string().min(1, "هذا الحقل مطلوب"),
+  workPermit: z
+    .array(z.file())
+    .min(1, "برجاء لافع المستندات القانونية المطلوبة"),
 });
 export async function charitySignupAction(_, formData) {
   const name = formData.get("name");
@@ -630,7 +620,7 @@ export async function charitySignupAction(_, formData) {
 }
 
 const campaignSchemaUpdate = z.object({
-  name: z.string().min(1, "هذا الحقل مطلوب"),
+  name: z.string().min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
   phone: z
     .string()
     .regex(/^\d+$/, "يجب أن يكون الهاتف مكون من أرقام فقط!")
@@ -639,7 +629,7 @@ const campaignSchemaUpdate = z.object({
   pilgrimsCount: z.number().min(1, "يجب ان يكون العدد 1 علي الأقل"),
 });
 const adminSchemaUpdate = z.object({
-  name: z.string().min(1, "هذا الحقل مطلوب"),
+  name: z.string().min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
   phone: z
     .string()
     .regex(/^\d+$/, "يجب أن يكون الهاتف مكون من أرقام فقط!")
@@ -647,7 +637,7 @@ const adminSchemaUpdate = z.object({
     .max(11, "يجب ألا يكون الهاتف أكبر من 11 رقم"),
 });
 const userSchemaUpdate = z.object({
-  name: z.string().min(1, "هذا الحقل مطلوب"),
+  name: z.string().min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
   phone: z
     .string()
     .regex(/^\d+$/, "يجب أن يكون الهاتف مكون من أرقام فقط!")
@@ -743,26 +733,27 @@ const campaignUpdateFilesSchema = z.object({
   commercialRegistery: z.array(z.file()).min(0),
 });
 const charityUpdateFilesSchema = z.object({
-  workPermit: z.array(z.file()).min(1),
+  workPermit: z.array(z.file()).min(0),
 });
 const kitchenSupplierUpdateFilesSchema = z.object({
-  workPermit: z.array(z.file()).min(1),
-  commercialRegistery: z.array(z.file()).min(1),
+  workPermit: z.array(z.file()).min(0),
+  commercialRegistery: z.array(z.file()).min(0),
 });
 export async function updateUserFilesAction(_, formData) {
   const role = formData.get("role");
+  const country = formData.get("country");
 
   const hajjReference = formData.getAll("hajjReference");
   const commercialRegistery = formData.getAll("commercialRegistery");
   const workPermit = formData.getAll("workPermit");
 
   let validInputs;
-  if (role === "campaign") {
+  if (role === "Campaign") {
     validInputs = campaignUpdateFilesSchema.safeParse({
       hajjReference,
       commercialRegistery,
     });
-  } else if (role === "kitchen" || role === "supplier") {
+  } else if (role === "Kitchen" || role === "Supplier") {
     validInputs = kitchenSupplierUpdateFilesSchema.safeParse({
       workPermit,
       commercialRegistery,
@@ -779,23 +770,37 @@ export async function updateUserFilesAction(_, formData) {
       workPermit,
       commercialRegistery,
 
-      error: "برجاء رفع المستندات القانونية المطلوبة",
+      error: "برجاء رفع المستندات القانونية المطلوبة بشكل صحيح",
       message: "",
     };
   }
 
   const newData = {};
-  if (role === "campaign") {
+  if (role === "Campaign") {
     newData.hajjReference = hajjReference;
-    newData.commercialRegistery = commercialRegistery;
-  } else if (role === "charity") {
+    if (country === "SA") newData.commercialRegistery = commercialRegistery;
+  } else if (role === "Charity") {
     newData.workPermit = workPermit;
   } else {
     newData.workPermit = workPermit;
     newData.commercialRegistery = commercialRegistery;
   }
 
-  const resData = await updateUserFiles(newData, role);
+  if (
+    hajjReference.length + commercialRegistery.length + workPermit.length ===
+    0
+  ) {
+    return {
+      hajjReference,
+      workPermit,
+      commercialRegistery,
+
+      error: "لم يتم رفع اي مستندات",
+      message: "",
+    };
+  }
+
+  const resData = await updateUserFiles(newData, role, country);
 
   if (!resData.success) {
     return {
@@ -820,7 +825,7 @@ export async function updateUserFilesAction(_, formData) {
 }
 
 const campaignUpdateProfilesSchema = z.object({
-  name: z.string().min(1, "هذا الحقل مطلوب"),
+  name: z.string().min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
   phone: z
     .string()
     .regex(/^\d+$/, "يجب أن يكون الهاتف مكون من أرقام فقط!")

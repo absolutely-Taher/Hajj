@@ -3,12 +3,32 @@
 import { faPenToSquare } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
-import { useActionState, useCallback, useEffect, useState } from "react";
+import {
+  useActionState,
+  useCallback,
+  useEffect,
+  useReducer,
+  useState,
+} from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { updateUserInfoAction } from "../_lib/actions/auth-action";
 import Button from "./Button";
 import Input from "./Input";
+
+// Form state reducer
+const formStateReducer = (state, action) => {
+  switch (action.type) {
+    case "SET_MESSAGE":
+      return { ...state, message: action.payload, error: {} };
+    case "SET_ERROR":
+      return { ...state, error: action.payload, message: "" };
+    case "RESET":
+      return { ...state, message: "", error: {} };
+    default:
+      return state;
+  }
+};
 
 export default function ProfileDetails() {
   const user = useSelector((state) => state.auth.user);
@@ -21,23 +41,27 @@ export default function ProfileDetails() {
   const [dateJoined, setDateJoined] = useState("");
   const [dateUpdated, setDateUpdated] = useState("");
 
-  const [formState, formAction, isPending] = useActionState(
+  // useReducer for form state
+  const [formState, dispatch] = useReducer(formStateReducer, {
+    message: "",
+    error: {},
+  });
+
+  const [actionState, formAction, isPending] = useActionState(
     updateUserInfoAction,
     {
       name: name,
       phone: phone,
-
       error: {},
       message: "",
     }
   );
 
-  const { error, message } = formState;
+  const { error, message } = actionState;
 
   const handleCancel = useCallback(
     function () {
       setIsEditing(false);
-
       setName(user.name);
       setPhone(user.phone);
     },
@@ -46,9 +70,7 @@ export default function ProfileDetails() {
 
   function onSubmit(formData) {
     formData.delete("email");
-
     formData.append("role", user.role);
-
     if (user.status === "pending") {
       toast.warn("لم يتم الموافقة علي الحساب بعد!");
       handleCancel();
@@ -56,14 +78,12 @@ export default function ProfileDetails() {
       toast.error("تم رفض الموافقة علي الحساب!");
       handleCancel();
     } else formAction(formData);
-
     setIsEditing(false);
   }
 
   useEffect(
     function () {
       setIsClient(true);
-
       setDateJoined(
         format(new Date(user.createdAt || Date.now()), "MMM d, yyyy")
       );
@@ -74,17 +94,37 @@ export default function ProfileDetails() {
     [user.createdAt, user.updatedAt]
   );
 
+  // Update local form state from action state
   useEffect(() => {
-    if (message && !Object.keys(error).length) {
-      toast.success(message);
-    } else if (error.message) {
+    if (message) {
+      dispatch({ type: "SET_MESSAGE", payload: message });
+    }
+    if (error && Object.keys(error).length) {
+      dispatch({ type: "SET_ERROR", payload: error });
+    }
+  }, [message, error]);
+
+  useEffect(() => {
+    if (formState.message && !Object.keys(formState.error).length) {
+      toast.success(formState.message);
+    } else if (formState.error && Object.keys(formState.error).length) {
       handleCancel();
       toast.error(
-        typeof error.message === "string" ? error.message : "حدث خطأ ما"
+        formState.error.message
+          ? formState.error.message
+          : formState.error.name?.errors?.[0]
+          ? formState.error.name?.errors?.[0]
+          : formState.error.phone?.errors?.[0]
       );
     }
-    // Only run when message or error changes
-  }, [message, error, handleCancel]);
+    // Reset local form state
+    if (
+      formState.message ||
+      (formState.error && Object.keys(formState.error).length)
+    ) {
+      dispatch({ type: "RESET" });
+    }
+  }, [formState.message, formState.error, handleCancel]);
 
   return (
     <div className="bg-white rounded-xl shadow-md p-6 flex-2/3">
@@ -146,7 +186,7 @@ export default function ProfileDetails() {
             autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            error={error?.name?.errors[0]}
+            error={formState.error?.name?.errors[0]}
             disabled={isPending}
             disabledNoStyle={!isEditing}
             classes={`font-medium ${
@@ -163,7 +203,7 @@ export default function ProfileDetails() {
             disabled={isPending}
             label="البريد الإلكتروني"
             placeholder="البريد الإلكتروني"
-            value={user.email}
+            value={user?.email || "جاري التحميل ..."}
             disabledNoStyle={!isEditing}
             classes={`font-medium px-[0px] py-[0px] border-[0px] cursor-text rounded-none`}
           />
@@ -176,7 +216,7 @@ export default function ProfileDetails() {
             autoComplete="phone"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            error={error?.phone?.errors[0]}
+            error={formState.error?.phone?.errors[0]}
             disabled={isPending}
             disabledNoStyle={!isEditing}
             classes={`font-medium ${

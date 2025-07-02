@@ -66,7 +66,7 @@ export default function UserProfile() {
     formData.append("role", user?.role?.toLowerCase());
     formData.append("address", address);
 
-    if (user.status === "pending") {
+    if (user?.status === "pending") {
       toast.warn("لم يتم الموافقة علي الحساب بعد!");
       handleCancel();
     } else formAction(formData);
@@ -137,7 +137,7 @@ export default function UserProfile() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-center">
           <Input
             name="name"
             id="name"
@@ -160,11 +160,10 @@ export default function UserProfile() {
             name="email"
             id="email"
             autoComplete="email"
-            disabled={isPending}
             label="البريد الإلكتروني"
             placeholder="البريد الإلكتروني"
             value={user?.email}
-            disabledNoStyle={!isEditing}
+            disabledNoStyle
             classes={`font-medium px-[0px] py-[0px] border-[0px] cursor-text rounded-none`}
           />
 
@@ -185,6 +184,26 @@ export default function UserProfile() {
                 : "px-[0px] py-[0px] border-[0px] cursor-text rounded-none"
             }`}
           />
+
+          {user?.role !== "Campaign" && user.role !== "Admin" && (
+            <Input
+              name="address"
+              id="address"
+              label="العنوان"
+              placeholder="العنوان"
+              autoComplete="address"
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              error={error?.address?.errors[0]}
+              disabled={isPending}
+              disabledNoStyle={!isEditing}
+              classes={`font-medium ${
+                isEditing
+                  ? ""
+                  : "px-[0px] py-[0px] border-[0px] cursor-text rounded-none"
+              }`}
+            />
+          )}
         </div>
       </form>
 
@@ -205,11 +224,13 @@ export default function UserProfile() {
             <span className="text-sm text-gray-500">حالة الحساب</span>
             <span
               className={`font-medium py-1 px-2 rounded-full w-fit ${
-                user?.status === "approved"
-                  ? "bg-green-100 text-green-600"
-                  : user?.status === "pending"
-                  ? "bg-yellow-100 text-yellow-600"
-                  : "bg-red-100 text-red-600"
+                isClient
+                  ? user?.status === "approved"
+                    ? "bg-green-100 text-green-600"
+                    : user?.status === "pending"
+                    ? "bg-yellow-100 text-yellow-600"
+                    : "bg-red-100 text-red-600"
+                  : "bg-gray-100 text-gray-600"
               }`}
             >
               {isClient

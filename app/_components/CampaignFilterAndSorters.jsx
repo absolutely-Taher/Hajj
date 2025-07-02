@@ -93,8 +93,8 @@ function CampaignFilterAndSorters({ openFilter, setOpenFilter, priceRange }) {
   const sortOptions = [
     { value: "price-asc", label: "السعر: من الأقل إلى الأعلى" },
     { value: "price-desc", label: "السعر: من الأعلى إلى الأقل" },
-    { value: "rating-desc", label: "التقييم: من الأعلى إلى الأقل" },
-    { value: "rating-asc", label: "التقييم: من الأقل إلى الأعلى" },
+    // { value: "rating-desc", label: "التقييم: من الأعلى إلى الأقل" },
+    // { value: "rating-asc", label: "التقييم: من الأقل إلى الأعلى" },
     { value: "name-asc", label: "الاسم: أ-ي" },
     { value: "name-desc", label: "الاسم: ي-أ" },
     { value: "date-desc", label: "الأحدث أولاً" },
@@ -114,9 +114,9 @@ function CampaignFilterAndSorters({ openFilter, setOpenFilter, priceRange }) {
   return (
     <aside
       aria-label="خيارات الفلترة"
-      className={`bg-white p-4 fixed z-87 top-0 right-0 md:translate-x-0 ${
+      className={`bg-white p-4 fixed mt-20 z-87 top-0 right-0 md:translate-x-0 ${
         openFilter ? "" : "translate-x-full"
-      } transition-transform transition-300 h-screen max-w-60 md:sticky md:top-24 md:h-screen shadow-md rounded-lg overflow-hidden overflow-y-auto`}
+      } transition-transform transition-300 h-screen max-w-60 md:sticky md:mt-0 md:top-24 md:h-screen shadow-md rounded-lg overflow-hidden overflow-y-auto`}
       role="complementary"
     >
       <section className="flex items-center justify-between mb-3">
@@ -150,13 +150,13 @@ function CampaignFilterAndSorters({ openFilter, setOpenFilter, priceRange }) {
         <div className="py-3">
           <input
             type="range"
-            min={priceRange?.min || 0}
-            max={priceRange?.max || 1000}
+            min={Math.floor(priceRange?.min) || 0}
+            max={Math.ceil(priceRange?.max) || 1000}
             value={localFilters.maxPrice}
             onChange={(e) => handlePriceRangeChange("maxPrice", e.target.value)}
             className="w-full accent-primary-500"
-            aria-valuemin={priceRange?.min || 0}
-            aria-valuemax={priceRange?.max || 1000}
+            aria-valuemin={Math.floor(priceRange?.min) || 0}
+            aria-valuemax={Math.ceil(priceRange?.max) || 1000}
             aria-valuenow={localFilters.maxPrice}
             aria-label="أقصى سعر"
           />
@@ -166,8 +166,8 @@ function CampaignFilterAndSorters({ openFilter, setOpenFilter, priceRange }) {
               <input
                 type="number"
                 placeholder="0"
-                min={priceRange?.min || 0}
-                max={localFilters.maxPrice}
+                min={Math.floor(priceRange?.min) || 0}
+                max={Math.ceil(localFilters.maxPrice)}
                 value={localFilters.minPrice}
                 onChange={(e) =>
                   handlePriceRangeChange("minPrice", e.target.value)
@@ -184,8 +184,8 @@ function CampaignFilterAndSorters({ openFilter, setOpenFilter, priceRange }) {
               <input
                 type="number"
                 placeholder="1000"
-                min={localFilters.minPrice}
-                max={priceRange?.max || 1000}
+                min={Math.floor(localFilters.minPrice)}
+                max={Math.ceil(priceRange?.max) || 1000}
                 value={localFilters.maxPrice}
                 onChange={(e) =>
                   handlePriceRangeChange("maxPrice", e.target.value)

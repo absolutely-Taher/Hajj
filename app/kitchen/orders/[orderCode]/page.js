@@ -1,13 +1,12 @@
+import OrderProgressTimeline from "@/app/_components/OrderProgressTimeline";
 import PayButton from "@/app/_components/PayButton";
 import { getOrderByCode } from "@/app/_lib/api/kitchenOrderAPI";
+import { getStatusInfo } from "@/app/_lib/utils/helpers";
 import {
   faBan,
-  faBuilding,
-  faCalendarAlt,
   faCheckCircle,
   faChevronLeft,
   faClock,
-  faClockRotateLeft,
   faLocationDot,
   faPhone,
   faTruck,
@@ -34,41 +33,6 @@ const statusMap = {
     icon: faBan,
     text: "غير مدفوع",
   },
-};
-
-const getStatusInfo = (status) => {
-  switch (status) {
-    case "pending":
-      return {
-        color: "bg-yellow-100 text-yellow-700",
-        icon: faClockRotateLeft,
-        text: "قيد الانتظار",
-      };
-    case "shipped":
-      return {
-        color: "bg-blue-100 text-blue-700",
-        icon: faTruck,
-        text: "خارج للتوصيل",
-      };
-    case "delivered":
-      return {
-        color: "bg-green-100 text-green-700",
-        icon: faCheckCircle,
-        text: "تم التسليم",
-      };
-    case "cancelled":
-      return {
-        color: "bg-red-100 text-red-700",
-        icon: faBan,
-        text: "تم الرفض",
-      };
-    default:
-      return {
-        color: "bg-gray-100 text-gray-700",
-        icon: faClockRotateLeft,
-        text: "قيد الانتظار",
-      };
-  }
 };
 
 export default async function Page({ params }) {
@@ -116,14 +80,16 @@ export default async function Page({ params }) {
 
   return (
     <div className="px-4 ssm:px-0 py-6" role="main">
-      <Link
-        href="/kitchen/orders"
-        className="flex items-center gap-1 mb-2 text-primary-400 hover:underline text-sm"
-        aria-label="رجوع لقائمة المشتريات"
-      >
-        <span>رجوع لقائمة المشتريات</span>
-        <FontAwesomeIcon icon={faChevronLeft} />
-      </Link>
+      <nav>
+        <Link
+          href="/kitchen/orders"
+          className="flex items-center gap-1 mb-2 text-primary-400 hover:underline text-sm"
+          aria-label="رجوع لقائمة المشتريات"
+        >
+          <span>رجوع لقائمة المشتريات</span>
+          <FontAwesomeIcon icon={faChevronLeft} />
+        </Link>
+      </nav>
 
       {/* Header Section */}
       <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
@@ -152,6 +118,8 @@ export default async function Page({ params }) {
           )}
         </div>
       </header>
+
+      {order.isPaid && <OrderProgressTimeline currentStatus={status} />}
 
       {/* Main Content Grid */}
       <main className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -324,7 +292,7 @@ export default async function Page({ params }) {
         </div>
 
         {/* Sidebar */}
-        <div className="space-y-6">
+        <aside className="space-y-6">
           {/* Order Summary */}
           <section
             className="bg-white rounded-lg shadow-sm p-6"
@@ -411,36 +379,31 @@ export default async function Page({ params }) {
             >
               عنوان التوصيل
             </h2>
-            <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <FontAwesomeIcon
-                  icon={faLocationDot}
-                  className="text-primary-500 mt-1"
-                  aria-hidden="true"
-                />
-                <div>
-                  <p className="font-medium text-secondary-800">
-                    {order.shippingAddressData?.street || "-"}
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    {order.shippingAddressData?.building || "-"} -{" "}
-                    {order.shippingAddressData?.floor || "-"} -{" "}
-                    {order.shippingAddressData?.apartment || "-"}
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    {order.shippingAddressData?.city || "-"},{" "}
-                    {order.shippingAddressData?.state || "-"}
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    {order.shippingAddressData?.postal_code || "-"}
-                  </p>
-                </div>
+
+            <div className="flex items-start gap-3">
+              <FontAwesomeIcon
+                icon={faLocationDot}
+                className="text-primary-500 mt-1"
+                aria-hidden="true"
+              />
+              <div>
+                <p className="font-medium text-secondary-800">
+                  {order.shippingAddressData?.district || "-"},{" "}
+                  {order.shippingAddressData?.street || "-"}
+                </p>
+                <p className="text-sm text-gray-600">
+                  {order.shippingAddressData?.state || "-"},{" "}
+                  {order.shippingAddressData?.city || "-"}
+                </p>
+                <p className="text-sm text-gray-600">
+                  {order.shippingAddressData?.postal_code || "-"}
+                </p>
               </div>
             </div>
           </section>
 
           {/* Order Details */}
-          <section
+          {/* <section
             className="bg-white rounded-lg shadow-sm p-6"
             aria-labelledby="details-heading"
           >
@@ -480,8 +443,8 @@ export default async function Page({ params }) {
                 </div>
               </div>
             </div>
-          </section>
-        </div>
+          </section> */}
+        </aside>
       </main>
     </div>
   );

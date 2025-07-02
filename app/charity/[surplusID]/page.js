@@ -107,22 +107,20 @@ export default async function Page({ params }) {
             </h2>
 
             <div className="flex items-center gap-4 mb-6">
-              <div>
-                <h3 className="font-bold text-xl text-secondary-800">
-                  {user.name}
-                </h3>
-                <div
-                  className={`w-fit text-xs space-x-1 px-2 py-1 bg-green-100 text-green-700 rounded-full ${
-                    user.role === "supplier" ? "" : ""
-                  }`}
-                >
-                  <FontAwesomeIcon
-                    icon={user.role === "supplier" ? faTruck : faStore}
-                  />
-                  <span className="font-semibold ml-1">
-                    {user.role === "supplier" ? "مورد" : "مركز إعاشة"}
-                  </span>
-                </div>
+              <h3 className="font-bold text-xl text-secondary-800">
+                {user.name}
+              </h3>
+              <div
+                className={`w-fit text-xs space-x-1 px-2 py-1 bg-green-100 text-green-700 rounded-full ${
+                  user.role === "Supplier" ? "" : ""
+                }`}
+              >
+                <FontAwesomeIcon
+                  icon={user.role === "Supplier" ? faTruck : faStore}
+                />
+                <span className="font-semibold ml-1">
+                  {user.role === "Supplier" ? "مورد" : "مركز إعاشة"}
+                </span>
               </div>
             </div>
 

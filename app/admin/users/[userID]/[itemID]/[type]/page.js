@@ -59,43 +59,43 @@ export default async function Page({ params }) {
       {/* Header */}
       <header className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b pb-6">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">
-            {item.title}
-          </h1>
+          <span className="flex flex-wrap items-center gap-3 mb-2">
+            <h1 className="text-3xl font-bold text-gray-900">{item.title}</h1>
+            <div className="flex flex-wrap gap-2">
+              {item.isActive !== undefined && (
+                <span
+                  className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                    item.isActive
+                      ? "bg-green-100 text-green-700"
+                      : "bg-gray-200 text-gray-500"
+                  }`}
+                >
+                  {item.isActive ? "نشط" : "غير نشط"}
+                </span>
+              )}
+              {item.isDeleted && (
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">
+                  محذوف
+                </span>
+              )}
+              {item.sales !== undefined && (
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">
+                  مبيعات: {item.sales}
+                </span>
+              )}
+              {/* {item.rating !== undefined && (
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-700">
+                تقييم: {item.rating}
+              </span>
+            )} */}
+            </div>
+          </span>
           {item.desc && (
             <p className="text-gray-700 text-lg mb-1">{item.desc}</p>
           )}
           {item.description && (
             <p className="text-gray-700 text-lg mb-1">{item.description}</p>
           )}
-          <div className="flex flex-wrap gap-2 mt-2">
-            {item.isActive !== undefined && (
-              <span
-                className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                  item.isActive
-                    ? "bg-green-100 text-green-700"
-                    : "bg-gray-200 text-gray-500"
-                }`}
-              >
-                {item.isActive ? "نشط" : "غير نشط"}
-              </span>
-            )}
-            {item.isDeleted && (
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">
-                محذوف
-              </span>
-            )}
-            {item.sales !== undefined && (
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">
-                مبيعات: {item.sales}
-              </span>
-            )}
-            {/* {item.rating !== undefined && (
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-700">
-                تقييم: {item.rating}
-              </span>
-            )} */}
-          </div>
         </div>
 
         <div className="flex flex-col gap-2 text-sm text-gray-500">
@@ -131,7 +131,12 @@ export default async function Page({ params }) {
             تفاصيل {itemType}
           </h2>
 
-          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
+          <dl
+            className={
+              itemType !== "surplus" &&
+              "grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3"
+            }
+          >
             {item.appliedPrice !== undefined && (
               <div className="flex justify-between">
                 <dt className="font-semibold text-gray-700">السعر:</dt>
@@ -177,8 +182,12 @@ export default async function Page({ params }) {
               </div>
             )}
             {itemType === "surplus" && item.userData && (
-              <div className="flex justify-between">
-                <dt className="font-semibold text-gray-700">اسم المورد:</dt>
+              <div className="flex gap-x-4 gap-y-1 flex-wrap">
+                <dt className="font-semibold text-gray-700">
+                  اسم{" "}
+                  {item.userData.role === "Kitchen" ? "مركز الإعاشة" : "المورد"}
+                  :
+                </dt>
                 <dd>{item.userData.name}</dd>
               </div>
             )}

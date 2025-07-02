@@ -33,12 +33,17 @@ export async function deleteProductFromKitchenCartAction(_, formData) {
   const resData = await deleteProductFromKitchenCart(productID);
 
   if (!resData.success) {
+    return {
+      error: resData.message,
+      message: "",
+    };
   }
 
-  revalidatePath("/kitchen/cart");
-  revalidatePath("/kitchen/supplies");
+  revalidatePath("/kitchen", "layout");
+  revalidatePath("/kitchen/cart", "page");
+  revalidatePath("/kitchen/supplies", "page");
   if (slug) {
-    revalidatePath(`/kitchen/supplies/${slug}`);
+    revalidatePath(`/kitchen/supplies/${slug}`, "page");
   }
 
   return {

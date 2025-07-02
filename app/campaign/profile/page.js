@@ -51,11 +51,19 @@ export default function Page() {
   );
   const [phone, setPhone] = useState(user?.phone || "جاري التحميل ...");
   const [country, setCountry] = useState(
-    { value: user?.country, label: countryList[user?.country] ?? "السعودية" } ||
-      "جاري التحميل ..."
+    {
+      value: user?.country.trim(),
+      label:
+        countryList?.find((country) => country.value === user?.country.trim())
+          ?.label ?? "السعودية",
+    } || "جاري التحميل ..."
   );
   const [dateJoined, setDateJoined] = useState("");
   const [dateUpdated, setDateUpdated] = useState("");
+
+  console.log(
+    countryList.find((country) => country.value === user?.country)?.label
+  );
 
   // Use reducer for form state management
   const [formState, dispatch] = useReducer(formStateReducer, {
@@ -98,14 +106,13 @@ export default function Page() {
     formData.delete("email");
 
     formData.append("pilgrimsCount", pilgrimsCount);
-    formData.append("country", country.value);
+    formData.append("country", country.value + " ");
     formData.append("name", name);
     formData.append("phone", phone);
     formData.append("pilgrimsCount", pilgrimsCount);
 
     if (user?.country !== "SA" && country.value === "SA") {
       formData.append("isChangingToSaudi", true);
-      console.log("isChangingToSaudi: true");
 
       formData.delete("commercialRegistery");
       commercialRegistery.forEach((file) => {
@@ -247,7 +254,7 @@ export default function Page() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-center">
           <Input
             name="name"
             id="name"
@@ -293,7 +300,7 @@ export default function Page() {
             </div>
           ) : (
             <CountryDropdownInput
-              value={country}
+              value={{ value: country.value, label: country.label }}
               onChange={setCountry}
               error={formState.error?.country?.errors?.[0]}
             />

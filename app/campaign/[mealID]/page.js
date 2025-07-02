@@ -8,9 +8,7 @@ import {
   faBoxOpen,
   faCalendarDay,
   faClock,
-  faCreditCard,
   faMapPin,
-  faStar,
   faUser,
   faUtensils,
 } from "@fortawesome/free-solid-svg-icons";
@@ -149,13 +147,6 @@ export default async function Page({ params }) {
             <h1 className="text-2xl font-bold text-secondary-800 mb-2">
               {meal.title}
             </h1>
-
-            <div className="flex items-center gap-2 text-sm text-gray-600">
-              <FontAwesomeIcon icon={faStar} className="text-amber-400" />
-              <span className="text-sm text-gray-600">
-                {meal.kitchenData.rating || 0}/5
-              </span>
-            </div>
           </header>
 
           {/* Pricing */}
@@ -238,23 +229,6 @@ export default async function Page({ params }) {
 
           {/* Order Box */}
           <AddItemToCart item={meal} role="campaign" />
-
-          {/* Payment Methods */}
-          <section className="mt-4">
-            <h3 className="text-sm font-semibold text-gray-700 mb-3">
-              طرق الدفع المقبولة
-            </h3>
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1 text-gray-600">
-                <FontAwesomeIcon icon={faCreditCard} />
-                <span className="text-sm">بطاقة ائتمان</span>
-              </div>
-              <div className="flex items-center gap-1 text-gray-600">
-                <FontAwesomeIcon icon={faCreditCard} />
-                <span className="text-sm">الدفع عند الاستلام</span>
-              </div>
-            </div>
-          </section>
         </aside>
       </div>
 

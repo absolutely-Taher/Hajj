@@ -49,7 +49,7 @@ function AdminUsersChart() {
           <FontAwesomeIcon icon={faUsers} className="text-green-600 ml-2" />{" "}
           إجمالي عدد المستخدمين
         </h3>
-        <span className="">{data.length} مستخدمين</span>
+        <span className="">{system.allUsers} مستخدمين</span>
       </div>
 
       <ResponsiveContainer width="100%" maxHeight={300}>

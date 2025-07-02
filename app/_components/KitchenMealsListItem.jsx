@@ -5,12 +5,12 @@ import {
   faEdit,
   faTrash,
   faUtensils,
+  faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
 import Link from "next/link";
-import { useState } from "react";
-import { useFormStatus } from "react-dom";
+import { useActionState, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { deleteMealAction } from "../_lib/actions/meals-action";
 import AddEditMealForm from "./AddEditMealForm";
@@ -24,17 +24,17 @@ function KitchenMealsListItem({ meal }) {
   const images = meal.images.map((image) => image.secure_url);
 
   return (
-    <li className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100">
+    <li className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 flex flex-col">
       {/* Meal Image with carousel */}
       <ImageSlider images={images} discount={meal.discount} />
 
       {/* Meal Info */}
-      <div className="p-4 space-y-3">
+      <div className="p-4 space-y-3 grow flex flex-col">
         <div className="flex flex-wrap gap-2 justify-between items-center">
           <h3 className="font-bold text-lg text-secondary-800">{meal.title}</h3>
         </div>
 
-        <p className="text-sm text-gray-600 line-clamp-2">{meal.desc}</p>
+        <p className="text-sm text-gray-600 line-clamp-2 grow">{meal.desc}</p>
 
         {/* Price and discount */}
         <div className="flex justify-between items-center">
@@ -149,17 +149,7 @@ function KitchenMealsListItem({ meal }) {
               </Modal.Body>
             </Modal>
 
-            <form
-              onSubmit={async (e) => {
-                e.preventDefault();
-                const res = await deleteMealAction(meal.slug);
-
-                if (res.message) toast.success(res.message);
-                if (res.error) toast.success(res.error);
-              }}
-            >
-              <DeleteButon />
-            </form>
+            <DeleteButon mealID={meal.slug} />
           </div>
         </div>
       </div>
@@ -167,22 +157,75 @@ function KitchenMealsListItem({ meal }) {
   );
 }
 
-function DeleteButon() {
-  const { pending } = useFormStatus();
+function DeleteButon({ mealID }) {
+  const [formState, formAction, isPending] = useActionState(deleteMealAction, {
+    error: "",
+    message: "",
+  });
+  const [openModal, setOpenModal] = useState(false);
+
+  const { error, message } = formState;
+
+  function onSubmit(formData) {
+    formData.append("mealID", mealID);
+
+    formAction(formData);
+  }
+
+  useEffect(() => {
+    if (message) {
+      toast.success(message);
+      setOpenModal(false);
+    } else if (error) toast.error(error);
+  }, [message, error]);
 
   return (
-    <Button
-      type="custom"
-      size="sm"
-      disabled={pending}
-      classes={
-        pending
-          ? "bg-gray-50 text-gray-600 hover:bg-gray-100"
-          : "bg-red-50 text-red-600 hover:bg-red-100"
-      }
-    >
-      <FontAwesomeIcon icon={faTrash} />
-    </Button>
+    <>
+      <Button
+        type="custom"
+        onClick={() => setOpenModal(true)}
+        size="sm"
+        disabled={isPending}
+        classes={
+          isPending
+            ? "bg-gray-50 text-gray-600 hover:bg-gray-100"
+            : "bg-red-50 text-red-600 hover:bg-red-100"
+        }
+      >
+        <FontAwesomeIcon icon={faTrash} />
+      </Button>
+
+      <Modal isOpen={openModal} onClose={() => setOpenModal(false)}>
+        <Modal.Header>
+          <h2 className="text-2xl font-bold text-primary-500 text-center">
+            تأكيد حذف الوجبة
+          </h2>
+        </Modal.Header>
+        <Modal.Body>
+          <p className="w-fit mx-auto p-6 text-2xl text-gray-700">
+            هل أنت متأكد من حذف الوجبة؟
+          </p>
+        </Modal.Body>
+        <Modal.Footer>
+          <form action={onSubmit} className="flex gap-2">
+            <Button onClick={() => console.log("TEST")} disabled={isPending}>
+              <FontAwesomeIcon icon={faXmark} className="ml-2" />
+              تأكيد
+            </Button>
+
+            <Button
+              buttonType="button"
+              onClick={() => setOpenModal(false)}
+              disabled={isPending}
+              type="danger"
+            >
+              <FontAwesomeIcon icon={faXmark} className="ml-2" />
+              إلغاء
+            </Button>
+          </form>
+        </Modal.Footer>
+      </Modal>
+    </>
   );
 }
 

@@ -1,4 +1,3 @@
-import Button from "@/app/_components/Button";
 import UpdateUserRequestButton from "@/app/_components/UpdateUserRequestButton";
 import { getUserRequest } from "@/app/_lib/api/adminAPI";
 import {
@@ -8,6 +7,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 const roleMap = {
   Campaign: "حملة",
@@ -152,6 +152,7 @@ export default async function Page({ params }) {
   const user = response.data;
 
   if (!user) {
+    redirect("/admin/new-users");
     return (
       <div className="p-8 text-center text-gray-500">
         <h1 className="text-2xl font-bold">لم يتم العثور على الطلب</h1>
@@ -222,7 +223,9 @@ export default async function Page({ params }) {
             {user.isVerified ? "موثق" : "غير موثق"}
           </span> */}
 
-          <UpdateUserRequestButton requestID={userID} status={user.status} />
+          {status === "pending" && (
+            <UpdateUserRequestButton requestID={userID} status={user.status} />
+          )}
         </div>
       </header>
 
@@ -245,18 +248,11 @@ export default async function Page({ params }) {
       )}
 
       {/* Admin Notes Section */}
-      <div className="bg-white border border-gray-200 rounded-lg p-6">
-        <h2 className="text-xl font-bold text-gray-800">ملاحظات الإدارة</h2>
-        <div className="mt-4">
-          <textarea
-            className="w-full border border-gray-300 rounded-md p-3 h-32 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent transition"
-            placeholder="أضف ملاحظات داخلية عن هذا الطلب..."
-          ></textarea>
+      {user.rejectionReason && (
+        <div className="bg-red-100 text-red-600 border border-red-600 rounded-lg p-6 text-center">
+          سبب آخر رفض: <span className="font-bold">{user.rejectionReason}</span>
         </div>
-        <div className="mt-3 flex justify-end">
-          <Button>حفظ الملاحظات</Button>
-        </div>
-      </div>
+      )}
     </div>
   );
 }

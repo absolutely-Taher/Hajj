@@ -115,7 +115,12 @@ function renderDocs(requestedData, currentData, role) {
   );
 }
 
-function renderFields(data, role) {
+function renderFields(data, role, countryList) {
+  const country =
+    role === "Campaign"
+      ? countryList?.find((country) => data?.country === country.value)?.label
+      : null;
+
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
       <UserField label="الاسم" value={data?.name} icon={faUser} />
@@ -130,7 +135,7 @@ function renderFields(data, role) {
         <UserField label="العنوان" value={data?.address} icon={faUser} />
       )}
       {data?.country && (
-        <UserField label="الدولة" value={data?.country} icon={faUser} />
+        <UserField label="الدولة" value={country} icon={faUser} />
       )}
       {data?.pilgrimsCount && (
         <UserField
@@ -143,7 +148,7 @@ function renderFields(data, role) {
   );
 }
 
-function NewUserListItem({ user }) {
+function NewUserListItem({ user, countryList }) {
   const {
     status,
     type,
@@ -218,7 +223,7 @@ function NewUserListItem({ user }) {
               <h3 className="text-base font-semibold text-blue-700 mb-2">
                 البيانات المطلوبة
               </h3>
-              {renderFields(requestedData, role)}
+              {renderFields(requestedData, role, countryList)}
               {renderDocs(requestedData, null, role)}
             </section>
           </div>
@@ -230,7 +235,9 @@ function NewUserListItem({ user }) {
         )}
 
         <footer className="flex flex-wrap gap-2 mt-4">
-          <UpdateUserRequestButton requestID={user._id} status={user.status} />
+          {user.status === "pending" && (
+            <UpdateUserRequestButton requestID={user._id} />
+          )}
 
           <Link href={`/admin/new-users/${user._id}`}>
             <Button

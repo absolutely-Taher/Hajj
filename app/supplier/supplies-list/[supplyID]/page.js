@@ -1,4 +1,3 @@
-import AddProductToCart from "@/app/_components/AddItemToCart";
 import Button from "@/app/_components/Button";
 import ImageSlider from "@/app/_components/ImageSlider";
 import { getProduct } from "@/app/_lib/api/productAPI";
@@ -6,8 +5,8 @@ import {
   faArrowLeft,
   faBoxesPacking,
   faBoxOpen,
+  faCartShopping,
   faCircleCheck,
-  faCreditCard,
   faSackDollar,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -152,22 +151,13 @@ export default async function Page({ params }) {
           </div>
 
           {/* Order Actions */}
-          <div className="space-y-3">
-            <Button type="primary" className="w-full justify-center">
-              طلب المنتج
-            </Button>
-
-            <AddProductToCart />
-          </div>
-
-          {/* Payment Methods */}
-          <div className="mt-6 pt-6 border-t border-gray-200">
-            <div className="text-sm text-gray-500 mb-2">طرق الدفع المقبولة</div>
-            <div className="flex items-center gap-2">
-              <FontAwesomeIcon icon={faCreditCard} className="text-gray-400" />
-              <span className="text-sm text-gray-600">الدفع عند الاستلام</span>
-            </div>
-          </div>
+          <Button
+            type="custom"
+            classes="w-full flex justify-center items-center gap-2 text-white font-bold py-2 rounded-full shadow-md transition-colors bg-primary-500 hover:bg-primary-600"
+          >
+            <FontAwesomeIcon icon={faCartShopping} className="ml-2" />
+            <span>أضف المنتج إلى السلة</span>
+          </Button>
         </div>
 
         {supply.adminNotes && (

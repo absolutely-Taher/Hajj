@@ -2,18 +2,39 @@
 
 import { faEye, faEyeSlash, faLock } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useReducer, useState } from "react";
 import { toast } from "react-toastify";
 import { updateUserPasswordAction } from "../_lib/actions/auth-action";
 import Button from "./Button";
 import Spinner from "./Spinner";
+
+// Form state reducer
+const formStateReducer = (state, action) => {
+  switch (action.type) {
+    case "SET_MESSAGE":
+      return { ...state, message: action.payload, error: {} };
+    case "SET_ERROR":
+      return { ...state, error: action.payload, message: "" };
+    case "RESET":
+      return { ...state, message: "", error: {} };
+    default:
+      return state;
+  }
+};
 
 function UpdateUserPassword() {
   const [oldPassword, setOldPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [confirmError, setConfirmError] = useState("");
-  const [formState, formAction, isPending] = useActionState(
+
+  // useReducer for form state
+  const [formState, dispatch] = useReducer(formStateReducer, {
+    error: {},
+    message: "",
+  });
+
+  const [actionState, formAction, isPending] = useActionState(
     updateUserPasswordAction,
     {
       error: {},
@@ -21,25 +42,37 @@ function UpdateUserPassword() {
     }
   );
 
-  const { error, message } = formState;
+  const { error, message } = actionState;
 
   // Show toast and clear messages
   useEffect(() => {
-    if (error.message) {
+    if (message) {
+      dispatch({ type: "SET_MESSAGE", payload: message });
+    }
+    if (error && Object.keys(error).length) {
+      dispatch({ type: "SET_ERROR", payload: error });
+    }
+  }, [message, error]);
+
+  useEffect(() => {
+    if (formState.error.message) {
       toast.error(
-        typeof error.message === "string" ? error.message : "حدث خطأ ما"
+        typeof formState.error.message === "string"
+          ? formState.error.message
+          : "حدث خطأ ما"
       );
+    }
+    if (formState.message) {
+      toast.success(formState.message);
       setOldPassword("");
       setNewPassword("");
       setConfirmPassword("");
     }
-    if (message) {
-      toast.success(message);
+    // Reset local form state
+    if (formState.message || formState.error.message) {
+      dispatch({ type: "RESET" });
     }
-
-    formState.error = {};
-    formState.message = "";
-  }, [error, message, formState]);
+  }, [formState.message, formState.error]);
 
   function onSubmit(formData) {
     setConfirmError("");
@@ -74,13 +107,13 @@ function UpdateUserPassword() {
         <OldPasswordField
           oldPassword={oldPassword}
           setOldPassword={setOldPassword}
-          error={error?.oldPassword?.errors?.[0] ?? ""}
+          error={formState.error?.oldPassword?.errors?.[0] ?? ""}
         />
 
         <NewPasswordField
           newPassword={newPassword}
           setNewPassword={setNewPassword}
-          error={error?.newPassword?.errors?.[0] ?? ""}
+          error={formState.error?.newPassword?.errors?.[0] ?? ""}
         />
 
         <ConfirmPasswordField

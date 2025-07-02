@@ -6,12 +6,15 @@ import { useActionState, useEffect } from "react";
 import { toast } from "react-toastify";
 import { deleteProductFromKitchenCartAction } from "../_lib/actions/productCart-action";
 
-function ProductsCartListItem({ item, product, onClick }) {
+function ProductsCartListItem({ product, onClick }) {
   return (
-    <li key={product.id} className="flex justify-between items-center">
+    <li
+      key={product.id}
+      className="hover:bg-gray-100 flex justify-between items-center"
+    >
       <Link
         href={`/kitchen/supplies/${product.slug}`}
-        className="hover:bg-gray-100 flex items-center gap-3 p-3"
+        className="flex items-center gap-3 p-3"
         onClick={onClick}
       >
         <Image
@@ -32,13 +35,13 @@ function ProductsCartListItem({ item, product, onClick }) {
           <div className="text-sm font-bold text-primary-500 mt-1">
             <span>{product.appliedPrice} ر.س</span>
             <span className="text-xs text-gray-500 mr-1 align-bottom">
-              {item.quantity || 1}x
+              {product.quantity || 1}x
             </span>
           </div>
         </div>
       </Link>
 
-      <DeleteProductForm productID={product.id} />
+      <DeleteProductForm productID={product.productId} />
     </li>
   );
 }
@@ -49,18 +52,19 @@ function DeleteProductForm({ productID }) {
     {
       id: productID,
 
-      error: {},
+      error: "",
       message: "",
     }
   );
 
-  const { message } = formState;
+  const { message, error } = formState;
 
   useEffect(
     function () {
       if (message) toast.success(message);
+      if (error) toast.error(error);
     },
-    [message]
+    [message, error]
   );
 
   function onAddToCart(formState) {

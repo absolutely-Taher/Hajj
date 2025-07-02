@@ -1,8 +1,8 @@
 "use client";
 
 import {
-  faBuilding,
   faLocationDot,
+  faMailBulk,
   faMapLocationDot,
   faPhone,
   faUser,
@@ -42,12 +42,24 @@ export default function AddressPicker({ addresses, addressID, setAddressID }) {
                   </span>
                 </h3>
 
-                <div className="flex items-center gap-2">
-                  <FontAwesomeIcon
-                    icon={faPhone}
-                    className="text-sm text-primary-500"
-                  />
-                  <span className="text-gray-600">{address.phone_number}</span>
+                <div className="flex items-center gap-3">
+                  <p className="flex items-center gap-1">
+                    <FontAwesomeIcon
+                      icon={faPhone}
+                      className="text-sm text-primary-500"
+                    />
+                    <span className="text-gray-600">
+                      {address.phone_number}
+                    </span>
+                  </p>
+
+                  <p className="flex items-center gap-1">
+                    <FontAwesomeIcon
+                      icon={faMailBulk}
+                      className="text-sm text-primary-500"
+                    />
+                    <span className="text-gray-600">{address.postal_code}</span>
+                  </p>
                 </div>
               </div>
 
@@ -57,17 +69,8 @@ export default function AddressPicker({ addresses, addressID, setAddressID }) {
                     icon={faLocationDot}
                     className="text-primary-500"
                   />
-                  <span>شارع: {address.street}</span>
-                </p>
-
-                <p className="flex items-center gap-1">
-                  <FontAwesomeIcon
-                    icon={faBuilding}
-                    className="text-primary-500"
-                  />
                   <span>
-                    مبنى: {address.building} - طابق: {address.floor} - شقة:
-                    {address.apartment}
+                    شارع: {address.state}, {address.city}
                   </span>
                 </p>
 
@@ -77,7 +80,7 @@ export default function AddressPicker({ addresses, addressID, setAddressID }) {
                     className="text-primary-500"
                   />
                   <span>
-                    {address.city}, {address.state} {/* address.postal_code */}
+                    {address.district}, {address.street}
                   </span>
                 </p>
               </div>

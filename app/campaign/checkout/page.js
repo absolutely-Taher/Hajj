@@ -9,9 +9,23 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useReducer, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
+
+// Form state reducer
+const formStateReducer = (state, action) => {
+  switch (action.type) {
+    case "SET_MESSAGE":
+      return { ...state, message: action.payload, error: "" };
+    case "SET_ERROR":
+      return { ...state, error: action.payload, message: "" };
+    case "RESET":
+      return { ...state, message: "", error: "" };
+    default:
+      return state;
+  }
+};
 
 export default function Page() {
   const router = useRouter();
@@ -23,29 +37,6 @@ export default function Page() {
   // Selection state
   const [selectedKitchenId, setSelectedKitchenId] = useState(
     cart?.meals?.[0]?.kitchenId ?? null
-  );
-  const [selectedMeals, setSelectedMeals] = useState(new Set());
-
-  const [formState, formAction, isPending] = useActionState(createOrderAction, {
-    error: "",
-    message: "",
-
-    orderCode: "",
-  });
-
-  const { error, message, orderCode } = formState;
-
-  useEffect(
-    function () {
-      if (message) {
-        toast.success(message);
-        router.push(`/campaign/orders/${orderCode}`);
-      } else if (error) toast.error(error);
-
-      formState.message = "";
-      formState.error = "";
-    },
-    [message, error, orderCode, formState, router]
   );
 
   // Group meals by kitchen
@@ -78,25 +69,59 @@ export default function Page() {
 
   const kitchenGroups = Object.values(groupedMeals);
 
+  const [selectedMeals, setSelectedMeals] = useState(() => {
+    const kitchenGroup = groupedMeals[selectedKitchenId];
+    if (kitchenGroup) {
+      return new Set(kitchenGroup.meals.map(({ meal }) => meal._id));
+    }
+    return new Set();
+  });
+
+  // useReducer for form state
+  const [formStateLocal, dispatch] = useReducer(formStateReducer, {
+    error: "",
+    message: "",
+    orderCode: "",
+  });
+
+  const [formState, formAction, isPending] = useActionState(createOrderAction, {
+    error: "",
+    message: "",
+    orderCode: "",
+  });
+
+  const { error, message, orderCode } = formState;
+
+  useEffect(
+    function () {
+      if (message) {
+        toast.success(message);
+        router.push(`/campaign/orders/${orderCode}`);
+      } else if (error) toast.error(error);
+
+      // Replace direct mutation with reducer
+      if (message) dispatch({ type: "SET_MESSAGE", payload: message });
+      if (error) dispatch({ type: "SET_ERROR", payload: error });
+      if (message || error) dispatch({ type: "RESET" });
+    },
+    [message, error, orderCode, router]
+  );
+
   // Handle kitchen selection (only one kitchen at a time)
   const handleKitchenSelection = (kitchenId) => {
-    if (selectedKitchenId === kitchenId) {
-      // Deselect if already selected
-      setSelectedKitchenId(null);
-      setSelectedMeals(new Set());
-    } else {
-      // Select new kitchen and deselect previous
-      setSelectedKitchenId(kitchenId);
+    if (selectedKitchenId === kitchenId) return;
 
-      // Select all meals from this kitchen
-      const kitchenGroup = groupedMeals[kitchenId];
-      if (kitchenGroup) {
-        const newSelectedMeals = new Set();
-        kitchenGroup.meals.forEach(({ meal }) => {
-          newSelectedMeals.add(meal._id);
-        });
-        setSelectedMeals(newSelectedMeals);
-      }
+    // Select new kitchen and deselect previous
+    setSelectedKitchenId(kitchenId);
+
+    // Select all meals from this kitchen
+    const kitchenGroup = groupedMeals[kitchenId];
+    if (kitchenGroup) {
+      const newSelectedMeals = new Set();
+      kitchenGroup.meals.forEach(({ meal }) => {
+        newSelectedMeals.add(meal._id);
+      });
+      setSelectedMeals(newSelectedMeals);
     }
   };
 

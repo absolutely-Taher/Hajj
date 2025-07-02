@@ -75,7 +75,7 @@ function AddEditSupplyForm({ onSubmit, supply = null }) {
 
   return (
     <form
-      className="p-8 rtl"
+      className="p-8 rtl max-h-[80vh] overflow-y-auto"
       action={handleSubmit}
       noValidate
       aria-label="إضافة منتج جديد"

@@ -48,6 +48,7 @@ export default function CampainSignup({ currentStep, steps, setStep }) {
       if (
         error?.email ||
         error?.name ||
+        error?.address ||
         error?.phone ||
         error?.password ||
         error?.confirmPassword
@@ -122,7 +123,6 @@ function PersonalInfo({ state }) {
           error={error?.name?.errors?.[0]}
           classes="w-full"
           autoComplete="name"
-          required
           containerClasses="grow"
         />
         <Input
@@ -135,7 +135,6 @@ function PersonalInfo({ state }) {
           error={error?.email?.errors?.[0]}
           classes="w-full"
           autoComplete="email"
-          required
           containerClasses="grow"
         />
       </div>
@@ -150,7 +149,6 @@ function PersonalInfo({ state }) {
         error={error?.address?.errors?.[0]}
         classes="w-full"
         autoComplete="address"
-        required
       />
       <Input
         type="phone"
@@ -162,7 +160,6 @@ function PersonalInfo({ state }) {
         error={error?.phone?.errors?.[0]}
         classes="w-full"
         autoComplete="phone"
-        required
       />
       <Input
         type="password"
@@ -174,7 +171,6 @@ function PersonalInfo({ state }) {
         error={error?.password?.errors?.[0]}
         classes="w-full"
         autoComplete="new-password"
-        required
       />
       <Input
         type="password"
@@ -186,7 +182,6 @@ function PersonalInfo({ state }) {
         error={error?.confirmPassword?.errors?.[0]}
         classes="w-full"
         autoComplete="new-password"
-        required
       />
     </>
   );

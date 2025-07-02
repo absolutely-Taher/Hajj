@@ -5,22 +5,32 @@ import { z } from "zod/v4";
 import { addProduct, deleteProducts, editProduct } from "../api/productAPI";
 
 const schemaAddProduct = z.object({
-  title: z.string().min(1, "هذا الحقل مطلوب"),
-  desc: z.string().min(1, "هذا الحقل مطلوب"),
-  discount: z.number().max(100, "يجب ألا يكون الخصم أكبر من 100%"),
+  title: z
+    .string("هذا الحقل مطلوب")
+    .min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
+  desc: z
+    .string("هذا الحقل مطلوب")
+    .min(5, "يجب أن يكون الوصف 5 أحرف علي الأقل"),
+  discount: z
+    .number("هذا الحقل مطلوب")
+    .max(100, "يجب ألا يكون الخصم أكبر من 100%"),
   minimumOrderQuantity: z
-    .number()
+    .number("هذا الحقل مطلوب")
     .min(1, "يجب أن يكون الحد الأدني منتج واحد علي الأقل"),
-  stock: z.number().min(1, "يجب أن يحتوي المخزون علي منتج واحد علي الأقل"),
-  price: z.number().min(1, "يجب ألا يقل السعر عن ريال واحد"),
+  stock: z
+    .number("هذا الحقل مطلوب")
+    .min(1, "يجب أن يحتوي المخزون علي منتج واحد علي الأقل"),
+  price: z.number("هذا الحقل مطلوب").min(1, "يجب ألا يقل السعر عن ريال واحد"),
 
-  images: z.array(
-    z
-      .file()
-      .min(1, "برجاء رفع صورة واحدة علي الأقل")
-      .max(1024 * 1024 * 5, "يجب ألا تزيد الصورة الواحدة عن 5MB")
-      .mime(["image/jpg", "image/jpeg"], "يجب أن تكون الصورة بامتداد jpg")
-  ),
+  images: z
+    .array(
+      z
+        .file()
+        .max(1024 * 1024 * 5, "يجب ألا تزيد الصورة الواحدة عن 5MB")
+        .mime(["image/jpg", "image/jpeg"], "يجب أن تكون الصورة بامتداد jpg")
+    )
+    .min(1, "برجاء رفع صورة واحدة علي الأقل")
+    .max(5, "الحد الأقصي للصور 5"),
 });
 export async function addProductAction(_, formData) {
   const title = formData.get("title");
@@ -96,7 +106,9 @@ export async function addProductAction(_, formData) {
   };
 }
 
-export async function deleteProductAction(productID) {
+export async function deleteProductAction(_, formData) {
+  const productID = formData.get("productID");
+
   const resData = await deleteProducts(productID);
 
   revalidatePath("/supplier/supplies-list");
@@ -107,14 +119,22 @@ export async function deleteProductAction(productID) {
 }
 
 const schemaEditProduct = z.object({
-  title: z.string().min(1, "هذا الحقل مطلوب"),
-  desc: z.string().min(1, "هذا الحقل مطلوب"),
-  discount: z.number().max(100, "يجب ألا يكون الخصم أكبر من 100%"),
+  title: z
+    .string("هذا الحقل مطلوب")
+    .min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
+  desc: z
+    .string("هذا الحقل مطلوب")
+    .min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
+  discount: z
+    .number("هذا الحقل مطلوب")
+    .max(100, "يجب ألا يكون الخصم أكبر من 100%"),
   minimumOrderQuantity: z
-    .number()
+    .number("هذا الحقل مطلوب")
     .min(1, "يجب أن يكون الحد الأدني منتج واحد علي الأقل"),
-  stock: z.number().min(1, "يجب أن يحتوي المخزون علي منتج واحد علي الأقل"),
-  price: z.number().min(1, "يجب ألا يقل السعر عن ريال واحد"),
+  stock: z
+    .number("هذا الحقل مطلوب")
+    .min(1, "يجب أن يحتوي المخزون علي منتج واحد علي الأقل"),
+  price: z.number("هذا الحقل مطلوب").min(1, "يجب ألا يقل السعر عن ريال واحد"),
 
   images: z.array(
     z
@@ -138,6 +158,7 @@ export async function editProductAction(_, formData) {
   const deletedImages = formData
     .getAll("deletedImages")
     .map((img) => JSON.parse(img));
+  console.log(oldImages + newImages);
 
   const validInputs = schemaEditProduct.safeParse({
     title,

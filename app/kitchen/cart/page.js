@@ -31,7 +31,7 @@ export default function CartPage() {
           </Link>
         </div>
 
-        {cartData.length > 0 && (
+        {cartData?.length > 0 && (
           <form
             onSubmit={async (e) => {
               e.preventDefault();
@@ -45,7 +45,7 @@ export default function CartPage() {
         )}
       </header>
 
-      {cartData.length === 0 ? (
+      {cartData?.length === 0 ? (
         <section className="bg-white rounded-xl shadow-md p-8 flex flex-col items-center justify-center min-h-[300px]">
           <span className="text-5xl mb-4">🛒</span>
           <h2 className="text-xl font-semibold text-secondary-800 mb-2">
@@ -99,7 +99,7 @@ export default function CartPage() {
 
             <div className="flex items-center justify-between text-secondary-800 font-medium">
               <span>عدد العناصر:</span>
-              <span>{cartData.length}</span>
+              <span>{cartData?.length}</span>
             </div>
 
             <ul className="border-b border-b-gray-700 pb-2">
@@ -126,7 +126,7 @@ export default function CartPage() {
               <span>الإجمالي:</span>
               <span className="text-xl text-primary-600 font-bold">
                 {cartData
-                  .reduce((sum, item) => sum + item.price * item.quantity, 0)
+                  ?.reduce((sum, item) => sum + item.price * item.quantity, 0)
                   .toFixed(2)}{" "}
                 ر.س
               </span>

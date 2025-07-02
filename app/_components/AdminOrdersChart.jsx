@@ -48,7 +48,7 @@ function AdminOrdersChart() {
           <FontAwesomeIcon icon={faBox} className="text-green-600 ml-2" />{" "}
           إجمالي الطلبات
         </h3>
-        <span className="">{data.length} طلبات</span>
+        <span className="">{system.allOrders} طلبات</span>
       </div>
 
       <ResponsiveContainer width="100%" maxHeight={300}>

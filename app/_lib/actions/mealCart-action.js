@@ -85,8 +85,8 @@ export async function addEditCampaignCartAction(_, formData) {
     };
   }
 
-  revalidatePath("/campaign/cart");
   revalidatePath("/campaign");
+  revalidatePath("/campaign/cart");
   if (slug) {
     revalidatePath(`/campaign/${slug}`);
   }

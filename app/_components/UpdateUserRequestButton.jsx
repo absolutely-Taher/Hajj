@@ -13,9 +13,7 @@ import Modal from "./Modal";
 import Spinner from "./Spinner";
 import TextArea from "./TextArea";
 
-function UpdateUserRequestButton({ requestID, status }) {
-  if (status !== "pending") return null;
-
+function UpdateUserRequestButton({ requestID }) {
   return (
     <div className="flex gap-2">
       <ApproveButton requestID={requestID} />
@@ -49,6 +47,7 @@ function ApproveButton({ requestID }) {
 
   function onSubmit(formData) {
     formData.append("requestID", requestID);
+    console.log("Submitting user request approval:", formData, requestID);
 
     formAction(formData);
   }

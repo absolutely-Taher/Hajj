@@ -31,6 +31,7 @@ export async function login(email, password) {
 }
 
 export async function signup(user) {
+  console.log(user);
   try {
     const formData = new FormData();
     formData.append("name", user.name);
@@ -54,8 +55,30 @@ export async function signup(user) {
         file.type.includes("image")
       );
 
-      formData.append("hajjReferenceImage", hajjReferenceImage[0]);
-      formData.append("hajjReferenceFile", hajjReferenceFile[0]);
+      hajjReferenceFile.forEach((file) => {
+        formData.append("hajjReferenceFile", file);
+      });
+      hajjReferenceImage.forEach((file) => {
+        formData.append("hajjReferenceImage", file);
+      });
+
+      // if(user.country === "SA")
+      // ONLY FOR TESTING
+      if (user.country === "SA ") {
+        const commercialRegisterFile = user.hajjReference.filter((file) =>
+          file.type.includes("application")
+        );
+        const commercialRegisterImage = user.hajjReference.filter((file) =>
+          file.type.includes("image")
+        );
+
+        commercialRegisterFile.forEach((file) => {
+          formData.append("commercialRegisterFile", file);
+        });
+        commercialRegisterImage.forEach((file) => {
+          formData.append("commercialRegisterImage", file);
+        });
+      }
     } else if (user.role === "kitchen" || user.role === "supplier") {
       const workPermitFiles = user.workPermit.filter((file) =>
         file.type.includes("application")
@@ -63,7 +86,6 @@ export async function signup(user) {
       const workPermitImages = user.workPermit.filter((file) =>
         file.type.includes("image")
       );
-
       const commercialRegisteryFiles = user.commercialRegistery.filter((file) =>
         file.type.includes("application")
       );
@@ -71,10 +93,18 @@ export async function signup(user) {
         (file) => file.type.includes("image")
       );
 
-      formData.append("commercialRegisterImage", commercialRegisteryImages[0]);
-      formData.append("commercialRegisterFile", commercialRegisteryFiles[0]);
-      formData.append("workPermitImage", workPermitImages[0]);
-      formData.append("workPermitFile", workPermitFiles[0]);
+      workPermitFiles.forEach((file) => {
+        formData.append("workPermitFile", file);
+      });
+      workPermitImages.forEach((file) => {
+        formData.append("workPermitImage", file);
+      });
+      commercialRegisteryFiles.forEach((file) => {
+        formData.append("commercialRegisterFile", file);
+      });
+      commercialRegisteryImages.forEach((file) => {
+        formData.append("commercialRegisterImage", file);
+      });
     } else if (user.role === "charity") {
       const workPermitFiles = user.workPermit.filter((file) =>
         file.type.includes("application")
@@ -83,8 +113,12 @@ export async function signup(user) {
         file.type.includes("image")
       );
 
-      formData.append("workPermitImage", workPermitImages[0]);
-      formData.append("workPermitFile", workPermitFiles[0]);
+      workPermitFiles.forEach((file) => {
+        formData.append("workPermitFile", file);
+      });
+      workPermitImages.forEach((file) => {
+        formData.append("workPermitImage", file);
+      });
     }
 
     const url =
@@ -170,28 +204,39 @@ export async function updateUserData(newData, role) {
   }
 }
 
-export async function updateUserFiles(newData, role) {
+export async function updateUserFiles(newData, role, country) {
   try {
     const formData = new FormData();
-    if (role === "campaign") {
-      const commercialRegisterFile = newData.commercialRegistery.filter(
-        (file) => file.type.includes("application")
-      );
-      const commercialRegisterImage = newData.commercialRegistery.filter(
-        (file) => file.type.includes("image")
-      );
+    if (role === "Campaign") {
       const hajjReferenceFile = newData.hajjReference.filter((file) =>
         file.type.includes("application")
       );
       const hajjReferenceImage = newData.hajjReference.filter((file) =>
         file.type.includes("image")
       );
+      hajjReferenceFile.forEach((file) => {
+        formData.append("hajjReferenceFile", file);
+      });
+      hajjReferenceImage.forEach((file) => {
+        formData.append("hajjReferenceImage", file);
+      });
 
-      formData.append("commercialRegisterImage", commercialRegisterImage[0]);
-      formData.append("commercialRegisterFile", commercialRegisterFile[0]);
-      formData.append("hajjReferenceImage", hajjReferenceImage[0]);
-      formData.append("hajjReferenceFile", hajjReferenceFile[0]);
-    } else if (role === "kitchen" || role === "supplier") {
+      if (country === "SA") {
+        const commercialRegisterFile = newData.commercialRegistery.filter(
+          (file) => file.type.includes("application")
+        );
+        const commercialRegisterImage = newData.commercialRegistery.filter(
+          (file) => file.type.includes("image")
+        );
+
+        commercialRegisterFile.forEach((file) => {
+          formData.append("commercialRegisterFile", file);
+        });
+        commercialRegisterImage.forEach((file) => {
+          formData.append("commercialRegisterImage", file);
+        });
+      }
+    } else if (role === "kitchen" || role === "Supplier") {
       const workPermitFiles = newData.workPermit.filter((file) =>
         file.type.includes("application")
       );
@@ -205,22 +250,18 @@ export async function updateUserFiles(newData, role) {
         (file) => file.type.includes("image")
       );
 
-      formData.append(
-        "commercialRegisterImage",
-        commercialRegisteryImages[0] ?? new File([], "default")
-      );
-      formData.append(
-        "commercialRegisterFile",
-        commercialRegisteryFiles[0] ?? new File([], "default")
-      );
-      formData.append(
-        "workPermitImage",
-        workPermitImages[0] ?? new File([], "default")
-      );
-      formData.append(
-        "workPermitFile",
-        workPermitFiles[0] ?? new File([], "default")
-      );
+      workPermitFiles.forEach((file) => {
+        formData.append("workPermitFile", file);
+      });
+      workPermitImages.forEach((file) => {
+        formData.append("workPermitImage", file);
+      });
+      commercialRegisteryFiles.forEach((file) => {
+        formData.append("commercialRegisterFile", file);
+      });
+      commercialRegisteryImages.forEach((file) => {
+        formData.append("commercialRegisterImage", file);
+      });
     } else {
       const workPermitFiles = newData.workPermit.filter((file) =>
         file.type.includes("application")
@@ -229,9 +270,15 @@ export async function updateUserFiles(newData, role) {
         file.type.includes("image")
       );
 
-      formData.append("workPermitImage", workPermitImages[0]);
-      formData.append("workPermitFile", workPermitFiles[0]);
+      workPermitFiles.forEach((file) => {
+        formData.append("workPermitFiles", file);
+      });
+      workPermitImages.forEach((file) => {
+        formData.append("workPermitImages", file);
+      });
     }
+
+    console.log(formData);
 
     const token = await getCookies("token");
 
@@ -286,10 +333,7 @@ export async function updateCampaignProfile(newData, isChangingToSaudi) {
     return response.data;
   } catch (error) {
     console.error(
-      error?.response?.data?.message ||
-        error?.response?.data ||
-        error?.response ||
-        error
+      error?.response?.data || error?.response?.data || error?.response || error
     );
 
     return error;
@@ -315,7 +359,7 @@ export async function updateUserPassword(oldPassword, newPassword) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response);
+    console.error(error.response.errors);
 
     return error.response.data;
   }

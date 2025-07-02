@@ -26,7 +26,6 @@ function ProductsCartList({ cart, onClick }) {
             {supplierGroup.items.map((item) => (
               <ProductsCartListItem
                 key={item.id}
-                item={item}
                 product={item}
                 onClick={onClick}
               />

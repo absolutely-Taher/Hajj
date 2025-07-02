@@ -1,27 +1,38 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { addEditAddressAction } from "../_lib/actions/addresses-action";
+import { SAUDI_STATES } from "../_lib/utils/constants";
 import Button from "./Button";
 import Input from "./Input";
+import SaudiStatesDropdownInput from "./SaudiStatesDropdownInput";
 import Spinner from "./Spinner";
 
 function AddEditAddressForm({ onSubmit, address = null }) {
   const isEditSession = Boolean(address);
 
+  const [state, setState] = useState({
+    value: address?.state || "SA-02",
+    label:
+      SAUDI_STATES.find((opt) => opt.value === address?.state)?.label ||
+      "مكة المكرمة",
+  });
+
   const [formState, formAction, isPending] = useActionState(
-    addEditAddressAction, // Replace with your add/edit address actions
+    addEditAddressAction,
     {
       first_name: address?.first_name || "عبدالرحمن",
       last_name: address?.last_name || "محمد",
       phone_number: address?.phone_number || "01020348458",
-      // building: address?.building || "",
-      // apartment: address?.apartment || "",
-      // floor: address?.floor || "",
-      street: address?.street || "البوابة",
-      city: address?.city || "المدينة",
-      state: address?.state || "مكة",
-      postal_code: address?.postal_code || "61681",
+      postal_code: address?.postal_code || "12345",
+
+      address:
+        address?.address || "مكة المكرمة, حي العزيزية, شارع الملك عبدالعزيز",
+
+      state: state.label,
+      city: address?.city || "مكة المكرمة",
+      district: address?.district || "حي العزيزية",
+      street: address?.street || "شارع الملك عبدالعزيز",
 
       error: {},
       message: "",
@@ -35,7 +46,10 @@ function AddEditAddressForm({ onSubmit, address = null }) {
   }, [message, onSubmit]);
 
   const handleSubmit = (formState) => {
+    formState.delete("state");
+
     formState.append("addressID", address?.id ?? "");
+    formState.append("state", state.label ?? "");
 
     formAction(formState);
   };
@@ -48,10 +62,6 @@ function AddEditAddressForm({ onSubmit, address = null }) {
       aria-label={isEditSession ? "تعديل العنوان" : "إضافة عنوان جديد"}
     >
       <fieldset disabled={isPending} className="space-y-6 border-0">
-        {/* <legend className="text-2xl font-bold text-primary-500 mb-6 block text-center">
-          {isEditSession ? "تعديل العنوان" : "إضافة عنوان جديد"}
-        </legend> */}
-
         {/* Name Section */}
         <section className="flex flex-wrap gap-3">
           <Input
@@ -111,70 +121,55 @@ function AddEditAddressForm({ onSubmit, address = null }) {
         <h3 className="text-lg font-semibold text-secondary-800 mb-2 mt-4">
           تفاصيل العنوان
         </h3>
-        {/* <section className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <Input
-            name="building"
-            label="المبنى"
-            placeholder="رقم أو اسم المبنى"
-            defaultValue={formState.building}
-            autoComplete="given-building"
-            disabled={isPending}
-            error={error?.building?.errors?.[0]}
-          />
-          <Input
-            name="apartment"
-            label="الشقة"
-            placeholder="رقم الشقة"
-            defaultValue={formState.apartment}
-            autoComplete="given-apartment"
-            disabled={isPending}
-            error={error?.apartment?.errors?.[0]}
-          />
-          <Input
-            name="floor"
-            label="الطابق"
-            placeholder="رقم الطابق"
-            defaultValue={formState.floor}
-            autoComplete="given-floor"
-            disabled={isPending}
-            error={error?.floor?.errors?.[0]}
-          />
-        </section> */}
+
+        <SaudiStatesDropdownInput
+          value={state}
+          onChange={setState}
+          error={error?.state?.errors?.[0]}
+        />
 
         <section className="flex flex-wrap gap-3">
-          <Input
-            name="street"
-            label="الشارع"
-            placeholder="الشارع"
-            defaultValue={formState.street}
-            required
-            containerClasses="flex-1"
-            autoComplete="given-street"
-            disabled={isPending}
-            error={error?.street?.errors?.[0]}
-          />
           <Input
             name="city"
             label="المدينة"
             placeholder="المدينة"
             defaultValue={formState.city}
-            required
             containerClasses="flex-1"
             autoComplete="given-city"
             disabled={isPending}
             error={error?.city?.errors?.[0]}
           />
+          <Input
+            name="district"
+            label="الحي"
+            placeholder="الحي"
+            defaultValue={formState.district}
+            containerClasses="flex-1"
+            autoComplete="given-district"
+            disabled={isPending}
+            error={error?.district?.errors?.[0]}
+          />
+          <Input
+            name="street"
+            label="الشارع"
+            placeholder="الشارع"
+            defaultValue={formState.street}
+            containerClasses="flex-1"
+            autoComplete="given-street"
+            disabled={isPending}
+            error={error?.street?.errors?.[0]}
+          />
         </section>
 
         <Input
-          name="state"
-          label="المنطقة / المحافظة"
-          placeholder="اسم المنطقة أو المحافظة"
-          defaultValue={formState.state}
-          required
-          autoComplete="given-state"
+          name="address"
+          label="(اختياري)العنوان التفصيلي"
+          placeholder="العنوان التفصيلي"
+          defaultValue={formState.address}
+          containerClasses="flex-1"
+          autoComplete="given-address"
           disabled={isPending}
-          error={error?.state?.errors?.[0]}
+          error={error?.address?.errors?.[0]}
         />
 
         {/* Submit Button */}

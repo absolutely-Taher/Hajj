@@ -26,24 +26,24 @@ const links = [
     icon: <FontAwesomeIcon icon={faChartLine} />,
   },
   {
+    href: "/supplier/supplies-list",
+    label: "قائمة الموارد",
+    icon: <FontAwesomeIcon icon={faTableList} />,
+  },
+  {
     href: "/supplier/requests",
-    label: "الطلبات",
+    label: "طلبات الموارد",
     icon: <FontAwesomeIcon icon={faFileMedical} />,
+  },
+  {
+    href: "/supplier/leftovers",
+    label: "قائمة الفائض",
+    icon: <FontAwesomeIcon icon={faBoxesStacked} />,
   },
   {
     href: "/supplier/surplus-requests",
     label: "طلبات الفائض",
     icon: <FontAwesomeIcon icon={faFileMedical} />,
-  },
-  {
-    href: "/supplier/supplies-list",
-    label: "قائمة العروض",
-    icon: <FontAwesomeIcon icon={faTableList} />,
-  },
-  {
-    href: "/supplier/leftovers",
-    label: "الفائض",
-    icon: <FontAwesomeIcon icon={faBoxesStacked} />,
   },
   {
     href: "/supplier/profile",

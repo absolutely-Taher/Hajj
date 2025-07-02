@@ -32,13 +32,13 @@ const links = [
     icon: <FontAwesomeIcon icon={faChartLine} />,
   },
   {
-    href: "/kitchen/requests",
-    label: "الطلبات",
-    icon: <FontAwesomeIcon icon={faFileMedical} />,
+    href: "/kitchen/meals-list",
+    label: "قائمة الوجبات",
+    icon: <FontAwesomeIcon icon={faTableList} />,
   },
   {
-    href: "/kitchen/surplus-requests",
-    label: "طلبات الفائض",
+    href: "/kitchen/requests",
+    label: "طلبات الوجبات",
     icon: <FontAwesomeIcon icon={faFileMedical} />,
   },
   {
@@ -48,18 +48,18 @@ const links = [
   },
   {
     href: "/kitchen/orders",
-    label: "قائمة المشتريات",
+    label: "المشتريات",
     icon: <FontAwesomeIcon icon={faShoppingCart} />,
   },
   {
-    href: "/kitchen/meals-list",
-    label: "قائمة الوجبات",
-    icon: <FontAwesomeIcon icon={faTableList} />,
+    href: "/kitchen/leftovers",
+    label: "قائمة الفائض",
+    icon: <FontAwesomeIcon icon={faBoxesStacked} />,
   },
   {
-    href: "/kitchen/leftovers",
-    label: "الفائض",
-    icon: <FontAwesomeIcon icon={faBoxesStacked} />,
+    href: "/kitchen/surplus-requests",
+    label: "طلبات الفائض",
+    icon: <FontAwesomeIcon icon={faFileMedical} />,
   },
   {
     href: "/kitchen/profile",
@@ -96,7 +96,7 @@ export default async function Layout({ children }) {
         surplus: { surplus: kitchenSurplus.data, error: null },
         surplusRequests: { surplusRequests: surplusRequests.data, error: null },
         products: { products: productsData, error: null },
-        orders: { orders: orders.data, error: null },
+        productsOrder: { productsOrder: orders.data, error: null },
         addresses: { addresses: addresses.data, error: null },
         productsCart: { cart: cart.success ? cart.data : [], error: null },
       }}
@@ -109,7 +109,7 @@ export default async function Layout({ children }) {
         mealsOrder={mealsOrderData}
         products={productsData}
         addresses={addresses.data}
-        orders={orders.data}
+        productsOrder={orders.data}
         cart={cart.success ? cart.data : []}
       />
 

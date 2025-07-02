@@ -28,6 +28,7 @@ const pages = {
   "admin/workers": "العمال",
   "admin/profile": "الحساب",
   charity: "التبرعات المتاحة",
+  "charity/donations": "طلبات التبرعات",
   "charity/profile": "معلومات الحساب",
   kitchen: "لوحة التحكم",
   "kitchen/requests": "الطلبات",
@@ -139,20 +140,21 @@ function Header() {
                     <span>الملف الشخصي</span>
                   </Link>
 
-                  {user?.role === "Kitchen" && (
-                    <>
-                      <hr className="my-1 border-gray-200" />
-                      <Link
-                        href={`/${pageName.split("/")[0]}/profile/addresses`}
-                        className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary-500 transition-colors"
-                        onClick={closeProfileMenu}
-                      >
-                        <FontAwesomeIcon icon={faLocationDot} />
-                        <span>عناويني</span>
-                      </Link>
-                      <hr className="my-1 border-gray-200" />
-                    </>
-                  )}
+                  {user?.role === "Kitchen" ||
+                    (user?.role === "Charity" && (
+                      <>
+                        <hr className="my-1 border-gray-200" />
+                        <Link
+                          href={`/${pageName.split("/")[0]}/profile/addresses`}
+                          className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary-500 transition-colors"
+                          onClick={closeProfileMenu}
+                        >
+                          <FontAwesomeIcon icon={faLocationDot} />
+                          <span>عناويني</span>
+                        </Link>
+                        <hr className="my-1 border-gray-200" />
+                      </>
+                    ))}
 
                   {user?.role !== "Admin" && (
                     <>

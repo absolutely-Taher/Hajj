@@ -3,13 +3,10 @@
 import Button from "@/app/_components/Button";
 import Tag from "@/app/_components/Tag";
 import {
-  faBan,
   faBoxesPacking,
   faCalendarDay,
-  faCheckCircle,
   faCircle,
   faClock,
-  faClockRotateLeft,
   faEye,
   faLocationDot,
   faStore,
@@ -19,38 +16,12 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
 import Link from "next/link";
-
-const getStatusInfo = (status) => {
-  switch (status) {
-    case "pending":
-      return {
-        color: "bg-yellow-100 text-yellow-700",
-        icon: faClockRotateLeft,
-        text: "قيد الانتظار",
-      };
-    case "approved":
-      return {
-        color: "bg-green-100 text-green-700",
-        icon: faCheckCircle,
-        text: "تمت الموافقة",
-      };
-    case "rejected":
-      return {
-        color: "bg-red-100 text-red-700",
-        icon: faBan,
-        text: "تم الرفض",
-      };
-    default:
-      return {
-        color: "bg-gray-100 text-gray-700",
-        icon: faClockRotateLeft,
-        text: "قيد الانتظار",
-      };
-  }
-};
+import { getStatusInfo } from "../_lib/utils/helpers";
 
 function DonationsOrderListItem({ order }) {
-  const statusInfo = getStatusInfo(order.status);
+  const statusInfo = getStatusInfo(
+    order.timeline?.[order.timeline.length - 1]?.status || "pending"
+  );
   const userData = order.userData;
   const addressData = order.shippingAddressData;
 
@@ -127,12 +98,12 @@ function DonationsOrderListItem({ order }) {
             </span>
 
             <span className="font-medium">
-              {addressData?.city}, {addressData?.state}
+              {addressData?.state}, {addressData?.city}
             </span>
 
-            <span className="text-xs text-gray-500">
-              {addressData?.street}، مبنى {addressData?.building}، شقة{" "}
-              {addressData?.apartment}
+            <span className="text-xs text-gray-500 line-clamp-1">
+              {addressData?.city}، مبنى {addressData?.district}، شقة{" "}
+              {addressData?.street}
             </span>
           </div>
 
@@ -146,7 +117,7 @@ function DonationsOrderListItem({ order }) {
               الوصف
             </span>
 
-            <span className="font-medium text-sm">
+            <span className="font-medium text-sm line-clamp-4">
               {order.description?.length > 50
                 ? `${order.description.substring(0, 50)}...`
                 : order.description}

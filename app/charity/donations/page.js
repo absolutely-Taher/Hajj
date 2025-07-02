@@ -7,7 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { useSelector } from "react-redux";
 
 export default function Page() {
-  const surplusOrders = useSelector((state) => state.orders.orders);
+  const surplusOrders = useSelector((state) => state.surplusOrder.surplusOrder);
 
   const searchParams = useSearchParams();
 
@@ -79,10 +79,6 @@ export default function Page() {
 
   return (
     <div className="rtl mb-8 mt-3">
-      <h1 className="text-2xl font-bold text-primary-500 mb-6">
-        طلبات التبرعات
-      </h1>
-
       {/* Filters Header */}
       <FiltersAndSoretrs
         includeSearch={true}

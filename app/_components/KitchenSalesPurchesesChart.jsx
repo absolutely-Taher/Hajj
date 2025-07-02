@@ -22,7 +22,9 @@ import {
 } from "recharts";
 
 function KitchenSalesPurchesesChart() {
-  const orders = useSelector((state) => state.orders.orders);
+  const productsOrder = useSelector(
+    (state) => state.productsOrder.productsOrder
+  );
   const mealsOrders = useSelector((state) => state.mealsOrder.mealsOrder);
 
   const [numDays, setNumDays] = useState({ value: 7, label: "خلال أسبوع" }); //
@@ -42,7 +44,7 @@ function KitchenSalesPurchesesChart() {
       sales: mealsOrders
         .filter((order) => isSameDay(date, order.createdAt))
         .reduce((acc, cur) => acc + cur.totalPrice, 0),
-      purcheses: orders
+      purcheses: productsOrder
         .filter((order) => isSameDay(date, order.createdAt))
         .reduce((acc, cur) => acc + cur.totalPrice, 0),
     };

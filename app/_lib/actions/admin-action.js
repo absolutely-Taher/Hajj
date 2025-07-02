@@ -11,6 +11,13 @@ import {
 export async function approveUserRequestsAction(_, formData) {
   const requestID = formData.get("requestID");
 
+  if (!requestID) {
+    return {
+      error: "مفقود معرف الطلب",
+      message: "",
+    };
+  }
+
   const resData = await approveUserRequests(requestID);
 
   if (!resData.success) {
@@ -21,6 +28,9 @@ export async function approveUserRequestsAction(_, formData) {
   }
 
   revalidatePath(`/admin/new-users`);
+  revalidatePath(`/admin/new-users/**`);
+
+  console.log(resData);
 
   return {
     error: "",
@@ -57,6 +67,7 @@ export async function rejectUserRequestsAction(_, formData) {
   }
 
   revalidatePath(`/admin/new-users`);
+  revalidatePath(`/admin/new-users/**`);
 
   return {
     error: "",

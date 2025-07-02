@@ -38,6 +38,7 @@ export async function deleteKitchenCart() {
 }
 
 export async function deleteProductFromKitchenCart(productID) {
+  console.log(productID);
   try {
     const token = await getCookies("token");
 

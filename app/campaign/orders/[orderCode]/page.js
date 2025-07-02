@@ -1,19 +1,17 @@
+import OrderProgressTimeline from "@/app/_components/OrderProgressTimeline";
 import PayButton from "@/app/_components/PayButton";
 import { getOrderByCode } from "@/app/_lib/api/campaignOrderAPI";
+import { getStatusInfo } from "@/app/_lib/utils/helpers";
 import {
   faBan,
   faBuilding,
-  faCalendarAlt,
   faCheckCircle,
   faChevronLeft,
   faClock,
-  faClockRotateLeft,
   faExclamationTriangle,
   faLocationDot,
   faMapPin,
   faPhone,
-  faShieldAlt,
-  faTruck,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -38,53 +36,6 @@ const statusMap = {
     text: "غير مدفوع",
   },
 };
-
-const getStatusInfo = (status) => {
-  switch (status) {
-    case "pending":
-      return {
-        color: "bg-yellow-100 text-yellow-700",
-        icon: faClockRotateLeft,
-        text: "قيد الانتظار",
-        description: "تم استلام طلبك وجاري معالجته",
-      };
-    case "shipped":
-      return {
-        color: "bg-blue-100 text-blue-700",
-        icon: faTruck,
-        text: "خارج للتوصيل",
-        description: "طلبك في الطريق إليك",
-      };
-    case "delivered":
-      return {
-        color: "bg-green-100 text-green-700",
-        icon: faCheckCircle,
-        text: "تم التسليم",
-        description: "تم تسليم طلبك بنجاح",
-      };
-    case "cancelled":
-      return {
-        color: "bg-red-100 text-red-700",
-        icon: faBan,
-        text: "تم الرفض",
-        description: "تم إلغاء طلبك",
-      };
-    default:
-      return {
-        color: "bg-gray-100 text-gray-700",
-        icon: faClockRotateLeft,
-        text: "قيد الانتظار",
-        description: "تم استلام طلبك",
-      };
-  }
-};
-
-// Timeline steps for progress indicator
-const timelineSteps = [
-  { status: "pending", label: "تم الطلب", icon: faClock },
-  { status: "shipped", label: "خارج للتوصيل", icon: faTruck },
-  { status: "delivered", label: "تم التسليم", icon: faShieldAlt },
-];
 
 export default async function Page({ params }) {
   const resolvedParams = await params;
@@ -155,65 +106,7 @@ export default async function Page({ params }) {
         </header>
 
         {/* Order Progress Timeline */}
-        <section className="bg-white rounded-lg shadow-sm p-6 mb-8">
-          <h2 className="text-xl font-semibold text-secondary-800 mb-6">
-            حالة الطلب
-          </h2>
-
-          <div className="relative">
-            <div className="flex items-center justify-between mb-4">
-              {timelineSteps.map((step, index) => {
-                const isActive =
-                  timelineSteps.findIndex((s) => s.status === currentStatus) >=
-                  index;
-                const isCurrent = step.status === currentStatus;
-
-                return (
-                  <div key={step.status} className="flex flex-col items-center">
-                    <div
-                      className={`w-12 h-12 rounded-full flex items-center justify-center mb-2 ${
-                        isActive
-                          ? isCurrent
-                            ? "bg-primary-500 text-white"
-                            : "bg-green-500 text-white"
-                          : "bg-gray-200 text-gray-500"
-                      }`}
-                    >
-                      <FontAwesomeIcon icon={step.icon} className="text-sm" />
-                    </div>
-                    <span
-                      className={`text-xs text-center ${
-                        isActive ? "text-gray-800" : "text-gray-500"
-                      }`}
-                    >
-                      {step.label}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Progress Bar */}
-            <div className="relative h-1 bg-gray-200 rounded-full">
-              <div
-                className="absolute top-0 right-0 h-full bg-primary-500 rounded-full transition-all duration-500"
-                style={{
-                  width: `${
-                    timelineSteps.findIndex((s) => s.status === currentStatus) *
-                    50
-                  }%`,
-                }}
-              ></div>
-            </div>
-          </div>
-
-          <div className="mt-4 p-4 bg-gray-50 rounded-lg">
-            <p className="text-gray-700 text-sm">
-              <FontAwesomeIcon icon={statusInfo.icon} className="ml-2" />
-              {statusInfo.description}
-            </p>
-          </div>
-        </section>
+        <OrderProgressTimeline currentStatus={currentStatus} />
 
         {/* Action Buttons */}
         <>
@@ -462,35 +355,31 @@ export default async function Page({ params }) {
               <h2 className="text-xl font-semibold text-secondary-800 mb-4">
                 عنوان التوصيل
               </h2>
-              <div className="space-y-4">
-                <div className="flex items-start gap-3">
-                  <FontAwesomeIcon
-                    icon={faLocationDot}
-                    className="text-primary-500 mt-1"
-                  />
-                  <div>
-                    <p className="font-medium text-secondary-800">
-                      {order.shippingAddressData.street}
-                    </p>
-                    <p className="text-sm text-gray-600">
-                      {order.shippingAddressData.building} -{" "}
-                      {order.shippingAddressData.floor} -{" "}
-                      {order.shippingAddressData.apartment}
-                    </p>
-                    <p className="text-sm text-gray-600">
-                      {order.shippingAddressData.city},{" "}
-                      {order.shippingAddressData.state}
-                    </p>
-                    <p className="text-sm text-gray-600">
-                      {order.shippingAddressData.postal_code}
-                    </p>
-                  </div>
+
+              <div className="flex items-start gap-3">
+                <FontAwesomeIcon
+                  icon={faLocationDot}
+                  className="text-primary-500 mt-1"
+                />
+
+                <div>
+                  <p className="font-medium text-secondary-800">
+                    {order.shippingAddressData.street},{" "}
+                    {order.shippingAddressData.district}
+                  </p>
+                  <p className="text-sm text-gray-600">
+                    {order.shippingAddressData.state},{" "}
+                    {order.shippingAddressData.city}
+                  </p>
+                  <p className="text-sm text-gray-600">
+                    {order.shippingAddressData.postal_code}
+                  </p>
                 </div>
               </div>
             </section>
 
             {/* Order Details */}
-            <section className="bg-white rounded-lg shadow-sm p-6">
+            {/* <section className="bg-white rounded-lg shadow-sm p-6">
               <h2 className="text-xl font-semibold text-secondary-800 mb-4">
                 تفاصيل إضافية
               </h2>
@@ -523,7 +412,7 @@ export default async function Page({ params }) {
                   </div>
                 </div>
               </div>
-            </section>
+            </section> */}
           </div>
         </main>
       </div>

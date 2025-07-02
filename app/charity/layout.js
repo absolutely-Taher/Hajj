@@ -22,7 +22,7 @@ const links = [
   },
   {
     href: "/charity/donations",
-    label: "قائمة التبرعات",
+    label: "طلبات التبرعات",
     icon: <FontAwesomeIcon icon={faList} />,
   },
   {
@@ -38,22 +38,22 @@ export default async function Layout({ children }) {
   const charity = await getUser();
   const surplus = await getAllSurplus();
   const addresses = await getAddresses();
-  const orders = await getOrders(charity._id);
+  const surplusOrder = await getOrders(charity.data._id);
 
   return (
     <ReduxProvider
       initialState={{
         surplus: { surplus: surplus.data, error: null },
-        auth: { user: charity, error: null },
+        auth: { user: charity.data, error: null },
         addresses: { addresses: addresses.data, error: null },
-        orders: { orders: orders.data, error: null },
+        surplusOrder: { surplusOrder: surplusOrder.data, error: null },
       }}
     >
       <HydrateCharityData
         addresses={addresses.data}
         charity={charity}
         surplus={surplus.data}
-        orders={orders.data}
+        surplusOrder={surplusOrder.data}
       />
 
       <div className="grid grid-cols-[1fr_auto] grid-rows-[auto_1fr] h-screen">

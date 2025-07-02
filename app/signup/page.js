@@ -7,7 +7,7 @@ import { useState } from "react";
 import Button from "../_components/Button";
 import CampainSignup from "../_components/CampainSignup";
 import CharitySignup from "../_components/CharitySignup";
-import FoodCenterSupplierSignup from "../_components/FoodCenterSupplierSignup";
+import KitchenSupplierSignup from "../_components/KitchenSupplierSignup";
 import Logo from "../_components/Logo";
 import ProgressBar from "../_components/ProgressBar";
 import UserRolePicker from "../_components/UserRolePicker";
@@ -47,7 +47,7 @@ export default function Page() {
             />
           )}
           {step >= 2 && (role === "kitchen" || role === "supplier") && (
-            <FoodCenterSupplierSignup
+            <KitchenSupplierSignup
               currentStep={step}
               steps={SIGNUP_STEPS}
               setStep={setStep}

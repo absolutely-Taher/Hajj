@@ -86,7 +86,7 @@ function AddEditMealForm({ onSubmit, meal = null }) {
 
   return (
     <form
-      className="p-8 rtl"
+      className="p-8 pt-4 rtl max-h-[80vh] overflow-y-auto"
       action={handleSubmit}
       noValidate
       aria-label="إضافة وجبة جديدة"
@@ -167,11 +167,17 @@ function AddEditMealForm({ onSubmit, meal = null }) {
           />
         </div>
 
-        <div className="flex items-center  border-1 border-gray-300 rounded-md">
-          <ul className="flex">
+        <div className="flex items-center  flex-wrap border-1 border-gray-300 rounded-md">
+          <ul className="flex flex-wrap">
             {tags.map((tag, index) => (
               <li key={index} className="mr-1">
-                <Tag label={tag} />
+                <Tag
+                  className="mt-2"
+                  onDelete={() =>
+                    setTags((pre) => [...pre.filter((tg) => tag !== tg)])
+                  }
+                  label={tag}
+                />
               </li>
             ))}
           </ul>
@@ -185,12 +191,14 @@ function AddEditMealForm({ onSubmit, meal = null }) {
               )
                 return;
 
+              e.preventDefault();
               setTags((pre) => [...pre, tagInput]);
               setTagInput("");
             }}
+            placeholder="أضف صنف للوجبة"
             value={tagInput}
             onChange={(e) => setTagInput(e.target.value)}
-            className="min-w-16 grow p-2 focus:outline-none"
+            className="basis-full min-w-16 grow p-2 focus:outline-none"
           />
         </div>
 
@@ -246,7 +254,7 @@ function AddEditMealForm({ onSubmit, meal = null }) {
               size="lg"
               rounded="full"
               disabled={isPending}
-              onClick={() => {}}
+              onClick={onSubmit}
               classes="w-full max-w-xs"
             >
               {isPending ? <Spinner /> : "إالغاء"}

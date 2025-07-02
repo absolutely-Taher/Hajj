@@ -27,7 +27,7 @@ export async function getOrders(charityId, searchParams = "") {
     const token = await getCookies("token");
 
     const response = await axios.get(
-      `/surplus-order?size=50&charityId=${charityId}${searchParams}`,
+      `/surplus-order?charityId=${charityId}${searchParams}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
