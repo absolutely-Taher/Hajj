@@ -15,8 +15,8 @@ import UserRolePicker from "../_components/UserRolePicker";
 const SIGNUP_STEPS = 3;
 
 export default function Page() {
-  const [role, setRole] = useState("");
-  const [step, setStep] = useState(1);
+  const [role, setRole] = useState(""); //
+  const [step, setStep] = useState(1); //
 
   return (
     <main className="min-h-screen px-2 flex items-center justify-center bg-primary-100 rtl">
