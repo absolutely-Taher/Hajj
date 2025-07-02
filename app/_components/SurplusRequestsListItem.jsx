@@ -14,26 +14,11 @@ import { format } from "date-fns";
 import Image from "next/image";
 import Link from "next/link";
 import { useSelector } from "react-redux";
+import { getStatusInfo } from "../_lib/utils/helpers";
 import Button from "./Button";
 
 function SurplusRequestsListItem({ order }) {
   const user = useSelector((state) => state.auth.user);
-
-  // const latestStatus = order.timeline[order.timeline.length - 1];
-  const statusInfo = {
-    pending: {
-      text: "قيد الانتظار",
-      color: "bg-amber-100 text-amber-600",
-    },
-    shipped: {
-      text: "خارج للتوصيل",
-      color: "bg-blue-100 text-blue-600",
-    },
-    complete: {
-      text: "تم التسليم",
-      color: "bg-green-100 text-green-600",
-    },
-  };
 
   return (
     <li
@@ -109,7 +94,12 @@ function SurplusRequestsListItem({ order }) {
               العنوان
             </span>
             <span className="font-medium">
-              {`${order.shippingAddressData.street}, ${order.shippingAddressData.city}`}
+              {order.shippingAddressData.district},{" "}
+              {order.shippingAddressData.street}
+            </span>
+            <span className="font-medium">
+              {order.shippingAddressData.state},{" "}
+              {order.shippingAddressData.city}
             </span>
           </div>
 
@@ -184,10 +174,10 @@ function SurplusRequestsListItem({ order }) {
               <span
                 key={event.id}
                 className={`font-bold px-2 py-1 ml-2 rounded text-xs ${
-                  statusInfo[event.status].color
+                  getStatusInfo(event.status).color
                 }`}
               >
-                {statusInfo[event.status].text}
+                {getStatusInfo(event.status).text}
               </span>
             ))}
           </div>

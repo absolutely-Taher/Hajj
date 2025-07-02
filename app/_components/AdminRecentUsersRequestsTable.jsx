@@ -41,8 +41,9 @@ function AdminRecentUsersRequestsTable() {
 
           <tbody className="bg-white divide-y divide-gray-200">
             {userRequests
-              ?.slice(-5)
-              .reverse()
+              ?.slice()
+              .sort((a, b) => a.updatedAt - b.updatedAt)
+              .slice(0, 5)
               .map((request, index) => (
                 <tr key={index} className="hover:bg-gray-50">
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">

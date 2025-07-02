@@ -34,21 +34,6 @@ export default async function Page({ params }) {
   const kitchenData = orderData?.kitchenData;
   const addressData = orderData?.shippingAddressData;
 
-  // Status badge color
-  const getStatusBadgeClass = (status) => {
-    switch (status) {
-      case "pending":
-        return "bg-yellow-100 text-yellow-800";
-      case "shipped":
-        return "bg-blue-100 text-blue-800";
-      case "delivered":
-        return "bg-emerald-100 text-emerald-800";
-      // return "bg-blue-100 text-blue-800";
-      default:
-        return "bg-gray-100 text-gray-800";
-    }
-  };
-
   const getActionButtons = (status) => {
     switch (status) {
       case "pending":
@@ -124,11 +109,11 @@ export default async function Page({ params }) {
             </h1>
 
             <span
-              className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusBadgeClass(
-                request.status
-              )}`}
+              className={`px-3 py-1 rounded-full text-xs font-medium ${
+                getStatusInfo(request.status).color
+              }`}
             >
-              {getStatusInfo(request.status)}
+              {getStatusInfo(request.status).text}
             </span>
 
             {orderData?.isPaid !== undefined && (
@@ -273,11 +258,10 @@ export default async function Page({ params }) {
                   العنوان
                 </label>
                 <p className="font-medium">
-                  {addressData?.city}, {addressData?.state}
+                  {addressData?.state}, {addressData?.city}
                 </p>
                 <p className="text-gray-600 text-sm">
-                  {addressData?.street}، مبنى {addressData?.building}، طابق{" "}
-                  {addressData?.floor}، شقة {addressData?.apartment}
+                  {addressData?.district}، {addressData?.street}
                 </p>
                 {addressData?.postal_code && (
                   <p className="text-gray-600 text-sm">
