@@ -56,12 +56,12 @@ export default async function Layout({ children }) {
         surplusOrder={surplusOrder.data}
       />
 
-      <div className="grid grid-cols-[1fr_auto] grid-rows-[auto_1fr] h-screen">
+      <Sidebar links={links} />
+
+      <div className="grid grid-rows-[auto_1fr] h-screen min-w-150 pr-16">
         <Header />
 
-        <Sidebar links={links} />
-
-        <div className="rtl overflow-y-auto transition-shadow shadow-main-mobile xl:shadow-main ">
+        <div className="rtl transition-shadow shadow-main-mobile xl:shadow-main">
           <main className="main-container relative mx-auto pb-8">
             {children}
           </main>

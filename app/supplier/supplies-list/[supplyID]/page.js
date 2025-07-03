@@ -2,10 +2,10 @@ import Button from "@/app/_components/Button";
 import ImageSlider from "@/app/_components/ImageSlider";
 import { getProduct } from "@/app/_lib/api/productAPI";
 import {
-  faArrowLeft,
   faBoxesPacking,
   faBoxOpen,
   faCartShopping,
+  faChevronLeft,
   faCircleCheck,
   faSackDollar,
 } from "@fortawesome/free-solid-svg-icons";
@@ -22,15 +22,15 @@ export default async function Page({ params }) {
   const imagesURLS = supply.images.map((image) => image.secure_url);
 
   return (
-    <div className="rtl mb-8 mt-3">
+    <div className="p-4">
       {/* Breadcrumb */}
       <nav className="flex items-center mb-6 text-sm">
         <Link
           href="/supplier/supplies-list"
           className="text-primary-500 flex items-center hover:underline"
         >
-          <FontAwesomeIcon icon={faArrowLeft} className="ml-1" />
           العودة إلى قائمة التوريدات
+          <FontAwesomeIcon icon={faChevronLeft} className="mr-2" />
         </Link>
       </nav>
 

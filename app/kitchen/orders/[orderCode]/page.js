@@ -79,14 +79,14 @@ export default async function Page({ params }) {
   const paidStatusInfo = order.isPaid ? statusMap.paid : statusMap.unpaid;
 
   return (
-    <div className="px-4 ssm:px-0 py-6" role="main">
+    <div className="p-4" role="main">
       <nav>
         <Link
           href="/kitchen/orders"
-          className="flex items-center gap-1 mb-2 text-primary-400 hover:underline text-sm"
+          className="flex items-center gap-2 mb-2 text-primary-400 hover:underline text-sm"
           aria-label="رجوع لقائمة المشتريات"
         >
-          <span>رجوع لقائمة المشتريات</span>
+          رجوع لقائمة المشتريات
           <FontAwesomeIcon icon={faChevronLeft} />
         </Link>
       </nav>

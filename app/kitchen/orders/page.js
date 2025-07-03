@@ -7,7 +7,9 @@ import { useSearchParams } from "next/navigation";
 import { useSelector } from "react-redux";
 
 export default function Page() {
-  const orders = useSelector((state) => state.orders.orders);
+  const productsOrder = useSelector(
+    (state) => state.productsOrder.productsOrder
+  );
 
   const searchParams = useSearchParams();
 
@@ -18,7 +20,7 @@ export default function Page() {
   const sortBy = searchParams.get("sortBy");
 
   // --- Filtering ---
-  let filteredOrders = orders;
+  let filteredOrders = [...productsOrder];
 
   if (statusFilter && statusFilter !== "all") {
     filteredOrders = filteredOrders.filter(
@@ -79,7 +81,7 @@ export default function Page() {
   );
 
   return (
-    <div className="mb-8 mt-3">
+    <div className="p-4">
       <FiltersAndSoretrs
         includeSearch={true}
         sorters={[
@@ -89,8 +91,8 @@ export default function Page() {
           { value: "price_asc", label: "الأقل سعراً" },
         ]}
         price={{
-          min: Math.min(...orders.map((o) => o.totalPrice)),
-          max: Math.max(...orders.map((o) => o.totalPrice)),
+          min: Math.min(...productsOrder.map((o) => o.totalPrice)),
+          max: Math.max(...productsOrder.map((o) => o.totalPrice)),
         }}
         statuses={[
           { value: "all", label: "جميع الحالات" },

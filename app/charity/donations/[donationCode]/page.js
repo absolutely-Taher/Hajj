@@ -34,13 +34,13 @@ export default async function Page({ params }) {
   const statusInfo = getStatusInfo(status);
 
   return (
-    <div className="px-4 ssm:px-0 py-6">
+    <div className="p-4">
       <nav>
         <Link
           href="/charity/donations"
-          className="flex items-center gap-1 mb-2 text-primary-400 hover:underline text-sm"
+          className="flex items-center gap-2 mb-2 text-primary-400 hover:underline text-sm"
         >
-          <span>رجوع لقائمة التبرعات</span>
+          رجوع لقائمة التبرعات
           <FontAwesomeIcon icon={faChevronLeft} />
         </Link>
       </nav>

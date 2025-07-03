@@ -72,7 +72,7 @@ function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-50 rtl transition-all bg-white/70 backdrop-blur-lg duration-300">
+    <header className="row-span-1 sticky top-0 z-50 rtl transition-all bg-white/70 backdrop-blur-lg duration-300">
       <div className="p-3 flex justify-between items-center">
         {/* Right: Page Title & Breadcrumb */}
         <section className="flex items-center">

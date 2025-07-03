@@ -44,7 +44,7 @@ export default function Page() {
   const ordersData = orders && Object.keys(orders).length > 0 ? orders : orders;
 
   return (
-    <div className="mt-3">
+    <div className="p-4">
       <FiltersAndSoretrs
         includeSearch={true}
         categories={filterConfig.categories}

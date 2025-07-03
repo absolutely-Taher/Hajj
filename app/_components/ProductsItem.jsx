@@ -19,7 +19,7 @@ import Button from "./Button";
 import ImageSlider from "./ImageSlider";
 
 function ProductsItem({ product }) {
-  const images = product.images.map((image) => image.secure_url);
+  const images = product.images.map((image) => image?.secure_url ?? null);
 
   const cart = useSelector((state) => state.productsCart.cart);
   const isItemInCart = cart?.products?.some(
@@ -117,7 +117,7 @@ function ProductsItem({ product }) {
 
           <div className="flex items-center gap-1 mb-3 text-sm text-gray-600">
             <FontAwesomeIcon icon={faWarehouse} className="text-primary-400" />
-            <span>المورد: {product.supplierData.name}</span>
+            <span>المورد: {product?.supplierData?.name}</span>
           </div>
 
           <div className="flex items-center gap-1 mb-4 text-sm text-gray-600">

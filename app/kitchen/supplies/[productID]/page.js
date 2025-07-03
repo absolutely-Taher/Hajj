@@ -2,10 +2,10 @@ import AddItemToCart from "@/app/_components/AddItemToCart";
 import ImageSlider from "@/app/_components/ImageSlider";
 import { getProduct } from "@/app/_lib/api/productAPI";
 import {
-  faArrowLeft,
   faBoxesPacking,
   faBoxOpen,
   faCalendar,
+  faChevronLeft,
   faCreditCard,
   faSackDollar,
   faUser,
@@ -30,8 +30,8 @@ export default async function Page({ params }) {
           href="/kitchen/supplies"
           className="text-primary-500 flex items-center hover:underline"
         >
-          <FontAwesomeIcon icon={faArrowLeft} className="ml-1" />
           العودة إلى قائمة المنتجات
+          <FontAwesomeIcon icon={faChevronLeft} className="mr-2" />
         </Link>
       </nav>
 

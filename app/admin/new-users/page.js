@@ -111,7 +111,7 @@ export default function Page() {
   const countryList = useCountryList();
 
   return (
-    <div className="mt-3">
+    <div className="p-4">
       <FiltersAndSoretrs
         includeSearch={true}
         categories={[

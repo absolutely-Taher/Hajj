@@ -88,7 +88,7 @@ export default function Page() {
   );
 
   return (
-    <div className="rtl mb-8 mt-3">
+    <div className="p-4">
       <h1 className="text-2xl font-bold text-primary-500 mb-6">
         طلبات التبرعات
       </h1>

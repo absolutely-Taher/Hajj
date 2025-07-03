@@ -1,6 +1,9 @@
 "use client";
 
-import { faRightFromBracket } from "@fortawesome/free-solid-svg-icons";
+import {
+  faChevronLeft,
+  faRightFromBracket,
+} from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -37,40 +40,43 @@ function Sidebar({ links }) {
 
   const [openSidebar, setOpenSidebar] = useState(false);
 
-  useEffect(() => {
-    function handleResize() {
-      if (window.innerWidth < 1024 && openSidebar) {
-        setOpenSidebar(false);
-      }
-    }
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [openSidebar]);
+  // useEffect(() => {
+  //   function handleResize() {
+  //     if (window.innerWidth < 1024 && openSidebar) {
+  //       setOpenSidebar(false);
+  //     }
+  //   }
+  //   window.addEventListener("resize", handleResize);
+  //   return () => window.removeEventListener("resize", handleResize);
+  // }, [openSidebar]);
 
   return (
     <nav
-      className={`row-span-2 col-start-2 ${
-        openSidebar ? "w-64" : "w-12 sm:w-16"
+      className={`fixed top-0 bg-white z-90 bottom-0 right-0 ${
+        openSidebar ? "w-64" : "w-16"
       } transition-all duration-300 shadow-sidebar-mobile lg:shadow-sidebar flex flex-col items-center gap-4 text-primary-500 overflow-y-auto`}
     >
       <button
         onClick={() => setOpenSidebar((prev) => !prev)}
-        className="hidden mt-2 rounded-lg hover:bg-primary-100 transition lg:flex items-center justify-center text-3xl w-12 h-12"
+        className="mt-2 rounded-lg hover:bg-primary-100 transition flex items-center justify-center text-3xl w-12 h-12"
         aria-label={
           openSidebar ? "إغلاق القائمة الجانبية" : "فتح القائمة الجانبية"
         }
         type="button"
       >
-        <span className="text-3xl">{openSidebar ? "«" : "»"}</span>
+        <span className="text-xl">
+          <FontAwesomeIcon
+            icon={faChevronLeft}
+            className={`transition-transform duration-300 ${
+              openSidebar ? "rotate-180" : ""
+            }`}
+          />
+        </span>
       </button>
       <Logo
         classes={`
         mt-4 lg:mt-0 transition-all duration-300 
-          ${
-            openSidebar
-              ? "sm:w-[48px] md:w-[120px] lg:w-[150px]"
-              : "w-[48px] sm:w-[64px]"
-          }
+          ${openSidebar ? "w-[150px]" : "w-[64px]"}
         `}
       />
 
@@ -86,6 +92,7 @@ function Sidebar({ links }) {
               className={`w-full transition-colors duration-200 relative rounded-lg ${
                 isActive ? "bg-primary-400 text-white" : "hover:bg-primary-200"
               }`}
+              onClick={() => setOpenSidebar(false)}
             >
               <Link
                 href={link.href}
@@ -95,12 +102,12 @@ function Sidebar({ links }) {
                 aria-current={isActive ? "page" : undefined}
               >
                 {openSidebar && (
-                  <span className="grow font-bold text-base text-right md:text-lg lg:text-xl block">
+                  <span className="grow font-bold text-right text-xl block truncate">
                     {link.label}
                   </span>
                 )}
                 <span
-                  className={`flex justify-center items-center w-4 h-4 sm:w-8 sm:h-8 sm:text-2xl ${
+                  className={`flex justify-center items-center w-8 h-8 text-2xl ${
                     isActive ? "text-white" : "text-primary-500"
                   }`}
                 >
@@ -124,11 +131,11 @@ function Sidebar({ links }) {
           } transition-colors duration-200 overflow-hidden`}
         >
           {openSidebar && (
-            <span className="font-bold text-base md:text-lg lg:text-xl max-w-[120px] truncate overflow-ellipsis block">
+            <span className="font-bold text-xl max-w-[120px] truncate overflow-ellipsis block">
               {isPending ? "... جاري الخروج" : "تسجيل خروج"}
             </span>
           )}
-          <span className="flex justify-center items-center w-4 h-4 sm:w-8 sm:h-8 sm:text-2xl">
+          <span className="flex justify-center items-center w-8 h-8 text-2xl">
             <FontAwesomeIcon icon={faRightFromBracket} />
           </span>
         </button>

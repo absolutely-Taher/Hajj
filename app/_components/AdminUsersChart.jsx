@@ -36,11 +36,12 @@ const renderCustomizedLabel = ({
 function AdminUsersChart() {
   const system = useSelector((state) => state.system.system);
 
-  const data = [];
-  data.push({ name: "حملة", number: system.allCampaigns });
-  data.push({ name: "مركز إعاشة", number: system.allKitchens });
-  data.push({ name: "مورد", number: system.allSuppliers });
-  data.push({ name: "جمعية خيرية", number: system.allCharities });
+  const data = [
+    { name: "حملة", number: system.allCampaigns },
+    { name: "مركز إعاشة", number: system.allKitchens },
+    { name: "مورد", number: system.allSuppliers },
+    { name: "جمعية خيرية", number: system.allCharities },
+  ];
 
   return (
     <div className="bg-white rounded-lg shadow p-6">

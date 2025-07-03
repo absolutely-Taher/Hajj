@@ -47,7 +47,7 @@ export default function ImageSlider({
             }`}
           >
             <Image
-              src={image || null}
+              src={image ? image : null}
               alt={`${name} - صورة ${index + 1}`}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

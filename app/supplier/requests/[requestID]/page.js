@@ -33,15 +33,15 @@ export default async function Page({ params }) {
   const addressData = orderData?.shippingAddressData;
 
   return (
-    <div className="rtl mb-8 mt-3">
+    <div className="p-4">
       {/* Breadcrumb and back button */}
       <nav className="flex items-center mb-6 text-sm">
         <Link
           href="/supplier/requests"
           className="text-primary-500 flex items-center gap-1 hover:underline"
         >
-          <span>العودة إلى قائمة الطلبات</span>
-          <FontAwesomeIcon icon={faChevronLeft} className="ml-1" />
+          العودة إلى قائمة الطلبات
+          <FontAwesomeIcon icon={faChevronLeft} className="mr-1" />
         </Link>
       </nav>
 

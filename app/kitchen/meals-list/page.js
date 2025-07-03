@@ -71,7 +71,7 @@ export default function Page() {
   );
 
   return (
-    <div className="rtl mb-8 mt-3">
+    <div className="rtl mb-8 p-4">
       {/* Filters Header */}
       <FiltersAndSoretrs
         includeSearch={true}

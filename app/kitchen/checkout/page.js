@@ -47,7 +47,7 @@ export default function Page() {
   const groupedSuppliers = groupCartItemsBySupplier(cart);
 
   return (
-    <main className="main-container py-8">
+    <main className="main-container p-4">
       <header className="flex items-center gap-2 text-2xl font-bold text-secondary-800 mb-8">
         <h1 className="text-2xl font-bold text-primary-500">إتمام العملية</h1>
 

@@ -129,7 +129,7 @@ export default function Page() {
   );
 
   return (
-    <div className="mt-3">
+    <div className="p-4">
       <FiltersAndSoretrs
         includeSearch={true}
         categories={[

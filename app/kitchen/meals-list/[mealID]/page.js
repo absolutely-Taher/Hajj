@@ -3,10 +3,10 @@ import ImageSlider from "@/app/_components/ImageSlider";
 import Tag from "@/app/_components/Tag";
 import { getMeal } from "@/app/_lib/api/mealsAPI";
 import {
-  faArrowLeft,
   faBoxOpen,
   faCalendarDay,
   faCartShopping,
+  faChevronLeft,
   faCreditCard,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -23,7 +23,7 @@ export default async function Page({ params }) {
   const images = meal.images.map((image) => image.secure_url);
 
   return (
-    <div className="rtl mb-8 mt-3">
+    <div className="rtl mb-8 p-4">
       {/* Breadcrumb */}
       <nav className="flex items-center mb-6 text-sm">
         <Link
@@ -31,7 +31,7 @@ export default async function Page({ params }) {
           className="text-primary-500 flex items-center hover:underline"
         >
           العودة إلى قائمة الوجبات
-          <FontAwesomeIcon icon={faArrowLeft} className="ml-1" />
+          <FontAwesomeIcon icon={faChevronLeft} className="mr-2" />
         </Link>
       </nav>
 

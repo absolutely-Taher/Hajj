@@ -56,7 +56,7 @@ function ProfitPercentageInput() {
   }
 
   return (
-    <div className="w-full bg-white rounded-xl shadow-lg p-8 text-right">
+    <div className="w-full bg-white rounded-xl shadow-lg p-6 text-right">
       <header className="mb-6 flex flex-col items-center gap-2">
         <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary-100 text-primary-500 mb-2">
           <FontAwesomeIcon icon={faPercentage} size="lg" />

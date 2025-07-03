@@ -18,15 +18,17 @@ import { redirect } from "next/navigation";
 export default async function Page({ params }) {
   const resolvedParams = await params;
   const { surplusID } = resolvedParams;
-  const surplus = await getSurplus(surplusID);
+  const surplusResponse = await getSurplus(surplusID);
 
-  if (!Object.keys(surplus).length) return redirect("/charity");
+  if (!surplusResponse.success) return redirect("/charity");
+
+  const surplus = surplusResponse.data;
 
   const user = surplus.userData;
-  const images = surplus.images.map((img) => img.secure_url);
+  const images = surplus?.images?.map((img) => img.secure_url);
 
   return (
-    <div className="rtl container mx-auto p-4 md:p-6 lg:p-8">
+    <div className="p-4">
       {/* Back Navigation */}
       <nav className="mb-6">
         <Link
@@ -43,7 +45,7 @@ export default async function Page({ params }) {
         <main className="lg:col-span-2">
           <header className="mb-6">
             <h1 className="text-3xl md:text-4xl font-bold text-secondary-800">
-              {surplus.title}
+              {surplus?.title}
             </h1>
           </header>
 
@@ -63,7 +65,7 @@ export default async function Page({ params }) {
                 الوصف
               </h2>
               <p className="text-gray-700 leading-relaxed">
-                {surplus.description}
+                {surplus?.description}
               </p>
             </div>
 
@@ -75,25 +77,31 @@ export default async function Page({ params }) {
                 />
                 <span>تاريخ الإنشاء:</span>
                 <span className="font-medium">
-                  {format(new Date(surplus.createdAt), "d MMM, yyyy")}
+                  {format(
+                    new Date(surplus?.createdAt ?? new Date()),
+                    "d MMM, yyyy"
+                  )}
                 </span>
               </div>
               <div className="flex items-center gap-2 text-sm text-gray-600">
                 <FontAwesomeIcon icon={faEdit} className="text-primary-400" />
                 <span>آخر تحديث:</span>
                 <span className="font-medium">
-                  {format(new Date(surplus.updatedAt), "d MMM, yyyy")}
+                  {format(
+                    new Date(surplus?.updatedAt ?? new Date()),
+                    "d MMM, yyyy"
+                  )}
                 </span>
               </div>
             </div>
 
-            {surplus.adminNotes && (
+            {surplus?.adminNotes && (
               <div className="bg-blue-50 p-4 rounded-lg mt-4">
                 <div className="flex items-center gap-2 text-blue-700 mb-2">
                   <FontAwesomeIcon icon={faInfoCircle} />
                   <h3 className="font-semibold">ملاحظات إدارية</h3>
                 </div>
-                <p className="text-blue-600 text-sm">{surplus.adminNotes}</p>
+                <p className="text-blue-600 text-sm">{surplus?.adminNotes}</p>
               </div>
             )}
           </section>
@@ -108,18 +116,18 @@ export default async function Page({ params }) {
 
             <div className="flex items-center gap-4 mb-6">
               <h3 className="font-bold text-xl text-secondary-800">
-                {user.name}
+                {user?.name}
               </h3>
               <div
                 className={`w-fit text-xs space-x-1 px-2 py-1 bg-green-100 text-green-700 rounded-full ${
-                  user.role === "Supplier" ? "" : ""
+                  user?.role === "Supplier" ? "" : ""
                 }`}
               >
                 <FontAwesomeIcon
-                  icon={user.role === "Supplier" ? faTruck : faStore}
+                  icon={user?.role === "Supplier" ? faTruck : faStore}
                 />
                 <span className="font-semibold ml-1">
-                  {user.role === "Supplier" ? "مورد" : "مركز إعاشة"}
+                  {user?.role === "Supplier" ? "مورد" : "مركز إعاشة"}
                 </span>
               </div>
             </div>

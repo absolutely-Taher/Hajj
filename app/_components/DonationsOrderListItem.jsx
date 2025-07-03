@@ -5,7 +5,6 @@ import Tag from "@/app/_components/Tag";
 import {
   faBoxesPacking,
   faCalendarDay,
-  faCircle,
   faClock,
   faEye,
   faLocationDot,
@@ -213,17 +212,11 @@ function DonationsOrderListItem({ order }) {
             {order.timeline.map((event) => (
               <span
                 key={event.id}
-                className="text-sm text-secondary-800 bg-gray-50 p-2 rounded flex items-center gap-2"
+                className={`text-sm text-secondary-800 bg-gray-50 p-2 rounded-lg flex items-center gap-2 ${statusInfo.color}`}
               >
                 <FontAwesomeIcon
-                  icon={faCircle}
-                  className={
-                    event.status === "pending"
-                      ? "text-yellow-400"
-                      : event.status === "approved"
-                      ? "text-primary-400"
-                      : "text-red-400"
-                  }
+                  icon={statusInfo.icon}
+                  className={statusInfo.color}
                 />
                 {format(new Date(event.occuredAt), "MMM d, yyyy - HH:mm")}
               </span>

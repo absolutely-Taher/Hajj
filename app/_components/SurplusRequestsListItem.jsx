@@ -28,15 +28,15 @@ function SurplusRequestsListItem({ order }) {
       <div className="flex items-start lg:items-center flex-col lg:flex-row gap-4">
         {/* Charity Info */}
         <div className="flex items-center gap-3">
-          <div className="flex justify-center items-center h-16 w-16 rounded-full overflow-hidden bg-green-100 border-1 border-primary-300">
+          <span className="flex justify-center items-center h-16 w-16 rounded-full overflow-hidden bg-green-100 border-1 border-primary-300">
             <FontAwesomeIcon
               icon={faTruck}
               className="text-2xl text-green-600"
             />
-          </div>
+          </span>
 
-          <div>
-            <h3 className="font-bold text-lg text-secondary-800">
+          <span>
+            <h3 className="font-bold text-lg text-secondary-800 lg:max-w-20 truncate">
               {order.userData.name}
             </h3>
 
@@ -44,7 +44,7 @@ function SurplusRequestsListItem({ order }) {
               <FontAwesomeIcon icon={faTruck} className="ml-1" />
               مورد
             </span>
-          </div>
+          </span>
         </div>
 
         <div className="bg-gray-100 h-12 w-0.5 hidden lg:block" />
@@ -132,21 +132,19 @@ function SurplusRequestsListItem({ order }) {
         <div className="text-sm text-secondary-800 bg-gray-50 p-2 rounded">
           <div className="flex justify-between items-center">
             <span className="font-medium">الوصف:</span>
-            <span className="text-gray-600">
-              {order.description?.length > 50
-                ? `${order.description.substring(0, 50)}...`
-                : order.description}
+            <span className="text-gray-600 line-clamp-1">
+              {order.description}
             </span>
           </div>
 
           {order.images && order.images.length > 0 && (
             <div className="flex gap-2 mt-2 pt-2 border-t border-gray-200">
               <span className="text-xs text-gray-500">الصور:</span>
-              <div className="flex gap-1">
+              <ul className="flex gap-1">
                 {order.images.slice(0, 3).map((image, index) => (
-                  <div
+                  <li
                     key={image._id}
-                    className="relative w-10 h-10 rounded overflow-hidden border border-gray-200"
+                    className="relative w-25 h-25 rounded overflow-hidden border border-gray-200"
                   >
                     <Image
                       src={image.secure_url}
@@ -155,32 +153,36 @@ function SurplusRequestsListItem({ order }) {
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover"
                     />
-                  </div>
+                  </li>
                 ))}
                 {order.images.length > 3 && (
-                  <div className="w-8 h-8 rounded border border-gray-200 flex items-center justify-center bg-gray-50">
+                  <li className="w-8 h-8 rounded border border-gray-200 flex items-center justify-center bg-gray-50">
                     <span className="text-xs text-gray-500">
                       +{order.images.length - 3}
                     </span>
-                  </div>
+                  </li>
                 )}
-              </div>
+              </ul>
             </div>
           )}
 
-          <div className="flex gap-2 items-center mt-2 pt-2 border-t border-gray-200">
+          <ul className="flex gap-2 items-center mt-2 pt-2 border-t border-gray-200">
             <span className="font-bold">الحالة:</span>
             {order.timeline.map((event) => (
-              <span
+              <li
                 key={event.id}
                 className={`font-bold px-2 py-1 ml-2 rounded text-xs ${
                   getStatusInfo(event.status).color
                 }`}
               >
+                <FontAwesomeIcon
+                  icon={getStatusInfo(event.status).icon}
+                  className="ml-1"
+                />
                 {getStatusInfo(event.status).text}
-              </span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </li>

@@ -58,9 +58,9 @@ export default function Page() {
 
   return (
     <div className="p-4 space-y-8">
-      <header className="flex justify-between items-center">
+      {/* <header className="flex justify-between items-center">
         <h1 className="text-2xl font-bold">لوحة التحكم</h1>
-      </header>
+      </header> */}
 
       <section className="mt-6">
         <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">

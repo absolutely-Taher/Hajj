@@ -106,7 +106,7 @@ function SupplierProductsItem({ supply }) {
               size="sm"
               classes="bg-primary-50 text-primary-600 hover:bg-primary-100"
             >
-              عرض التفاصيل
+              كيف تظهر لمركز الإعاشة
             </Button>
           </Link>
 

@@ -33,7 +33,7 @@ export async function getSurplus(id) {
   try {
     const response = await axios.get(`/surplus/${id}`);
 
-    return response.data.data;
+    return response.data;
   } catch (error) {
     console.error(error.response.data.message);
 

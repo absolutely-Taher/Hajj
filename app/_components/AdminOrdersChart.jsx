@@ -36,10 +36,11 @@ const renderCustomizedLabel = ({
 function AdminOrdersChart() {
   const system = useSelector((state) => state.system.system);
 
-  const data = [];
-  data.push({ name: "طلبات الموارد", number: system.allProductOrders });
-  data.push({ name: "طلبات الوجبات", number: system.allMealOrders });
-  data.push({ name: "طلبات الفائض", number: system.allSurplusOrders });
+  const data = [
+    { name: "طلبات المنتجات", number: system.allProductOrders },
+    { name: "طلبات الوجبات", number: system.allMealOrders },
+    { name: "طلبات الفائض", number: system.allSurplusOrders },
+  ];
 
   return (
     <div className="bg-white rounded-lg shadow p-6">

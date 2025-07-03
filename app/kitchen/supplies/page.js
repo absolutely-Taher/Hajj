@@ -67,7 +67,7 @@ export default function Page() {
   );
 
   return (
-    <div className="mb-8 mt-3">
+    <div className="p-4">
       <FiltersAndSorters
         includeSearch={true}
         sorters={[

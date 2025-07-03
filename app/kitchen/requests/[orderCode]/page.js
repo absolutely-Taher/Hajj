@@ -25,7 +25,7 @@ export default async function Page({ params }) {
   const statusInfo = getStatusInfo(latestStatus.status);
 
   return (
-    <main className="rtl mb-8 mt-3 max-w-7xl mx-auto px-4">
+    <main className="rtl mb-8 max-w-7xl mx-auto p-4">
       {/* Breadcrumb and back button */}
       <nav className="flex items-center mb-6 text-sm">
         <Link
@@ -72,9 +72,9 @@ export default async function Page({ params }) {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 mt-4 md:mt-0">
           {latestStatus.status !== "delivered" && (
-            <div className="flex gap-2 mt-4 md:mt-0">
+            <div className="flex gap-2">
               <RequestStatusButton
                 orderType="meal"
                 orderID={order.id}
@@ -115,13 +115,13 @@ export default async function Page({ params }) {
             <h2 className="text-lg font-bold text-secondary-800 mb-4">
               الوجبات المطلوبة
             </h2>
-            <div className="space-y-4">
+            <ul className="space-y-4">
               {order.orderItems.map((item) => (
-                <div
+                <li
                   key={item.id}
-                  className="flex flex-col md:flex-row gap-2 items-center justify-between p-4 bg-gray-50 rounded-lg"
+                  className="flex gap-2 items-center justify-between p-4 bg-gray-50 rounded-lg"
                 >
-                  <div className="flex flex-col text-center md:text-start md:flex-row items-center gap-4">
+                  <div className="flex text-center md:text-start items-center gap-4">
                     <figure className="w-16 h-16 rounded-lg overflow-hidden relative">
                       <Image
                         src={item.image.secure_url}
@@ -150,9 +150,9 @@ export default async function Page({ params }) {
                       المجموع: {item.quantity * item.price} ر.س
                     </p>
                   </div>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
 
             {/* Order Summary */}
             <div className="mt-6 pt-6 border-t border-gray-200">

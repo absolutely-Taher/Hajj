@@ -1,10 +1,10 @@
 import RequestStatusButton from "@/app/_components/RequestStatusButton";
 import { getOrder } from "@/app/_lib/api/charityOrderAPI";
+import { getStatusInfo } from "@/app/_lib/utils/helpers";
 import {
   faBoxesPacking,
   faBuilding,
   faCalendarAlt,
-  faCheckCircle,
   faChevronLeft,
   faClock,
   faClockRotateLeft,
@@ -30,50 +30,20 @@ export default async function Page({ params }) {
 
   const order = response.data;
 
-  // Status badge color and text
-  const getStatusInfo = (status) => {
-    switch (status) {
-      case "pending":
-        return {
-          text: "قيد الانتظار",
-          color: "bg-amber-100 text-amber-600",
-          icon: faClockRotateLeft,
-        };
-      case "shipped":
-        return {
-          text: "خارج للتوصيل",
-          color: "bg-blue-100 text-blue-600",
-          icon: faTruck,
-        };
-      case "complete":
-        return {
-          text: "تم التسليم",
-          color: "bg-green-100 text-green-600",
-          icon: faCheckCircle,
-        };
-      default:
-        return {
-          text: "غير معروف",
-          color: "bg-gray-100 text-gray-600",
-          icon: faClockRotateLeft,
-        };
-    }
-  };
-
   // Get the latest status from timeline
   const latestStatus = order.timeline[order.timeline.length - 1];
   const statusInfo = getStatusInfo(latestStatus.status);
 
   return (
-    <main className="rtl mb-8 mt-3 max-w-7xl mx-auto px-4">
+    <main className="p-4">
       {/* Breadcrumb and back button */}
       <nav className="flex items-center mb-6 text-sm">
         <Link
           href="/supplier/surplus-requests"
           className="text-primary-500 flex items-center gap-1 hover:underline"
         >
-          <span>العودة إلى قائمة طلبات التبرعات</span>
-          <FontAwesomeIcon icon={faChevronLeft} className="ml-1" />
+          العودة إلى قائمة طلبات التبرعات
+          <FontAwesomeIcon icon={faChevronLeft} className="mr-2" />
         </Link>
       </nav>
 
