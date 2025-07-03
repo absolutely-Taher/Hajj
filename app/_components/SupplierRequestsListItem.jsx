@@ -25,8 +25,6 @@ function SupplierRequestsListItem({ request }) {
   const kitchenData = orderData?.kitchenData;
   const addressData = orderData?.shippingAddressData;
 
-  console.log("Request Data:", request);
-
   return (
     <li className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 border border-gray-100 p-4">
       {/* Header: Order Code, Status, Date */}

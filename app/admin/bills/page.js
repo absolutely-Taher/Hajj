@@ -38,11 +38,10 @@ const filterConfig = {
 };
 
 export default function Page() {
-  const reduxOrders = useSelector((state) => state.orders.orders);
+  const orders = useSelector((state) => state.orders.orders);
 
   // Use hardcoded data as primary source, Redux as fallback
-  const ordersData =
-    reduxOrders && Object.keys(reduxOrders).length > 0 ? reduxOrders : orders;
+  const ordersData = orders && Object.keys(orders).length > 0 ? orders : orders;
 
   return (
     <div className="mt-3">

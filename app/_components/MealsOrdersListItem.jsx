@@ -2,7 +2,7 @@
 
 import {
   faPeopleGroup,
-  faTruckRampBox,
+  faStore,
   faUtensils,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -12,6 +12,7 @@ import Link from "next/link";
 import { useSelector } from "react-redux";
 import { getStatusInfo } from "../_lib/utils/helpers";
 import Button from "./Button";
+import ViewInvoiceButton from "./ViewInvoiceButton";
 
 function MealsOrdersListItem({ order }) {
   // Order summary
@@ -54,7 +55,7 @@ function MealsOrdersListItem({ order }) {
       <div className="deal-direction mb-5">
         <div className="flex flex-col items-center z-10">
           <span className="flex justify-center items-center rounded-full w-12 lg:w-20 lg:h-20 h-12 text-lg shadow-md mb-2 bg-green-100 lg:text-2xl text-primary-400">
-            <FontAwesomeIcon icon={faTruckRampBox} />
+            <FontAwesomeIcon icon={faStore} />
           </span>
 
           <p className="text-xs font-medium text-gray-700">
@@ -122,7 +123,10 @@ function MealsOrdersListItem({ order }) {
                 getStatusInfo(status).color
               }`}
             >
-              <FontAwesomeIcon icon={getStatusInfo(status).icon} />
+              <FontAwesomeIcon
+                icon={getStatusInfo(status).icon}
+                className="ml-1"
+              />
               {getStatusInfo(status).text}
             </p>
           </div>
@@ -240,9 +244,13 @@ function MealsOrdersListItem({ order }) {
       {/* Footer */}
       <div className="text-xs text-gray-500 text-right border-t border-gray-100 pt-3 flex justify-between items-center">
         <span>آخر تحديث: {lastUpdated}</span>
-        <Link href={`/admin/bills/meal-order/${order.orderCode}`}>
-          <Button>عرض التفاصيل</Button>
-        </Link>
+
+        <span className="flex items-center gap-2">
+          <Link href={`/admin/bills/meal-order/${order.orderCode}`}>
+            <Button>عرض التفاصيل</Button>
+          </Link>
+          <ViewInvoiceButton type="meal" requestData={order} />
+        </span>
       </div>
     </li>
   );

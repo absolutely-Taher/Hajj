@@ -88,7 +88,7 @@ Modal.Header = function ModalHeader({ children, showCloseButton = true }) {
 };
 
 Modal.Body = function ModalBody({ children, className = "" }) {
-  return <div className={`p-4 ${className}`}>{children}</div>;
+  return <div className={className}>{children}</div>;
 };
 
 Modal.Footer = function ModalFooter({ children }) {

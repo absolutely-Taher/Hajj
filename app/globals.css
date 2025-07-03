@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+/* @import url("https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap"); */
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -94,6 +96,13 @@ html {
   @media (width >= 80rem /* 1280px */) {
     max-width: 80rem /* 1280px */;
   }
+}
+
+.tajawal-font {
+  font-family: "Tajawal", sans-serif;
+}
+.libertinus-mono-font {
+  font-family: "Libertinus Mono", monospace;
 }
 
 .rtl {

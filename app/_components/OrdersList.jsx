@@ -9,12 +9,13 @@ import SurplusOrdersListItem from "./SurplusOrdersListItem";
 export default function OrdersList({ orders }) {
   // Get filter and sort parameters from URL
   const searchParams = useSearchParams();
-  const searchTerm = searchParams.get("search");
-  const category = searchParams.get("category");
-  const status = searchParams.get("status");
+
+  const searchTerm = searchParams.get("search") || "";
+  const category = searchParams.get("category") || "all";
+  const status = searchParams.get("status") || "all";
   const minPrice = Number(searchParams.get("minPrice")) || 0;
   const maxPrice = Number(searchParams.get("maxPrice")) || 10000;
-  const sortBy = searchParams.get("sortBy");
+  const sortBy = searchParams.get("sortBy") || "newest";
 
   // Pagination settings
   const itemsPerPage = 6;
@@ -38,14 +39,6 @@ export default function OrdersList({ orders }) {
     // Get the latest status from timeline
     const latestStatus = order.timeline[order.timeline.length - 1];
     return latestStatus.status;
-  };
-
-  // Helper function to get order type
-  const getOrderType = (order) => {
-    if (order.orderItems) return "meals";
-    if (order.suppliers) return "products";
-    if (order.images) return "surplus";
-    return "unknown";
   };
 
   // Helper function to check if order matches search term
@@ -176,7 +169,7 @@ export default function OrdersList({ orders }) {
   };
 
   return (
-    <div>
+    <>
       {/* Results count */}
       <div className="mb-4 text-sm text-gray-600">
         تم العثور على {totalItems} طلب
@@ -218,6 +211,6 @@ export default function OrdersList({ orders }) {
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }

@@ -1,54 +1,14 @@
 "use client";
 
-import {
-  faBan,
-  faBox,
-  faCheckCircle,
-  faClockRotateLeft,
-  faPeopleGroup,
-  faTruck,
-} from "@fortawesome/free-solid-svg-icons";
+import { faBox, faStore, faTruck } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
 import Image from "next/image";
 import Link from "next/link";
 import { useSelector } from "react-redux";
+import { getStatusInfo } from "../_lib/utils/helpers";
 import Button from "./Button";
-
-const getStatusInfo = (status) => {
-  switch (status) {
-    case "pending":
-      return {
-        color: "bg-yellow-100 text-yellow-700",
-        icon: faClockRotateLeft,
-        text: "جاري التجهيز",
-      };
-    case "shipped":
-      return {
-        color: "bg-blue-100 text-blue-700",
-        icon: faTruck,
-        text: "خارج للتوصيل",
-      };
-    case "delivered":
-      return {
-        color: "bg-green-100 text-green-700",
-        icon: faCheckCircle,
-        text: "تم التسليم",
-      };
-    case "cancelled":
-      return {
-        color: "bg-red-100 text-red-700",
-        icon: faBan,
-        text: "تم الرفض",
-      };
-    default:
-      return {
-        color: "bg-gray-100 text-gray-700",
-        icon: faClockRotateLeft,
-        text: "قيد الانتظار",
-      };
-  }
-};
+import ViewInvoiceButton from "./ViewInvoiceButton";
 
 function ProductsOrdersListItem({ order }) {
   // Order summary
@@ -116,7 +76,7 @@ function ProductsOrdersListItem({ order }) {
 
         <div className="flex flex-col items-center z-10">
           <span className="flex justify-center items-center rounded-full w-12 lg:w-20 lg:h-20 h-12 text-lg shadow-md mb-2 bg-green-100 lg:text-2xl text-primary-400">
-            <FontAwesomeIcon icon={faPeopleGroup} />
+            <FontAwesomeIcon icon={faStore} />
           </span>
 
           <p className="text-xs font-medium text-gray-700">
@@ -294,9 +254,13 @@ function ProductsOrdersListItem({ order }) {
       {/* Footer */}
       <div className="text-xs text-gray-500 text-right border-t border-gray-100 pt-3 flex justify-between items-center">
         <span>آخر تحديث: {lastUpdated}</span>
-        <Link href={`/admin/bills/product-order/${order.orderCode}`}>
-          <Button>عرض التفاصيل</Button>
-        </Link>
+
+        <span className="flex items-center gap-2">
+          <Link href={`/admin/bills/product-order/${order.orderCode}`}>
+            <Button>عرض التفاصيل</Button>
+          </Link>
+          <ViewInvoiceButton type="product" requestData={order} />
+        </span>
       </div>
     </li>
   );

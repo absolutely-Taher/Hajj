@@ -1,4 +1,5 @@
 import RequestStatusButton from "@/app/_components/RequestStatusButton";
+import ViewInvoiceButton from "@/app/_components/ViewInvoiceButton";
 import { getMealsOrder } from "@/app/_lib/api/mealsAPI";
 import { getStatusInfo } from "@/app/_lib/utils/helpers";
 import {
@@ -31,8 +32,8 @@ export default async function Page({ params }) {
           href="/kitchen/requests"
           className="text-primary-500 flex items-center hover:underline"
         >
-          <FontAwesomeIcon icon={faChevronLeft} className="ml-1" />
           العودة إلى قائمة الطلبات
+          <FontAwesomeIcon icon={faChevronLeft} className="mr-2" />
         </Link>
       </nav>
 
@@ -71,15 +72,18 @@ export default async function Page({ params }) {
           </div>
         </div>
 
-        {latestStatus.status !== "delivered" && (
-          <div className="flex gap-2 mt-4 md:mt-0">
-            <RequestStatusButton
-              orderType="meal"
-              orderID={order.id}
-              status={order.timeline[order.timeline.length - 1].status}
-            />
-          </div>
-        )}
+        <div className="flex items-center gap-2">
+          {latestStatus.status !== "delivered" && (
+            <div className="flex gap-2 mt-4 md:mt-0">
+              <RequestStatusButton
+                orderType="meal"
+                orderID={order.id}
+                status={order.timeline[order.timeline.length - 1].status}
+              />
+            </div>
+          )}
+          <ViewInvoiceButton type="meal" requestData={order} />
+        </div>
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -188,13 +192,13 @@ export default async function Page({ params }) {
                   icon={faUser}
                   className="text-primary-500 mt-1"
                 />
-                <div>
+                <span>
                   <p className="text-gray-600 text-sm">الاسم</p>
                   <p className="font-medium">
                     {order.shippingAddressData.first_name}{" "}
                     {order.shippingAddressData.last_name}
                   </p>
-                </div>
+                </span>
               </div>
 
               <div className="flex items-start gap-3">
@@ -202,12 +206,12 @@ export default async function Page({ params }) {
                   icon={faPhone}
                   className="text-primary-500 mt-1"
                 />
-                <div>
+                <span>
                   <p className="text-gray-600 text-sm">رقم الهاتف</p>
                   <p className="font-medium">
                     {order.shippingAddressData.phone_number}
                   </p>
-                </div>
+                </span>
               </div>
 
               <div className="flex items-start gap-3">
@@ -215,20 +219,23 @@ export default async function Page({ params }) {
                   icon={faMapMarkerAlt}
                   className="text-primary-500 mt-1"
                 />
-                <div>
+                <span>
                   <p className="text-gray-600 text-sm">العنوان</p>
 
                   <p className="font-medium">
-                    {order.shippingAddressData.street},{" "}
-                    {order.shippingAddressData.building},{" "}
-                    {order.shippingAddressData.apartment}
+                    {order.shippingAddressData.district},{" "}
+                    {order.shippingAddressData.street}
                   </p>
 
                   <p className="text-gray-600">
-                    {order.shippingAddressData.city},{" "}
-                    {order.shippingAddressData.state}
+                    {order.shippingAddressData.state},{" "}
+                    {order.shippingAddressData.city}
                   </p>
-                </div>
+
+                  <p className="text-gray-600 text-sm">
+                    الرمز البريدي: {order.shippingAddressData.postal_code}
+                  </p>
+                </span>
               </div>
             </div>
           </article>

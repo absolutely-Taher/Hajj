@@ -16,6 +16,7 @@ import { ar } from "date-fns/locale";
 import Image from "next/image";
 import { useSelector } from "react-redux";
 import { getStatusInfo } from "../_lib/utils/helpers";
+import ViewInvoiceButton from "./ViewInvoiceButton";
 
 function ProductOrderDetails({ order }) {
   let currentStatus = "pending";
@@ -50,10 +51,10 @@ function ProductOrderDetails({ order }) {
       <header className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="flex items-center justify-center w-12 h-12 bg-primary-50 text-primary-500 rounded-lg border border-primary-200">
+            <span className="flex items-center justify-center w-12 h-12 bg-primary-50 text-primary-500 rounded-lg border border-primary-200">
               <FontAwesomeIcon icon={faBox} className="text-xl" />
-            </div>
-            <div>
+            </span>
+            <span>
               <h1 className="text-2xl font-bold text-gray-900">
                 طلب منتجات #{order.orderCode}
               </h1>
@@ -63,18 +64,18 @@ function ProductOrderDetails({ order }) {
                   locale: ar,
                 })}
               </p>
-            </div>
+            </span>
           </div>
 
           <div className="flex items-center gap-3">
-            <div
+            <span
               className={`flex items-center gap-2 px-4 py-2 rounded-lg border ${statusInfo.color}`}
             >
               <FontAwesomeIcon icon={statusInfo.icon} className="text-sm" />
               <span className="font-medium text-sm">{statusInfo.text}</span>
-            </div>
+            </span>
 
-            <div
+            <span
               className={`flex items-center gap-2 px-4 py-2 rounded-lg border ${
                 order.isPaid
                   ? "bg-green-100 text-green-700 border-green-200"
@@ -85,7 +86,9 @@ function ProductOrderDetails({ order }) {
               <span className="font-medium text-sm">
                 {order.isPaid ? "مدفوع" : "غير مدفوع"}
               </span>
-            </div>
+            </span>
+
+            <ViewInvoiceButton type="product" requestData={order} />
           </div>
         </div>
       </header>

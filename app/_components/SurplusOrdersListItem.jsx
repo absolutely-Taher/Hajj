@@ -1,54 +1,17 @@
 "use client";
 
 import {
-  faBan,
-  faCheckCircle,
-  faClockRotateLeft,
   faGift,
   faHandHoldingDollar,
+  faStore,
   faTruck,
-  faTruckLoading,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
 import Image from "next/image";
 import Link from "next/link";
-import Button from "./Button";
-
-const getStatusInfo = (status) => {
-  switch (status) {
-    case "pending":
-      return {
-        color: "bg-yellow-100 text-yellow-700",
-        icon: faClockRotateLeft,
-        text: "جاري التجهيز",
-      };
-    case "shipped":
-      return {
-        color: "bg-blue-100 text-blue-700",
-        icon: faTruck,
-        text: "خارج للتوصيل",
-      };
-    case "delivered":
-      return {
-        color: "bg-green-100 text-green-700",
-        icon: faCheckCircle,
-        text: "تم التسليم",
-      };
-    case "cancelled":
-      return {
-        color: "bg-red-100 text-red-700",
-        icon: faBan,
-        text: "تم الرفض",
-      };
-    default:
-      return {
-        color: "bg-gray-100 text-gray-700",
-        icon: faClockRotateLeft,
-        text: "قيد الانتظار",
-      };
-  }
-};
+import { getStatusInfo } from "../_lib/utils/helpers";
+import { default as Button } from "./Button";
 
 function SurplusOrdersListItem({ order }) {
   // Order summary
@@ -90,7 +53,7 @@ function SurplusOrdersListItem({ order }) {
               icon={
                 order.userData?.role ?? "Kitchen" === "Supplier"
                   ? faTruck
-                  : faTruckLoading
+                  : faStore
               }
             />
           </span>

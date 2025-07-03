@@ -36,7 +36,7 @@ export default function Page() {
     {
       label: "إجمالي الفائض",
       value: surplus.length,
-      valueLabel: "منتج",
+      valueLabel: "فائض",
       icon: faHandHoldingHeart,
       color: "#0ea5e9",
     },
