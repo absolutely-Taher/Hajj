@@ -15,8 +15,8 @@ function ImageThumbnails({
 
   const oldImages = [];
   const newImages = [];
-  images.forEach((img) => {
-    if (img?.public_id) oldImages.push(img);
+  images?.forEach((img) => {
+    if (typeof img === "string") oldImages.push(img);
     else newImages.push(img);
   });
 
@@ -24,9 +24,8 @@ function ImageThumbnails({
     // Convert File objects to data URLs
     const getPreviews = async () => {
       const urls = await Promise.all(
-        images.map((img) => {
-          if (img.secure_url) return img.secure_url;
-          if (typeof img === "string") return img;
+        images?.map((img) => {
+          if (!img || typeof img === "string") return img;
 
           // File object
           return new Promise((resolve) => {
@@ -36,17 +35,17 @@ function ImageThumbnails({
           });
         })
       );
-      setPreviews(urls);
+      setPreviews((pre) => [...urls]);
     };
     getPreviews();
   }, [images]);
 
   return (
     <div className="flex items-center flex-wrap gap-2 overflow-x-auto pb-2 mt-2">
-      {previews.map((src, index) => {
+      {previews?.map((src, index) => {
         const isOld = index < oldImages.length;
         return (
-          (!src.includes("cloudinary") && newImages[0]?.size === 0) || (
+          (!src?.includes("cloudinary") && newImages[0]?.size === 0) || (
             <figure
               key={index}
               className="relative h-16 w-16 cursor-pointer rounded-md overflow-hidden flex-shrink-0 border-1 transition-all hover:border-gray-300"

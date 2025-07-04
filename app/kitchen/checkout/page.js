@@ -16,8 +16,8 @@ import { toast } from "react-toastify";
 
 export default function Page() {
   const router = useRouter();
-  const cart = useSelector((state) => state.productsCart.cart);
-  const addresses = useSelector((state) => state.addresses.addresses);
+  const cart = useSelector((state) => state?.productsCart?.cart);
+  const addresses = useSelector((state) => state?.addresses?.addresses);
 
   // const [paymentMethod, setPaymentMethod] = useState("cash"); // 'cash' or 'card'
   const [addressID, setAddressID] = useState(addresses?.[0]?.id || "");
@@ -89,31 +89,32 @@ export default function Page() {
               </h2>
 
               <div className="space-y-8">
-                {groupedSuppliers.map((supplierGroup) => (
-                  <div key={supplierGroup.supplier._id} className="space-y-4">
+                {groupedSuppliers?.map((supplierGroup) => (
+                  <div key={supplierGroup?.supplier?._id} className="space-y-4">
                     {/* Supplier Header */}
                     <div className="flex items-center gap-2 pb-2 border-b-2 border-b-gray-200">
                       <span className="text-lg font-semibold text-primary-700">
-                        {supplierGroup.supplier.name}
+                        {supplierGroup?.supplier?.name}
                       </span>
                       <span className="text-sm text-gray-500">
-                        ({supplierGroup.items.length}{" "}
-                        {supplierGroup.items.length === 1 ? "منتج" : "منتجات"})
+                        ({supplierGroup?.items?.length}{" "}
+                        {supplierGroup?.items?.length === 1 ? "منتج" : "منتجات"}
+                        )
                       </span>
                     </div>
 
                     {/* Supplier Items */}
                     <div className="space-y-4">
-                      {supplierGroup.items.map((item) => (
+                      {supplierGroup?.items?.map((item) => (
                         <Link
-                          key={item._id}
-                          href={`/kitchen/supplies/${item.slug}`}
+                          key={item?._id}
+                          href={`/kitchen/supplies/${item?.slug}`}
                           className="flex flex-wrap gap-4 p-4 bg-gray-50 rounded-lg hover:bg-gray-200 transition-colors"
                         >
                           <div className="relative w-24 h-24 shrink-0">
                             <Image
-                              src={item.images[0].secure_url}
-                              alt={item.title}
+                              src={item?.images?.[0]}
+                              alt={item?.title}
                               fill
                               className="object-cover rounded-lg"
                             />
@@ -122,22 +123,22 @@ export default function Page() {
                           <div className="grow-0 order-last md:grow md:order-2">
                             <div className="flex-wrap flex items-center gap-2 mb-1">
                               <h3 className="font-medium text-secondary-800">
-                                {item.title}
+                                {item?.title}
                               </h3>
 
                               <span className="text-sm text-gray-500">•</span>
                               <span className="text-sm text-primary-500">
-                                {item.supplierData.name}
+                                {item?.supplierData?.name}
                               </span>
                             </div>
 
                             <div className="text-sm text-gray-600">
-                              <p>الكمية: {item.quantity}</p>
-                              <p>السعر: {item.price} ريال</p>
-                              {item.note && (
+                              <p>الكمية: {item?.quantity}</p>
+                              <p>السعر: {item?.price} ريال</p>
+                              {item?.note && (
                                 <p className="mt-2 text-gray-700">
                                   <span className="font-medium">ملاحظات:</span>{" "}
-                                  {item.note}
+                                  {item?.note}
                                 </p>
                               )}
                             </div>
@@ -145,7 +146,7 @@ export default function Page() {
 
                           <div className="grow order-2 md:grow-0 md:order-last text-left">
                             <p className="font-medium text-primary-500">
-                              {item.price * item.quantity} ريال
+                              {item?.price * item?.quantity} ريال
                             </p>
                           </div>
                         </Link>
@@ -262,7 +263,7 @@ export default function Page() {
               <div className="space-y-3">
                 <div className="flex justify-between text-gray-600">
                   <span>عدد المنتجات</span>
-                  <span>{cart?.products.length}</span>
+                  <span>{cart?.products?.length}</span>
                 </div>
 
                 <div className="flex justify-between text-gray-600">

@@ -16,7 +16,7 @@ import { getStatusInfo } from "../_lib/utils/helpers";
 
 function SurplusOrderDetails({ order }) {
   const currentStatus =
-    order.timeline[order.timeline.length - 1]?.status || "pending";
+    order?.timeline?.[order?.timeline?.length - 1]?.status || "pending";
   const statusInfo = getStatusInfo(currentStatus);
 
   return (
@@ -30,11 +30,11 @@ function SurplusOrderDetails({ order }) {
             </div>
             <div>
               <h1 className="text-2xl font-bold text-gray-900">
-                طلب فائض #{order.orderCode}
+                طلب فائض #{order?.orderCode}
               </h1>
               <p className="text-gray-600 mt-1">
                 تم إنشاؤه في{" "}
-                {format(new Date(order.createdAt), "EEEE، d MMMM yyyy", {
+                {format(order?.createdAt || new Date(), "EEEE، d MMMM yyyy", {
                   locale: ar,
                 })}
               </p>
@@ -45,8 +45,8 @@ function SurplusOrderDetails({ order }) {
             <div
               className={`flex items-center gap-2 px-4 py-2 rounded-lg border ${statusInfo.color}`}
             >
-              <FontAwesomeIcon icon={statusInfo.icon} className="text-sm" />
-              <span className="font-medium text-sm">{statusInfo.text}</span>
+              <FontAwesomeIcon icon={statusInfo?.icon} className="text-sm" />
+              <span className="font-medium text-sm">{statusInfo?.text}</span>
             </div>
 
             <div className="flex items-center gap-2 px-4 py-2 rounded-lg border bg-purple-100 text-purple-700 border-purple-200">
@@ -71,10 +71,10 @@ function SurplusOrderDetails({ order }) {
             <div className="space-y-4">
               <div className="p-4 bg-gradient-to-br from-purple-50 to-blue-50 rounded-lg border border-purple-200">
                 <h3 className="font-semibold text-gray-900 text-lg mb-2">
-                  {order.title}
+                  {order?.title}
                 </h3>
                 <p className="text-gray-700 leading-relaxed">
-                  {order.description}
+                  {order?.description}
                 </p>
               </div>
             </div>
@@ -84,17 +84,17 @@ function SurplusOrderDetails({ order }) {
           <section className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
             <h2 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
               <FontAwesomeIcon icon={faGift} className="text-primary-500" />
-              صور الفائض ({order.images.length} صورة)
+              صور الفائض ({order?.images?.length} صورة)
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {order.images.map((image, index) => (
+              {order?.images?.map((image, index) => (
                 <div
-                  key={image._id}
+                  key={image}
                   className="relative aspect-square rounded-lg overflow-hidden border border-gray-200 hover:border-primary-300 transition-colors duration-200 group"
                 >
                   <Image
-                    src={image.secure_url}
+                    src={image}
                     alt={`صورة الفائض ${index + 1}`}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-200"
@@ -115,13 +115,13 @@ function SurplusOrderDetails({ order }) {
               <div className="absolute right-4 top-0 bottom-0 w-0.5 bg-gray-200"></div>
 
               <div className="space-y-4">
-                {order.timeline.map((event, index) => {
-                  const eventStatusInfo = getStatusInfo(event.status);
-                  const isLast = index === order.timeline.length - 1;
+                {order?.timeline?.map((event, index) => {
+                  const eventStatusInfo = getStatusInfo(event?.status);
+                  const isLast = index === order?.timeline?.length - 1;
 
                   return (
                     <div
-                      key={event._id}
+                      key={event?._id}
                       className="relative flex items-start gap-4"
                     >
                       <div
@@ -132,7 +132,7 @@ function SurplusOrderDetails({ order }) {
                         } flex-shrink-0 mt-1`}
                       >
                         <FontAwesomeIcon
-                          icon={eventStatusInfo.icon}
+                          icon={eventStatusInfo?.icon}
                           className={`text-xs ${
                             isLast ? "text-white" : "text-gray-400"
                           }`}
@@ -141,17 +141,17 @@ function SurplusOrderDetails({ order }) {
 
                       <div className="flex-1 min-w-0">
                         <div
-                          className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium ${eventStatusInfo.color}`}
+                          className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium ${eventStatusInfo?.color}`}
                         >
                           <FontAwesomeIcon
-                            icon={eventStatusInfo.icon}
+                            icon={eventStatusInfo?.icon}
                             className="text-xs"
                           />
-                          {eventStatusInfo.text}
+                          {eventStatusInfo?.text}
                         </div>
                         <p className="text-sm text-gray-600 mt-1">
                           {format(
-                            new Date(event.occuredAt),
+                            event?.occuredAt || new Date(),
                             "EEEE، d MMMM yyyy 'في' h:mm a",
                             { locale: ar }
                           )}
@@ -195,15 +195,15 @@ function SurplusOrderDetails({ order }) {
               <div className="space-y-3">
                 <div className="flex justify-between items-center py-2 border-b border-gray-100">
                   <span className="text-gray-600">عدد الصور:</span>
-                  <span className="font-medium">{order.images.length}</span>
+                  <span className="font-medium">{order?.images?.length}</span>
                 </div>
 
                 <div className="flex justify-between items-center py-2 border-b border-gray-100">
                   <span className="text-gray-600">الحالة:</span>
                   <span
-                    className={`px-2 py-1 rounded-full text-xs font-medium ${statusInfo.color}`}
+                    className={`px-2 py-1 rounded-full text-xs font-medium ${statusInfo?.color}`}
                   >
-                    {statusInfo.text}
+                    {statusInfo?.text}
                   </span>
                 </div>
 
@@ -232,10 +232,10 @@ function SurplusOrderDetails({ order }) {
                   />
                   المورد
                 </h3>
-                <p className="text-gray-700">{order.userData.name}</p>
-                <p className="text-sm text-gray-600 mt-1">
-                  التقييم: {order.userData.rating}/5
-                </p>
+                <p className="text-gray-700">{order?.userData?.name}</p>
+                {/* <p className="text-sm text-gray-600 mt-1">
+                  التقييم: {order?.userData?.rating}/5
+                </p> */}
               </div>
 
               {/* Charity */}
@@ -247,9 +247,9 @@ function SurplusOrderDetails({ order }) {
                   />
                   الجمعية الخيرية
                 </h3>
-                <p className="text-gray-700">{order.charityData.name}</p>
+                <p className="text-gray-700">{order?.charityData?.name}</p>
                 <p className="text-sm text-purple-600 mt-1">
-                  نوع الحساب: {order.charityData.role}
+                  نوع الحساب: {order?.charityData?.role}
                 </p>
               </div>
             </div>
@@ -272,8 +272,8 @@ function SurplusOrderDetails({ order }) {
                   className="text-gray-400 text-sm"
                 />
                 <span className="font-medium">
-                  {order.shippingAddressData.first_name}{" "}
-                  {order.shippingAddressData.last_name}
+                  {order?.shippingAddressData?.first_name}{" "}
+                  {order?.shippingAddressData?.last_name}
                 </span>
               </div>
 
@@ -282,17 +282,15 @@ function SurplusOrderDetails({ order }) {
                   icon={faPhone}
                   className="text-gray-400 text-sm"
                 />
-                <span>{order.shippingAddressData.phone_number}</span>
+                <span>{order?.shippingAddressData?.phone_number}</span>
               </div>
 
               <div className="text-gray-700">
-                <p>المبنى: {order.shippingAddressData.building}</p>
-                <p>الطابق: {order.shippingAddressData.floor}</p>
-                <p>الشقة: {order.shippingAddressData.apartment}</p>
-                <p>الشارع: {order.shippingAddressData.street}</p>
-                <p>المدينة: {order.shippingAddressData.city}</p>
-                <p>المنطقة: {order.shippingAddressData.state}</p>
-                <p>الرمز البريدي: {order.shippingAddressData.postal_code}</p>
+                <p>الشارع: {order?.shippingAddressData?.street}</p>
+                <p>الحي: {order?.shippingAddressData?.district}</p>
+                <p>المدينة: {order?.shippingAddressData?.city}</p>
+                <p>المنطقة: {order?.shippingAddressData?.state}</p>
+                <p>الرمز البريدي: {order?.shippingAddressData?.postal_code}</p>
               </div>
             </div>
           </section>
@@ -310,13 +308,13 @@ function SurplusOrderDetails({ order }) {
             <div className="space-y-3 text-sm">
               <div className="flex justify-between">
                 <span className="text-gray-600">رقم الطلب:</span>
-                <span className="font-medium">{order.orderCode}</span>
+                <span className="font-medium">{order?.orderCode}</span>
               </div>
 
               <div className="flex justify-between">
                 <span className="text-gray-600">تاريخ الإنشاء:</span>
                 <span className="font-medium">
-                  {format(new Date(order.createdAt), "dd/MM/yyyy", {
+                  {format(order?.createdAt || new Date(), "dd/MM/yyyy", {
                     locale: ar,
                   })}
                 </span>
@@ -325,7 +323,7 @@ function SurplusOrderDetails({ order }) {
               <div className="flex justify-between">
                 <span className="text-gray-600">آخر تحديث:</span>
                 <span className="font-medium">
-                  {format(new Date(order.updatedAt), "dd/MM/yyyy", {
+                  {format(order?.updatedAt || new Date(), "dd/MM/yyyy", {
                     locale: ar,
                   })}
                 </span>
@@ -333,7 +331,7 @@ function SurplusOrderDetails({ order }) {
 
               <div className="flex justify-between">
                 <span className="text-gray-600">عدد الصور:</span>
-                <span className="font-medium">{order.images.length}</span>
+                <span className="font-medium">{order?.images?.length}</span>
               </div>
 
               <div className="flex justify-between">

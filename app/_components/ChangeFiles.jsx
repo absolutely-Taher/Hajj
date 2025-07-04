@@ -32,7 +32,7 @@ function ChangeFiles({ user }) {
   const { error, message } = formState;
 
   function onSubmit(formData) {
-    if (user.status === "pending") {
+    if (user?.status === "pending") {
       toast.warning("لم يتم الموافقة علي الحساب بعد!");
       return;
     }
@@ -96,8 +96,8 @@ function ChangeFiles({ user }) {
         <Modal.Header>تغيير المستندات القانونية</Modal.Header>
         <form action={onSubmit}>
           <Modal.Body>
-            <div className="space-y-4">
-              {user.role === "Campaign" && user.country === "SA" && (
+            <div className="space-y-4 p-6">
+              {user?.role === "Campaign" && user?.country === "SA" && (
                 <FilePicker
                   documents={hajjReference}
                   setDocuments={setHajjReference}
@@ -109,7 +109,7 @@ function ChangeFiles({ user }) {
                 />
               )}
 
-              {user.role !== "Charity" && (
+              {user?.role !== "Charity" && (
                 <FilePicker
                   documents={commercialRegistery}
                   setDocuments={setCommercialRegistery}
@@ -121,7 +121,7 @@ function ChangeFiles({ user }) {
                 />
               )}
 
-              {user.role !== "Campaign" && (
+              {user?.role !== "Campaign" && (
                 <FilePicker
                   documents={workPermit}
                   setDocuments={setWorkPermit}

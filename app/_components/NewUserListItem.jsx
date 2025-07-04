@@ -32,7 +32,7 @@ function UserField({ label, value, icon }) {
 
 function DocLink({ doc, label }) {
   if (!doc) return null;
-  const url = doc.file?.secure_url || doc.image?.secure_url;
+  const url = doc?.file || doc?.image;
   if (!url) return null;
   const isPdf = url.endsWith(".pdf");
   return (
@@ -111,14 +111,14 @@ function renderDocs(requestedData, currentData, role) {
     );
   }
   return (
-    <div className="flex flex-wrap gap-2 mt-2">{docs.filter(Boolean)}</div>
+    <div className="flex flex-wrap gap-2 mt-2">{docs?.filter(Boolean)}</div>
   );
 }
 
 function renderFields(data, role, countryList) {
   const country =
     role === "Campaign"
-      ? countryList?.find((country) => data?.country === country.value)?.label
+      ? countryList?.find((country) => data?.country === country?.value)?.label
       : null;
 
   return (
@@ -194,11 +194,11 @@ function NewUserListItem({ user, countryList }) {
           <div className="flex flex-wrap gap-4">
             <time className="text-xs text-gray-500" dateTime={createdAt}>
               <span>تاريخ الإنشاء: </span>
-              {format(createdAt, "MMM dd, yyyy")}
+              {format(createdAt || new Date(), "MMM dd, yyyy")}
             </time>
             <time className="text-xs text-gray-500" dateTime={updatedAt}>
               <span>تاريخ التحديث: </span>
-              {format(updatedAt, "MMM dd, yyyy")}
+              {format(updatedAt || new Date(), "MMM dd, yyyy")}
             </time>
           </div>
         </header>
@@ -235,11 +235,11 @@ function NewUserListItem({ user, countryList }) {
         )}
 
         <footer className="flex flex-wrap gap-2 mt-4">
-          {user.status === "pending" && (
-            <UpdateUserRequestButton requestID={user._id} />
+          {user?.status === "pending" && (
+            <UpdateUserRequestButton requestID={user?._id} />
           )}
 
-          <Link href={`/admin/new-users/${user._id}`}>
+          <Link href={`/admin/new-users/${user?._id}`}>
             <Button
               type="custom"
               classes="bg-blue-500 hover:bg-blue-700 text-white"

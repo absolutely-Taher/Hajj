@@ -15,11 +15,11 @@ import { toast } from "react-toastify";
 
 // Form state reducer
 const formStateReducer = (state, action) => {
-  switch (action.type) {
+  switch (action?.type) {
     case "SET_MESSAGE":
-      return { ...state, message: action.payload, error: "" };
+      return { ...state, message: action?.payload, error: "" };
     case "SET_ERROR":
-      return { ...state, error: action.payload, message: "" };
+      return { ...state, error: action?.payload, message: "" };
     case "RESET":
       return { ...state, message: "", error: "" };
     default:
@@ -30,7 +30,7 @@ const formStateReducer = (state, action) => {
 export default function Page() {
   const router = useRouter();
   const cart = useSelector((state) => state.mealsCart.cart);
-  const addresses = useSelector((state) => state.addresses.addresses);
+  const addresses = useSelector((state) => state?.addresses?.addresses);
 
   const [addressID, setAddressID] = useState(addresses?.[0]?.id || "");
 
@@ -45,20 +45,20 @@ export default function Page() {
       const cartItem = cart?.meals?.[index];
       if (!cartItem) return groups;
 
-      const kitchenId = cartItem.kitchenId;
+      const kitchenId = cartItem?.kitchenId;
 
       if (!groups[kitchenId]) {
         groups[kitchenId] = {
           kitchenId,
-          kitchenName: meal.kitchenData?.name || "مطبخ غير محدد",
+          kitchenName: meal?.kitchenData?.name || "مطبخ غير محدد",
           meals: [],
           subtotal: 0,
         };
       }
 
       const itemTotal =
-        cartItem.price * (cartItem.quantity || meal.minimumOrderQuantity);
-      groups[kitchenId].meals.push({
+        cartItem?.price * (cartItem?.quantity || meal?.minimumOrderQuantity);
+      groups[kitchenId]?.meals?.push({
         meal: meal,
         cartItem: cartItem,
       });
@@ -72,7 +72,7 @@ export default function Page() {
   const [selectedMeals, setSelectedMeals] = useState(() => {
     const kitchenGroup = groupedMeals[selectedKitchenId];
     if (kitchenGroup) {
-      return new Set(kitchenGroup.meals.map(({ meal }) => meal._id));
+      return new Set(kitchenGroup?.meals?.map(({ meal }) => meal?._id));
     }
     return new Set();
   });
@@ -118,8 +118,8 @@ export default function Page() {
     const kitchenGroup = groupedMeals[kitchenId];
     if (kitchenGroup) {
       const newSelectedMeals = new Set();
-      kitchenGroup.meals.forEach(({ meal }) => {
-        newSelectedMeals.add(meal._id);
+      kitchenGroup?.meals?.forEach(({ meal }) => {
+        newSelectedMeals?.add(meal?._id);
       });
       setSelectedMeals(newSelectedMeals);
     }
@@ -129,11 +129,11 @@ export default function Page() {
   const selectedItemsTotal = Array.from(selectedMeals).reduce(
     (total, mealId) => {
       const mealIndex = cart?.mealsData?.findIndex(
-        (meal) => meal._id === mealId
+        (meal) => meal?._id === mealId
       );
       if (mealIndex !== -1 && cart?.meals?.[mealIndex]) {
-        const cartItem = cart.meals[mealIndex];
-        return total + cartItem.price * cartItem.quantity;
+        const cartItem = cart?.meals[mealIndex];
+        return total + cartItem?.price * cartItem?.quantity;
       }
       return total;
     },
@@ -141,7 +141,7 @@ export default function Page() {
   );
 
   // Get selected meals count
-  const selectedMealsCount = selectedMeals.size;
+  const selectedMealsCount = selectedMeals?.size;
 
   return (
     <main className="main-container py-8">
@@ -184,24 +184,26 @@ export default function Page() {
               <h2 className="text-xl font-semibold text-secondary-800">
                 المنتجات المطلوبة
               </h2>
-              <div className="text-sm text-gray-600">
+
+              <span className="text-sm text-gray-600">
                 تم اختيار {selectedMealsCount} من {cart?.meals?.length || 0}{" "}
                 وجبة
-              </div>
+              </span>
             </div>
 
             <ul className="space-y-6">
-              {kitchenGroups.map((group) => {
-                const isKitchenSelected = selectedKitchenId === group.kitchenId;
+              {kitchenGroups?.map((group) => {
+                const isKitchenSelected =
+                  selectedKitchenId === group?.kitchenId;
                 {
-                  /* const selectedMealsInKitchen = group.meals.filter(
-                    ({ meal }) => selectedMeals.has(meal._id)
-                  ).length; */
+                  /* const selectedMealsInKitchen = group?.meals?.filter(
+                    ({ meal }) => selectedMeals?.has(meal?._id)
+                  )?.length; */
                 }
 
                 return (
                   <li
-                    key={group.kitchenId}
+                    key={group?.kitchenId}
                     className={`border rounded-lg overflow-hidden  ${
                       isKitchenSelected
                         ? "border-primary-400 shadow-md"
@@ -223,7 +225,7 @@ export default function Page() {
                             name="kitchen-selection"
                             checked={isKitchenSelected}
                             onChange={() =>
-                              handleKitchenSelection(group.kitchenId)
+                              handleKitchenSelection(group?.kitchenId)
                             }
                             className="w-4 h-4 text-primary-600 bg-gray-100 border-gray-300"
                           />
@@ -234,7 +236,7 @@ export default function Page() {
                                 : "text-gray-700"
                             }`}
                           >
-                            {group.kitchenName}
+                            {group?.kitchenName}
                             {isKitchenSelected && (
                               <span className="ml-2 text-xs bg-primary-100 text-primary-700 px-2 py-1 rounded-full">
                                 مختار
@@ -253,7 +255,7 @@ export default function Page() {
                                 : "text-gray-500"
                             }`}
                           >
-                            {selectedMealsInKitchen} من {group.meals.length}{" "}
+                            {selectedMealsInKitchen} من {group?.meals?.length}{" "}
                             وجبة
                             {isKitchenSelected ? " مختارة" : ""}
                           </span> */}
@@ -266,7 +268,7 @@ export default function Page() {
                               : "text-primary-600"
                           }`}
                         >
-                          {group.subtotal.toFixed(2)} ر.س
+                          {group?.subtotal?.toFixed(2)} ر.س
                         </span>
                       </div>
                     </div>
@@ -279,13 +281,13 @@ export default function Page() {
                           : "divide-gray-100"
                       }`}
                     >
-                      {group.meals.map(({ meal, cartItem }) => {
-                        const isMealSelected = selectedMeals.has(meal._id);
+                      {group?.meals?.map(({ meal, cartItem }) => {
+                        const isMealSelected = selectedMeals?.has(meal?._id);
 
                         return (
                           <li
-                            key={meal._id}
-                            className={`flex items-center gap-4 p-4 ${
+                            key={meal?._id}
+                            className={`flex hover:bg-gray-100 items-center gap-4 p-4 ${
                               isMealSelected
                                 ? "bg-primary-50 border-r-2 border-primary-400"
                                 : isKitchenSelected
@@ -294,13 +296,13 @@ export default function Page() {
                             }`}
                           >
                             <Link
-                              href={`/campaign/${meal.slug}`}
+                              href={`/campaign/${meal?.slug}`}
                               className="flex flex-wrap gap-4 flex-1"
                             >
                               <div className="relative w-24 h-24 shrink-0">
                                 <Image
-                                  src={meal.images[0].secure_url}
-                                  alt={meal.title}
+                                  src={meal?.images?.[0]}
+                                  alt={meal?.title}
                                   fill
                                   className={`object-cover rounded-lg ${
                                     isMealSelected
@@ -319,19 +321,19 @@ export default function Page() {
                                         : "text-secondary-800"
                                     }`}
                                   >
-                                    {meal.title}
+                                    {meal?.title}
                                   </h3>
                                 </div>
 
                                 <div className="text-sm text-gray-600">
-                                  <p>الكمية: {cartItem.quantity}</p>
-                                  <p>السعر: {cartItem.price} ريال</p>
-                                  {cartItem.note && (
+                                  <p>الكمية: {cartItem?.quantity}</p>
+                                  <p>السعر: {cartItem?.price} ريال</p>
+                                  {cartItem?.note && (
                                     <p className="mt-2 text-gray-700">
                                       <span className="font-medium">
                                         ملاحظات:
                                       </span>{" "}
-                                      {cartItem.note}
+                                      {cartItem?.note}
                                     </p>
                                   )}
                                 </div>
@@ -345,7 +347,7 @@ export default function Page() {
                                       : "text-primary-500"
                                   }`}
                                 >
-                                  {cartItem.price * cartItem.quantity} ريال
+                                  {cartItem?.price * cartItem?.quantity} ريال
                                 </p>
                               </div>
                             </Link>
@@ -398,7 +400,7 @@ export default function Page() {
 
                 <div className="flex justify-between text-gray-600">
                   <span>المجموع</span>
-                  <span>{selectedItemsTotal.toFixed(2)} ريال</span>
+                  <span>{selectedItemsTotal?.toFixed(2)} ريال</span>
                 </div>
 
                 <div className="flex justify-between text-gray-600">
@@ -408,7 +410,7 @@ export default function Page() {
 
                 <div className="flex justify-between text-lg font-semibold text-secondary-800 border-t pt-3 my-3">
                   <span>الإجمالي</span>
-                  <span>{selectedItemsTotal.toFixed(2)} ريال</span>
+                  <span>{selectedItemsTotal?.toFixed(2)} ريال</span>
                 </div>
               </div>
 

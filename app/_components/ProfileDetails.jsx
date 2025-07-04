@@ -18,11 +18,11 @@ import Input from "./Input";
 
 // Form state reducer
 const formStateReducer = (state, action) => {
-  switch (action.type) {
+  switch (action?.type) {
     case "SET_MESSAGE":
-      return { ...state, message: action.payload, error: {} };
+      return { ...state, message: action?.payload, error: {} };
     case "SET_ERROR":
-      return { ...state, error: action.payload, message: "" };
+      return { ...state, error: action?.payload, message: "" };
     case "RESET":
       return { ...state, message: "", error: {} };
     default:
@@ -62,19 +62,19 @@ export default function ProfileDetails() {
   const handleCancel = useCallback(
     function () {
       setIsEditing(false);
-      setName(user.name);
-      setPhone(user.phone);
+      setName(user?.name);
+      setPhone(user?.phone);
     },
     [user]
   );
 
   function onSubmit(formData) {
     formData.delete("email");
-    formData.append("role", user.role);
-    if (user.status === "pending") {
+    formData.append("role", user?.role);
+    if (user?.status === "pending") {
       toast.warn("لم يتم الموافقة علي الحساب بعد!");
       handleCancel();
-    } else if (user.status === "rejected") {
+    } else if (user?.status === "rejected") {
       toast.error("تم رفض الموافقة علي الحساب!");
       handleCancel();
     } else formAction(formData);
@@ -85,13 +85,13 @@ export default function ProfileDetails() {
     function () {
       setIsClient(true);
       setDateJoined(
-        format(new Date(user.createdAt || Date.now()), "MMM d, yyyy")
+        format(new Date(user?.createdAt || Date.now()), "MMM d, yyyy")
       );
       setDateUpdated(
-        format(new Date(user.updatedAt || Date.now()), "MMM d, yyyy")
+        format(new Date(user?.updatedAt || Date.now()), "MMM d, yyyy")
       );
     },
-    [user.createdAt, user.updatedAt]
+    [user?.createdAt, user?.updatedAt]
   );
 
   // Update local form state from action state
@@ -246,18 +246,18 @@ export default function ProfileDetails() {
             <span
               className={`font-medium py-1 px-2 w-fit rounded-full ${
                 isClient
-                  ? user.status === "approved"
+                  ? user?.status === "approved"
                     ? "bg-green-100 text-green-600"
-                    : user.status === "pending"
+                    : user?.status === "pending"
                     ? "bg-gray-100 text-gray-600"
                     : "bg-red-100 text-red-600"
                   : "جاري التحميل ..."
               }`}
             >
               {isClient
-                ? user.status === "approved"
+                ? user?.status === "approved"
                   ? "مفعل"
-                  : user.status === "pending"
+                  : user?.status === "pending"
                   ? "جاري المعاينة"
                   : "غير مفعل"
                 : "جاري التحميل ..."}

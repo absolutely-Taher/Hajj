@@ -162,10 +162,10 @@ const saudiCampaignSchemaSignup = z.object({
   country: z.string(),
   hajjReference: z
     .array(z.file())
-    .min(1, "برجاء لافع المستندات القانونية المطلوبة"),
+    .min(1, "برجاء رفع المستندات القانونية المطلوبة"),
   commercialRegistery: z
     .array(z.file())
-    .min(1, "برجاء لافع المستندات القانونية المطلوبة"),
+    .min(1, "برجاء رفع المستندات القانونية المطلوبة"),
 });
 const nonSaudiCampaignSchemaSignup = z.object({
   name: z.string().min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
@@ -185,7 +185,7 @@ const nonSaudiCampaignSchemaSignup = z.object({
   country: z.string(),
   hajjReference: z
     .array(z.file())
-    .min(1, "برجاء لافع المستندات القانونية المطلوبة"),
+    .min(1, "برجاء رفع المستندات القانونية المطلوبة"),
 });
 export async function campaignSignupAction(_, formData) {
   const name = formData.get("name");
@@ -199,7 +199,7 @@ export async function campaignSignupAction(_, formData) {
 
   const hajjReference = formData.getAll("hajjReference");
   const commercialRegistery = formData.getAll("commercialRegistery");
-  console.log(formData);
+  // console.log(formData);
 
   let validInputs;
   // if (country === "SA")

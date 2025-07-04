@@ -31,7 +31,6 @@ export async function login(email, password) {
 }
 
 export async function signup(user) {
-  console.log(user);
   try {
     const formData = new FormData();
     formData.append("name", user.name);
@@ -65,11 +64,11 @@ export async function signup(user) {
       // if(user.country === "SA")
       // ONLY FOR TESTING
       if (user.country === "SA ") {
-        const commercialRegisterFile = user.hajjReference.filter((file) =>
+        const commercialRegisterFile = user.commercialRegistery.filter((file) =>
           file.type.includes("application")
         );
-        const commercialRegisterImage = user.hajjReference.filter((file) =>
-          file.type.includes("image")
+        const commercialRegisterImage = user.commercialRegistery.filter(
+          (file) => file.type.includes("image")
         );
 
         commercialRegisterFile.forEach((file) => {
@@ -121,6 +120,8 @@ export async function signup(user) {
       });
     }
 
+    console.log("Form Data Prepared: ", formData);
+
     const url =
       user.role === "kitchen"
         ? "Kitchen"
@@ -163,12 +164,9 @@ export async function getUser() {
 
     return { data: response.data.data, token: token };
   } catch (error) {
-    console.error(error.message);
+    console.error(error?.response?.data?.message);
 
-    return {
-      type: "server",
-      error: error.message,
-    };
+    return error?.response?.data?.message;
   }
 }
 
@@ -291,9 +289,15 @@ export async function updateUserFiles(newData, role, country) {
 
     return response.data;
   } catch (error) {
-    console.error(error.message);
+    console.error(
+      error?.response?.data?.message ||
+        error?.response?.data ||
+        error?.response ||
+        error?.message ||
+        "AAAAAAAAAAAAAAH"
+    );
 
-    return error;
+    return error?.response?.data || error || "AAAAAAAAAAAAAAH";
   }
 }
 

@@ -13,8 +13,8 @@ import Button from "./Button";
 import Modal from "./Modal";
 
 function SurplusOrderButton({ surplusID }) {
-  const addresses = useSelector((state) => state.addresses.addresses);
-  const status = useSelector((state) => state.auth.user.status);
+  const addresses = useSelector((state) => state?.addresses?.addresses);
+  const status = useSelector((state) => state?.auth.user?.status);
   const router = useRouter();
 
   const [formState, formAction, isPending] = useActionState(createOrderAction, {
@@ -65,15 +65,17 @@ function SurplusOrderButton({ surplusID }) {
       <Modal isOpen={openModal} onClose={onCloseModal}>
         <Modal.Header>اختر عنوان للتوصيل</Modal.Header>
         <Modal.Body>
-          {addresses.length ? (
+          {addresses?.length ? (
             <AddressPicker
               addresses={addresses}
               addressID={addressID}
               setAddressID={setAddressID}
             />
           ) : (
-            <div className="flex flex-col items-center justify-center gap-3">
-              <h2 className="text-xl mb-4">لا يوجد أي عنوان تم إضافته</h2>
+            <div className="flex flex-col items-center justify-center gap-3 p-6">
+              <h2 className="text-xl mb-4 text-center">
+                لا يوجد أي عنوان تم إضافته
+              </h2>
               <Button size="lg" onClick={onCloseModal}>
                 <Link href="/charity/profile/addresses" className="space-x-1">
                   <span>إضافة عنوان</span>

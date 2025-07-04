@@ -20,12 +20,11 @@ export default async function Page({ params }) {
   const { surplusID } = resolvedParams;
   const surplusResponse = await getSurplus(surplusID);
 
-  if (!surplusResponse.success) return redirect("/charity");
+  if (!surplusResponse?.success) return redirect("/charity");
 
-  const surplus = surplusResponse.data;
+  const surplus = surplusResponse?.data;
 
-  const user = surplus.userData;
-  const images = surplus?.images?.map((img) => img.secure_url);
+  const user = surplus?.userData;
 
   return (
     <div className="p-4">
@@ -51,7 +50,7 @@ export default async function Page({ params }) {
 
           {/* Image Slider */}
           <section className="mb-8">
-            <ImageSlider images={images} />
+            <ImageSlider images={surplus?.images} />
           </section>
 
           {/* Surplus Details */}

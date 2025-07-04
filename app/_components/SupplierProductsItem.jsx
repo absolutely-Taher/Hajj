@@ -22,40 +22,38 @@ import Modal from "./Modal";
 function SupplierProductsItem({ supply }) {
   const [openModal, setOpenModal] = useState(false);
 
-  const images = supply.images.map((image) => image.secure_url);
-
   return (
     <li
-      key={supply._id}
+      key={supply?._id}
       className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 flex flex-col"
     >
       {/* Supply Image */}
-      <ImageSlider images={images} />
+      <ImageSlider discount={supply?.discount} images={supply?.images} />
 
       {/* Supply Info */}
       <div className="p-4 grow flex flex-col">
         <h3 className="font-bold text-lg text-secondary-800 mb-2">
-          {supply.title}
+          {supply?.title}
         </h3>
 
         <p className="grow text-sm text-gray-600 mb-3 line-clamp-2">
-          {supply.desc}
+          {supply?.desc}
         </p>
 
         {/* Price */}
         <div className="flex items-center gap-2 mb-2">
-          {supply.discount > 0 ? (
+          {supply?.discount > 0 ? (
             <>
               <span className="font-bold text-primary-500 text-lg">
-                {supply.appliedPrice.toFixed(2)} ر.س
+                {supply?.appliedPrice?.toFixed(2)} ر.س
               </span>
               <span className="text-gray-500 text-sm line-through">
-                {supply.price.toFixed(2)} ر.س
+                {supply?.price?.toFixed(2)} ر.س
               </span>
             </>
           ) : (
             <span className="font-bold text-primary-500 text-lg">
-              {supply.price.toFixed(2)} ر.س
+              {supply?.price?.toFixed(2)} ر.س
             </span>
           )}
           <span className="text-xs text-gray-500">/ وحدة</span>
@@ -64,13 +62,15 @@ function SupplierProductsItem({ supply }) {
         {/* stock */}
         <div className="text-sm text-gray-600 flex items-center gap-1 mb-2">
           <FontAwesomeIcon icon={faBoxesPacking} className="text-primary-400" />
-          <span>متاح: {supply.stock} وحدة</span>
+          <span>متاح: {supply?.stock} وحدة</span>
         </div>
 
         {/* Minimum Order */}
         <div className="text-sm text-gray-600 flex items-center gap-1 mb-4">
           <FontAwesomeIcon icon={faBoxesPacking} className="text-primary-400" />
-          <span>الحد الأدنى للطلب: {supply.minimumOrderQuantity} لكل وحدة</span>
+          <span>
+            الحد الأدنى للطلب: {supply?.minimumOrderQuantity} لكل وحدة
+          </span>
         </div>
 
         {/* Dates */}
@@ -82,7 +82,7 @@ function SupplierProductsItem({ supply }) {
             />
             <span className="text-sm text-gray-700">تاريخ الإضافة:</span>
             <span className="text-sm text-gray-700">
-              {format(supply.createdAt, "MMM d, yyyy")}
+              {format(supply?.createdAt || new Date(), "MMM d, yyyy")}
             </span>
           </div>
 
@@ -93,14 +93,14 @@ function SupplierProductsItem({ supply }) {
             />
             <span className="text-sm text-gray-700">تاريخ التعديل:</span>
             <span className="text-sm text-gray-700">
-              {format(supply.updatedAt, "MMM d, yyyy")}
+              {format(supply?.updatedAt || new Date(), "MMM d, yyyy")}
             </span>
           </div>
         </div>
 
         {/* Action Buttons */}
         <div className="flex justify-between items-center pt-3 border-t border-gray-100">
-          <Link href={`/supplier/supplies-list/${supply.slug}`}>
+          <Link href={`/supplier/supplies-list/${supply?.slug}`}>
             <Button
               type="custom"
               size="sm"
@@ -134,7 +134,7 @@ function SupplierProductsItem({ supply }) {
               </Modal.Body>
             </Modal>
 
-            <DeleteButon productID={supply.slug} />
+            <DeleteButon productID={supply?.slug} />
           </div>
         </div>
       </div>

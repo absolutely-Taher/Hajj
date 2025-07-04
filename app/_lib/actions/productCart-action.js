@@ -13,12 +13,12 @@ export async function deleteKitchenCartAction() {
 
   if (!resData.success) {
     return {
-      error: { message: resData.message },
+      error: resData.message,
     };
   }
 
   revalidatePath("/kitchen/cart");
-  revalidatePath("/kitchen/supplies");
+  // revalidatePath("/kitchen/supplies");
 
   return {
     error: {},
@@ -40,11 +40,11 @@ export async function deleteProductFromKitchenCartAction(_, formData) {
   }
 
   revalidatePath("/kitchen", "layout");
-  revalidatePath("/kitchen/cart", "page");
-  revalidatePath("/kitchen/supplies", "page");
-  if (slug) {
-    revalidatePath(`/kitchen/supplies/${slug}`, "page");
-  }
+  // revalidatePath("/kitchen/cart", "page");
+  // revalidatePath("/kitchen/supplies", "page");
+  // if (slug) {
+  //   revalidatePath(`/kitchen/supplies/${slug}`, "page");
+  // }
 
   return {
     error: {},
@@ -91,10 +91,10 @@ export async function addEditKitchenCartAction(_, formData) {
   }
 
   revalidatePath("/kitchen/cart");
-  revalidatePath("/kitchen/supplies");
-  if (slug) {
-    revalidatePath(`/kitchen/supplies/${slug}`);
-  }
+  // revalidatePath("/kitchen/supplies");
+  // if (slug) {
+  //   revalidatePath(`/kitchen/supplies/${slug}`);
+  // }
 
   return {
     note,

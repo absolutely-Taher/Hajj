@@ -67,11 +67,17 @@ const Modal = ({
 };
 
 // Child components
-Modal.Header = function ModalHeader({ children, showCloseButton = true }) {
+Modal.Header = function ModalHeader({
+  children,
+  showCloseButton = true,
+  className = "",
+}) {
   const { onClose } = useContext(ModalContext);
 
   return (
-    <div className="flex justify-between items-center border-b p-4">
+    <div
+      className={`flex justify-between items-center border-b p-4 ${className}`}
+    >
       <div className="text-lg font-semibold">{children}</div>
 
       {showCloseButton && (

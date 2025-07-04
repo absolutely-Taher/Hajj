@@ -80,7 +80,7 @@ export default function Page() {
         </div>
 
         {user?.rejectionReason && (
-          <div className="flex items-center flex-wrap gap-2 py-2 px-3 rounded-lg bg-gray-100 ">
+          <div className="flex items-center flex-wrap gap-2 py-2 px-3 rounded-lg bg-gray-100 mb-2">
             <h3 className="text-sm text-gray-600">
               سبب رفض إخر طلب تعديل علي الحساب:
             </h3>
@@ -127,7 +127,8 @@ export default function Page() {
             <span>
               <h3 className="font-medium text-gray-800">تاريخ التسجيل</h3>
               <p className="text-sm text-gray-600">
-                {user?.createdAt && format(user.createdAt, "MMM d, yyyy")}
+                {user?.createdAt &&
+                  format(user.createdAt || new Date(), "MMM dd, yyyy")}
               </p>
             </span>
           </div>
@@ -172,17 +173,17 @@ export default function Page() {
             </div>
 
             <div className="p-6 flex-grow flex flex-col items-center justify-center text-center bg-white">
-              {user?.commercialRegister?.file?.secure_url ||
-              user?.commercialRegister?.image?.secure_url ? (
+              {user?.commercialRegister?.file ||
+              user?.commercialRegister?.image ? (
                 <div className="w-full space-y-6">
-                  {user?.commercialRegister?.file?.secure_url && (
+                  {user?.commercialRegister?.file && (
                     <div>
                       <h4 className="font-semibold text-gray-700 mb-2">
                         ملف السجل
                       </h4>
                       <div className="flex items-center justify-center gap-4">
                         <a
-                          href={user?.commercialRegister.file.secure_url}
+                          href={user?.commercialRegister.file}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex items-center justify-center gap-2 text-white bg-primary-500 hover:bg-primary-600 transition-colors py-2 px-4 rounded-lg font-semibold text-sm"
@@ -192,14 +193,14 @@ export default function Page() {
                       </div>
                     </div>
                   )}
-                  {user?.commercialRegister?.image?.secure_url && (
+                  {user?.commercialRegister?.image && (
                     <div>
                       <h4 className="font-semibold text-gray-700 mb-2">
                         صورة السجل
                       </h4>
                       <div className="flex items-center justify-center gap-4">
                         <a
-                          href={user?.commercialRegister.image.secure_url}
+                          href={user?.commercialRegister.image}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex items-center justify-center gap-2 text-white bg-primary-500 hover:bg-primary-600 transition-colors py-2 px-4 rounded-lg font-semibold text-sm"
@@ -237,17 +238,16 @@ export default function Page() {
             </div>
 
             <div className="p-6 flex-grow flex flex-col items-center justify-center text-center bg-white">
-              {user?.hajjReference?.file?.secure_url ||
-              user?.hajjReference?.image?.secure_url ? (
+              {user?.hajjReference?.file || user?.hajjReference?.image ? (
                 <div className="w-full space-y-6">
-                  {user?.hajjReference?.file?.secure_url && (
+                  {user?.hajjReference?.file && (
                     <div>
                       <h4 className="font-semibold text-gray-700 mb-2">
                         ملف التصريح
                       </h4>
                       <div className="flex items-center justify-center gap-4">
                         <a
-                          href={user?.hajjReference.file.secure_url}
+                          href={user?.hajjReference.file}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex items-center justify-center gap-2 text-white bg-primary-500 hover:bg-primary-600 transition-colors py-2 px-4 rounded-lg font-semibold text-sm"
@@ -257,14 +257,14 @@ export default function Page() {
                       </div>
                     </div>
                   )}
-                  {user?.hajjReference?.image?.secure_url && (
+                  {user?.hajjReference?.image && (
                     <div>
                       <h4 className="font-semibold text-gray-700 mb-2">
                         صورة التصريح
                       </h4>
                       <div className="flex items-center justify-center gap-4">
                         <a
-                          href={user?.hajjReference.image.secure_url}
+                          href={user?.hajjReference.image}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex items-center justify-center gap-2 text-white bg-primary-500 hover:bg-primary-600 transition-colors py-2 px-4 rounded-lg font-semibold text-sm"

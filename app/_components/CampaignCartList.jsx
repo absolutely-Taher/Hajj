@@ -5,14 +5,14 @@ function CampaignCartList({ cart }) {
   const itemsData = cart?.mealsData;
 
   // Group meals by kitchen
-  const groupedMeals = itemsData.reduce((groups, product, index) => {
+  const groupedMeals = itemsData.reduce((groups, meal, index) => {
     const cartItem = cartData[index];
     const kitchenId = cartItem.kitchenId;
 
     if (!groups[kitchenId]) {
       groups[kitchenId] = {
         kitchenId,
-        kitchenName: product.kitchenData?.name || "مركز إعاشة غير محدد",
+        kitchenName: meal.kitchenData?.name || "مركز إعاشة غير محدد",
         meals: [],
         subtotal: 0,
       };
@@ -22,16 +22,18 @@ function CampaignCartList({ cart }) {
     groups[kitchenId].meals.push({
       item: {
         ...cartItem,
-        kitchenId: product.kitchenId,
-        title: product.title,
-        slug: product.slug,
-        desc: product.desc,
-        appliedPrice: product.appliedPrice,
-        images: product.images,
-        minimumOrderQuantity: product.minimumOrderQuantity,
-        kitchenData: product.kitchenData,
+        kitchenId: meal.kitchenId,
+        title: meal.title,
+        slug: meal.slug,
+        desc: meal.desc,
+        appliedPrice: meal.appliedPrice,
+        images: meal.images,
+        tags: meal.tags,
+        minimumOrderQuantity: meal.minimumOrderQuantity,
+        stock: meal.stock,
+        kitchenData: meal.kitchenData,
       },
-      product: product,
+      meal: meal,
     });
     groups[kitchenId].subtotal += itemTotal;
 

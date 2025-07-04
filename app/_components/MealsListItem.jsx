@@ -22,17 +22,15 @@ import {
 import ImageSlider from "./ImageSlider";
 
 function MealsList({ meal }) {
-  const images = meal.images.map((image) => image.secure_url);
-
   const cart = useSelector((state) => state.mealsCart.cart);
-  const isItemInCart = cart?.meals?.some((item) => item.mealId === meal.id);
+  const isItemInCart = cart?.meals?.some((item) => item?.mealId === meal?.id);
 
   const [formState, formAction, isPending] = useActionState(
     isItemInCart ? deleteMealFromCampaignCartAction : addEditCampaignCartAction,
     {
       id: meal?.id || "",
       note: "",
-      quantity: meal.minimumOrderQuantity,
+      quantity: meal?.minimumOrderQuantity,
 
       error: {},
       message: "",
@@ -46,7 +44,7 @@ function MealsList({ meal }) {
       toast.success(message);
     } else if (error && Object.keys(error).length) {
       toast.error(
-        typeof error.message === "string" ? error.message : "حدث خطأ ما"
+        typeof error?.message === "string" ? error?.message : "حدث خطأ ما"
       );
     }
 
@@ -57,10 +55,10 @@ function MealsList({ meal }) {
   function onAddToCart(formState) {
     if (!isItemInCart) {
       formState.append("note", "");
-      formState.append("quantity", meal.minimumOrderQuantity);
+      formState.append("quantity", meal?.minimumOrderQuantity);
     }
 
-    formState.append("id", meal.id);
+    formState.append("id", meal?.id);
     formAction(formState);
   }
 
@@ -68,76 +66,76 @@ function MealsList({ meal }) {
     <li
       className="bg-white rounded-lg overflow-hidden shadow-md transition-transform hover:bg-gray-100 hover:-translate-y-1 hover:shadow-lg flex flex-col"
       role="listitem"
-      aria-label={`وجبة: ${meal.title}`}
+      aria-label={`وجبة: ${meal?.title}`}
     >
       <ImageSlider
-        images={images}
+        images={meal?.images}
         showThumbnails={false}
-        discount={meal.discount}
+        discount={meal?.discount}
         padding="0"
       />
 
       <div
-        href={`/campaign/${meal.slug}`}
+        href={`/campaign/${meal?.slug}`}
         className="p-4 grow flex flex-col relative z-5"
       >
-        <Link href={`/campaign/${meal.slug}`}>
-          <h3 className="text-lg font-semibold mb-2" title={meal.title}>
-            {meal.title}
+        <Link href={`/campaign/${meal?.slug}`}>
+          <h3 className="text-lg font-semibold mb-2" title={meal?.title}>
+            {meal?.title}
           </h3>
 
           {/* Kitchen Name */}
           <div className="flex items-center gap-1 mb-2 text-sm text-gray-600">
             <FontAwesomeIcon icon={faBuilding} className="text-primary-400" />
-            <span>{meal.kitchenData.name}</span>
+            <span>{meal?.kitchenData?.name}</span>
           </div>
 
           <div className="flex gap-3 text-sm text-gray-600 mb-3">
             <span className="font-bold text-primary-500">
-              {meal.appliedPrice} ر.س
+              {meal?.appliedPrice} ر.س
             </span>
 
-            {meal.discount > 0 && (
+            {meal?.discount > 0 && (
               <span className="line-through text-gray-400">
-                {meal.price} ر.س
+                {meal?.price} ر.س
               </span>
             )}
           </div>
 
           <p
             className="grow text-gray-600 text-sm mb-3 line-clamp-2"
-            title={meal.desc}
+            title={meal?.desc}
           >
-            {meal.desc}
+            {meal?.desc}
           </p>
 
           {/* Stock and Minimum Order Info */}
           <div className="space-y-2 mb-3 text-sm">
             <div className="flex items-center gap-1 text-gray-600">
               <FontAwesomeIcon icon={faBoxes} className="text-primary-400" />
-              <span>المتوفر: {meal.stock} طلب</span>
+              <span>المتوفر: {meal?.stock} طلب</span>
             </div>
 
             <div className="flex items-center gap-1 text-gray-600">
               <FontAwesomeIcon icon={faUtensils} className="text-primary-400" />
               <span>
                 الحد الأدنى للطلب:{" "}
-                {meal.minimumOrderQuantity === 1
+                {meal?.minimumOrderQuantity === 1
                   ? "وجبة واحدة"
-                  : meal.minimumOrderQuantity === 2
+                  : meal?.minimumOrderQuantity === 2
                   ? "وجبتين"
-                  : meal.minimumOrderQuantity > 2 &&
-                    meal.minimumOrderQuantity < 11
-                  ? `${meal.minimumOrderQuantity} وجبات`
-                  : `${meal.minimumOrderQuantity} وجبة`}
+                  : meal?.minimumOrderQuantity > 2 &&
+                    meal?.minimumOrderQuantity < 11
+                  ? `${meal?.minimumOrderQuantity} وجبات`
+                  : `${meal?.minimumOrderQuantity} وجبة`}
               </span>
             </div>
           </div>
 
           {/* Tags */}
-          {meal.tags && meal.tags.length > 0 && (
+          {meal?.tags && meal?.tags.length > 0 && (
             <div className="flex flex-wrap gap-1 mb-3">
-              {meal.tags.map((tag, index) => (
+              {meal?.tags.map((tag, index) => (
                 <Tag key={index} label={tag} />
               ))}
             </div>
@@ -156,7 +154,7 @@ function MealsList({ meal }) {
                   ? "bg-primary-500 hover:bg-green-700"
                   : "bg-gray-500 hover:bg-gray-700"
               }`}
-              aria-label={`إضافة ${meal.title} للسلة`}
+              aria-label={`إضافة ${meal?.title} للسلة`}
               disabled={isPending}
             >
               إضافة للسلة
@@ -167,7 +165,7 @@ function MealsList({ meal }) {
               type="danger"
               classes="w-full"
               disabled={isPending}
-              aria-label={`إزالة ${meal.title}من السلة`}
+              aria-label={`إزالة ${meal?.title}من السلة`}
             >
               <FontAwesomeIcon icon={faTrash} />
               إزالة من السلة

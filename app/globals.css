@@ -62,10 +62,10 @@ html {
   /* padding-top: 1.5rem; */
 
   @media (width >= 64rem /* 1024px */) {
-    max-width: 860px;
+    max-width: 990px;
   }
   @media (width >= 80rem /* 1280px */) {
-    max-width: 1200px;
+    max-width: 1320px;
   }
 }
 
@@ -76,10 +76,10 @@ html {
     max-width: 40rem /* 640px */;
   }
   @media (width >= 48rem /* 768px */) {
-    max-width: 48rem /* 768px */;
+    max-width: 56rem /* 768px */;
   }
   @media (width >= 64rem /* 1024px */) {
-    max-width: 64rem /* 1024px */;
+    max-width: 72rem /* 1024px */;
   }
   @media (width >= 80rem /* 1280px */) {
     max-width: 80rem /* 1280px */;

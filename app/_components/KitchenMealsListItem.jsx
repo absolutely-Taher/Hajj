@@ -21,42 +21,42 @@ import Modal from "./Modal";
 function KitchenMealsListItem({ meal }) {
   const [openModal, setOpenModal] = useState(false);
 
-  const images = meal.images.map((image) => image.secure_url);
-
   return (
     <li className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 flex flex-col">
       {/* Meal Image with carousel */}
-      <ImageSlider images={images} discount={meal.discount} />
+      <ImageSlider images={meal?.images} discount={meal?.discount} />
 
       {/* Meal Info */}
       <div className="p-4 space-y-3 grow flex flex-col">
         <div className="flex flex-wrap gap-2 justify-between items-center">
-          <h3 className="font-bold text-lg text-secondary-800">{meal.title}</h3>
+          <h3 className="font-bold text-lg text-secondary-800">
+            {meal?.title}
+          </h3>
         </div>
 
-        <p className="text-sm text-gray-600 line-clamp-2 grow">{meal.desc}</p>
+        <p className="text-sm text-gray-600 line-clamp-2 grow">{meal?.desc}</p>
 
         {/* Price and discount */}
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-2">
-            {meal.discount > 0 ? (
+            {meal?.discount > 0 ? (
               <>
                 <span className="font-bold text-primary-500 text-lg">
-                  {meal.appliedPrice.toFixed(2)} ر.س
+                  {meal?.appliedPrice.toFixed(2)} ر.س
                 </span>
 
                 <span className="text-gray-500 text-sm line-through">
-                  {meal.price.toFixed(2)} ر.س
+                  {meal?.price.toFixed(2)} ر.س
                 </span>
               </>
             ) : (
               <span className="font-bold text-primary-500 text-lg">
-                {meal.appliedPrice.toFixed(2)} ر.س
+                {meal?.appliedPrice.toFixed(2)} ر.س
               </span>
             )}
           </div>
 
-          <div className="text-sm text-gray-600">متاح: {meal.stock} طلب</div>
+          <div className="text-sm text-gray-600">متاح: {meal?.stock} طلب</div>
         </div>
 
         {/* Minimum Order */}
@@ -64,13 +64,13 @@ function KitchenMealsListItem({ meal }) {
           <FontAwesomeIcon icon={faUtensils} className="text-primary-400" />
           <span className="text-sm text-gray-700">أقل كمية للطلب:</span>
           <span className="text-sm text-gray-700">
-            {meal.minimumOrderQuantity === 1
+            {meal?.minimumOrderQuantity === 1
               ? "وجبة واحدة"
-              : meal.minimumOrderQuantity === 2
+              : meal?.minimumOrderQuantity === 2
               ? "وجبتين"
-              : meal.minimumOrderQuantity > 2
-              ? `${meal.minimumOrderQuantity} وجبات`
-              : `${meal.minimumOrderQuantity} وجبة`}
+              : meal?.minimumOrderQuantity > 2
+              ? `${meal?.minimumOrderQuantity} وجبات`
+              : `${meal?.minimumOrderQuantity} وجبة`}
           </span>
         </div>
 
@@ -83,7 +83,7 @@ function KitchenMealsListItem({ meal }) {
             />
             <span className="text-sm text-gray-700">تاريخ الإضافة:</span>
             <span className="text-sm text-gray-700">
-              {format(meal.createdAt, "MMM d, yyyy")}
+              {format(meal?.createdAt || new Date(), "MMM d, yyyy")}
             </span>
           </div>
 
@@ -94,15 +94,15 @@ function KitchenMealsListItem({ meal }) {
             />
             <span className="text-sm text-gray-700">تاريخ التعديل:</span>
             <span className="text-sm text-gray-700">
-              {format(meal.updatedAt, "MMM d, yyyy")}
+              {format(meal?.updatedAt || new Date(), "MMM d, yyyy")}
             </span>
           </div>
         </div>
 
         {/* Tags */}
-        {meal.tags && (
+        {meal?.tags && (
           <div className="flex flex-wrap gap-1 mb-4">
-            {meal.tags.map((tag, index) => (
+            {meal?.tags.map((tag, index) => (
               <span
                 key={index}
                 className="px-2 py-0.5 bg-gray-100 text-gray-700 rounded-full text-xs"
@@ -115,7 +115,7 @@ function KitchenMealsListItem({ meal }) {
 
         {/* Action Buttons */}
         <div className="flex justify-between items-center pt-3 border-t border-gray-100">
-          <Link href={`/kitchen/meals-list/${meal.slug}`}>
+          <Link href={`/kitchen/meals-list/${meal?.slug}`}>
             <Button
               type="custom"
               size="sm"
@@ -149,7 +149,7 @@ function KitchenMealsListItem({ meal }) {
               </Modal.Body>
             </Modal>
 
-            <DeleteButon mealID={meal.slug} />
+            <DeleteButon mealID={meal?.slug} />
           </div>
         </div>
       </div>

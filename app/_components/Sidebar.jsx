@@ -5,18 +5,19 @@ import {
   faRightFromBracket,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import logo from "../../public/logo.svg";
 import { logoutAction } from "../_lib/actions/auth-action";
-import Logo from "./Logo";
 
 function Sidebar({ links }) {
   const router = useRouter();
   const [formState, formAction, isPending] = useActionState(logoutAction, {
     message: "",
-    error: {},
+    error: "",
   });
 
   const { error, message } = formState;
@@ -28,10 +29,12 @@ function Sidebar({ links }) {
     function () {
       if (message) {
         toast.success(message);
-        router.push("/");
+        router.push("/login");
+      } else if (error) {
+        toast.error(error);
       }
     },
-    [message, router]
+    [message, router, error]
   );
 
   function handleSubmit() {
@@ -39,16 +42,6 @@ function Sidebar({ links }) {
   }
 
   const [openSidebar, setOpenSidebar] = useState(false);
-
-  // useEffect(() => {
-  //   function handleResize() {
-  //     if (window.innerWidth < 1024 && openSidebar) {
-  //       setOpenSidebar(false);
-  //     }
-  //   }
-  //   window.addEventListener("resize", handleResize);
-  //   return () => window.removeEventListener("resize", handleResize);
-  // }, [openSidebar]);
 
   return (
     <nav
@@ -73,12 +66,15 @@ function Sidebar({ links }) {
           />
         </span>
       </button>
-      <Logo
-        classes={`
-        mt-4 lg:mt-0 transition-all duration-300 
-          ${openSidebar ? "w-[150px]" : "w-[64px]"}
-        `}
-      />
+      <figure className="flex justify-center items-center">
+        <Image
+          alt="Logo of the app"
+          src={logo}
+          className={`max-w-full h-auto mt-4 lg:mt-0 transition-all duration-300 ${
+            openSidebar ? "w-[150px]" : "w-[64px]"
+          }`}
+        />
+      </figure>
 
       <ul className="flex-1 w-full flex flex-col">
         {links.map((link, index) => {

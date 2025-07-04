@@ -6,6 +6,7 @@ import {
   faImage,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { format } from "date-fns";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -40,9 +41,9 @@ function InfoField({ label, value, highlight = false }) {
 
 function DocLink({ doc, label, highlight = false }) {
   if (!doc) return null;
-  const url = doc.file?.secure_url || doc.image?.secure_url;
+  const url = doc?.file || doc?.image;
   if (!url) return null;
-  const isPdf = url.endsWith(".pdf");
+  const isPdf = url?.endsWith(".pdf");
 
   return (
     <div
@@ -77,38 +78,38 @@ function DataSection({ title, data, role, highlightData = {} }) {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <InfoField
           label="الاسم"
-          value={data.name}
-          highlight={!!highlightData.name}
+          value={data?.name}
+          highlight={!!highlightData?.name}
         />
         <InfoField
           label="البريد الإلكتروني"
-          value={data.email}
-          highlight={!!highlightData.email}
+          value={data?.email}
+          highlight={!!highlightData?.email}
         />
         <InfoField
           label="رقم الجوال"
-          value={data.phone}
-          highlight={!!highlightData.phone}
+          value={data?.phone}
+          highlight={!!highlightData?.phone}
         />
         {role === "Campaign" && (
           <InfoField
             label="عدد الحجاج"
-            value={data.pilgrimsCount}
-            highlight={!!highlightData.pilgrimsCount}
+            value={data?.pilgrimsCount}
+            highlight={!!highlightData?.pilgrimsCount}
           />
         )}
         {(role === "Kitchen" || role === "Supplier" || role === "Charity") && (
           <InfoField
             label="العنوان"
-            value={data.address}
-            highlight={!!highlightData.address}
+            value={data?.address}
+            highlight={!!highlightData?.address}
           />
         )}
         {role === "Campaign" && (
           <InfoField
             label="الدولة"
-            value={data.country}
-            highlight={!!highlightData.country}
+            value={data?.country}
+            highlight={!!highlightData?.country}
           />
         )}
       </div>
@@ -121,22 +122,22 @@ function DataSection({ title, data, role, highlightData = {} }) {
         {(role === "Campaign" || role === "Kitchen" || role === "Supplier") && (
           <DocLink
             label="السجل التجاري"
-            doc={data.commercialRegister}
-            highlight={!!highlightData.commercialRegister}
+            doc={data?.commercialRegister}
+            highlight={!!highlightData?.commercialRegister}
           />
         )}
         {role === "Campaign" && (
           <DocLink
             label="مرجع الحج"
-            doc={data.hajjReference}
-            highlight={!!highlightData.hajjReference}
+            doc={data?.hajjReference}
+            highlight={!!highlightData?.hajjReference}
           />
         )}
         {(role === "Kitchen" || role === "Supplier" || role === "Charity") && (
           <DocLink
             label="تصريح عمل"
-            doc={data.workPermit}
-            highlight={!!highlightData.workPermit}
+            doc={data?.workPermit}
+            highlight={!!highlightData?.workPermit}
           />
         )}
       </div>
@@ -149,7 +150,7 @@ export default async function Page({ params }) {
   const { userID } = resolvedParams;
   const response = await getUserRequest(userID);
 
-  const user = response.data;
+  const user = response?.data;
 
   if (!user) {
     redirect("/admin/new-users");
@@ -184,7 +185,7 @@ export default async function Page({ params }) {
   }
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 space-y-8 min-h-screen">
+    <div className="p-4">
       <nav>
         <Link
           href="/admin/new-users"
@@ -196,35 +197,35 @@ export default async function Page({ params }) {
       </nav>
 
       {/* Header */}
-      <header className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
         <div>
           <h1 className="text-3xl font-bold text-gray-900">
             {isUpdate ? "طلب تحديث بيانات" : "طلب تسجيل جديد"} - {roleMap[role]}
           </h1>
           <p className="mt-1 text-sm text-gray-500">
-            تاريخ الطلب: {new Date(createdAt).toLocaleDateString("ar-EG")} | رقم
-            الطلب: <span className="font-mono">{user._id}</span>
+            تاريخ الطلب: {format(createdAt || new Date(), "MMM dd, yyyy")} | رقم
+            الطلب: <span className="font-mono">{user?._id}</span>
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <span
-            className={`px-4 py-1.5 rounded-full text-sm font-semibold ${statusMap[status].color}`}
+            className={`px-4 py-1.5 rounded-full text-sm font-semibold ${statusMap[status]?.color}`}
           >
-            {statusMap[status].label}
+            {statusMap[status]?.label}
           </span>
           {/* <span
             className={`px-4 py-1.5 rounded-full text-sm font-semibold ${
-              user.isVerified
+              user?.isVerified
                 ? "bg-green-200 text-green-600"
                 : "bg-gray-200 text-gray-600"
             }`}
           >
-            {user.isVerified ? "موثق" : "غير موثق"}
+            {user?.isVerified ? "موثق" : "غير موثق"}
           </span> */}
 
           {status === "pending" && (
-            <UpdateUserRequestButton requestID={userID} status={user.status} />
+            <UpdateUserRequestButton requestID={userID} status={user?.status} />
           )}
         </div>
       </header>
@@ -248,9 +249,10 @@ export default async function Page({ params }) {
       )}
 
       {/* Admin Notes Section */}
-      {user.rejectionReason && (
+      {user?.rejectionReason && (
         <div className="bg-red-100 text-red-600 border border-red-600 rounded-lg p-6 text-center">
-          سبب آخر رفض: <span className="font-bold">{user.rejectionReason}</span>
+          سبب آخر رفض:{" "}
+          <span className="font-bold">{user?.rejectionReason}</span>
         </div>
       )}
     </div>

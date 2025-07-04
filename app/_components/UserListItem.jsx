@@ -38,9 +38,9 @@ const statusMap = {
 
 function DocPreview({ doc, label }) {
   if (!doc) return null;
-  const url = doc.file?.secure_url || doc.image?.secure_url;
+  const url = doc?.file || doc?.image;
   if (!url) return null;
-  const isPdf = url.endsWith(".pdf");
+  const isPdf = url?.endsWith(".pdf");
 
   return (
     <div className="flex items-center gap-2 px-2 py-1 bg-gray-50 rounded-md">
@@ -78,7 +78,7 @@ function UserListItem({ user }) {
     updatedAt,
   } = user;
 
-  const countryLabel = countryList.find((opt) => opt.value === country);
+  const countryLabel = countryList?.find((opt) => opt?.value === country);
   // console.log(countryList);
   // console.log(country);
   // console.log(countryLabel);
@@ -100,14 +100,14 @@ function UserListItem({ user }) {
             <div className="flex flex-wrap items-center gap-3">
               <h3 className="text-xl font-bold text-gray-800">{name}</h3>
               <span
-                className={`px-3 py-1 rounded-full text-xs font-medium ${statusInfo.color}`}
+                className={`px-3 py-1 rounded-full text-xs font-medium ${statusInfo?.color}`}
               >
-                {statusInfo.label}
+                {statusInfo?.label}
               </span>
               {/* <span
-                className={`px-3 py-1 rounded-full text-xs font-medium ${verificationInfo.color}`}
+                className={`px-3 py-1 rounded-full text-xs font-medium ${verificationInfo?.color}`}
               >
-                {verificationInfo.label}
+                {verificationInfo?.label}
               </span> */}
             </div>
 

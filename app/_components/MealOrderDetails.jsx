@@ -20,13 +20,13 @@ import ViewInvoiceButton from "./ViewInvoiceButton";
 
 function MealOrderDetails({ order }) {
   const currentStatus =
-    order.timeline[order.timeline.length - 1]?.status || "pending";
+    order?.timeline?.[order?.timeline?.length - 1]?.status || "pending";
   const statusInfo = getStatusInfo(currentStatus);
 
   const profitPercent = useSelector(
-    (state) => state.system.system.profitPercent
+    (state) => state?.system?.system?.profitPercent
   );
-  const profit = Math.round(order.totalPrice * profitPercent) / 100;
+  const profit = Math.round(order?.totalPrice ?? 0 * profitPercent) / 100;
 
   return (
     <article className="max-w-6xl mx-auto mt-5 space-y-8">
@@ -39,13 +39,17 @@ function MealOrderDetails({ order }) {
             </span>
             <span>
               <h1 className="text-2xl font-bold text-gray-900">
-                طلب وجبات #{order.orderCode}
+                طلب وجبات #{order?.orderCode}
               </h1>
               <p className="text-gray-600 mt-1">
                 تم إنشاؤه في{" "}
-                {format(new Date(order.createdAt), "EEEE، d MMMM yyyy", {
-                  locale: ar,
-                })}
+                {format(
+                  new Date(order?.createdAt) || new Date(),
+                  "EEEE، d MMMM yyyy",
+                  {
+                    locale: ar,
+                  }
+                )}
               </p>
             </span>
           </div>
@@ -60,14 +64,14 @@ function MealOrderDetails({ order }) {
 
             <span
               className={`flex items-center gap-2 px-4 py-2 rounded-lg border ${
-                order.isPaid
+                order?.isPaid
                   ? "bg-green-100 text-green-700 border-green-200"
                   : "bg-red-100 text-red-700 border-red-200"
               }`}
             >
               <FontAwesomeIcon icon={faCreditCard} className="text-sm" />
               <span className="font-medium text-sm">
-                {order.isPaid ? "مدفوع" : "غير مدفوع"}
+                {order?.isPaid ? "مدفوع" : "غير مدفوع"}
               </span>
             </span>
 
@@ -84,19 +88,19 @@ function MealOrderDetails({ order }) {
           <section className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
             <h2 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
               <FontAwesomeIcon icon={faUtensils} className="text-primary-500" />
-              الوجبات المطلوبة ({order.orderItems.length} وجبة)
+              الوجبات المطلوبة ({order?.orderItems.length} وجبة)
             </h2>
 
             <div className="space-y-4">
-              {order.orderItems.map((item, index) => (
+              {order?.orderItems?.map((item, index) => (
                 <article
-                  key={item._id}
+                  key={item?._id}
                   className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg border border-gray-200"
                 >
                   <div className="relative w-16 h-16 rounded-lg overflow-hidden border border-gray-200 flex-shrink-0">
                     <Image
-                      src={item.image.secure_url}
-                      alt={item.title}
+                      src={item?.image}
+                      alt={item?.title}
                       fill
                       className="object-cover"
                     />
@@ -104,22 +108,22 @@ function MealOrderDetails({ order }) {
 
                   <div className="flex-1 min-w-0">
                     <h3 className="font-medium text-gray-900 truncate">
-                      {item.title}
+                      {item?.title}
                     </h3>
                     <p className="text-sm text-gray-600 mt-1">
-                      الكمية: {item.quantity} × {item.price} ر.س ={" "}
-                      {item.quantity * item.price} ر.س
+                      الكمية: {item?.quantity} × {item?.price} ر.س ={" "}
+                      {item?.quantity * item?.price} ر.س
                     </p>
-                    {item.note && (
+                    {item?.note && (
                       <p className="text-sm text-gray-500 mt-1">
-                        ملاحظة: {item.note}
+                        ملاحظة: {item?.note}
                       </p>
                     )}
                   </div>
 
                   <div className="text-right flex-shrink-0">
                     <p className="font-semibold text-gray-900">
-                      {(item.quantity * item.price).toFixed(2)} ر.س
+                      {(item?.quantity * item?.price).toFixed(2)} ر.س
                     </p>
                   </div>
                 </article>
@@ -138,9 +142,9 @@ function MealOrderDetails({ order }) {
               <div className="absolute right-4 top-0 bottom-0 w-0.5 bg-gray-200"></div>
 
               <div className="space-y-4">
-                {order.timeline.map((event, index) => {
+                {order?.timeline?.map((event, index) => {
                   const eventStatusInfo = getStatusInfo(event.status);
-                  const isLast = index === order.timeline.length - 1;
+                  const isLast = index === order?.timeline.length - 1;
 
                   return (
                     <div
@@ -204,14 +208,14 @@ function MealOrderDetails({ order }) {
               <div className="flex justify-between items-center py-2 border-b border-gray-100">
                 <span className="text-gray-600">المجموع الفرعي:</span>
                 <span className="font-medium">
-                  {order.subtotalPrice.toFixed(2)} ر.س
+                  {order?.subtotalPrice?.toFixed(2)} ر.س
                 </span>
               </div>
 
               <div className="flex justify-between items-center py-2 border-b border-gray-100">
                 <span className="text-gray-600">رسوم الشحن:</span>
                 <span className="font-medium">
-                  {order.shippingPrice.toFixed(2)} ر.س
+                  {order?.shippingPrice?.toFixed(2)} ر.س
                 </span>
               </div>
 
@@ -221,7 +225,7 @@ function MealOrderDetails({ order }) {
                 </span>
                 <p className="flex flex-wrap gap-0.5 items-center">
                   <span className="text-lg font-bold text-primary-600">
-                    {order.totalPrice.toFixed(2)} ر.س
+                    {order?.totalPrice?.toFixed(2)} ر.س
                   </span>
                   <span className="text-xs font-boldd bg-primary-100 p-1 rounded-full text-primary-500">
                     ربح: {profit} ر.س ({profitPercent}%)
@@ -239,7 +243,7 @@ function MealOrderDetails({ order }) {
                 <div className="flex items-center gap-2">
                   <FontAwesomeIcon icon={faCreditCard} className="text-sm" />
                   <span className="font-medium">
-                    {order.isPaid ? "تم الدفع بنجاح" : "في انتظار الدفع"}
+                    {order?.isPaid ? "تم الدفع بنجاح" : "في انتظار الدفع"}
                   </span>
                 </div>
               </div>
@@ -263,10 +267,10 @@ function MealOrderDetails({ order }) {
                   />
                   المطبخ
                 </h3>
-                <p className="text-gray-700">{order.kitchenData.name}</p>
-                <p className="text-sm text-gray-600 mt-1">
-                  التقييم: {order.kitchenData.rating}/5
-                </p>
+                <p className="text-gray-700">{order?.kitchenData?.name}</p>
+                {/* <p className="text-sm text-gray-600 mt-1">
+                  التقييم: {order?.kitchenData?.rating}/5
+                </p> */}
               </div>
 
               {/* Campaign */}
@@ -278,9 +282,9 @@ function MealOrderDetails({ order }) {
                   />
                   الحملة
                 </h3>
-                <p className="text-gray-700">{order.campaignData.name}</p>
+                <p className="text-gray-700">{order?.campaignData?.name}</p>
                 <p className="text-sm text-gray-600 mt-1">
-                  نوع الحساب: {order.campaignData.role}
+                  نوع الحساب: {order?.campaignData?.role}
                 </p>
               </div>
             </div>
@@ -303,8 +307,8 @@ function MealOrderDetails({ order }) {
                   className="text-gray-400 text-sm"
                 />
                 <span className="font-medium">
-                  {order.shippingAddressData.first_name}{" "}
-                  {order.shippingAddressData.last_name}
+                  {order?.shippingAddressData?.first_name}{" "}
+                  {order?.shippingAddressData?.last_name}
                 </span>
               </div>
 
@@ -313,17 +317,17 @@ function MealOrderDetails({ order }) {
                   icon={faPhone}
                   className="text-gray-400 text-sm"
                 />
-                <span>{order.shippingAddressData.phone_number}</span>
+                <span>{order?.shippingAddressData?.phone_number}</span>
               </div>
 
               <div className="text-gray-700">
-                <p>المبنى: {order.shippingAddressData.building}</p>
-                <p>الطابق: {order.shippingAddressData.floor}</p>
-                <p>الشقة: {order.shippingAddressData.apartment}</p>
-                <p>الشارع: {order.shippingAddressData.street}</p>
-                <p>المدينة: {order.shippingAddressData.city}</p>
-                <p>المنطقة: {order.shippingAddressData.state}</p>
-                <p>الرمز البريدي: {order.shippingAddressData.postal_code}</p>
+                <p>المبنى: {order?.shippingAddressData?.building}</p>
+                <p>الطابق: {order?.shippingAddressData?.floor}</p>
+                <p>الشقة: {order?.shippingAddressData?.apartment}</p>
+                <p>الشارع: {order?.shippingAddressData?.street}</p>
+                <p>المدينة: {order?.shippingAddressData?.city}</p>
+                <p>المنطقة: {order?.shippingAddressData?.state}</p>
+                <p>الرمز البريدي: {order?.shippingAddressData?.postal_code}</p>
               </div>
             </div>
           </section>
@@ -341,22 +345,26 @@ function MealOrderDetails({ order }) {
             <div className="space-y-3 text-sm">
               <div className="flex justify-between">
                 <span className="text-gray-600">رقم الطلب:</span>
-                <span className="font-medium">{order.orderCode}</span>
+                <span className="font-medium">{order?.orderCode}</span>
               </div>
 
               <div className="flex justify-between">
                 <span className="text-gray-600">تاريخ الإنشاء:</span>
                 <span className="font-medium">
-                  {format(new Date(order.createdAt), "dd/MM/yyyy", {
-                    locale: ar,
-                  })}
+                  {format(
+                    new Date(order?.createdAt) || new Date(),
+                    "dd/MM/yyyy",
+                    {
+                      locale: ar,
+                    }
+                  )}
                 </span>
               </div>
 
               <div className="flex justify-between">
                 <span className="text-gray-600">آخر تحديث:</span>
                 <span className="font-medium">
-                  {format(new Date(order.updatedAt), "dd/MM/yyyy", {
+                  {format(new Date(order?.updatedAt), "dd/MM/yyyy", {
                     locale: ar,
                   })}
                 </span>
@@ -364,13 +372,13 @@ function MealOrderDetails({ order }) {
 
               <div className="flex justify-between">
                 <span className="text-gray-600">عدد الوجبات:</span>
-                <span className="font-medium">{order.orderItems.length}</span>
+                <span className="font-medium">{order?.orderItems?.length}</span>
               </div>
 
               <div className="flex justify-between">
                 <span className="text-gray-600">إجمالي الكمية:</span>
                 <span className="font-medium">
-                  {order.orderItems.reduce(
+                  {order?.orderItems?.reduce(
                     (sum, item) => sum + item.quantity,
                     0
                   )}

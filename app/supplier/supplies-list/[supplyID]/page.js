@@ -10,6 +10,7 @@ import {
   faSackDollar,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { format } from "date-fns";
 import Link from "next/link";
 
 export default async function Page({ params }) {
@@ -17,9 +18,7 @@ export default async function Page({ params }) {
   const { supplyID } = resolvedParams;
 
   const response = await getProduct(supplyID);
-  const supply = response.data;
-
-  const imagesURLS = supply.images.map((image) => image.secure_url);
+  const supply = response?.data;
 
   return (
     <div className="p-4">
@@ -38,7 +37,7 @@ export default async function Page({ params }) {
         {/* Right Column - Images and Main Info */}
         <div className="lg:col-span-2">
           {/* Image Slider */}
-          <ImageSlider images={imagesURLS} discount={supply.discount} />
+          <ImageSlider images={supply?.images} discount={supply?.discount} />
 
           {/* Supply Description */}
           <div className="bg-white rounded-lg shadow-sm mt-6">
@@ -50,7 +49,7 @@ export default async function Page({ params }) {
             {/* Description */}
             <div className="p-6">
               <p className="text-secondary-700 leading-relaxed">
-                {supply.desc}
+                {supply?.desc}
               </p>
 
               {/* Storage Information */}
@@ -63,7 +62,7 @@ export default async function Page({ params }) {
                     icon={faSackDollar}
                     className="text-primary-400"
                   />
-                  <span>{supply.saleCounter}</span>
+                  <span>{supply?.saleCounter}</span>
                   <span>وحدة تم بيعها</span>
                 </div>
 
@@ -71,12 +70,12 @@ export default async function Page({ params }) {
                   <FontAwesomeIcon
                     icon={faCircleCheck}
                     className={
-                      supply.isActive
+                      supply?.isActive
                         ? "text-primary-400"
                         : "text-secondary-400"
                     }
                   />
-                  {supply.isActive ? (
+                  {supply?.isActive ? (
                     <span>تم تفعيل هذا المنتج للعرض</span>
                   ) : (
                     <span>لم يتم تفعيل المنتج للعرض بعد</span>
@@ -91,31 +90,31 @@ export default async function Page({ params }) {
         <div className="bg-white rounded-lg shadow-sm p-6">
           <div className="mb-4">
             <h1 className="text-2xl font-bold text-secondary-800 mb-2">
-              {supply.title}
+              {supply?.title}
             </h1>
             <div className="text-sm text-gray-600">
               تاريخ الإضافة:{" "}
-              {new Date(supply.createdAt).toLocaleDateString("ar-SA")}
+              {format(supply?.createdAt || new Date(), "MMM dd, yyyy")}
             </div>
           </div>
 
           {/* Pricing */}
           <div className="flex flex-wrap items-center mt-4 mb-6 gap-2">
-            {supply.discount > 0 ? (
+            {supply?.discount > 0 ? (
               <>
                 <span className="text-2xl font-bold text-primary-600">
-                  {supply.appliedPrice.toFixed(2)} ر.س
+                  {supply?.appliedPrice?.toFixed(2)} ر.س
                 </span>
                 <span className="text-gray-400 line-through">
-                  {supply.price.toFixed(2)} ر.س
+                  {supply?.price?.toFixed(2)} ر.س
                 </span>
                 <span className="text-sm text-primary-600">
-                  ({supply.discount}% خصم)
+                  ({supply?.discount}% خصم)
                 </span>
               </>
             ) : (
               <span className="text-2xl font-bold text-primary-600">
-                {supply.appliedPrice.toFixed(2)} ر.س
+                {supply?.appliedPrice?.toFixed(2)} ر.س
               </span>
             )}
             <span className="text-sm text-gray-500">/ وحدة</span>
@@ -131,7 +130,7 @@ export default async function Page({ params }) {
               <div>
                 <div className="text-sm text-gray-500">الكمية المتوفرة</div>
                 <div className="font-medium text-secondary-800">
-                  {supply.stock} وحدة
+                  {supply?.stock} وحدة
                 </div>
               </div>
             </div>
@@ -144,7 +143,7 @@ export default async function Page({ params }) {
               <div>
                 <div className="text-sm text-gray-500">الحد الأدنى للطلب</div>
                 <div className="font-medium text-secondary-800">
-                  {supply.minimumOrderQuantity} وحدة
+                  {supply?.minimumOrderQuantity} وحدة
                 </div>
               </div>
             </div>
@@ -160,13 +159,13 @@ export default async function Page({ params }) {
           </Button>
         </div>
 
-        {supply.adminNotes && (
+        {supply?.adminNotes && (
           <div className="col-span-full bg-white rounded-lg shadow-sm p-6 mb-6">
             <h3 className="border-b border-gray-200 py-3 px-6 text-xl font-medium relative text-primary-500">
               ملاحظات الإدارة
             </h3>
             <p className="py-3 px-6 text-sm text-gray-600 font-bold">
-              {supply.adminNotes}
+              {supply?.adminNotes}
             </p>
           </div>
         )}

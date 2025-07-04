@@ -77,7 +77,7 @@ export default async function Layout({ children }) {
   const surplusRequests = await getDonatorOrders(kitchen?.data?._id);
   const products = await getProducts("?size=100");
   const productsData = products.data.filter(
-    (product) => product.isActive && !product.isDeleted
+    (product) => product?.isActive && !product?.isDeleted
   );
 
   const orders = await getOrders(kitchen?.data?._id);
@@ -85,7 +85,7 @@ export default async function Layout({ children }) {
   const cart = await getKitchenCart();
   const mealsOrder = await getMealsOrdersByKitchenId(kitchen?.data?._id);
 
-  const mealsOrderData = mealsOrder.data.filter((request) => request.isPaid);
+  const mealsOrderData = mealsOrder?.data?.filter((request) => request?.isPaid);
 
   return (
     <ReduxProvider

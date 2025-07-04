@@ -28,7 +28,7 @@ export default async function Page({ params }) {
 
   const request = await getRequest(requestID);
 
-  const orderData = request.orderData;
+  const orderData = request?.orderData;
   const kitchenData = orderData?.kitchenData;
   const addressData = orderData?.shippingAddressData;
 
@@ -55,38 +55,39 @@ export default async function Page({ params }) {
 
             <span
               className={`px-3 py-1 rounded-full text-xs font-medium ${
-                getStatusInfo(request.status).color
+                getStatusInfo(request?.status)?.color
               }`}
             >
-              {getStatusInfo(request.status).text}
+              {getStatusInfo(request?.status)?.text}
             </span>
 
             {orderData?.isPaid !== undefined && (
               <span
                 className={`px-3 py-1 rounded-full text-xs font-medium ${
-                  orderData.isPaid
+                  orderData?.isPaid
                     ? "bg-green-100 text-green-800"
                     : "bg-red-100 text-red-800"
                 }`}
               >
                 <FontAwesomeIcon icon={faReceipt} className="ml-1" />
-                {orderData.isPaid ? "مدفوع" : "غير مدفوع"}
+                {orderData?.isPaid ? "مدفوع" : "غير مدفوع"}
               </span>
             )}
           </div>
 
           <p className="text-gray-600">
             تاريخ الطلب:{" "}
-            {format(new Date(request.createdAt), "MMM d, yyyy - HH:mm")} | آخر
-            تحديث: {format(new Date(request.updatedAt), "MMM d, yyyy - HH:mm")}
+            {format(request?.createdAt || new Date(), "MMM d, yyyy - HH:mm")} |
+            آخر تحديث:{" "}
+            {format(request?.updatedAt || new Date(), "MMM d, yyyy - HH:mm")}
           </p>
         </div>
 
         <div className="flex gap-2 mt-4 md:mt-0">
           <RequestStatusButton
             orderType="product"
-            status={request.status}
-            orderID={request.orderId}
+            status={request?.status}
+            orderID={request?.orderId}
           />
 
           <ViewInvoiceButton type="product" requestData={request} />
@@ -108,14 +109,14 @@ export default async function Page({ params }) {
             </h2>
 
             <div className="space-y-4">
-              {request.orderItems.map((item, index) => (
+              {request?.orderItems?.map((item, index) => (
                 <div
-                  key={item._id}
+                  key={item?._id}
                   className="border flex items-start gap-4 border-gray-200 rounded-lg p-4"
                 >
                   <Image
-                    src={item.image?.secure_url || "/default-image.svg"}
-                    alt={item.title}
+                    src={item?.image || "/default-image.svg"}
+                    alt={item?.title}
                     width={80}
                     height={80}
                     className="rounded-lg border object-cover"
@@ -123,35 +124,35 @@ export default async function Page({ params }) {
 
                   <div className="flex-1">
                     <h3 className="font-semibold text-secondary-800 mb-2">
-                      {item.title}
+                      {item?.title}
                     </h3>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-3">
                       <div>
                         <label className="text-sm text-gray-500">الكمية</label>
-                        <p className="font-medium">{item.quantity} وحدة</p>
+                        <p className="font-medium">{item?.quantity} وحدة</p>
                       </div>
                       <div>
                         <label className="text-sm text-gray-500">
                           السعر للوحدة
                         </label>
-                        <p className="font-medium">{item.price} ر.س</p>
+                        <p className="font-medium">{item?.price} ر.س</p>
                       </div>
                       <div>
                         <label className="text-sm text-gray-500">المجموع</label>
                         <p className="font-medium text-primary-600">
-                          {(item.quantity * item.price).toLocaleString()} ر.س
+                          {item?.quantity * item?.price} ر.س
                         </p>
                       </div>
                     </div>
 
-                    {item.note && (
+                    {item?.note && (
                       <div className="bg-blue-50 p-3 rounded-lg">
                         <div className="flex items-center gap-2 text-blue-700 mb-1">
                           <FontAwesomeIcon icon={faBoxOpen} />
                           <label className="font-medium text-sm">ملاحظة</label>
                         </div>
-                        <p className="text-blue-600 text-sm">{item.note}</p>
+                        <p className="text-blue-600 text-sm">{item?.note}</p>
                       </div>
                     )}
                   </div>
@@ -164,7 +165,7 @@ export default async function Page({ params }) {
                   المجموع الإجمالي
                 </span>
                 <span className="font-bold text-primary-600 text-xl">
-                  {request.totalPrice.toLocaleString()} ر.س
+                  {request?.totalPrice} ر.س
                 </span>
               </div>
             </div>
@@ -215,7 +216,7 @@ export default async function Page({ params }) {
                 </p>
                 {addressData?.postal_code && (
                   <p className="text-gray-600 text-sm">
-                    الرمز البريدي: {addressData.postal_code}
+                    الرمز البريدي: {addressData?.postal_code}
                   </p>
                 )}
               </div>
@@ -229,7 +230,7 @@ export default async function Page({ params }) {
                   تاريخ الطلب
                 </label>
                 <p className="font-medium">
-                  {format(new Date(request.createdAt), "MMM d, yyyy")}
+                  {format(request?.createdAt || new Date(), "MMM d, yyyy")}
                 </p>
               </div>
 
@@ -242,52 +243,48 @@ export default async function Page({ params }) {
                   وقت الطلب
                 </label>
                 <p className="font-medium">
-                  {format(new Date(request.createdAt), "HH:mm")}
+                  {format(request?.createdAt || new Date(), "HH:mm")}
                 </p>
               </div>
             </div>
           </section>
 
           {/* Timeline Status */}
-          {orderData?.timeline && orderData.timeline.length > 0 && (
+          {orderData?.timeline && orderData?.timeline?.length > 0 && (
             <section className="bg-white rounded-lg shadow-sm p-6">
               <h2 className="text-xl font-semibold text-secondary-800 mb-4 flex items-center gap-2">
                 <FontAwesomeIcon icon={faClock} className="text-primary-500" />
                 سجل حالة الطلب
               </h2>
               <div className="space-y-3">
-                {/* {orderData.timeline
-                  .filter((event) => event.isComplete)
-                  .map((timeline, index) => ( */}
+                {/* {orderData?.timeline
+                  ?.filter((event) => event?.isComplete)
+                  ?.map((timeline, index) => ( */}
                 <div
-                  key={request._id}
+                  key={request?._id}
                   className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg"
                 >
                   <div
                     className={`w-3 h-3 rounded-full ${
-                      request.status === "pending"
-                        ? "bg-yellow-500"
-                        : request.status === "shipped"
-                        ? "bg-blue-500"
-                        : request.status === "delivered"
-                        ? "bg-emerald-500"
-                        : "bg-gray-500"
+                      getStatusInfo(request?.status).color
                     }`}
                   ></div>
 
                   <div className="flex-1">
-                    <p className="font-medium text-secondary-800">
-                      {request.status === "pending"
-                        ? "قيد الانتظار"
-                        : request.status === "shipped"
-                        ? "خارج للتوصيل"
-                        : request.status === "delivered"
-                        ? "تم التسليم"
-                        : request.status}
+                    <p
+                      className={`font-medium text-secondary-800 ${
+                        getStatusInfo(request?.status).color
+                      }`}
+                    >
+                      <FontAwesomeIcon
+                        icon={getStatusInfo(request?.status).icon}
+                        className="mr-1"
+                      />
+                      {getStatusInfo(request?.status).text}
                     </p>
                     <p className="text-sm text-gray-500">
                       {format(
-                        new Date(request.updatedAt),
+                        request?.updatedAt || new Date(),
                         "MMM d, yyyy - HH:mm"
                       )}
                     </p>
@@ -381,9 +378,7 @@ export default async function Page({ params }) {
               <div className="pt-4 border-t border-gray-100">
                 <div className="flex justify-between mb-2">
                   <span className="text-gray-600">المبلغ الإجمالي</span>
-                  <span className="font-medium">
-                    {request.totalPrice.toLocaleString()} ر.س
-                  </span>
+                  <span className="font-medium">{request?.totalPrice} ر.س</span>
                 </div>
 
                 <div className="flex justify-between mb-2">
@@ -396,9 +391,7 @@ export default async function Page({ params }) {
                 <div className="flex justify-between pt-2 border-t border-gray-100">
                   <span className="font-medium">المجموع النهائي</span>
                   <span className="font-medium text-primary-600">
-                    {orderData?.totalPrice?.toLocaleString() ||
-                      request.totalPrice.toLocaleString()}{" "}
-                    ر.س
+                    {orderData?.totalPrice || request.totalPrice} ر.س
                   </span>
                 </div>
               </div>
@@ -442,21 +435,21 @@ export default async function Page({ params }) {
               <div>
                 <label className="text-sm text-gray-500">عدد المنتجات</label>
                 <p className="font-medium">
-                  {request.orderItems?.length || 0} منتج
+                  {request?.orderItems?.length || 0} منتج
                 </p>
               </div>
 
               <div>
                 <label className="text-sm text-gray-500">تاريخ الإنشاء</label>
                 <p className="font-medium">
-                  {format(new Date(request.createdAt), "MMM d, yyyy")}
+                  {format(request?.createdAt || new Date(), "MMM d, yyyy")}
                 </p>
               </div>
 
               <div>
                 <label className="text-sm text-gray-500">آخر تحديث</label>
                 <p className="font-medium">
-                  {format(new Date(request.updatedAt), "MMM d, yyyy")}
+                  {format(request?.updatedAt || new Date(), "MMM d, yyyy")}
                 </p>
               </div>
             </div>

@@ -22,7 +22,7 @@ function SurplusRequestsListItem({ order }) {
 
   return (
     <li
-      key={order.id}
+      key={order?.id}
       className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 border border-gray-100 p-4"
     >
       <div className="flex items-start lg:items-center flex-col lg:flex-row gap-4">
@@ -37,7 +37,7 @@ function SurplusRequestsListItem({ order }) {
 
           <span>
             <h3 className="font-bold text-lg text-secondary-800 lg:max-w-20 truncate">
-              {order.userData.name}
+              {order?.userData?.name}
             </h3>
 
             <span className="px-2 py-1 rounded-full bg-gray-100 text-xs text-gray-600 mt-1">
@@ -59,7 +59,7 @@ function SurplusRequestsListItem({ order }) {
               />
               رقم الطلب
             </span>
-            <span className="font-medium">{order.orderCode}</span>
+            <span className="font-medium">{order?.orderCode}</span>
           </div>
 
           <div className="flex flex-col">
@@ -71,7 +71,7 @@ function SurplusRequestsListItem({ order }) {
               تاريخ الطلب
             </span>
             <span className="font-medium">
-              {format(new Date(order.createdAt), "MMM d, yyyy")}
+              {format(order?.createdAt || new Date(), "MMM d, yyyy")}
             </span>
           </div>
 
@@ -81,7 +81,7 @@ function SurplusRequestsListItem({ order }) {
               وقت الطلب
             </span>
             <span className="font-medium">
-              {format(new Date(order.createdAt), "a h:mm:ss")}
+              {format(order?.createdAt || new Date(), "a h:mm:ss")}
             </span>
           </div>
 
@@ -94,12 +94,12 @@ function SurplusRequestsListItem({ order }) {
               العنوان
             </span>
             <span className="font-medium">
-              {order.shippingAddressData.district},{" "}
-              {order.shippingAddressData.street}
+              {order?.shippingAddressData?.district},{" "}
+              {order?.shippingAddressData?.street}
             </span>
             <span className="font-medium">
-              {order.shippingAddressData.state},{" "}
-              {order.shippingAddressData.city}
+              {order?.shippingAddressData?.state},{" "}
+              {order?.shippingAddressData?.city}
             </span>
           </div>
 
@@ -108,14 +108,14 @@ function SurplusRequestsListItem({ order }) {
               <FontAwesomeIcon icon={faBuilding} className="text-primary-400" />
               الجمعية
             </span>
-            <span className="font-medium">{order.charityData.name}</span>
+            <span className="font-medium">{order?.charityData?.name}</span>
           </div>
         </div>
 
         {/* Action Button */}
         <div className="w-full lg:w-auto flex justify-end">
           <Link
-            href={`/${user.role.toLowerCase()}/surplus-requests/${order.id}`}
+            href={`/${user?.role?.toLowerCase()}/surplus-requests/${order?.id}`}
           >
             <Button type="regular" size="md" classes="whitespace-nowrap">
               <FontAwesomeIcon icon={faEye} />
@@ -133,21 +133,21 @@ function SurplusRequestsListItem({ order }) {
           <div className="flex justify-between items-center">
             <span className="font-medium">الوصف:</span>
             <span className="text-gray-600 line-clamp-1">
-              {order.description}
+              {order?.description}
             </span>
           </div>
 
-          {order.images && order.images.length > 0 && (
+          {order?.images && order?.images?.length > 0 && (
             <div className="flex gap-2 mt-2 pt-2 border-t border-gray-200">
               <span className="text-xs text-gray-500">الصور:</span>
               <ul className="flex gap-1">
-                {order.images.slice(0, 3).map((image, index) => (
+                {order?.images?.slice(0, 3)?.map((image, index) => (
                   <li
-                    key={image._id}
+                    key={image?._id}
                     className="relative w-25 h-25 rounded overflow-hidden border border-gray-200"
                   >
                     <Image
-                      src={image.secure_url}
+                      src={image}
                       alt={`صورة ${index + 1}`}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -155,10 +155,10 @@ function SurplusRequestsListItem({ order }) {
                     />
                   </li>
                 ))}
-                {order.images.length > 3 && (
+                {order?.images?.length > 3 && (
                   <li className="w-8 h-8 rounded border border-gray-200 flex items-center justify-center bg-gray-50">
                     <span className="text-xs text-gray-500">
-                      +{order.images.length - 3}
+                      +{order?.images?.length - 3}
                     </span>
                   </li>
                 )}
@@ -168,18 +168,18 @@ function SurplusRequestsListItem({ order }) {
 
           <ul className="flex gap-2 items-center mt-2 pt-2 border-t border-gray-200">
             <span className="font-bold">الحالة:</span>
-            {order.timeline.map((event) => (
+            {order?.timeline?.map((event) => (
               <li
-                key={event.id}
+                key={event?.id}
                 className={`font-bold px-2 py-1 ml-2 rounded text-xs ${
-                  getStatusInfo(event.status).color
+                  getStatusInfo(event?.status)?.color
                 }`}
               >
                 <FontAwesomeIcon
-                  icon={getStatusInfo(event.status).icon}
+                  icon={getStatusInfo(event?.status)?.icon}
                   className="ml-1"
                 />
-                {getStatusInfo(event.status).text}
+                {getStatusInfo(event?.status)?.text}
               </li>
             ))}
           </ul>

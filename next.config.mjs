@@ -10,9 +10,9 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "res.cloudinary.com",
+        hostname: "text-bunny-apis.b-cdn.net",
         port: "",
-        pathname: "/dcgq0qrza/image/upload/**/Igatha/Public/**/**",
+        pathname: "/**/**",
       },
     ],
   },

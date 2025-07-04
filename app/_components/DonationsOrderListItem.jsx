@@ -19,30 +19,31 @@ import { getStatusInfo } from "../_lib/utils/helpers";
 
 function DonationsOrderListItem({ order }) {
   const statusInfo = getStatusInfo(
-    order.timeline?.[order.timeline.length - 1]?.status || "pending"
+    order?.timeline?.[order?.timeline?.length - 1]?.status || "pending"
   );
-  const userData = order.userData;
-  const addressData = order.shippingAddressData;
+  const userData = order?.userData;
+  const addressData = order?.shippingAddressData;
 
   return (
     <li className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 p-4 transition-all duration-300 border border-gray-100">
       {/* Header: Order Code, Status, Date */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-4">
         <div className="flex items-center flex-wrap gap-2">
-          <Tag label={`كود الطلب: ${order.orderCode}`} />
+          <Tag label={`كود الطلب: ${order?.orderCode}`} />
 
           <span
-            className={`px-2 py-1 rounded-full text-xs inline-flex items-center gap-1 ${statusInfo.color}`}
+            className={`px-2 py-1 rounded-full text-xs inline-flex items-center gap-1 ${statusInfo?.color}`}
           >
-            <FontAwesomeIcon icon={statusInfo.icon} />
-            <span>{statusInfo.text}</span>
+            <FontAwesomeIcon icon={statusInfo?.icon} />
+            <span>{statusInfo?.text}</span>
           </span>
         </div>
 
         <div className="flex items-center gap-2 text-xs text-gray-500">
           <FontAwesomeIcon icon={faCalendarDay} className="text-primary-400" />
           <span>
-            تاريخ الطلب: {format(new Date(order.createdAt), "d MMM, yyyy")}
+            تاريخ الطلب:{" "}
+            {format(new Date(order?.createdAt || new Date()), "d MMM, yyyy")}
           </span>
         </div>
       </div>
@@ -52,7 +53,7 @@ function DonationsOrderListItem({ order }) {
         <div className="flex items-center gap-3">
           <div className="flex justify-center items-center h-16 w-16 rounded-full overflow-hidden bg-green-100 border-1 border-primary-300">
             <FontAwesomeIcon
-              icon={userData.role === "Supplier" ? faTruck : faStore}
+              icon={userData?.role === "Supplier" ? faTruck : faStore}
               className="text-2xl text-green-600"
             />
           </div>
@@ -64,10 +65,10 @@ function DonationsOrderListItem({ order }) {
 
             <span className="px-2 py-1 rounded-full bg-gray-100 text-xs text-gray-600 mt-1">
               <FontAwesomeIcon
-                icon={userData.role === "Supplier" ? faTruck : faStore}
+                icon={userData?.role === "Supplier" ? faTruck : faStore}
                 className="ml-1"
               />
-              {userData.role === "Supplier" ? "مورد" : "مركز إعاشة"}
+              {userData?.role === "Supplier" ? "مورد" : "مركز إعاشة"}
             </span>
           </div>
         </div>
@@ -117,9 +118,9 @@ function DonationsOrderListItem({ order }) {
             </span>
 
             <span className="font-medium text-sm line-clamp-4">
-              {order.description?.length > 50
-                ? `${order.description.substring(0, 50)}...`
-                : order.description}
+              {order?.description?.length > 50
+                ? `${order?.description?.substring(0, 50)}...`
+                : order?.description}
             </span>
           </div>
 
@@ -131,11 +132,11 @@ function DonationsOrderListItem({ order }) {
             </span>
 
             <span className="font-medium">
-              {order.timeline?.[0]?.status === "pending"
+              {order?.timeline?.[0]?.status === "pending"
                 ? "قيد الانتظار"
-                : order.timeline?.[0]?.status === "approved"
+                : order?.timeline?.[0]?.status === "approved"
                 ? "تمت الموافقة"
-                : order.timeline?.[0]?.status === "rejected"
+                : order?.timeline?.[0]?.status === "rejected"
                 ? "تم الرفض"
                 : "غير محدد"}
             </span>
@@ -156,7 +157,7 @@ function DonationsOrderListItem({ order }) {
 
         {/* Action Button */}
         <div className="w-full lg:w-auto flex justify-end">
-          <Link href={`/charity/donations/${order.orderCode}`}>
+          <Link href={`/charity/donations/${order?.orderCode}`}>
             <Button type="regular" size="md" classes="whitespace-nowrap">
               <FontAwesomeIcon icon={faEye} />
               <span>عرض التفاصيل</span>
@@ -184,7 +185,7 @@ function DonationsOrderListItem({ order }) {
                   className="relative w-16 h-16 rounded-lg overflow-hidden border border-gray-200"
                 >
                   <Image
-                    src={image.secure_url}
+                    src={image}
                     alt={`صورة ${index + 1}`}
                     fill
                     className="object-cover"
@@ -204,21 +205,21 @@ function DonationsOrderListItem({ order }) {
       </>
 
       {/* Timeline Information */}
-      {order.timeline && order.timeline.length > 0 && (
+      {order?.timeline && order?.timeline?.length > 0 && (
         <div className="mt-3 pt-3 border-t border-gray-100">
           <span className="text-xs text-gray-500 mb-1 block">آخر تحديث:</span>
 
           <p className="flex flex-row-reverse justify-end flex-wrap gap-2">
             {order.timeline.map((event) => (
               <span
-                key={event.id}
-                className={`text-sm text-secondary-800 bg-gray-50 p-2 rounded-lg flex items-center gap-2 ${statusInfo.color}`}
+                key={event?.id}
+                className={`text-sm text-secondary-800 bg-gray-50 p-2 rounded-lg flex items-center gap-2 ${statusInfo?.color}`}
               >
                 <FontAwesomeIcon
-                  icon={statusInfo.icon}
-                  className={statusInfo.color}
+                  icon={statusInfo?.icon}
+                  className={statusInfo?.color}
                 />
-                {format(new Date(event.occuredAt), "MMM d, yyyy - HH:mm")}
+                {format(new Date(event?.occuredAt), "MMM d, yyyy - HH:mm")}
               </span>
             ))}
           </p>

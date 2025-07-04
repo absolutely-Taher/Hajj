@@ -16,16 +16,17 @@ export default async function Page({ params }) {
   let itemType;
   if (type === "product") {
     const response = await getProduct(itemID);
-    item = response.data;
+    item = response?.data;
     itemType = "product";
   } else if (type === "meal") {
     const response = await getMeal(itemID);
-    item = response.data;
+    item = response?.data;
     itemType = "meal";
   } else if (type === "surplus") {
-    item = await getSurplus(itemID);
+    item = (await getSurplus(itemID)).data;
     itemType = "surplus";
   }
+  console.log(item);
 
   if (!item) {
     return (
@@ -42,7 +43,7 @@ export default async function Page({ params }) {
     );
   }
 
-  const images = (item.images || []).map((img) => img.secure_url);
+  const images = (item?.images || [])?.map((img) => img);
 
   return (
     <main className="max-w-6xl mx-auto p-4 sm:p-8 space-y-8">
@@ -60,53 +61,54 @@ export default async function Page({ params }) {
       <header className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b pb-6">
         <div>
           <span className="flex flex-wrap items-center gap-3 mb-2">
-            <h1 className="text-3xl font-bold text-gray-900">{item.title}</h1>
+            <h1 className="text-3xl font-bold text-gray-900">{item?.title}</h1>
             <div className="flex flex-wrap gap-2">
-              {item.isActive !== undefined && (
+              {item?.isActive !== undefined && (
                 <span
                   className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                    item.isActive
+                    item?.isActive
                       ? "bg-green-100 text-green-700"
                       : "bg-gray-200 text-gray-500"
                   }`}
                 >
-                  {item.isActive ? "نشط" : "غير نشط"}
+                  {item?.isActive ? "نشط" : "غير نشط"}
                 </span>
               )}
-              {item.isDeleted && (
+              {item?.isDeleted && (
                 <span className="px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">
                   محذوف
                 </span>
               )}
-              {item.sales !== undefined && (
+              {item?.sales !== undefined && (
                 <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">
-                  مبيعات: {item.sales}
+                  مبيعات: {item?.sales}
                 </span>
               )}
-              {/* {item.rating !== undefined && (
+              {/* {item?.rating !== undefined && (
               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-700">
-                تقييم: {item.rating}
+                تقييم: {item?.rating}
               </span>
             )} */}
             </div>
           </span>
-          {item.desc && (
-            <p className="text-gray-700 text-lg mb-1">{item.desc}</p>
+          {item?.desc && (
+            <p className="text-gray-700 text-lg mb-1">{item?.desc}</p>
           )}
-          {item.description && (
-            <p className="text-gray-700 text-lg mb-1">{item.description}</p>
+          {item?.description && (
+            <p className="text-gray-700 text-lg mb-1">{item?.description}</p>
           )}
         </div>
 
         <div className="flex flex-col gap-2 text-sm text-gray-500">
-          {item.createdAt && (
+          {item?.createdAt && (
             <span>
-              تاريخ الإضافة: {format(new Date(item.createdAt), "MMM d, yyyy")}
+              تاريخ الإضافة:{" "}
+              {format(item?.createdAt || new Date(), "MMM dd, yyyy")}
             </span>
           )}
           {item.updatedAt && (
             <span>
-              آخر تحديث: {format(new Date(item.updatedAt), "MMM d, yyyy")}
+              آخر تحديث: {format(item?.updatedAt || new Date(), "MMM dd, yyyy")}
             </span>
           )}
         </div>
@@ -115,15 +117,15 @@ export default async function Page({ params }) {
       {/* Main Content Grid */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
         {/* Image Gallery */}
-        <div className="w-full max-w-xl mx-auto lg:mx-0">
+        <figure className="w-full max-w-xl mx-auto lg:mx-0">
           <ImageSlider
             images={images}
-            discount={item.discount || 0}
-            name={item.title}
+            discount={item?.discount || 0}
+            name={item?.title}
             showThumbnails={true}
             padding="p-0"
           />
-        </div>
+        </figure>
 
         {/* Details Section */}
         <section className="bg-white rounded-xl shadow-md p-6 flex flex-col gap-6">
@@ -133,62 +135,67 @@ export default async function Page({ params }) {
 
           <dl
             className={
-              itemType !== "surplus" &&
-              "grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3"
+              itemType !== "surplus"
+                ? "grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3"
+                : null
             }
           >
-            {item.appliedPrice !== undefined && (
+            {item?.appliedPrice !== undefined && (
               <div className="flex justify-between">
                 <dt className="font-semibold text-gray-700">السعر:</dt>
-                <dd>{item.appliedPrice} ر.س</dd>
+                <dd>{item?.appliedPrice} ر.س</dd>
               </div>
             )}
-            {item.price !== undefined && item.discount > 0 && (
+            {item?.price !== undefined && item?.discount > 0 && (
               <div className="flex justify-between">
                 <dt className="font-semibold text-gray-700">السعر الأصلي:</dt>
-                <dd className="line-through text-gray-400">{item.price} ر.س</dd>
+                <dd className="line-through text-gray-400">
+                  {item?.price} ر.س
+                </dd>
               </div>
             )}
-            {item.discount > 0 && (
+            {item?.discount > 0 && (
               <div className="flex justify-between">
                 <dt className="font-semibold text-gray-700">نسبة الخصم:</dt>
-                <dd>{item.discount}%</dd>
+                <dd>{item?.discount}%</dd>
               </div>
             )}
-            {item.minimumOrderQuantity !== undefined && (
+            {item?.minimumOrderQuantity !== undefined && (
               <div className="flex justify-between">
                 <dt className="font-semibold text-gray-700">
                   الحد الأدنى للطلب:
                 </dt>
-                <dd>{item.minimumOrderQuantity}</dd>
+                <dd>{item?.minimumOrderQuantity}</dd>
               </div>
             )}
-            {item.stock !== undefined && (
+            {item?.stock !== undefined && (
               <div className="flex justify-between">
                 <dt className="font-semibold text-gray-700">المخزون:</dt>
-                <dd>{item.stock}</dd>
+                <dd>{item?.stock}</dd>
               </div>
             )}
-            {itemType === "product" && item.supplierData && (
+            {itemType === "product" && item?.supplierData && (
               <div className="flex justify-between">
                 <dt className="font-semibold text-gray-700">اسم المورد:</dt>
-                <dd>{item.supplierData.name}</dd>
+                <dd>{item?.supplierData?.name}</dd>
               </div>
             )}
-            {itemType === "meal" && item.kitchenData && (
+            {itemType === "meal" && item?.kitchenData && (
               <div className="flex justify-between">
                 <dt className="font-semibold text-gray-700">اسم المطبخ:</dt>
-                <dd>{item.kitchenData.name}</dd>
+                <dd>{item?.kitchenData?.name}</dd>
               </div>
             )}
-            {itemType === "surplus" && item.userData && (
+            {itemType === "surplus" && item?.userData && (
               <div className="flex gap-x-4 gap-y-1 flex-wrap">
                 <dt className="font-semibold text-gray-700">
                   اسم{" "}
-                  {item.userData.role === "Kitchen" ? "مركز الإعاشة" : "المورد"}
+                  {item?.userData?.role === "Kitchen"
+                    ? "مركز الإعاشة"
+                    : "المورد"}
                   :
                 </dt>
-                <dd>{item.userData.name}</dd>
+                <dd>{item?.userData?.name}</dd>
               </div>
             )}
           </dl>
@@ -198,9 +205,9 @@ export default async function Page({ params }) {
       {/* Admin Note Section */}
       <section className="max-w-2xl mx-auto w-full">
         <AdminNote
-          itemID={item.slug || item.id}
+          itemID={item?.slug || item?.id}
           itemType={itemType}
-          currentNote={item.adminNotes ?? ""}
+          currentNote={item?.adminNotes ?? ""}
         />
       </section>
     </main>

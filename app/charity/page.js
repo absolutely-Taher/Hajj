@@ -13,12 +13,27 @@ export default function Page() {
   const searchParams = useSearchParams();
 
   const searchTerm = searchParams.get("search") || "";
-  const rating = searchParams.get("rating");
   const sortBy = searchParams.get("sortBy") || "date_desc";
+  const category = searchParams.get("category") || "all";
 
-  const filters = useMemo(() => {
-    return { rating: rating ? Number(rating) : null };
-  }, [rating]);
+  // Extract unique donor types (roles) for categories
+  const categories = useMemo(() => {
+    const uniqueRoles = Array.from(
+      new Set(surplus.map((item) => item.userData?.role).filter(Boolean))
+    );
+    const roleLabels = {
+      Supplier: "الموردون",
+      Kitchen: "مراكز إعاشة",
+      // Add more as needed
+    };
+    return [
+      { value: "all", label: "جميع المتبرعين" },
+      ...uniqueRoles.map((role) => ({
+        value: role,
+        label: roleLabels[role] || role,
+      })),
+    ];
+  }, [surplus]);
 
   const filteredData = useMemo(() => {
     let result = [...surplus];
@@ -34,10 +49,10 @@ export default function Page() {
       );
     }
 
-    // Apply rating filter
-    if (filters.rating) {
+    // Apply category filter (donor type)
+    if (category !== "all") {
       result = result.filter(
-        (donation) => (donation.userData?.rating || 0) >= filters.rating
+        (donation) => donation.userData?.role === category
       );
     }
 
@@ -64,13 +79,13 @@ export default function Page() {
     }
 
     return result;
-  }, [searchTerm, filters, sortBy, surplus]);
+  }, [searchTerm, sortBy, surplus, category]);
 
   const sorters = [
     { value: "date_desc", label: "الأحدث أولاً" },
     { value: "date_asc", label: "الأقدم أولاً" },
-    { value: "rating_desc", label: "الأعلى تقييماً" },
-    { value: "rating_asc", label: "الأقل تقييماً" },
+    // { value: "rating_desc", label: "الأعلى تقييماً" },
+    // { value: "rating_asc", label: "الأقل تقييماً" },
   ];
   const itemsPerPage = 3;
   const currentPage = searchParams.get("page");
@@ -81,11 +96,11 @@ export default function Page() {
     page * itemsPerPage
   );
   return (
-    <div className="rtl mb-8 mt-3">
+    <div className="p-4">
       {/* Header with filters */}
       <FiltersAndSoretrs
         includeSearch={true}
-        ratings={true}
+        categories={categories}
         sorters={sorters}
       />
 

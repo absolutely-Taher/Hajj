@@ -11,11 +11,10 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { useFormStatus } from "react-dom";
+import { usePathname, useRouter } from "next/navigation";
+import { useActionState, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { resetUser } from "../_lib/_store/slices/authSlice";
+import { toast } from "react-toastify";
 import { logoutAction } from "../_lib/actions/auth-action";
 import Notification from "./Notification";
 import ProductsCart from "./ProductsCart";
@@ -63,13 +62,6 @@ function Header() {
   const closeProfileMenu = () => {
     setProfileMenuOpen(false);
   };
-
-  function handleSubmit(e) {
-    e.preventDefault();
-
-    dispatch(resetUser());
-    logoutAction();
-  }
 
   return (
     <header className="row-span-1 sticky top-0 z-50 rtl transition-all bg-white/70 backdrop-blur-lg duration-300">
@@ -140,21 +132,20 @@ function Header() {
                     <span>الملف الشخصي</span>
                   </Link>
 
-                  {user?.role === "Kitchen" ||
-                    (user?.role === "Charity" && (
-                      <>
-                        <hr className="my-1 border-gray-200" />
-                        <Link
-                          href={`/${pageName.split("/")[0]}/profile/addresses`}
-                          className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary-500 transition-colors"
-                          onClick={closeProfileMenu}
-                        >
-                          <FontAwesomeIcon icon={faLocationDot} />
-                          <span>عناويني</span>
-                        </Link>
-                        <hr className="my-1 border-gray-200" />
-                      </>
-                    ))}
+                  {(user?.role === "Kitchen" || user?.role === "Charity") && (
+                    <>
+                      <hr className="my-1 border-gray-200" />
+                      <Link
+                        href={`/${pageName.split("/")[0]}/profile/addresses`}
+                        className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary-500 transition-colors"
+                        onClick={closeProfileMenu}
+                      >
+                        <FontAwesomeIcon icon={faLocationDot} />
+                        <span>عناويني</span>
+                      </Link>
+                      <hr className="my-1 border-gray-200" />
+                    </>
+                  )}
 
                   {user?.role !== "Admin" && (
                     <>
@@ -180,9 +171,8 @@ function Header() {
                   </Link>
 
                   <hr className="my-1 border-gray-200" />
-                  <form onSubmit={handleSubmit} className="">
-                    <LogoutButton />
-                  </form>
+
+                  <LogoutButton />
                 </div>
               </>
             )}
@@ -194,19 +184,43 @@ function Header() {
 }
 
 function LogoutButton() {
-  const { pending } = useFormStatus();
+  const router = useRouter();
+  const [formState, formAction, isPending] = useActionState(logoutAction, {
+    message: "",
+    error: "",
+  });
+
+  const { error, message } = formState;
+
+  useEffect(
+    function () {
+      if (message) {
+        toast.success(message);
+        router.push("/login");
+      } else if (error) {
+        toast.error(error);
+      }
+    },
+    [message, router, error]
+  );
+
+  function handleSubmit() {
+    formAction();
+  }
 
   return (
-    <button
-      className={`w-full flex items-center gap-2 px-4 py-2 text-sm ${
-        pending
-          ? "bg-gray-300 text-gray-600 cursor-not-allowed"
-          : "text-red-600 hover:bg-red-50 cursor-pointer"
-      } transition-colors`}
-    >
-      <FontAwesomeIcon icon={faSignOut} />
-      <span>{pending ? "... جاري الخروج" : "تسجيل خروج"}</span>
-    </button>
+    <form action={handleSubmit}>
+      <button
+        className={`w-full flex items-center gap-2 px-4 py-2 text-sm ${
+          isPending
+            ? "bg-gray-300 text-gray-600 cursor-not-allowed"
+            : "text-red-600 hover:bg-red-50 cursor-pointer"
+        } transition-colors`}
+      >
+        <FontAwesomeIcon icon={faSignOut} />
+        <span>{isPending ? "... جاري الخروج" : "تسجيل خروج"}</span>
+      </button>
+    </form>
   );
 }
 

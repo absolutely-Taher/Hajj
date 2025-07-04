@@ -15,20 +15,24 @@ import { default as Button } from "./Button";
 
 function SurplusOrdersListItem({ order }) {
   // Order summary
-  const orderCode = order.orderCode || order._id || order.id;
-  const date = order.createdAt ? format(order.createdAt, "MMM dd, yyyy") : "-";
-  const total = order.totalPrice || order.subtotalPrice || 0;
-  const status =
-    order.timeline?.[order.timeline.length - 1]?.status || order.status || "-";
-  const images = order.images || [];
-  const lastUpdated = order.updatedAt
-    ? format(order.updatedAt, "MMM dd, yyyy")
+  const orderCode = order?.orderCode || order?._id || order?.id;
+  const date = order?.createdAt
+    ? format(order?.createdAt || new Date(), "MMM dd, yyyy")
     : "-";
-  const isPaid = order.isPaid;
-  const shippingAddress = order.shippingAddressData
-    ? `${order.shippingAddressData.city || ""}، ${
-        order.shippingAddressData.state || ""
-      }، ${order.shippingAddressData.street || ""}`
+  const total = order?.totalPrice || order?.subtotalPrice || 0;
+  const status =
+    order?.timeline?.[order?.timeline?.length - 1]?.status ||
+    order?.status ||
+    "-";
+  const images = order?.images || [];
+  const lastUpdated = order?.updatedAt
+    ? format(order?.updatedAt || new Date(), "MMM dd, yyyy")
+    : "-";
+  const isPaid = order?.isPaid;
+  const shippingAddress = order?.shippingAddressData
+    ? `${order?.shippingAddressData?.city || ""}، ${
+        order?.shippingAddressData?.state || ""
+      }، ${order?.shippingAddressData?.street || ""}`
     : "-";
 
   return (
@@ -51,7 +55,7 @@ function SurplusOrdersListItem({ order }) {
           <span className="flex justify-center items-center rounded-full w-12 lg:w-20 lg:h-20 h-12 text-lg shadow-md mb-2 bg-green-100 lg:text-2xl text-primary-400">
             <FontAwesomeIcon
               icon={
-                order.userData?.role ?? "Kitchen" === "Supplier"
+                order?.userData?.role ?? "Kitchen" === "Supplier"
                   ? faTruck
                   : faStore
               }
@@ -59,10 +63,10 @@ function SurplusOrdersListItem({ order }) {
           </span>
 
           <p className="text-xs font-medium text-gray-700">
-            {order.userData?.name}
+            {order?.userData?.name}
           </p>
           <p className="text-xs text-gray-500">
-            {order.userData?.role ?? "Kitchen" === "Supplier"
+            {order?.userData?.role ?? "Kitchen" === "Supplier"
               ? "مورد"
               : "مركز إعاشة"}
           </p>
@@ -74,7 +78,7 @@ function SurplusOrdersListItem({ order }) {
           </span>
 
           <p className="text-xs font-medium text-gray-700">
-            {order.charityData?.name || "جمعية خيرية"}
+            {order?.charityData?.name || "جمعية خيرية"}
           </p>
           <p className="text-xs text-gray-500">جمعية خيرية</p>
         </div>
@@ -143,7 +147,7 @@ function SurplusOrdersListItem({ order }) {
             <p className="text-gray-500 text-xs uppercase tracking-wider mb-1">
               عدد الصور
             </p>
-            <p className="font-bold text-gray-800">{images.length}</p>
+            <p className="font-bold text-gray-800">{images?.length}</p>
           </div>
 
           <div>
@@ -163,18 +167,18 @@ function SurplusOrdersListItem({ order }) {
             <p className="space-x-1">
               <span className="text-xs"></span>
               <span className="text-sm text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
-                {order.title || "فائض"}
+                {order?.title || "فائض"}
               </span>
             </p>
           </div>
 
           <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl p-4 border border-gray-200">
             {/* Description */}
-            {order.description && (
+            {order?.description && (
               <div className="mb-4 p-3 bg-white rounded-lg border border-gray-100">
                 <span className="text-xs text-gray-700">وصف الفائض:</span>
                 <p className="text-sm line-clamp-2 font-medium text-gray-700 leading-relaxed">
-                  {order.description}
+                  {order?.description}
                 </p>
               </div>
             )}
@@ -182,25 +186,25 @@ function SurplusOrdersListItem({ order }) {
             {/* Images Section */}
             <div className="mb-4">
               <h4 className="text-sm font-medium text-gray-700 mb-3">
-                صور الفائض ({images.length} صورة)
+                صور الفائض ({images?.length} صورة)
               </h4>
               <div className="grid grid-cols-2 gap-3">
-                {images.slice(0, 2).map((image, index) => (
+                {images?.slice(0, 2)?.map((image, index) => (
                   <div
-                    key={image._id || index}
+                    key={image?._id || index}
                     className="relative aspect-square rounded-lg overflow-hidden border-2 border-gray-100 hover:border-primary-200 transition-colors duration-200 group"
                   >
                     <Image
-                      src={image.secure_url}
+                      src={image}
                       alt={`صورة الفائض ${index + 1}`}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-200"
                     />
                     {/* Show additional images count on second image */}
-                    {index === 1 && images.length > 2 && (
+                    {index === 1 && images?.length > 2 && (
                       <div className="absolute inset-0 bg-black/50 bg-opacity-50 flex items-center justify-center">
                         <div className="bg-gray-800 text-white text-sm font-bold px-3 py-2 rounded-full">
-                          +{images.length - 2}
+                          +{images?.length - 2}
                         </div>
                       </div>
                     )}
@@ -215,7 +219,7 @@ function SurplusOrdersListItem({ order }) {
       {/* Footer */}
       <div className="text-xs text-gray-500 text-right border-t border-gray-100 pt-3 flex justify-between items-center">
         <span>آخر تحديث: {lastUpdated}</span>
-        <Link href={`/admin/bills/surplus-order/${order.orderCode}`}>
+        <Link href={`/admin/bills/surplus-order/${order?.orderCode}`}>
           <Button>عرض التفاصيل</Button>
         </Link>
       </div>

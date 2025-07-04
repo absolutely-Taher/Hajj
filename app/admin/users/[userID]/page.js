@@ -57,9 +57,9 @@ function InfoField({ label, value, icon }) {
 
 function DocLink({ doc, label }) {
   if (!doc) return null;
-  const url = doc.file?.secure_url || doc.image?.secure_url;
+  const url = doc?.file || doc?.image;
   if (!url) return null;
-  const isPdf = url.endsWith(".pdf");
+  const isPdf = url?.endsWith(".pdf");
 
   return (
     <a
@@ -131,22 +131,22 @@ export default async function Page({ params }) {
 
   if (role === "Kitchen") {
     const response = await getKitchenMeals(userID);
-    meals = response.data;
+    meals = response?.data;
   }
   if (role === "Supplier") {
     const response = await getSupplierProducts(userID);
-    products = response.data;
+    products = response?.data;
   }
 
-  const roleLabel = roleMap[role] || role;
-  const statusInfo = statusMap[status] || {
+  const roleLabel = roleMap?.[role] || role;
+  const statusInfo = statusMap?.[status] || {
     label: status,
     color: "bg-gray-100 text-gray-800",
   };
   // const verificationInfo = verificationMap[isVerified] || verificationMap.false;
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 space-y-8 min-h-screen">
+    <div className="p-4">
       <nav>
         <Link
           href="/admin/users"
@@ -165,7 +165,7 @@ export default async function Page({ params }) {
           </h1>
           <p className="mt-1 text-sm text-gray-500">
             نوع العضوية: {roleLabel} | تاريخ التسجيل:{" "}
-            {format(new Date(createdAt), "MMM d, yyyy")}
+            {format(createdAt || new Date(), "MMM dd, yyyy")}
           </p>
         </div>
 
@@ -279,7 +279,7 @@ export default async function Page({ params }) {
             </div>
 
             {currentBalance && (
-              <PayToOwer userID={user._id} userType={user.role} />
+              <PayToOwer userID={user?._id} userType={user?.role} />
             )}
           </section>
 
@@ -321,7 +321,7 @@ export default async function Page({ params }) {
                   className="text-sm font-medium text-gray-800"
                   dateTime={createdAt}
                 >
-                  {format(new Date(createdAt), "d MMM, yyyy")}
+                  {format(createdAt || new Date(), "MMM dd, yyyy")}
                 </time>
               </div>
 
@@ -331,14 +331,14 @@ export default async function Page({ params }) {
                   className="text-sm font-medium text-gray-800"
                   dateTime={updatedAt}
                 >
-                  {format(new Date(updatedAt), "d MMM, yyyy")}
+                  {format(updatedAt || new Date(), "MMM dd, yyyy")}
                 </time>
               </div>
 
               <div className="flex justify-between items-center">
                 <span className="text-sm text-gray-500">معرف المستخدم:</span>
                 <span className="text-sm font-mono text-gray-800 truncate">
-                  {user._id}
+                  {user?._id}
                 </span>
               </div>
             </div>
@@ -347,28 +347,28 @@ export default async function Page({ params }) {
       </div>
 
       {/* User Items Section */}
-      {(user.role === "Supplier" || user.role === "Kitchen") && (
+      {(user?.role === "Supplier" || user?.role === "Kitchen") && (
         <>
           {/* Products/Meals List */}
-          <section className="bg-white rounded-xl shadow-md p-6">
+          <section className="bg-white rounded-xl shadow-md p-6 mt-4">
             <h2 className="text-xl font-bold text-gray-800 mb-4">
-              قائمة {user.role === "Kitchen" ? "الوجبات" : "الموارد"}
+              قائمة {user?.role === "Kitchen" ? "الوجبات" : "الموارد"}
             </h2>
-            {user.role === "Supplier" && products.length > 0 ? (
+            {user?.role === "Supplier" && products?.length > 0 ? (
               <ul
                 className="flex gap-4 overflow-x-auto pb-2 snap-x"
                 style={{ WebkitOverflowScrolling: "touch" }}
               >
-                {products.map((product) => (
+                {products?.map((product) => (
                   <li
-                    key={product._id}
+                    key={product?._id}
                     className="w-[260px] flex-shrink-0 snap-center"
                   >
                     <article className="rounded-lg border border-gray-200 shadow hover:shadow-lg transition bg-gray-50 flex flex-col h-full">
                       <figure className="relative aspect-[4/3] w-full overflow-hidden rounded-t-lg">
                         <Image
-                          src={product.images[0]?.secure_url}
-                          alt={product.title}
+                          src={product?.images?.[0]}
+                          alt={product?.title}
                           fill
                           className="object-cover w-full h-full"
                         />
@@ -377,70 +377,68 @@ export default async function Page({ params }) {
                       <div className="flex-1 flex flex-col p-4">
                         <header className="mb-2">
                           <h3 className="font-bold text-lg text-gray-900 truncate">
-                            {product.title}
+                            {product?.title}
                           </h3>
                           <p className="text-sm text-gray-500 truncate">
-                            {product.desc}
+                            {product?.desc}
                           </p>
                         </header>
                         <dl className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-700 mb-2">
                           <div>
                             <dt className="font-semibold">السعر:</dt>{" "}
-                            <dd>{product.appliedPrice} ر.س</dd>
+                            <dd>{product?.appliedPrice} ر.س</dd>
                           </div>
                           <div>
                             <dt className="font-semibold">الحد الأدنى:</dt>{" "}
-                            <dd>{product.minimumOrderQuantity}</dd>
+                            <dd>{product?.minimumOrderQuantity}</dd>
                           </div>
                           <div>
                             <dt className="font-semibold">المخزون:</dt>{" "}
-                            <dd>{product.stock}</dd>
+                            <dd>{product?.stock}</dd>
                           </div>
                         </dl>
                         <footer className="mt-auto flex items-center gap-2">
                           <span
                             className={`px-2 py-0.5 rounded text-xs font-semibold ${
-                              product.isActive
+                              product?.isActive
                                 ? "bg-green-100 text-green-700"
                                 : "bg-gray-200 text-gray-500"
                             }`}
                           >
-                            {product.isActive ? "نشط" : "غير نشط"}
+                            {product?.isActive ? "نشط" : "غير نشط"}
                           </span>
                           <span className="text-xs text-gray-400 ml-auto">
-                            مبيعات: {product.saleCounter}
+                            مبيعات: {product?.saleCounter}
                           </span>
                         </footer>
                       </div>
 
                       <div className="p-2">
-                        <Button classes="w-full">
-                          <Link
-                            href={`/admin/users/${user._id}/${product.slug}/product`}
-                          >
-                            التفاصيل
-                          </Link>
-                        </Button>
+                        <Link
+                          href={`/admin/users/${user?._id}/${product?.slug}/product`}
+                        >
+                          <Button classes="w-full">التفاصيل</Button>
+                        </Link>
                       </div>
                     </article>
                   </li>
                 ))}
               </ul>
-            ) : user.role === "Kitchen" && meals.length > 0 ? (
+            ) : user?.role === "Kitchen" && meals?.length > 0 ? (
               <ul
                 className="flex gap-4 overflow-x-auto pb-2 snap-x"
                 style={{ WebkitOverflowScrolling: "touch" }}
               >
-                {meals.map((meal) => (
+                {meals?.map((meal) => (
                   <li
-                    key={meal._id}
+                    key={meal?._id}
                     className="w-[260px] flex-shrink-0 snap-center"
                   >
                     <article className="rounded-lg border border-gray-200 shadow hover:shadow-lg transition bg-gray-50 flex flex-col h-full">
                       <figure className="relative aspect-[4/3] w-full overflow-hidden rounded-t-lg">
                         <Image
-                          src={meal.images[0]?.secure_url}
-                          alt={meal.title}
+                          src={meal?.images?.[0]}
+                          alt={meal?.title}
                           fill
                           className="object-cover w-full h-full"
                         />
@@ -449,50 +447,48 @@ export default async function Page({ params }) {
                       <div className="flex-1 flex flex-col p-4">
                         <header className="mb-2">
                           <h3 className="font-bold text-lg text-gray-900 truncate">
-                            {meal.title}
+                            {meal?.title}
                           </h3>
                           <p className="text-sm text-gray-500 truncate">
-                            {meal.desc}
+                            {meal?.desc}
                           </p>
                         </header>
                         <dl className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-700 mb-2">
                           <div>
                             <dt className="font-semibold">السعر:</dt>{" "}
-                            <dd>{meal.appliedPrice} ر.س</dd>
+                            <dd>{meal?.appliedPrice} ر.س</dd>
                           </div>
                           <div>
                             <dt className="font-semibold">الحد الأدنى:</dt>{" "}
-                            <dd>{meal.minimumOrderQuantity}</dd>
+                            <dd>{meal?.minimumOrderQuantity}</dd>
                           </div>
                           <div>
                             <dt className="font-semibold">المخزون:</dt>{" "}
-                            <dd>{meal.stock}</dd>
+                            <dd>{meal?.stock}</dd>
                           </div>
                         </dl>
                         <footer className="mt-auto flex items-center gap-2">
                           <span
                             className={`px-2 py-0.5 rounded text-xs font-semibold ${
-                              meal.isActive
+                              meal?.isActive
                                 ? "bg-green-100 text-green-700"
                                 : "bg-gray-200 text-gray-500"
                             }`}
                           >
-                            {meal.isActive ? "نشط" : "غير نشط"}
+                            {meal?.isActive ? "نشط" : "غير نشط"}
                           </span>
                           <span className="text-xs text-gray-400 ml-auto">
-                            مبيعات: {meal.saleCounter}
+                            مبيعات: {meal?.saleCounter}
                           </span>
                         </footer>
                       </div>
 
                       <div className="p-2">
-                        <Button classes="w-full">
-                          <Link
-                            href={`/admin/users/${user._id}/${meal.slug}/meal`}
-                          >
-                            التفاصيل
-                          </Link>
-                        </Button>
+                        <Link
+                          href={`/admin/users/${user?._id}/${meal?.slug}/meal`}
+                        >
+                          <Button classes="w-full">التفاصيل</Button>
+                        </Link>
                       </div>
                     </article>
                   </li>
@@ -506,25 +502,25 @@ export default async function Page({ params }) {
           </section>
 
           {/* Surplus List */}
-          <section className="bg-white rounded-xl shadow-md p-6">
+          <section className="bg-white rounded-xl shadow-md p-6 mt-4">
             <h2 className="text-xl font-bold text-gray-800 mb-4">
               قائمة الفائض
             </h2>
-            {surplus.length > 0 ? (
+            {surplus?.length > 0 ? (
               <ul
                 className="flex gap-4 overflow-x-auto pb-2 snap-x"
                 style={{ WebkitOverflowScrolling: "touch" }}
               >
-                {surplus.map((item) => (
+                {surplus?.map((item) => (
                   <li
-                    key={item._id}
+                    key={item?._id}
                     className="w-[260px] flex-shrink-0 snap-center"
                   >
                     <article className="rounded-lg border border-gray-200 shadow hover:shadow-lg transition bg-gray-50 flex flex-col h-full">
                       <figure className="relative aspect-[4/3] w-full overflow-hidden rounded-t-lg">
                         <Image
-                          src={item.images[0]?.secure_url}
-                          alt={item.description}
+                          src={item?.images?.[0]}
+                          alt={item?.description}
                           fill
                           className="object-cover w-full h-full"
                         />
@@ -533,26 +529,26 @@ export default async function Page({ params }) {
                       <div className="flex-1 flex flex-col p-4">
                         <header className="mb-2">
                           <h3 className="font-bold text-lg text-gray-900 truncate">
-                            {item.title}
+                            {item?.title}
                           </h3>
                           <p className="text-sm text-gray-500 truncate">
-                            {item.description}
+                            {item?.description}
                           </p>
                         </header>
                         <footer className="mt-auto flex items-center gap-2">
                           <span
                             className={`px-2 py-0.5 rounded text-xs font-semibold ${
-                              item.isActive
+                              item?.isActive
                                 ? "bg-green-100 text-green-700"
                                 : "bg-gray-200 text-gray-500"
                             }`}
                           >
-                            {item.isActive ? "نشط" : "غير نشط"}
+                            {item?.isActive ? "نشط" : "غير نشط"}
                           </span>
                           <span className="text-xs text-gray-400 ml-auto">
-                            {item.createdAt
+                            {item?.createdAt
                               ? `تاريخ: ${format(
-                                  new Date(item.createdAt),
+                                  item?.createdAt || new Date(),
                                   "MMM d, yyyy"
                                 )}`
                               : ""}
@@ -561,13 +557,11 @@ export default async function Page({ params }) {
                       </div>
 
                       <div className="p-2">
-                        <Button classes="w-full">
-                          <Link
-                            href={`/admin/users/${user._id}/${item.id}/surplus`}
-                          >
-                            التفاصيل
-                          </Link>
-                        </Button>
+                        <Link
+                          href={`/admin/users/${user?._id}/${item?.id}/surplus`}
+                        >
+                          <Button classes="w-full">التفاصيل</Button>
+                        </Link>
                       </div>
                     </article>
                   </li>

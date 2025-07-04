@@ -20,23 +20,21 @@ import Modal from "./Modal";
 function SurplusListItem({ leftover }) {
   const [openModal, setOpenModal] = useState(false);
 
-  const images = leftover.images.map((image) => image.secure_url);
-
   return (
     <article className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100">
       {/* Leftover Image */}
-      <ImageSlider images={images} />
+      <ImageSlider images={leftover?.images} />
 
       {/* Leftover Info */}
       <div className="p-4 space-y-2">
         <div className="flex flex-wrap gap-2 justify-between items-center">
           <h3 className="font-bold text-lg text-secondary-800">
-            {leftover.title ?? "Title"}
+            {leftover?.title ?? "Title"}
           </h3>
         </div>
 
         <p className="text-sm text-gray-600 line-clamp-2">
-          {leftover.description}
+          {leftover?.description}
         </p>
 
         <div className="flex flex-wrap justify-between mb-4">
@@ -46,7 +44,8 @@ function SurplusListItem({ leftover }) {
               className="text-primary-400"
             />
             <span className="text-sm text-gray-700">
-              تاريخ الإضافة: {format(leftover.createdAt, "MMM d, yyyy")}
+              تاريخ الإضافة:{" "}
+              {format(leftover?.createdAt || new Date(), "MMM d, yyyy")}
             </span>
           </div>
 
@@ -56,16 +55,17 @@ function SurplusListItem({ leftover }) {
               className="text-primary-400"
             />
             <span className="text-sm text-gray-700">
-              تاريخ التعديل: {format(leftover.updatedAt, "MMM d, yyyy")}
+              تاريخ التعديل:{" "}
+              {format(leftover?.updatedAt || new Date(), "MMM d, yyyy")}
             </span>
           </div>
         </div>
 
-        {leftover.adminNotes && (
+        {leftover?.adminNotes && (
           <div className="mb-4">
             <span className="text-xs text-gray-500 mb-1 block">ملاحظات:</span>
             <p className="text-sm text-secondary-800 bg-gray-50 p-2 rounded">
-              {leftover.notes}
+              {leftover?.notes}
             </p>
           </div>
         )}
@@ -99,7 +99,7 @@ function SurplusListItem({ leftover }) {
             </Modal.Body>
           </Modal>
 
-          <DeleteButon surplusID={leftover.id} />
+          <DeleteButon surplusID={leftover?.id} />
         </div>
       </div>
     </article>

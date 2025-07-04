@@ -14,21 +14,19 @@ import Tag from "./Tag";
 import TextArea from "./TextArea";
 
 function CampaignCartListItem({ item }) {
-  const [quantity, setQuantity] = useState(item.quantity || 1);
-  const [note, setNote] = useState(item.note || "");
-
-  console.log(item);
+  const [quantity, setQuantity] = useState(item?.quantity || 1);
+  const [note, setNote] = useState(item?.note || "");
 
   return (
     <div
       className="flex flex-col flex-wrap md:flex-row items-center gap-4 md:gap-6 relative"
-      aria-label={`عنصر في السلة: ${item.title}`}
+      aria-label={`عنصر في السلة: ${item?.title}`}
     >
       {/* Meal Image */}
       <figure className="relative w-full max-w-[96px] aspect-square flex-shrink-0 overflow-hidden rounded-lg border md:w-28 md:max-w-[112px]">
         <Image
-          src={item.images[0].secure_url}
-          alt={item.title || "صورة المنتج"}
+          src={item?.images[0]}
+          alt={item?.title || "صورة المنتج"}
           fill
           sizes="(max-width: 640px) 96px, (max-width: 1024px) 112px, 112px"
           className="object-cover"
@@ -38,14 +36,16 @@ function CampaignCartListItem({ item }) {
 
       <div className="flex-1 w-full">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-2">
-          <h3 className="text-lg font-bold text-secondary-800">{item.title}</h3>
+          <h3 className="text-lg font-bold text-secondary-800">
+            {item?.title}
+          </h3>
         </div>
 
-        <p className="text-gray-500 text-sm mb-3">{item.desc}</p>
+        <p className="text-gray-500 text-sm mb-3">{item?.desc}</p>
 
-        {item.tags && item.tags.length > 0 && (
+        {item?.tags && item?.tags.length > 0 && (
           <div className="flex flex-wrap gap-1 mb-3">
-            {item.tags.map((tag, index) => (
+            {item?.tags.map((tag, index) => (
               <Tag key={index} label={tag} />
             ))}
           </div>
@@ -60,7 +60,7 @@ function CampaignCartListItem({ item }) {
           />
 
           <div className="font-bold text-primary-500 text-lg whitespace-nowrap">
-            {(item.price * quantity).toFixed(2)} ر.س
+            {(item?.price * quantity).toFixed(2)} ر.س
           </div>
         </div>
 
@@ -99,7 +99,7 @@ function DeleteProductForm({ item }) {
   }, [message]);
 
   function onDeleteSubmition(formState) {
-    formState.append("id", item.mealId);
+    formState.append("id", item?.mealId);
     formAction(formState);
   }
 
@@ -125,8 +125,7 @@ function EditMealForm({ item, quantity, setQuantity, note }) {
     addEditCampaignCartAction,
     {
       id: item?.id || "",
-      note: note,
-      quantity: quantity,
+
       error: {},
       message: "",
     }
@@ -135,14 +134,11 @@ function EditMealForm({ item, quantity, setQuantity, note }) {
   const { message } = formState;
 
   function onAddSubmition(formState) {
-    formState.delete("note");
-    formState.delete("quantity");
-
     formState.append("note", note);
     formState.append("quantity", quantity);
-    formState.append("id", item.mealId);
+    formState.append("id", item?.mealId);
 
-    formState.append("slug", item.slug);
+    formState.append("slug", item?.slug);
 
     formAction(formState);
   }
@@ -158,8 +154,8 @@ function EditMealForm({ item, quantity, setQuantity, note }) {
         type="number"
         name="quantity"
         id="quantity"
-        min={item.minimumOrderQuantity}
-        max={item.stock ?? 100}
+        min={item?.minimumOrderQuantity}
+        max={item?.stock ?? null}
         value={quantity}
         disabled={isPending}
         onChange={(e) => setQuantity(e.target.value)}
@@ -167,7 +163,7 @@ function EditMealForm({ item, quantity, setQuantity, note }) {
           isPending ? "bg-gray-100 cursor-not-allowed" : ""
         } focus:border-primary-400`}
       />
-      {(quantity !== item.quantity || note !== item.note) && (
+      {(Number(quantity) !== item?.quantity || note !== item?.note) && (
         <Button size="sm" disabled={isPending}>
           إضافة
           <FontAwesomeIcon icon={faPlus} />

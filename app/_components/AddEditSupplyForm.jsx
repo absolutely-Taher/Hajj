@@ -27,12 +27,12 @@ function AddEditSupplyForm({ onSubmit, supply = null }) {
   const [formState, formAction, isPending] = useActionState(
     isEditSession ? editProductAction : addProductAction,
     {
-      title: supply?.title || "منتج 5",
-      desc: supply?.desc || "منتج فاخر من الآخر",
-      discount: supply?.discount || 15,
-      price: supply?.price || 10,
-      stock: supply?.stock || 1050,
-      minimumOrderQuantity: supply?.minimumOrderQuantity || 12,
+      title: supply?.title || "منتج 1",
+      desc: supply?.desc || "وصف منتج 1",
+      discount: supply?.discount || 0,
+      price: supply?.price || 20,
+      stock: supply?.stock || 100,
+      minimumOrderQuantity: supply?.minimumOrderQuantity || 15,
 
       error: {},
       message: "",

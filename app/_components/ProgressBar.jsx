@@ -1,5 +1,3 @@
-// import { motion } from "motion/react"
-
 export default function ProgressBar({ steps, currentStep }) {
   return (
     <div className="h-2 flex justify-between mb-5 rounded-full relative bg-gray-200">
@@ -12,17 +10,6 @@ export default function ProgressBar({ steps, currentStep }) {
             : "scale-x-100"
         } origin-right bg-primary-400 transition duration-500 rounded-full`}
       ></div>
-      {/* <motion.div
-        style={{
-          position: "absolute",
-          left: "4px",
-          top: "0px",
-          bottom: "0px",
-          width: "100%",
-          backgroundColor: "var(--color-primary-400)",
-        }}
-        layout
-      ></motion.div> */}
 
       {new Array(steps).fill(null).map((_, index) => (
         <div

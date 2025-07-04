@@ -24,15 +24,15 @@ export default async function Page({ params }) {
   const { orderCode } = resolvedParams;
   const response = await getOrder(orderCode);
 
-  if (!response.success) {
+  if (!response?.success) {
     return redirect("/kitchen/surplusRequests");
   }
 
-  const order = response.data;
+  const order = response?.data;
 
   // Get the latest status from timeline
-  const latestStatus = order.timeline[order.timeline.length - 1];
-  const statusInfo = getStatusInfo(latestStatus.status);
+  const latestStatus = order?.timeline?.[order?.timeline?.length - 1];
+  const statusInfo = getStatusInfo(latestStatus?.status);
 
   return (
     <main className="p-4">
@@ -53,13 +53,13 @@ export default async function Page({ params }) {
           <div>
             <div className="flex flex-wrap items-center gap-3 mb-2">
               <h1 className="text-2xl font-bold text-secondary-800">
-                طلب تبرع رقم #{order.orderCode}
+                طلب تبرع رقم #{order?.orderCode}
               </h1>
               <span
-                className={`px-3 py-1 rounded-full text-xs font-medium flex items-center gap-1 ${statusInfo.color}`}
+                className={`px-3 py-1 rounded-full text-xs font-medium flex items-center gap-1 ${statusInfo?.color}`}
               >
-                <FontAwesomeIcon icon={statusInfo.icon} />
-                {statusInfo.text}
+                <FontAwesomeIcon icon={statusInfo?.icon} />
+                {statusInfo?.text}
               </span>
             </div>
 
@@ -71,14 +71,15 @@ export default async function Page({ params }) {
                 />
                 <span>
                   تاريخ الطلب:{" "}
-                  {format(new Date(order.createdAt), "MMM d, yyyy")}
+                  {format(order?.createdAt || new Date(), "MMM d, yyyy")}
                 </span>
               </div>
 
               <div className="flex items-center gap-1">
                 <FontAwesomeIcon icon={faClock} className="text-primary-500" />
                 <span>
-                  آخر تحديث: {format(new Date(order.updatedAt), "MMM d, yyyy")}
+                  آخر تحديث:{" "}
+                  {format(order?.updatedAt || new Date(), "MMM d, yyyy")}
                 </span>
               </div>
             </div>
@@ -87,8 +88,8 @@ export default async function Page({ params }) {
           <div className="flex gap-2 mt-4 md:mt-0">
             <RequestStatusButton
               orderType="surplus"
-              orderID={order.id}
-              status={order.timeline[order.timeline.length - 1].status}
+              orderID={order?.id}
+              status={order?.timeline?.[order?.timeline?.length - 1]?.status}
             />
           </div>
         </div>
@@ -109,27 +110,27 @@ export default async function Page({ params }) {
             <div className="space-y-4">
               <div>
                 <h3 className="font-bold text-lg text-secondary-800 mb-2">
-                  {order.title || "فائض غذائي"}
+                  {order?.title || "فائض غذائي"}
                 </h3>
                 <p className="text-gray-700 leading-relaxed">
-                  {order.description}
+                  {order?.description}
                 </p>
               </div>
 
               {/* Surplus Images */}
-              {order.images && order.images.length > 0 && (
+              {order?.images && order?.images?.length > 0 && (
                 <div className="mt-4">
                   <h4 className="font-medium text-secondary-800 mb-3">
                     صور التبرع:
                   </h4>
                   <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                    {order.images.map((image, index) => (
+                    {order?.images?.map((image, index) => (
                       <div
-                        key={image._id}
+                        key={image?._id}
                         className="relative aspect-square rounded-lg overflow-hidden border border-gray-200"
                       >
                         <Image
-                          src={image.secure_url}
+                          src={image}
                           alt={`صورة التبرع ${index + 1}`}
                           fill
                           className="object-cover hover:scale-105 transition-transform duration-300"
@@ -152,22 +153,22 @@ export default async function Page({ params }) {
               سجل الطلب
             </h2>
             <div className="space-y-4">
-              {order.timeline.map((event) => {
-                const eventStatus = getStatusInfo(event.status);
+              {order?.timeline?.map((event) => {
+                const eventStatus = getStatusInfo(event?.status);
                 return (
-                  <div key={event.id} className="flex items-start gap-4">
+                  <div key={event?.id} className="flex items-start gap-4">
                     <div
-                      className={`w-9 h-9 rounded-full flex items-center justify-center ${eventStatus.color}`}
+                      className={`w-9 h-9 rounded-full flex items-center justify-center ${eventStatus?.color}`}
                     >
-                      <FontAwesomeIcon icon={eventStatus.icon} />
+                      <FontAwesomeIcon icon={eventStatus?.icon} />
                     </div>
                     <div>
                       <p className="font-medium text-secondary-800">
-                        {eventStatus.text}
+                        {eventStatus?.text}
                       </p>
                       <p className="text-sm text-gray-600">
                         {format(
-                          new Date(event.occuredAt),
+                          event?.occuredAt || new Date(),
                           "MMM d, yyyy 'at' h:mm a"
                         )}
                       </p>
@@ -198,7 +199,7 @@ export default async function Page({ params }) {
 
                 <div>
                   <p className="font-medium text-secondary-800">
-                    {order.userData.name}
+                    {order?.userData?.name}
                   </p>
                   <span className="px-2 py-1 rounded-full bg-gray-100 text-xs text-gray-600 mt-1">
                     <FontAwesomeIcon icon={faStore} className="ml-1" />
@@ -223,10 +224,10 @@ export default async function Page({ params }) {
                 />
                 <div>
                   <p className="font-medium text-secondary-800">
-                    {order.charityData.name}
+                    {order?.charityData?.name}
                   </p>
                   <p className="text-sm text-gray-600">
-                    {order.charityData.role}
+                    {order?.charityData?.role}
                   </p>
                 </div>
               </div>
@@ -250,23 +251,23 @@ export default async function Page({ params }) {
                 />
                 <div>
                   <p className="font-medium text-secondary-800">
-                    {order.shippingAddressData.first_name}{" "}
-                    {order.shippingAddressData.last_name}
+                    {order?.shippingAddressData?.first_name}{" "}
+                    {order?.shippingAddressData?.last_name}
                   </p>
                   <p className="text-sm text-gray-600">
-                    {order.shippingAddressData.street}
+                    {order?.shippingAddressData?.street}
                   </p>
                   <p className="text-sm text-gray-600">
-                    مبنى {order.shippingAddressData.building} - طابق{" "}
-                    {order.shippingAddressData.floor} - شقة{" "}
-                    {order.shippingAddressData.apartment}
+                    مبنى {order?.shippingAddressData?.building} - طابق{" "}
+                    {order?.shippingAddressData?.floor} - شقة{" "}
+                    {order?.shippingAddressData?.apartment}
                   </p>
                   <p className="text-sm text-gray-600">
-                    {order.shippingAddressData.city},{" "}
-                    {order.shippingAddressData.state}
+                    {order?.shippingAddressData?.city},{" "}
+                    {order?.shippingAddressData?.state}
                   </p>
                   <p className="text-sm text-gray-600">
-                    {order.shippingAddressData.postal_code}
+                    {order?.shippingAddressData?.postal_code}
                   </p>
                 </div>
               </div>
@@ -274,7 +275,7 @@ export default async function Page({ params }) {
                 <FontAwesomeIcon icon={faPhone} className="text-primary-500" />
                 <div>
                   <p className="font-medium text-secondary-800">
-                    {order.shippingAddressData.phone_number}
+                    {order?.shippingAddressData?.phone_number}
                   </p>
                   <p className="text-sm text-gray-600">رقم الهاتف</p>
                 </div>
@@ -300,7 +301,7 @@ export default async function Page({ params }) {
                 <div>
                   <p className="font-medium text-secondary-800">تاريخ الطلب</p>
                   <p className="text-sm text-gray-600">
-                    {format(new Date(order.createdAt), "MMM d, yyyy")}
+                    {format(new Date(order?.createdAt), "MMM d, yyyy")}
                   </p>
                 </div>
               </div>
@@ -312,7 +313,7 @@ export default async function Page({ params }) {
                 <div>
                   <p className="font-medium text-secondary-800">آخر تحديث</p>
                   <p className="text-sm text-gray-600">
-                    {format(new Date(order.updatedAt), "MMM d, yyyy")}
+                    {format(new Date(order?.updatedAt), "MMM d, yyyy")}
                   </p>
                 </div>
               </div>

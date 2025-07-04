@@ -43,14 +43,14 @@ export default async function Page({ params }) {
 
   try {
     const response = await getOrderByCode(orderCode);
-    const order = response.data;
+    const order = response?.data;
 
-    let currentStatus = order.timeline[order.timeline.length - 1].status;
+    let currentStatus = order?.timeline?.[order?.timeline?.length - 1]?.status;
 
     const statusInfo = getStatusInfo(currentStatus);
-    const paidStatusInfo = order.isPaid ? statusMap.paid : statusMap.unpaid;
-    const totalItems = order.orderItems.reduce(
-      (sum, item) => sum + item.quantity,
+    const paidStatusInfo = order?.isPaid ? statusMap?.paid : statusMap?.unpaid;
+    const totalItems = order?.orderItems?.reduce(
+      (sum, item) => sum + item?.quantity,
       0
     );
 
@@ -67,7 +67,7 @@ export default async function Page({ params }) {
           </Link>
           <FontAwesomeIcon icon={faChevronLeft} className="text-xs" />
           <span className="text-primary-500 font-medium">
-            طلب #{order.orderCode}
+            طلب #{order?.orderCode}
           </span>
         </nav>
 
@@ -75,12 +75,12 @@ export default async function Page({ params }) {
         <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
           <div>
             <h1 className="text-2xl font-bold text-primary-500 mb-2">
-              تفاصيل الطلب #{order.orderCode}
+              تفاصيل الطلب #{order?.orderCode}
             </h1>
             <p className="text-gray-600">
               تم الطلب في{" "}
               {format(
-                new Date(order.createdAt),
+                order.createdAt || new Date(),
                 "EEEE, d MMMM yyyy 'في' HH:mm"
               )}
             </p>
@@ -99,8 +99,8 @@ export default async function Page({ params }) {
               <FontAwesomeIcon icon={paidStatusInfo.icon} />
               <span>{paidStatusInfo.text}</span>
             </span>
-            {!order.isPaid && (
-              <PayButton orderID={order.id} orderType="mealOrder" />
+            {!order?.isPaid && (
+              <PayButton orderID={order?.id} orderType="mealOrder" />
             )}
           </div>
         </header>
@@ -116,7 +116,7 @@ export default async function Page({ params }) {
           </h2>
 
           <div className="flex flex-wrap gap-3">
-            {!order.isPaid && (
+            {!order?.isPaid && (
               <button className="inline-flex items-center px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg transition-colors">
                 <FontAwesomeIcon icon={faReceipt} className="mr-2" />
                 دفع الطلب
@@ -141,7 +141,7 @@ export default async function Page({ params }) {
             </button>
 
             <a
-              href={`https://wa.me/${order.shippingAddressData.phone_number}?text=مرحباً، لدي استفسار حول طلبي رقم ${order.orderCode}`}
+              href={`https://wa.me/${order?.shippingAddressData?.phone_number}?text=مرحباً، لدي استفسار حول طلبي رقم ${order?.orderCode}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors"
@@ -164,15 +164,15 @@ export default async function Page({ params }) {
               </h2>
 
               <ul className="space-y-4">
-                {order.orderItems.map((item, index) => (
+                {order?.orderItems?.map((item, index) => (
                   <li
-                    key={item._id}
+                    key={item?._id}
                     className="flex gap-4 p-4 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors"
                   >
                     <div className="relative w-24 h-24 flex-shrink-0">
                       <Image
-                        src={item.image.secure_url}
-                        alt={item.title}
+                        src={item?.image}
+                        alt={item?.title}
                         fill
                         className="object-cover rounded-lg"
                       />
@@ -180,18 +180,18 @@ export default async function Page({ params }) {
 
                     <div className="flex-grow">
                       <h3 className="font-medium text-secondary-800">
-                        {item.title}
+                        {item?.title}
                       </h3>
                       <div className="text-sm text-gray-600 mt-1">
                         <p>
-                          الكمية: {item.quantity}{" "}
-                          {item.quantity === 1 ? "وجبة" : "وجبات"}
+                          الكمية: {item?.quantity}{" "}
+                          {item?.quantity === 1 ? "وجبة" : "وجبات"}
                         </p>
-                        <p>السعر: {item.price.toFixed(2)} ر.س</p>
-                        {item.note && (
+                        <p>السعر: {item?.price?.toFixed(2)} ر.س</p>
+                        {item?.note && (
                           <p className="mt-2 text-gray-700">
                             <span className="font-medium">ملاحظات:</span>{" "}
-                            {item.note}
+                            {item?.note}
                           </p>
                         )}
                       </div>
@@ -199,7 +199,7 @@ export default async function Page({ params }) {
 
                     <div className="text-left">
                       <p className="font-medium text-primary-500">
-                        {(item.price * item.quantity).toFixed(2)} ر.س
+                        {(item?.price * item?.quantity)?.toFixed(2)} ر.س
                       </p>
                     </div>
                   </li>
@@ -214,29 +214,29 @@ export default async function Page({ params }) {
               </h2>
 
               <div className="space-y-4">
-                {order.timeline
-                  .filter((event) => event)
-                  .map((event) => (
-                    <div key={event._id} className="flex items-start gap-4">
+                {order?.timeline
+                  ?.filter((event) => event)
+                  ?.map((event) => (
+                    <div key={event?._id} className="flex items-start gap-4">
                       <div
                         className={`shrink-0 w-10 h-10 rounded-full flex items-center justify-center ${
-                          getStatusInfo(event.status).color
+                          getStatusInfo(event?.status)?.color
                         }`}
                       >
                         <FontAwesomeIcon
-                          icon={getStatusInfo(event.status).icon}
+                          icon={getStatusInfo(event?.status)?.icon}
                           className="text-sm"
                         />
                       </div>
 
                       <div className="grow">
                         <p className="font-medium text-secondary-800">
-                          {getStatusInfo(event.status).text}
+                          {getStatusInfo(event?.status)?.text}
                         </p>
 
                         <p className="text-sm text-gray-600">
                           {format(
-                            new Date(event.occuredAt),
+                            event?.occuredAt || new Date(),
                             "EEEE, d MMMM yyyy 'في' HH:mm"
                           )}
                         </p>
@@ -264,22 +264,22 @@ export default async function Page({ params }) {
                 <div className="flex justify-between text-gray-600">
                   <span>عدد الأصناف</span>
                   <span>
-                    {order.orderItems.length}{" "}
-                    {order.orderItems.length === 1 ? "صنف" : "أصناف"}
+                    {order?.orderItems?.length}{" "}
+                    {order?.orderItems?.length === 1 ? "صنف" : "أصناف"}
                   </span>
                 </div>
                 <div className="flex justify-between text-gray-600">
                   <span>المجموع الفرعي</span>
-                  <span>{order.subtotalPrice.toFixed(2)} ر.س</span>
+                  <span>{order?.subtotalPrice?.toFixed(2)} ر.س</span>
                 </div>
                 <div className="flex justify-between text-gray-600">
                   <span>تكلفة الشحن</span>
-                  <span>{order.shippingPrice.toFixed(2)} ر.س</span>
+                  <span>{order?.shippingPrice?.toFixed(2)} ر.س</span>
                 </div>
                 <div className="border-t pt-3 mt-3">
                   <div className="flex justify-between font-semibold text-secondary-800 text-lg">
                     <span>الإجمالي</span>
-                    <span>{order.totalPrice.toFixed(2)} ر.س</span>
+                    <span>{order?.totalPrice?.toFixed(2)} ر.س</span>
                   </div>
                 </div>
               </div>
@@ -298,7 +298,7 @@ export default async function Page({ params }) {
                   />
                   <div>
                     <p className="font-medium text-secondary-800">
-                      {order.kitchenData.name}
+                      {order?.kitchenData?.name}
                     </p>
                     <p className="text-sm text-gray-600">المطبخ المقدم</p>
                   </div>
@@ -311,7 +311,7 @@ export default async function Page({ params }) {
                   />
                   <div>
                     <p className="font-medium text-secondary-800">
-                      {order.shippingAddressData.city}
+                      {order?.shippingAddressData?.city}
                     </p>
                     <p className="text-sm text-gray-600">الموقع</p>
                   </div>
@@ -329,8 +329,8 @@ export default async function Page({ params }) {
                   <FontAwesomeIcon icon={faUser} className="text-primary-500" />
                   <div>
                     <p className="font-medium text-secondary-800">
-                      {order.shippingAddressData.first_name}{" "}
-                      {order.shippingAddressData.last_name}
+                      {order?.shippingAddressData?.first_name}{" "}
+                      {order?.shippingAddressData?.last_name}
                     </p>
                     <p className="text-sm text-gray-600">العميل</p>
                   </div>
@@ -342,7 +342,7 @@ export default async function Page({ params }) {
                   />
                   <div>
                     <p className="font-medium text-secondary-800">
-                      {order.shippingAddressData.phone_number}
+                      {order?.shippingAddressData?.phone_number}
                     </p>
                     <p className="text-sm text-gray-600">رقم الهاتف</p>
                   </div>
@@ -364,15 +364,15 @@ export default async function Page({ params }) {
 
                 <div>
                   <p className="font-medium text-secondary-800">
-                    {order.shippingAddressData.street},{" "}
-                    {order.shippingAddressData.district}
+                    {order?.shippingAddressData?.street},{" "}
+                    {order?.shippingAddressData?.district}
                   </p>
                   <p className="text-sm text-gray-600">
-                    {order.shippingAddressData.state},{" "}
-                    {order.shippingAddressData.city}
+                    {order?.shippingAddressData?.state},{" "}
+                    {order?.shippingAddressData?.city}
                   </p>
                   <p className="text-sm text-gray-600">
-                    {order.shippingAddressData.postal_code}
+                    {order?.shippingAddressData?.postal_code}
                   </p>
                 </div>
               </div>
@@ -394,7 +394,7 @@ export default async function Page({ params }) {
                       تاريخ الطلب
                     </p>
                     <p className="text-sm text-gray-600">
-                      {format(new Date(order.createdAt), "d MMM, yyyy")}
+                      {format(new Date(order?.createdAt), "d MMM, yyyy")}
                     </p>
                   </div>
                 </div>
@@ -407,7 +407,7 @@ export default async function Page({ params }) {
                   <div>
                     <p className="font-medium text-secondary-800">وقت الطلب</p>
                     <p className="text-sm text-gray-600">
-                      {format(new Date(order.createdAt), "HH:mm")}
+                      {format(new Date(order?.createdAt), "HH:mm")}
                     </p>
                   </div>
                 </div>
@@ -428,7 +428,7 @@ export default async function Page({ params }) {
             حدث خطأ في تحميل الطلب
           </h2>
           <p className="text-red-600 mb-6">
-            {error.message || "حدث خطأ في تحميل تفاصيل الطلب"}
+            {error?.message || "حدث خطأ في تحميل تفاصيل الطلب"}
           </p>
           <div className="flex gap-3 justify-center">
             <Link href="/campaign/orders">

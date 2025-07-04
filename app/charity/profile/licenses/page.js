@@ -126,7 +126,8 @@ export default function Page() {
             <span>
               <h3 className="font-medium text-gray-800">تاريخ التسجيل</h3>
               <p className="text-sm text-gray-600">
-                {user?.createdAt && format(user?.createdAt, "MMM d, yyyy")}
+                {user?.createdAt &&
+                  format(user?.createdAt || new Date(), "MMM d, yyyy")}
               </p>
             </span>
           </div>
@@ -142,7 +143,8 @@ export default function Page() {
             <span>
               <h3 className="font-medium text-gray-800">تاريخ التعديل</h3>
               <p className="text-sm text-gray-600">
-                {user?.updatedAt && format(user?.updatedAt, "MMM d, yyyy")}
+                {user?.updatedAt &&
+                  format(user?.updatedAt || new Date(), "MMM d, yyyy")}
               </p>
             </span>
           </div>
@@ -168,17 +170,16 @@ export default function Page() {
             </div>
 
             <div className="p-6 flex-grow flex flex-col items-center justify-center text-center bg-white">
-              {user?.workPermit?.file?.secure_url ||
-              user?.workPermit?.image?.secure_url ? (
+              {user?.workPermit?.file || user?.workPermit?.image ? (
                 <div className="w-full space-y-6">
-                  {user?.workPermit?.file?.secure_url && (
+                  {user?.workPermit?.file && (
                     <div>
                       <h4 className="font-semibold text-gray-700 mb-2">
                         ملف التصريح
                       </h4>
                       <div className="flex items-center justify-center gap-4">
                         <a
-                          href={user?.workPermit.file.secure_url}
+                          href={user?.workPermit.file}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex items-center justify-center gap-2 text-white bg-primary-500 hover:bg-primary-600 transition-colors py-2 px-4 rounded-lg font-semibold text-sm"
@@ -188,14 +189,14 @@ export default function Page() {
                       </div>
                     </div>
                   )}
-                  {user?.workPermit?.image?.secure_url && (
+                  {user?.workPermit?.image && (
                     <div>
                       <h4 className="font-semibold text-gray-700 mb-2">
                         صورة التصريح
                       </h4>
                       <div className="flex items-center justify-center gap-4">
                         <a
-                          href={user?.workPermit.image.secure_url}
+                          href={user?.workPermit.image}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex items-center justify-center gap-2 text-white bg-primary-500 hover:bg-primary-600 transition-colors py-2 px-4 rounded-lg font-semibold text-sm"

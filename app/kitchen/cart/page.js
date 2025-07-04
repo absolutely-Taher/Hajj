@@ -7,7 +7,7 @@ import { groupCartItemsBySupplier } from "@/app/_lib/utils/helpers";
 import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
-import { useFormStatus } from "react-dom";
+import { useActionState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 
@@ -31,18 +31,7 @@ export default function CartPage() {
           </Link>
         </div>
 
-        {cartData?.length > 0 && (
-          <form
-            onSubmit={async (e) => {
-              e.preventDefault();
-              const res = await deleteKitchenCartAction();
-              if (res.message) toast.success(res.message);
-              else toast.success(res.error.message);
-            }}
-          >
-            <DeleteButton />
-          </form>
-        )}
+        {cartData?.length > 0 && <DeleteButton />}
       </header>
 
       {cartData?.length === 0 ? (
@@ -147,12 +136,40 @@ export default function CartPage() {
     </main>
   );
 }
+
 function DeleteButton() {
-  const { pending } = useFormStatus();
+  const [formState, formAction, isPending] = useActionState(
+    deleteKitchenCartAction,
+    {
+      error: "",
+      message: "",
+    }
+  );
+  const { error, message } = formState;
+
+  useEffect(
+    function () {
+      if (message) {
+        toast.success(message);
+      } else if (error) toast.error(error);
+    },
+    [message, error]
+  );
+
+  function onSubmit() {
+    formAction();
+  }
 
   return (
-    <Button type="danger_border" size="md" disabled={pending} rounded="full">
-      إفراغ السلة
-    </Button>
+    <form action={onSubmit}>
+      <Button
+        type="danger_border"
+        size="md"
+        disabled={isPending}
+        rounded="full"
+      >
+        إفراغ السلة
+      </Button>
+    </form>
   );
 }

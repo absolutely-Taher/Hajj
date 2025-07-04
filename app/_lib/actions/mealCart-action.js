@@ -13,12 +13,12 @@ export async function deleteCampaignCartAction() {
 
   if (!resData.success) {
     return {
-      error: { message: resData.message },
+      error: resData.message,
     };
   }
 
   revalidatePath("/campaign/cart");
-  revalidatePath("/campaign");
+  // revalidatePath("/campaign");
 
   return {
     error: {},
@@ -36,10 +36,10 @@ export async function deleteMealFromCampaignCartAction(_, formData) {
   }
 
   revalidatePath("/campaign/cart");
-  revalidatePath("/campaign");
-  if (slug) {
-    revalidatePath(`/campaign/${slug}`);
-  }
+  // revalidatePath("/campaign");
+  // if (slug) {
+  //   revalidatePath(`/campaign/${slug}`);
+  // }
 
   return {
     error: {},
@@ -86,10 +86,10 @@ export async function addEditCampaignCartAction(_, formData) {
   }
 
   revalidatePath("/campaign");
-  revalidatePath("/campaign/cart");
-  if (slug) {
-    revalidatePath(`/campaign/${slug}`);
-  }
+  // revalidatePath("/campaign/cart");
+  // if (slug) {
+  //   revalidatePath(`/campaign/${slug}`);
+  // }
 
   return {
     note,

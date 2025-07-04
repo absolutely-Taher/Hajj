@@ -39,10 +39,10 @@ export default async function Page({ params }) {
   const resolvedParams = await params;
   const { orderCode } = resolvedParams;
   const response = await getOrderByCode(orderCode);
-  const order = response.data;
+  const order = response?.data;
 
   // Defensive: fallback if order or suppliersData is missing
-  if (!order || !order.suppliersData || !order.suppliers) {
+  if (!order || !order?.suppliersData || !order?.suppliers) {
     return (
       <div role="alert" className="p-6 text-center text-red-600">
         تعذر تحميل تفاصيل الطلب. يرجى المحاولة لاحقًا.
@@ -52,31 +52,31 @@ export default async function Page({ params }) {
 
   // Preprocess suppliers into a map for O(1) lookup and grouping
   const supplierMap = {};
-  order.suppliersData.forEach((supplier, idx) => {
-    supplierMap[supplier._id] = {
+  order?.suppliersData?.forEach((supplier, idx) => {
+    supplierMap[supplier?._id] = {
       ...supplier,
-      status: order.suppliers[idx]?.status || "pending",
+      status: order?.suppliers?.[idx]?.status || "pending",
       items: [],
     };
   });
   // Group items by supplier
-  order.orderItems.forEach((item) => {
-    if (supplierMap[item.supplierId]) {
-      supplierMap[item.supplierId].items.push(item);
+  order?.orderItems?.forEach((item) => {
+    if (supplierMap[item?.supplierId]) {
+      supplierMap[item?.supplierId]?.items?.push(item);
     }
   });
   const suppliersList = Object.values(supplierMap);
 
   let status = "pending";
   let event;
-  for (event = order.timeline.length - 1; event >= 0; event--) {
-    if (order.timeline[event].isComplete) {
-      status = order.timeline[event].status;
+  for (event = order?.timeline?.length - 1; event >= 0; event--) {
+    if (order?.timeline?.[event]?.isComplete) {
+      status = order?.timeline?.[event]?.status;
       break;
     }
   }
   const statusInfo = getStatusInfo(status);
-  const paidStatusInfo = order.isPaid ? statusMap.paid : statusMap.unpaid;
+  const paidStatusInfo = order?.isPaid ? statusMap?.paid : statusMap?.unpaid;
 
   return (
     <div className="p-4" role="main">
@@ -94,32 +94,32 @@ export default async function Page({ params }) {
       {/* Header Section */}
       <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
         <h1 className="text-2xl font-bold text-primary-500 mb-2" tabIndex={0}>
-          تفاصيل الطلب #{order.orderCode}
+          تفاصيل الطلب #{order?.orderCode}
         </h1>
         <div className="flex flex-wrap gap-2" aria-label="حالة الطلب والدفع">
           <span
-            className={`px-3 py-1 rounded-full text-sm inline-flex items-center gap-2 ${statusInfo.color}`}
+            className={`px-3 py-1 rounded-full text-sm inline-flex items-center gap-2 ${statusInfo?.color}`}
             role="status"
-            aria-label={`حالة الطلب: ${statusInfo.text}`}
+            aria-label={`حالة الطلب: ${statusInfo?.text}`}
           >
-            <FontAwesomeIcon icon={statusInfo.icon} />
-            <span>{statusInfo.text}</span>
+            <FontAwesomeIcon icon={statusInfo?.icon} />
+            <span>{statusInfo?.text}</span>
           </span>
           <span
-            className={`px-3 py-1 rounded-full text-sm inline-flex items-center gap-2 ${paidStatusInfo.color}`}
+            className={`px-3 py-1 rounded-full text-sm inline-flex items-center gap-2 ${paidStatusInfo?.color}`}
             role="status"
-            aria-label={`حالة الدفع: ${paidStatusInfo.text}`}
+            aria-label={`حالة الدفع: ${paidStatusInfo?.text}`}
           >
-            <FontAwesomeIcon icon={paidStatusInfo.icon} />
-            <span>{paidStatusInfo.text}</span>
+            <FontAwesomeIcon icon={paidStatusInfo?.icon} />
+            <span>{paidStatusInfo?.text}</span>
           </span>
-          {!order.isPaid && (
-            <PayButton orderType="productOrder" orderID={order.id} />
+          {!order?.isPaid && (
+            <PayButton orderType="productOrder" orderID={order?.id} />
           )}
         </div>
       </header>
 
-      {order.isPaid && <OrderProgressTimeline currentStatus={status} />}
+      {order?.isPaid && <OrderProgressTimeline currentStatus={status} />}
 
       {/* Main Content Grid */}
       <main className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -136,11 +136,11 @@ export default async function Page({ params }) {
               المنتجات المطلوبة
             </h2>
             <div className="space-y-8">
-              {suppliersList.map((supplier) => (
+              {suppliersList?.map((supplier) => (
                 <div
-                  key={supplier._id}
+                  key={supplier?._id}
                   className="mb-6"
-                  aria-label={`مورد: ${supplier.name}`}
+                  aria-label={`مورد: ${supplier?.name}`}
                 >
                   <div className="flex items-center gap-2 mb-2 pb-2 border-b-2 border-b-gray-700">
                     <FontAwesomeIcon
@@ -152,51 +152,48 @@ export default async function Page({ params }) {
                       className="font-medium text-primary-700 text-lg"
                       tabIndex={0}
                     >
-                      {supplier.name}
+                      {supplier?.name}
                     </span>
                     <span
                       className={`ml-2 px-2 py-1 rounded-full text-xs inline-flex items-center gap-1 ${
-                        getStatusInfo(supplier.status).color
+                        getStatusInfo(supplier?.status)?.color
                       }`}
                       role="status"
                       aria-label={`حالة المورد: ${
-                        getStatusInfo(supplier.status).text
+                        getStatusInfo(supplier?.status)?.text
                       }`}
                     >
                       <FontAwesomeIcon
-                        icon={getStatusInfo(supplier.status).icon}
+                        icon={getStatusInfo(supplier?.status)?.icon}
                       />
-                      <span>{getStatusInfo(supplier.status).text}</span>
+                      <span>{getStatusInfo(supplier?.status)?.text}</span>
                     </span>
                   </div>
 
                   <ul className="space-y-4" role="list">
-                    {supplier.items.length === 0 ? (
+                    {supplier?.items?.length === 0 ? (
                       <li className="text-gray-500 text-sm">
                         لا توجد منتجات لهذا المورد.
                       </li>
                     ) : (
-                      supplier.items.map((item) => (
+                      supplier?.items?.map((item) => (
                         <li
-                          key={item._id}
+                          key={item?._id}
                           className="bg-gray-50 hover:bg-gray-200 rounded-lg"
                           tabIndex={0}
                         >
                           <Link
-                            href={`/kitchen/supplies/${item.slug}`}
+                            href={`/kitchen/supplies/${item?.slug}`}
                             className="flex flex-col p-4 focus:outline-primary-400"
-                            aria-label={`تفاصيل المنتج: ${item.title}`}
+                            aria-label={`تفاصيل المنتج: ${item?.title}`}
                           >
                             <div className="flex gap-4 w-full">
                               <div className="relative w-24 h-24 flex-shrink-0">
                                 <Image
-                                  src={
-                                    item.image?.secure_url ||
-                                    "/default-image.webp"
-                                  }
+                                  src={item?.image || "/default-image.webp"}
                                   alt={
-                                    item.title
-                                      ? `صورة ${item.title}`
+                                    item?.title
+                                      ? `صورة ${item?.title}`
                                       : "صورة المنتج"
                                   }
                                   fill
@@ -210,25 +207,25 @@ export default async function Page({ params }) {
                                   className="font-medium text-secondary-800"
                                   tabIndex={0}
                                 >
-                                  {item.title || "منتج بدون اسم"}
+                                  {item?.title || "منتج بدون اسم"}
                                 </h3>
                                 <div className="text-sm text-gray-600 mt-1">
-                                  <p>الكمية: {item.quantity ?? "-"}</p>
-                                  <p>السعر: {item.price ?? "-"} ريال</p>
-                                  {item.note && (
+                                  <p>الكمية: {item?.quantity ?? "-"}</p>
+                                  <p>السعر: {item?.price ?? "-"} ريال</p>
+                                  {item?.note && (
                                     <p className="mt-2 text-gray-700">
                                       <span className="font-medium">
                                         ملاحظات:
                                       </span>{" "}
-                                      {item.note}
+                                      {item?.note}
                                     </p>
                                   )}
                                 </div>
                               </div>
                               <div className="text-left">
                                 <p className="font-medium text-primary-500">
-                                  {item.price && item.quantity
-                                    ? item.price * item.quantity
+                                  {item?.price && item?.quantity
+                                    ? item?.price * item?.quantity
                                     : "-"}{" "}
                                   ريال
                                 </p>
@@ -256,29 +253,35 @@ export default async function Page({ params }) {
               سجل الطلب
             </h2>
             <div className="space-y-4">
-              {order.timeline &&
-              order.timeline.filter((event) => event.isComplete).length > 0 ? (
-                order.timeline
-                  .filter((event) => event.isComplete)
-                  .map((event) => (
-                    <div key={event._id} className="flex items-start gap-4">
+              {order?.timeline &&
+              order?.timeline?.filter((event) => event?.isComplete)?.length >
+                0 ? (
+                order?.timeline
+                  ?.filter((event) => event?.isComplete)
+                  ?.map((event) => (
+                    <div key={event?._id} className="flex items-start gap-4">
                       <div
                         className={`flex-shrink-0 w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center ${
-                          getStatusInfo(event.status).color
+                          getStatusInfo(event?.status)?.color
                         }`}
-                        aria-label={`حالة: ${getStatusInfo(event.status).text}`}
+                        aria-label={`حالة: ${
+                          getStatusInfo(event?.status)?.text
+                        }`}
                       >
                         <FontAwesomeIcon
-                          icon={getStatusInfo(event.status).icon}
+                          icon={getStatusInfo(event?.status)?.icon}
                         />
                       </div>
                       <div className="flex-grow">
                         <p className="font-medium text-secondary-800">
-                          {getStatusInfo(event.status).text}
+                          {getStatusInfo(event?.status)?.text}
                         </p>
                         <p className="text-sm text-gray-600">
-                          {event.occuredAt
-                            ? format(event.occuredAt, "MMM d, yyyy")
+                          {event?.occuredAt
+                            ? format(
+                                event?.occuredAt || new Date(),
+                                "MMM d, yyyy"
+                              )
                             : "-"}
                         </p>
                       </div>
@@ -307,20 +310,20 @@ export default async function Page({ params }) {
             <div className="space-y-3">
               <div className="flex justify-between text-gray-600">
                 <span>عدد المنتجات</span>
-                <span>{order.orderItems?.length ?? "-"}</span>
+                <span>{order?.orderItems?.length ?? "-"}</span>
               </div>
               <div className="flex justify-between text-gray-600">
                 <span>المجموع الفرعي</span>
-                <span>{order.subtotalPrice ?? "-"} ريال</span>
+                <span>{order?.subtotalPrice ?? "-"} ريال</span>
               </div>
               <div className="flex justify-between text-gray-600">
                 <span>تكلفة الشحن</span>
-                <span>{order.shippingPrice ?? "-"} ريال</span>
+                <span>{order?.shippingPrice ?? "-"} ريال</span>
               </div>
               <div className="border-t pt-3 mt-3">
                 <div className="flex justify-between font-semibold text-secondary-800">
                   <span>الإجمالي</span>
-                  <span>{order.totalPrice ?? "-"} ريال</span>
+                  <span>{order?.totalPrice ?? "-"} ريال</span>
                 </div>
               </div>
             </div>
@@ -346,8 +349,8 @@ export default async function Page({ params }) {
                 />
                 <div>
                   <p className="font-medium text-secondary-800">
-                    {order.shippingAddressData?.first_name || "-"}{" "}
-                    {order.shippingAddressData?.last_name || ""}
+                    {order?.shippingAddressData?.first_name || "-"}{" "}
+                    {order?.shippingAddressData?.last_name || ""}
                   </p>
                   <p className="text-sm text-gray-600">العميل</p>
                 </div>
@@ -360,7 +363,7 @@ export default async function Page({ params }) {
                 />
                 <div>
                   <p className="font-medium text-secondary-800">
-                    {order.shippingAddressData?.phone_number || "-"}
+                    {order?.shippingAddressData?.phone_number || "-"}
                   </p>
                   <p className="text-sm text-gray-600">رقم الهاتف</p>
                 </div>
@@ -388,15 +391,15 @@ export default async function Page({ params }) {
               />
               <div>
                 <p className="font-medium text-secondary-800">
-                  {order.shippingAddressData?.district || "-"},{" "}
-                  {order.shippingAddressData?.street || "-"}
+                  {order?.shippingAddressData?.district || "-"},{" "}
+                  {order?.shippingAddressData?.street || "-"}
                 </p>
                 <p className="text-sm text-gray-600">
-                  {order.shippingAddressData?.state || "-"},{" "}
-                  {order.shippingAddressData?.city || "-"}
+                  {order?.shippingAddressData?.state || "-"},{" "}
+                  {order?.shippingAddressData?.city || "-"}
                 </p>
                 <p className="text-sm text-gray-600">
-                  {order.shippingAddressData?.postal_code || "-"}
+                  {order?.shippingAddressData?.postal_code || "-"}
                 </p>
               </div>
             </div>
@@ -423,8 +426,8 @@ export default async function Page({ params }) {
                 <div>
                   <p className="font-medium text-secondary-800">تاريخ الطلب</p>
                   <p className="text-sm text-gray-600">
-                    {order.createdAt
-                      ? format(order.createdAt, "d MMM, yyyy")
+                    {order?.createdAt
+                      ? format(order?.createdAt, "d MMM, yyyy")
                       : "-"}
                   </p>
                 </div>
@@ -438,7 +441,7 @@ export default async function Page({ params }) {
                 <div>
                   <p className="font-medium text-secondary-800">المطبخ</p>
                   <p className="text-sm text-gray-600">
-                    {order.kitchenData?.name || "-"}
+                    {order?.kitchenData?.name || "-"}
                   </p>
                 </div>
               </div>

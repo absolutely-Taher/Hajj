@@ -45,21 +45,20 @@ function IncomingDonationsListItem({ donation }) {
     }
   };
 
-  const user = donation.userData;
+  const user = donation?.userData;
   const donorType = user?.role === "Supplier" ? "مورد" : "مطبخ";
-  const images = donation.images.map((image) => image.secure_url);
 
   return (
     <li className="bg-white rounded-lg overflow-hidden transition-all duration-300 border border-gray-100 hover:bg-gray-200 hover:border-primary-300 group flex flex-col">
-      <ImageSlider images={images} showThumbnails={false} />
+      <ImageSlider images={donation?.images} showThumbnails={false} />
 
-      <Link href={`/charity/${donation._id}`} className="grow flex flex-col">
+      <Link href={`/charity/${donation?._id}`} className="grow flex flex-col">
         {/* Donation header with donor info */}
         <div className="relative">
           {/* Time badge */}
           <div className="absolute top-3 left-3 bg-white bg-opacity-90 text-xs text-gray-600 px-2 py-1 rounded-full flex items-center gap-1 z-10">
             <FontAwesomeIcon icon={faClock} className="text-primary-400" />
-            <span>{getTimeAgo(donation.createdAt)}</span>
+            <span>{getTimeAgo(donation?.createdAt)}</span>
           </div>
 
           <div className="p-4 pb-0 space-y-1">
@@ -69,7 +68,9 @@ function IncomingDonationsListItem({ donation }) {
 
             <div className="flex items-center gap-2 text-xs text-gray-500 ">
               <FontAwesomeIcon icon={faCalendarDays} />
-              <span>{format(donation.createdAt, "d MMM, yyyy")}</span>
+              <span>
+                {format(donation?.createdAt || new Date(), "d MMM, yyyy")}
+              </span>
             </div>
 
             <div className="bg-primary-200 w-fit text-xs text-primary-500 px-2.5 py-1 rounded-full flex items-center gap-1 z-10">
@@ -85,7 +86,7 @@ function IncomingDonationsListItem({ donation }) {
         {/* Donation content */}
         <div className="p-4 pt-3 grow flex flex-col">
           <h4 className="font-semibold text-secondary-800 mb-2">
-            {donation.title}
+            {donation?.title}
           </h4>
 
           <div className="mb-3">
@@ -95,14 +96,14 @@ function IncomingDonationsListItem({ donation }) {
             </div>
 
             <div className="grow line-clamp-2 bg-gray-50 rounded-lg p-3 text-secondary-800 transition-all duration-300">
-              {donation.description}
+              {donation?.description}
             </div>
           </div>
         </div>
       </Link>
 
       <div className="p-4 pt-2">
-        <SurplusOrderButton surplusID={donation.id} />
+        <SurplusOrderButton surplusID={donation?.id} />
       </div>
     </li>
   );

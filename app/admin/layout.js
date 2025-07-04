@@ -63,13 +63,13 @@ export default async function Layout({ children }) {
   const products = await getProducts();
   const meals = await getMeals();
   const surplus = await getAllSurplus();
-  const userRequests = await getUserRequests("?size=100"); //
+  const userRequests = await getUserRequests(); //
 
-  // const users = await getUsers("?size=100");
-  const usersData = await getUsers("?size=100");
+  // const users = await getUsers();
+  const usersData = await getUsers();
   const users = {
     ...usersData,
-    data: usersData.data.filter((user) => user.role !== "Admin"),
+    data: usersData.data.filter((user) => user?.role !== "Admin"),
   };
 
   const productsOrders = await getAllProductOrders();
@@ -116,7 +116,7 @@ export default async function Layout({ children }) {
       <div className="grid grid-rows-[auto_1fr] h-screen min-w-150 pr-16">
         <Header />
 
-        <div className="rtl transition-shadow shadow-main-mobile xl:shadow-main pt-3">
+        <div className="rtl transition-shadow shadow-main-mobile xl:shadow-main">
           <main className="main-container relative mx-auto pb-8">
             {children}
           </main>

@@ -10,13 +10,13 @@ function MealsCartListItem({ item, meal, onClick }) {
   return (
     <li className="flex justify-between items-center p-3 hover:bg-gray-50 transition-colors">
       <Link
-        href={`/campaign/${meal.slug}`}
+        href={`/campaign/${meal?.slug}`}
         className="hover:bg-gray-100 flex items-center gap-3 flex-1"
         onClick={onClick}
       >
         <Image
-          src={meal.images[0].secure_url || "/default-image.svg"}
-          alt={meal.title}
+          src={meal?.images[0] || "/default-image.svg"}
+          alt={meal?.title}
           width={48}
           height={48}
           className="rounded border object-cover"
@@ -26,19 +26,19 @@ function MealsCartListItem({ item, meal, onClick }) {
         <div className="flex-1 min-w-0">
           <div className="flex justify-between items-center">
             <span className="font-medium text-gray-800 truncate block">
-              {meal.title}
+              {meal?.title}
             </span>
           </div>
           <div className="text-sm font-bold text-primary-500 mt-1">
-            <span>{meal.appliedPrice} ر.س</span>
+            <span>{meal?.appliedPrice} ر.س</span>
             <span className="text-xs text-gray-500 mr-1 align-bottom">
-              {item.quantity || 1}x
+              {item?.quantity || 1}x
             </span>
           </div>
         </div>
       </Link>
 
-      <DeleteMealForm mealID={meal.id} />
+      <DeleteMealForm mealID={meal?.id} />
     </li>
   );
 }

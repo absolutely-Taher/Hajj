@@ -21,9 +21,9 @@ import ViewInvoiceButton from "./ViewInvoiceButton";
 function ProductOrderDetails({ order }) {
   let currentStatus = "pending";
 
-  for (let event = order.timeline.length - 1; event >= 0; event--) {
-    if (order.timeline[event].isComplete) {
-      currentStatus = order.timeline[event].status;
+  for (let event = order?.timeline?.length - 1; event >= 0; event--) {
+    if (order?.timeline?.[event]?.isComplete) {
+      currentStatus = order?.timeline?.[event]?.status;
       break;
     }
   }
@@ -31,19 +31,19 @@ function ProductOrderDetails({ order }) {
   const statusInfo = getStatusInfo(currentStatus);
 
   // Group products by supplier
-  const productsBySupplier = order.orderItems.reduce((acc, item) => {
-    const supplierId = item.supplierId;
+  const productsBySupplier = order?.orderItems?.reduce((acc, item) => {
+    const supplierId = item?.supplierId;
     if (!acc[supplierId]) {
       acc[supplierId] = [];
     }
-    acc[supplierId].push(item);
+    acc[supplierId]?.push(item);
     return acc;
   }, {});
 
   const profitPercent = useSelector(
-    (state) => state.system.system.profitPercent
+    (state) => state?.system?.system?.profitPercent
   );
-  const profit = Math.round(order.totalPrice * profitPercent) / 100;
+  const profit = Math.round(order?.totalPrice ?? 0 * profitPercent) / 100;
 
   return (
     <article className="max-w-6xl mx-auto mt-5 space-y-8">
@@ -56,11 +56,11 @@ function ProductOrderDetails({ order }) {
             </span>
             <span>
               <h1 className="text-2xl font-bold text-gray-900">
-                طلب منتجات #{order.orderCode}
+                طلب منتجات #{order?.orderCode}
               </h1>
               <p className="text-gray-600 mt-1">
                 تم إنشاؤه في{" "}
-                {format(new Date(order.createdAt), "EEEE، d MMMM yyyy", {
+                {format(order?.createdAt || new Date(), "EEEE، d MMMM yyyy", {
                   locale: ar,
                 })}
               </p>
@@ -69,22 +69,22 @@ function ProductOrderDetails({ order }) {
 
           <div className="flex items-center gap-3">
             <span
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg border ${statusInfo.color}`}
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg border ${statusInfo?.color}`}
             >
-              <FontAwesomeIcon icon={statusInfo.icon} className="text-sm" />
-              <span className="font-medium text-sm">{statusInfo.text}</span>
+              <FontAwesomeIcon icon={statusInfo?.icon} className="text-sm" />
+              <span className="font-medium text-sm">{statusInfo?.text}</span>
             </span>
 
             <span
               className={`flex items-center gap-2 px-4 py-2 rounded-lg border ${
-                order.isPaid
+                order?.isPaid
                   ? "bg-green-100 text-green-700 border-green-200"
                   : "bg-red-100 text-red-700 border-red-200"
               }`}
             >
               <FontAwesomeIcon icon={faCreditCard} className="text-sm" />
               <span className="font-medium text-sm">
-                {order.isPaid ? "مدفوع" : "غير مدفوع"}
+                {order?.isPaid ? "مدفوع" : "غير مدفوع"}
               </span>
             </span>
 
@@ -101,17 +101,17 @@ function ProductOrderDetails({ order }) {
           <section className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
             <h2 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
               <FontAwesomeIcon icon={faBox} className="text-primary-500" />
-              المنتجات المطلوبة ({order.orderItems.length} منتج)
+              المنتجات المطلوبة ({order?.orderItems?.length} منتج)
             </h2>
 
             <div className="space-y-6">
               {Object.entries(productsBySupplier).map(
                 ([supplierId, products]) => {
-                  const supplier = order.suppliersData.find(
-                    (s) => s._id === supplierId
+                  const supplier = order?.suppliersData?.find(
+                    (s) => s?._id === supplierId
                   );
                   const supplierStatus =
-                    order.suppliers.find((s) => s.supplierId === supplierId)
+                    order?.suppliers?.find((s) => s?.supplierId === supplierId)
                       ?.status || "pending";
                   const supplierStatusInfo = getStatusInfo(supplierStatus);
 
@@ -135,33 +135,33 @@ function ProductOrderDetails({ order }) {
                                 {supplier?.name || "مورد غير محدد"}
                               </h3>
                               <p className="text-sm text-gray-600">
-                                {products.length} منتج
+                                {products?.length} منتج
                               </p>
                             </div>
                           </div>
                           <div
-                            className={`flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium ${supplierStatusInfo.color}`}
+                            className={`flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium ${supplierStatusInfo?.color}`}
                           >
                             <FontAwesomeIcon
-                              icon={supplierStatusInfo.icon}
+                              icon={supplierStatusInfo?.icon}
                               className="text-xs"
                             />
-                            {supplierStatusInfo.text}
+                            {supplierStatusInfo?.text}
                           </div>
                         </div>
                       </div>
 
                       {/* Products List */}
                       <div className="p-4 space-y-3">
-                        {products.map((item) => (
+                        {products?.map((item) => (
                           <article
-                            key={item._id}
+                            key={item?._id}
                             className="flex items-center gap-4 p-3 bg-gray-50 rounded-lg border border-gray-200"
                           >
                             <div className="relative w-16 h-16 rounded-lg overflow-hidden border border-gray-200 flex-shrink-0">
                               <Image
-                                src={item.image.secure_url}
-                                alt={item.title}
+                                src={item?.image}
+                                alt={item?.title}
                                 fill
                                 className="object-cover"
                               />
@@ -169,22 +169,23 @@ function ProductOrderDetails({ order }) {
 
                             <div className="flex-1 min-w-0">
                               <h4 className="font-medium text-gray-900 truncate">
-                                {item.title}
+                                {item?.title}
                               </h4>
                               <p className="text-sm text-gray-600 mt-1">
-                                الكمية: {item.quantity} × {item.price} ر.س ={" "}
-                                {item.quantity * item.price} ر.س
+                                الكمية: {item?.quantity} × {item?.price} ر?.س ={" "}
+                                {item?.quantity * item?.price} ر?.س
                               </p>
-                              {item.note && (
+                              {item?.note && (
                                 <p className="text-sm text-gray-500 mt-1">
-                                  ملاحظة: {item.note}
+                                  ملاحظة: {item?.note}
                                 </p>
                               )}
                             </div>
 
                             <div className="text-right flex-shrink-0">
                               <p className="font-semibold text-gray-900">
-                                {(item.quantity * item.price).toFixed(2)} ر.س
+                                {(item?.quantity * item?.price)?.toFixed(2)}{" "}
+                                ر?.س
                               </p>
                             </div>
                           </article>
@@ -205,18 +206,18 @@ function ProductOrderDetails({ order }) {
             </h2>
 
             <div className="relative">
-              <div className="absolute right-4 top-0 bottom-0 w-0.5 bg-gray-200"></div>
+              <div className="absolute right-4 top-0 bottom-0 w-0?.5 bg-gray-200"></div>
 
               <div className="space-y-4">
-                {order.timeline
-                  .filter((event) => event.isComplete)
-                  .map((event, index) => {
-                    const eventStatusInfo = getStatusInfo(event.status);
-                    const isLast = index === order.timeline.length - 1;
+                {order?.timeline
+                  ?.filter((event) => event?.isComplete)
+                  ?.map((event, index) => {
+                    const eventStatusInfo = getStatusInfo(event?.status);
+                    const isLast = index === order?.timeline?.length - 1;
 
                     return (
                       <div
-                        key={event._id}
+                        key={event?._id}
                         className="relative flex items-start gap-4"
                       >
                         <div
@@ -227,7 +228,7 @@ function ProductOrderDetails({ order }) {
                           } flex-shrink-0 mt-1`}
                         >
                           <FontAwesomeIcon
-                            icon={eventStatusInfo.icon}
+                            icon={eventStatusInfo?.icon}
                             className={`text-xs ${
                               isLast ? "text-white" : "text-gray-400"
                             }`}
@@ -236,24 +237,24 @@ function ProductOrderDetails({ order }) {
 
                         <div className="flex-1 min-w-0">
                           <div
-                            className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium ${eventStatusInfo.color}`}
+                            className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium ${eventStatusInfo?.color}`}
                           >
                             <FontAwesomeIcon
-                              icon={eventStatusInfo.icon}
+                              icon={eventStatusInfo?.icon}
                               className="text-xs"
                             />
-                            {eventStatusInfo.text}
+                            {eventStatusInfo?.text}
                           </div>
                           <p className="text-sm text-gray-600 mt-1">
                             {format(
-                              new Date(event.occuredAt),
+                              event?.occuredAt || new Date(),
                               "EEEE، d MMMM yyyy 'في' h:mm a",
                               { locale: ar }
                             )}
                           </p>
-                          {event.count !== undefined && (
+                          {event?.count !== undefined && (
                             <p className="text-xs text-gray-500 mt-1">
-                              عدد الموردين: {event.count}
+                              عدد الموردين: {event?.count}
                             </p>
                           )}
                         </div>
@@ -281,14 +282,14 @@ function ProductOrderDetails({ order }) {
               <div className="flex justify-between items-center py-2 border-b border-gray-100">
                 <span className="text-gray-600">المجموع الفرعي:</span>
                 <span className="font-medium">
-                  {order.subtotalPrice.toFixed(2)} ر.س
+                  {order?.subtotalPrice?.toFixed(2)} ر?.س
                 </span>
               </div>
 
               <div className="flex justify-between items-center py-2 border-b border-gray-100">
                 <span className="text-gray-600">رسوم الشحن:</span>
                 <span className="font-medium">
-                  {order.shippingPrice.toFixed(2)} ر.س
+                  {order?.shippingPrice?.toFixed(2)} ر?.س
                 </span>
               </div>
 
@@ -296,19 +297,19 @@ function ProductOrderDetails({ order }) {
                 <span className="text-lg font-semibold text-gray-900">
                   الإجمالي:
                 </span>
-                <p className="flex flex-wrap gap-0.5 items-center">
+                <p className="flex flex-wrap gap-0?.5 items-center">
                   <span className="text-lg font-bold text-primary-600">
-                    {order.totalPrice.toFixed(2)} ر.س
+                    {order?.totalPrice?.toFixed(2)} ر?.س
                   </span>
                   <span className="text-xs font-boldd bg-primary-100 p-1 rounded-full text-primary-500">
-                    ربح: {profit} ر.س ({profitPercent}%)
+                    ربح: {profit} ر?.س ({profitPercent}%)
                   </span>
                 </p>
               </div>
 
               <div
                 className={`mt-4 p-3 rounded-lg border ${
-                  order.isPaid
+                  order?.isPaid
                     ? "bg-green-50 border-green-200 text-green-700"
                     : "bg-red-50 border-red-200 text-red-700"
                 }`}
@@ -316,7 +317,7 @@ function ProductOrderDetails({ order }) {
                 <div className="flex items-center gap-2">
                   <FontAwesomeIcon icon={faCreditCard} className="text-sm" />
                   <span className="font-medium">
-                    {order.isPaid ? "تم الدفع بنجاح" : "في انتظار الدفع"}
+                    {order?.isPaid ? "تم الدفع بنجاح" : "في انتظار الدفع"}
                   </span>
                 </div>
               </div>
@@ -334,20 +335,20 @@ function ProductOrderDetails({ order }) {
               <div className="flex justify-between items-center py-2 border-b border-gray-100">
                 <span className="text-gray-600">عدد الموردين:</span>
                 <span className="font-medium">
-                  {order.suppliersData.length}
+                  {order?.suppliersData?.length}
                 </span>
               </div>
 
               <div className="flex justify-between items-center py-2 border-b border-gray-100">
                 <span className="text-gray-600">عدد المنتجات:</span>
-                <span className="font-medium">{order.orderItems.length}</span>
+                <span className="font-medium">{order?.orderItems?.length}</span>
               </div>
 
               <div className="flex justify-between items-center py-2">
                 <span className="text-gray-600">إجمالي الكمية:</span>
                 <span className="font-medium">
-                  {order.orderItems.reduce(
-                    (sum, item) => sum + item.quantity,
+                  {order?.orderItems?.reduce(
+                    (sum, item) => sum + item?.quantity,
                     0
                   )}
                 </span>
@@ -356,28 +357,28 @@ function ProductOrderDetails({ order }) {
 
             {/* Suppliers Status */}
             <div className="mt-4 space-y-2">
-              {order.suppliers.map((supplier) => {
-                const supplierData = order.suppliersData.find(
-                  (s) => s._id === supplier.supplierId
+              {order?.suppliers?.map((supplier) => {
+                const supplierData = order?.suppliersData?.find(
+                  (s) => s?._id === supplier?.supplierId
                 );
-                const supplierStatusInfo = getStatusInfo(supplier.status);
+                const supplierStatusInfo = getStatusInfo(supplier?.status);
 
                 return (
                   <div
-                    key={supplier._id}
+                    key={supplier?._id}
                     className="flex items-center justify-between p-2 bg-gray-50 rounded-lg"
                   >
                     <span className="text-sm font-medium text-gray-700">
                       {supplierData?.name || "مورد غير محدد"}
                     </span>
                     <div
-                      className={`flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${supplierStatusInfo.color}`}
+                      className={`flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${supplierStatusInfo?.color}`}
                     >
                       <FontAwesomeIcon
-                        icon={supplierStatusInfo.icon}
+                        icon={supplierStatusInfo?.icon}
                         className="text-xs"
                       />
-                      {supplierStatusInfo.text}
+                      {supplierStatusInfo?.text}
                     </div>
                   </div>
                 );
@@ -402,16 +403,16 @@ function ProductOrderDetails({ order }) {
                   />
                   المطبخ
                 </h3>
-                <p className="text-gray-700">{order.kitchenData.name}</p>
+                <p className="text-gray-700">{order?.kitchenData?.name}</p>
                 <p className="text-sm text-gray-600 mt-1">
-                  التقييم: {order.kitchenData.rating}/5
+                  التقييم: {order?.kitchenData?.rating}/5
                 </p>
               </div>
 
               {/* Suppliers */}
-              {order.suppliersData.map((supplier) => (
+              {order?.suppliersData?.map((supplier) => (
                 <div
-                  key={supplier._id}
+                  key={supplier?._id}
                   className="p-4 bg-blue-50 rounded-lg border border-blue-200"
                 >
                   <h3 className="font-medium text-gray-900 mb-2 flex items-center gap-2">
@@ -421,12 +422,12 @@ function ProductOrderDetails({ order }) {
                     />
                     المورد
                   </h3>
-                  <p className="text-gray-700">{supplier.name}</p>
+                  <p className="text-gray-700">{supplier?.name}</p>
                   <p className="text-sm text-blue-600 mt-1">
-                    نوع الحساب: {supplier.role}
+                    نوع الحساب: {supplier?.role}
                   </p>
                   <p className="text-sm text-gray-600">
-                    التقييم: {supplier.rating}/5
+                    التقييم: {supplier?.rating}/5
                   </p>
                 </div>
               ))}
@@ -450,8 +451,8 @@ function ProductOrderDetails({ order }) {
                   className="text-gray-400 text-sm"
                 />
                 <span className="font-medium">
-                  {order.shippingAddressData.first_name}{" "}
-                  {order.shippingAddressData.last_name}
+                  {order?.shippingAddressData?.first_name}{" "}
+                  {order?.shippingAddressData?.last_name}
                 </span>
               </div>
 
@@ -460,17 +461,17 @@ function ProductOrderDetails({ order }) {
                   icon={faPhone}
                   className="text-gray-400 text-sm"
                 />
-                <span>{order.shippingAddressData.phone_number}</span>
+                <span>{order?.shippingAddressData?.phone_number}</span>
               </div>
 
               <div className="text-gray-700">
-                <p>المبنى: {order.shippingAddressData.building}</p>
-                <p>الطابق: {order.shippingAddressData.floor}</p>
-                <p>الشقة: {order.shippingAddressData.apartment}</p>
-                <p>الشارع: {order.shippingAddressData.street}</p>
-                <p>المدينة: {order.shippingAddressData.city}</p>
-                <p>المنطقة: {order.shippingAddressData.state}</p>
-                <p>الرمز البريدي: {order.shippingAddressData.postal_code}</p>
+                <p>المبنى: {order?.shippingAddressData?.building}</p>
+                <p>الطابق: {order?.shippingAddressData?.floor}</p>
+                <p>الشقة: {order?.shippingAddressData?.apartment}</p>
+                <p>الشارع: {order?.shippingAddressData?.street}</p>
+                <p>المدينة: {order?.shippingAddressData?.city}</p>
+                <p>المنطقة: {order?.shippingAddressData?.state}</p>
+                <p>الرمز البريدي: {order?.shippingAddressData?.postal_code}</p>
               </div>
             </div>
           </section>
@@ -488,13 +489,13 @@ function ProductOrderDetails({ order }) {
             <div className="space-y-3 text-sm">
               <div className="flex justify-between">
                 <span className="text-gray-600">رقم الطلب:</span>
-                <span className="font-medium">{order.orderCode}</span>
+                <span className="font-medium">{order?.orderCode}</span>
               </div>
 
               <div className="flex justify-between">
                 <span className="text-gray-600">تاريخ الإنشاء:</span>
                 <span className="font-medium">
-                  {format(new Date(order.createdAt), "dd/MM/yyyy", {
+                  {format(order?.createdAt || new Date(), "dd/MM/yyyy", {
                     locale: ar,
                   })}
                 </span>
@@ -503,7 +504,7 @@ function ProductOrderDetails({ order }) {
               <div className="flex justify-between">
                 <span className="text-gray-600">آخر تحديث:</span>
                 <span className="font-medium">
-                  {format(new Date(order.updatedAt), "dd/MM/yyyy", {
+                  {format(order?.updatedAt || new Date(), "dd/MM/yyyy", {
                     locale: ar,
                   })}
                 </span>
@@ -511,21 +512,21 @@ function ProductOrderDetails({ order }) {
 
               <div className="flex justify-between">
                 <span className="text-gray-600">عدد المنتجات:</span>
-                <span className="font-medium">{order.orderItems.length}</span>
+                <span className="font-medium">{order?.orderItems?.length}</span>
               </div>
 
               <div className="flex justify-between">
                 <span className="text-gray-600">عدد الموردين:</span>
                 <span className="font-medium">
-                  {order.suppliersData.length}
+                  {order?.suppliersData?.length}
                 </span>
               </div>
 
               <div className="flex justify-between">
                 <span className="text-gray-600">إجمالي الكمية:</span>
                 <span className="font-medium">
-                  {order.orderItems.reduce(
-                    (sum, item) => sum + item.quantity,
+                  {order?.orderItems?.reduce(
+                    (sum, item) => sum + item?.quantity,
                     0
                   )}
                 </span>

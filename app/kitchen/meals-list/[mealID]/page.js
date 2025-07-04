@@ -18,9 +18,7 @@ export default async function Page({ params }) {
   const { mealID } = resolvedParams;
 
   const response = await getMeal(mealID);
-  const meal = response.data;
-
-  const images = meal.images.map((image) => image.secure_url);
+  const meal = response?.data;
 
   return (
     <div className="rtl mb-8 p-4">
@@ -39,7 +37,7 @@ export default async function Page({ params }) {
         {/* Right Column - Images and Main Info */}
         <div className="lg:col-span-2">
           {/* Image Slider */}
-          <ImageSlider images={images} discount={meal.discount} />
+          <ImageSlider images={meal?.images} discount={meal?.discount} />
 
           {/* Meal Sections (Tabs) */}
           <div className="bg-white rounded-lg shadow-sm mt-6">
@@ -50,11 +48,11 @@ export default async function Page({ params }) {
 
             {/* Description */}
             <div className="p-6">
-              <p className="text-secondary-700 leading-relaxed">{meal.desc}</p>
+              <p className="text-secondary-700 leading-relaxed">{meal?.desc}</p>
 
-              {meal.tags && (
+              {meal?.tags && (
                 <div className="flex flex-wrap gap-2 mt-4">
-                  {meal.tags.map((tag, index) => (
+                  {meal?.tags?.map((tag, index) => (
                     <Tag key={index} label={tag} />
                   ))}
                 </div>
@@ -67,25 +65,25 @@ export default async function Page({ params }) {
         <div className="bg-white rounded-lg shadow-sm p-6">
           <div className="flex justify-between items-center mb-2">
             <h1 className="text-2xl font-bold text-secondary-800">
-              {meal.title}
+              {meal?.title}
             </h1>
           </div>
 
           {/* Pricing */}
           <div className="flex items-center mt-4 mb-6 gap-2">
-            {meal.discount > 0 ? (
+            {meal?.discount > 0 ? (
               <>
                 <span className="font-bold text-primary-500 text-lg">
-                  {meal.appliedPrice.toFixed(2)} ر.س
+                  {meal?.appliedPrice?.toFixed(2)} ر.س
                 </span>
 
                 <span className="text-gray-500 text-sm line-through">
-                  {meal.price.toFixed(2)} ر.س
+                  {meal?.price?.toFixed(2)} ر.س
                 </span>
               </>
             ) : (
               <span className="font-bold text-primary-500 text-lg">
-                {meal.appliedPrice.toFixed(2)} ر.س
+                {meal?.appliedPrice?.toFixed(2)} ر.س
               </span>
             )}
           </div>
@@ -100,7 +98,7 @@ export default async function Page({ params }) {
               <div>
                 <div className="text-xs text-gray-500">تاريخ الإضافة</div>
                 <div className="font-medium">
-                  {format(meal.createdAt, "MMM d, yyyy")}
+                  {format(meal?.createdAt || new Date(), "MMM d, yyyy")}
                 </div>
               </div>
             </div>
@@ -109,7 +107,7 @@ export default async function Page({ params }) {
               <FontAwesomeIcon icon={faBoxOpen} className="text-primary-400" />
               <div>
                 <div className="text-xs text-gray-500">متاح للطلب</div>
-                <div className="font-medium">{meal.stock} وجبة</div>
+                <div className="font-medium">{meal?.stock} وجبة</div>
               </div>
             </div>
 
@@ -121,7 +119,7 @@ export default async function Page({ params }) {
               <div>
                 <div className="text-xs text-gray-500">تاريخ التعديل</div>
                 <div className="font-medium">
-                  {format(meal.updatedAt, "MMM d, yyyy")}
+                  {format(meal?.updatedAt || new Date(), "MMM d, yyyy")}
                 </div>
               </div>
             </div>
@@ -135,7 +133,7 @@ export default async function Page({ params }) {
             <FontAwesomeIcon icon={faCartShopping} className="ml-2" />
             <span>أضف الوجبة إلى السلة</span>
           </Button>
-          {/* <MealOrderBox price={meal.appliedPrice} max={meal.stock} /> */}
+          {/* <MealOrderBox price={meal?.appliedPrice} max={meal?.stock} /> */}
 
           {/* Payment Methods */}
           <div>
@@ -149,13 +147,13 @@ export default async function Page({ params }) {
           </div>
         </div>
 
-        {meal.adminNotes && (
+        {meal?.adminNotes && (
           <div className="col-span-full bg-white rounded-lg shadow-sm p-6 mb-6">
             <h3 className="border-b border-gray-200 py-3 px-6 text-xl font-medium relative text-primary-500">
               ملاحظات الإدارة
             </h3>
             <p className="py-3 px-6 text-sm text-gray-600 font-bold">
-              {meal.adminNotes}
+              {meal?.adminNotes}
             </p>
           </div>
         )}

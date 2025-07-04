@@ -26,7 +26,7 @@ export default function InvoiceGenerator({ type, requestData }) {
   if (!fontReady) return <p>جاري التحميل...</p>;
 
   return (
-    <div className="w-full h-screen">
+    <div className="w-full h-[90vh]">
       <PDFViewer width="100%" height="100%">
         <InvoicePDF type={type} requestData={requestData} />
       </PDFViewer>

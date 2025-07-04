@@ -13,19 +13,19 @@ import Button from "./Button";
 import TextArea from "./TextArea";
 
 function KitchenCartListItem({ item }) {
-  const [quantity, setQuantity] = useState(item.quantity || 1);
-  const [note, setNote] = useState(item.note || "");
+  const [quantity, setQuantity] = useState(item?.quantity || 1);
+  const [note, setNote] = useState(item?.note || "");
 
   return (
     <div
       className="flex flex-col flex-wrap md:flex-row items-center gap-4 md:gap-6 relative"
-      aria-label={`عنصر في السلة: ${item.title}`}
+      aria-label={`عنصر في السلة: ${item?.title}`}
     >
       {/* Product Image */}
       <figure className="relative w-full max-w-[96px] aspect-square flex-shrink-0 overflow-hidden rounded-lg border md:w-28 md:max-w-[112px]">
         <Image
-          src={item.images[0].secure_url}
-          alt={item.title || "صورة المنتج"}
+          src={item?.images[0]}
+          alt={item?.title || "صورة المنتج"}
           fill
           sizes="(max-width: 640px) 96px, (max-width: 1024px) 112px, 112px"
           className="object-cover"
@@ -35,10 +35,12 @@ function KitchenCartListItem({ item }) {
 
       <div className="flex-1 w-full">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-2">
-          <h3 className="text-lg font-bold text-secondary-800">{item.title}</h3>
+          <h3 className="text-lg font-bold text-secondary-800">
+            {item?.title}
+          </h3>
         </div>
 
-        <p className="text-gray-500 text-sm mb-3">{item.desc}</p>
+        <p className="text-gray-500 text-sm mb-3">{item?.desc}</p>
 
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <EditProductForm
@@ -49,7 +51,7 @@ function KitchenCartListItem({ item }) {
           />
 
           <div className="font-bold text-primary-500 text-lg whitespace-nowrap">
-            {(item.price * quantity).toFixed(2)} ر.س
+            {(item?.price * quantity).toFixed(2)} ر.س
           </div>
         </div>
 
@@ -88,7 +90,7 @@ function DeleteProductForm({ item }) {
   }, [message]);
 
   function onDeleteSubmition(formState) {
-    formState.append("id", item.productId);
+    formState.append("id", item?.productId);
     formAction(formState);
   }
 
@@ -129,7 +131,7 @@ function EditProductForm({ item, quantity, setQuantity, note }) {
 
     formState.append("note", note);
     formState.append("quantity", quantity);
-    formState.append("id", item.productId);
+    formState.append("id", item?.productId);
 
     formAction(formState);
   }
@@ -145,8 +147,8 @@ function EditProductForm({ item, quantity, setQuantity, note }) {
         type="number"
         name="quantity"
         id="quantity"
-        min={item.minimumOrderQuantity}
-        max={item.stock ?? 100}
+        min={item?.minimumOrderQuantity}
+        max={item?.stock ?? 100}
         value={quantity}
         disabled={isPending}
         onChange={(e) => setQuantity(e.target.value)}
@@ -154,7 +156,7 @@ function EditProductForm({ item, quantity, setQuantity, note }) {
           isPending ? "bg-gray-100 cursor-not-allowed" : ""
         } focus:border-primary-400`}
       />
-      {(quantity !== item.quantity || note !== item.note) && (
+      {(quantity !== item?.quantity || note !== item?.note) && (
         <Button size="sm" disabled={isPending}>
           إضافة
           <FontAwesomeIcon icon={faPlus} />

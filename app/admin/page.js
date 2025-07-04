@@ -126,8 +126,8 @@ export default function Page() {
 
   return (
     <div className="p-4 space-y-8">
-      <header className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold">لوحة التحكم</h1>
+      <header className="flex justify-end items-center">
+        {/* <h1 className="text-2xl font-bold">لوحة التحكم</h1> */}
 
         <div className="flex items-center gap-2 text-sm text-gray-600">
           <FontAwesomeIcon icon={faClock} className="text-gray-400" />

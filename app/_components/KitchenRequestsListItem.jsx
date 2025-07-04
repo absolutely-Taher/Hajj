@@ -9,24 +9,12 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
 import Link from "next/link";
+import { getStatusInfo } from "../_lib/utils/helpers";
 import Button from "./Button";
 
 function KitchenRequestsListItem({ order }) {
   const latestStatus = order.timeline[order.timeline.length - 1];
-  const statusInfo = {
-    pending: {
-      text: "قيد الانتظار",
-      color: "bg-amber-100 text-amber-600",
-    },
-    shipped: {
-      text: "تم الشحن",
-      color: "bg-blue-100 text-blue-600",
-    },
-    delivered: {
-      text: "تم التوصيل",
-      color: "bg-green-100 text-green-600",
-    },
-  }[latestStatus.status];
+  const statusInfo = getStatusInfo(latestStatus.status);
 
   const quantity = order.orderItems.reduce(
     (sum, item) => sum + item.quantity,
@@ -44,11 +32,15 @@ function KitchenRequestsListItem({ order }) {
           <h3 className="font-bold text-lg text-secondary-800">
             {order.campaignData.name}
           </h3>
-          <div
+          <span
             className={`px-2 py-1 mt-1 rounded-full text-xs inline-flex items-center gap-1 ${statusInfo.color}`}
           >
+            <FontAwesomeIcon
+              icon={statusInfo.icon}
+              className={statusInfo.color}
+            />
             <span>{statusInfo.text}</span>
-          </div>
+          </span>
         </div>
 
         <div className="bg-gray-100 h-12 w-0.5 hidden lg:block" />

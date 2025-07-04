@@ -16,20 +16,24 @@ import ViewInvoiceButton from "./ViewInvoiceButton";
 
 function MealsOrdersListItem({ order }) {
   // Order summary
-  const orderCode = order.orderCode || order._id || order.id;
-  const date = order.createdAt ? format(order.createdAt, "MMM dd, yyyy") : "-";
-  const total = order.totalPrice || order.subtotalPrice || 0;
-  const status =
-    order.timeline?.[order.timeline.length - 1]?.status || order.status || "-";
-  const items = order.orderItems || [];
-  const lastUpdated = order.updatedAt
-    ? format(order.updatedAt, "MMM dd, yyyy")
+  const orderCode = order?.orderCode || order?._id || order?.id;
+  const date = order?.createdAt
+    ? format(order?.createdAt || new Date(), "MMM dd, yyyy")
     : "-";
-  const isPaid = order.isPaid;
-  const shippingAddress = order.shippingAddressData
-    ? `${order.shippingAddressData.city || ""}، ${
-        order.shippingAddressData.state || ""
-      }، ${order.shippingAddressData.street || ""}`
+  const total = order?.totalPrice || order?.subtotalPrice || 0;
+  const status =
+    order?.timeline?.[order?.timeline?.length - 1]?.status ||
+    order?.status ||
+    "-";
+  const items = order?.orderItems || [];
+  const lastUpdated = order?.updatedAt
+    ? format(order?.updatedAt || new Date(), "MMM dd, yyyy")
+    : "-";
+  const isPaid = order?.isPaid;
+  const shippingAddress = order?.shippingAddressData
+    ? `${order?.shippingAddressData?.city || ""}، ${
+        order?.shippingAddressData?.state || ""
+      }، ${order?.shippingAddressData?.street || ""}`
     : "-";
 
   const profitPercent = useSelector(
@@ -59,7 +63,7 @@ function MealsOrdersListItem({ order }) {
           </span>
 
           <p className="text-xs font-medium text-gray-700">
-            {order.kitchenData.name}
+            {order?.kitchenData?.name}
           </p>
           <p className="text-xs text-gray-500">مزكز إعاشة</p>
         </div>
@@ -70,7 +74,7 @@ function MealsOrdersListItem({ order }) {
           </span>
 
           <p className="text-xs font-medium text-gray-700">
-            {order.campaignData.name}
+            {order?.campaignData?.name}
           </p>
           <p className="text-xs text-gray-500">حملة</p>
         </div>
@@ -179,7 +183,7 @@ function MealsOrdersListItem({ order }) {
                     <div className="relative flex-shrink-0">
                       <div className="w-16 h-16 rounded-lg overflow-hidden border-2 border-gray-100 group-hover:border-primary-200 transition-colors duration-200">
                         <Image
-                          src={item.image.secure_url}
+                          src={item?.image}
                           alt={item.title}
                           width={64}
                           height={64}
@@ -246,7 +250,7 @@ function MealsOrdersListItem({ order }) {
         <span>آخر تحديث: {lastUpdated}</span>
 
         <span className="flex items-center gap-2">
-          <Link href={`/admin/bills/meal-order/${order.orderCode}`}>
+          <Link href={`/admin/bills/meal-order/${order?.orderCode}`}>
             <Button>عرض التفاصيل</Button>
           </Link>
           <ViewInvoiceButton type="meal" requestData={order} />

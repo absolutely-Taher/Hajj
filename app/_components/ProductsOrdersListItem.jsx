@@ -12,30 +12,32 @@ import ViewInvoiceButton from "./ViewInvoiceButton";
 
 function ProductsOrdersListItem({ order }) {
   // Order summary
-  const orderCode = order.orderCode || order._id || order.id;
-  const date = order.createdAt ? format(order.createdAt, "MMM dd, yyyy") : "-";
-  const total = order.totalPrice || order.subtotalPrice || 0;
+  const orderCode = order?.orderCode || order?._id || order?.id;
+  const date = order?.createdAt
+    ? format(order?.createdAt || new Date(), "MMM dd, yyyy")
+    : "-";
+  const total = order?.totalPrice || order?.subtotalPrice || 0;
   let status = "pending";
 
-  for (let event = order.timeline.length - 1; event >= 0; event--) {
-    if (order.timeline[event].isComplete) {
-      status = order.timeline[event].status;
+  for (let event = order?.timeline?.length - 1; event >= 0; event--) {
+    if (order?.timeline?.[event]?.isComplete) {
+      status = order?.timeline?.[event]?.status;
       break;
     }
   }
 
-  const items = order.orderItems || [];
-  const lastUpdated = order.updatedAt
-    ? format(order.updatedAt, "MMM dd, yyyy")
+  const items = order?.orderItems || [];
+  const lastUpdated = order?.updatedAt
+    ? format(order?.updatedAt || new Date(), "MMM dd, yyyy")
     : "-";
-  const isPaid = order.isPaid;
-  const shippingAddress = order.shippingAddressData
-    ? `${order.shippingAddressData.city || ""}، ${
-        order.shippingAddressData.state || ""
-      }، ${order.shippingAddressData.street || ""}`
+  const isPaid = order?.isPaid;
+  const shippingAddress = order?.shippingAddressData
+    ? `${order?.shippingAddressData?.city || ""}، ${
+        order?.shippingAddressData?.state || ""
+      }، ${order?.shippingAddressData?.street || ""}`
     : "-";
   const profitPercent = useSelector(
-    (state) => state.system.system.profitPercent
+    (state) => state?.system?.system?.profitPercent
   );
   const profit = Math.round(total * profitPercent) / 100;
 
@@ -61,15 +63,15 @@ function ProductsOrdersListItem({ order }) {
           </span>
 
           <p className="text-xs font-medium text-gray-700">
-            {order.suppliers.length === 0
+            {order?.suppliers?.length === 0
               ? "0؟؟"
-              : order.suppliers.length === 1
-              ? order.suppliersData?.[0]?.name ?? "مورد واحد"
-              : order.suppliers.length === 2
+              : order?.suppliers?.length === 1
+              ? order?.suppliersData?.[0]?.name ?? "مورد واحد"
+              : order?.suppliers?.length === 2
               ? "موردان"
-              : order.suppliers.length <= 10
-              ? `${order.suppliers.length} موردين`
-              : `${order.suppliers.length} مورد`}
+              : order?.suppliers?.length <= 10
+              ? `${order?.suppliers?.length} موردين`
+              : `${order?.suppliers?.length} مورد`}
           </p>
           <p className="text-xs text-gray-500">مورد</p>
         </div>
@@ -80,7 +82,7 @@ function ProductsOrdersListItem({ order }) {
           </span>
 
           <p className="text-xs font-medium text-gray-700">
-            {order.kitchenData.name}
+            {order?.kitchenData?.name}
           </p>
           <p className="text-xs text-gray-500">مزكز إعاشة</p>
         </div>
@@ -130,14 +132,14 @@ function ProductsOrdersListItem({ order }) {
 
             <p
               className={`font-bold w-fit ml-2 text-xs px-2 py-1 rounded-full ${
-                getStatusInfo(status).color
+                getStatusInfo(status)?.color
               }`}
             >
               <FontAwesomeIcon
-                icon={getStatusInfo(status).icon}
+                icon={getStatusInfo(status)?.icon}
                 className="ml-1"
               />
-              {getStatusInfo(status).text}
+              {getStatusInfo(status)?.text}
             </p>
           </div>
 
@@ -153,7 +155,7 @@ function ProductsOrdersListItem({ order }) {
               عدد المنتجات
             </p>
             <p className="font-bold text-gray-800">
-              {items.reduce((sum, item) => sum + item.quantity, 0)}
+              {items?.reduce((sum, item) => sum + item?.quantity, 0)}
             </p>
           </div>
 
@@ -169,19 +171,19 @@ function ProductsOrdersListItem({ order }) {
         <div className="mb-6 grow">
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-sm font-semibold text-gray-700">
-              المنتجات المطلوبة ({items.length} منتج)
+              المنتجات المطلوبة ({items?.length} منتج)
             </h3>
             <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
               إجمالي الكمية:{" "}
-              {items.reduce((sum, item) => sum + item.quantity, 0)}
+              {items?.reduce((sum, item) => sum + item?.quantity, 0)}
             </span>
           </div>
 
           <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl p-4 border border-gray-200">
             <ul className="space-y-3">
-              {items.slice(0, 2).map((item, index) => (
+              {items?.slice(0, 2)?.map((item, index) => (
                 <li
-                  key={item._id || index}
+                  key={item?._id || index}
                   className="bg-white rounded-lg p-3 shadow-sm border border-gray-100 hover:shadow-md transition-all duration-200 group"
                 >
                   <div className="flex items-start gap-3">
@@ -189,8 +191,8 @@ function ProductsOrdersListItem({ order }) {
                     <div className="relative flex-shrink-0">
                       <div className="w-16 h-16 rounded-lg overflow-hidden border-2 border-gray-100 group-hover:border-primary-200 transition-colors duration-200">
                         <Image
-                          src={item.image.secure_url}
-                          alt={item.title}
+                          src={item?.image}
+                          alt={item?.title}
                           width={64}
                           height={64}
                           className="object-cover w-full h-full"
@@ -198,40 +200,40 @@ function ProductsOrdersListItem({ order }) {
                       </div>
                       {/* Quantity Badge */}
                       <div className="absolute -top-2 -right-2 bg-primary-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center shadow-md">
-                        {item.quantity}
+                        {item?.quantity}
                       </div>
                     </div>
 
                     {/* Content */}
                     <div className="flex-1 min-w-0">
                       <h4 className="font-medium text-gray-800 text-sm mb-1 line-clamp-2 group-hover:text-primary-600 transition-colors duration-200">
-                        {item.title}
+                        {item?.title}
                       </h4>
 
                       <div className="flex items-center justify-between flex-wrap text-xs text-gray-600">
                         <div className="flex items-center gap-2">
                           <span className="bg-blue-50 text-blue-700 px-2 py-1 rounded-full font-medium">
-                            {item.price} ر.س
+                            {item?.price} ر.س
                           </span>
                           <span className="text-gray-500">للمنتج</span>
                         </div>
 
                         <div className="text-right">
                           <div className="font-semibold text-gray-800">
-                            {(item.price * item.quantity).toFixed(2)} ر.س
+                            {(item?.price * item?.quantity)?.toFixed(2)} ر.س
                           </div>
                           <div className="text-gray-500">إجمالي</div>
                         </div>
                       </div>
 
                       {/* Note if exists */}
-                      {item.note && (
+                      {item?.note && (
                         <div className="mt-2 p-2 bg-yellow-50 border border-yellow-200 rounded-md">
                           <p className="text-xs text-yellow-800">
                             <span className="font-medium">
                               ملاحظة من المطبخ:
                             </span>{" "}
-                            {item.note}
+                            {item?.note}
                           </p>
                         </div>
                       )}
@@ -242,9 +244,9 @@ function ProductsOrdersListItem({ order }) {
             </ul>
 
             {/* Show more indicator */}
-            {items.length > 2 && (
+            {items?.length > 2 && (
               <div className="mt-4 mx-auto text-center w-fit bg-white px-4 py-2 rounded-full border border-gray-200 shadow-sm text-sm font-medium text-gray-700">
-                +{items.length - 2} منتجات إضافية
+                +{items?.length - 2} منتجات إضافية
               </div>
             )}
           </div>
@@ -256,7 +258,7 @@ function ProductsOrdersListItem({ order }) {
         <span>آخر تحديث: {lastUpdated}</span>
 
         <span className="flex items-center gap-2">
-          <Link href={`/admin/bills/product-order/${order.orderCode}`}>
+          <Link href={`/admin/bills/product-order/${order?.orderCode}`}>
             <Button>عرض التفاصيل</Button>
           </Link>
           <ViewInvoiceButton type="product" requestData={order} />

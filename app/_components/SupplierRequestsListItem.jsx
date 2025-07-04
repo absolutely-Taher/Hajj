@@ -21,7 +21,7 @@ import Tag from "./Tag";
 
 function SupplierRequestsListItem({ request }) {
   const statusInfo = getStatusInfo(request.status);
-  const orderData = request.orderData;
+  const orderData = request?.orderData;
   const kitchenData = orderData?.kitchenData;
   const addressData = orderData?.shippingAddressData;
 
@@ -33,22 +33,22 @@ function SupplierRequestsListItem({ request }) {
           <Tag label={`كود الطلب: ${orderData?.orderCode}`} />
 
           <span
-            className={`px-2 py-1 rounded-full text-xs inline-flex items-center gap-1 ${statusInfo.color}`}
+            className={`px-2 py-1 rounded-full text-xs inline-flex items-center gap-1 ${statusInfo?.color}`}
           >
-            <FontAwesomeIcon icon={statusInfo.icon} />
-            <span>{statusInfo.text}</span>
+            <FontAwesomeIcon icon={statusInfo?.icon} />
+            <span>{statusInfo?.text}</span>
           </span>
 
           {orderData?.isPaid !== undefined && (
             <span
               className={`px-2 py-1 rounded-full text-xs inline-flex items-center gap-1 ${
-                orderData.isPaid
+                orderData?.isPaid
                   ? "bg-green-100 text-green-700"
                   : "bg-red-100 text-red-700"
               }`}
             >
               <FontAwesomeIcon icon={faReceipt} />
-              <span>{orderData.isPaid ? "مدفوع" : "غير مدفوع"}</span>
+              <span>{orderData?.isPaid ? "مدفوع" : "غير مدفوع"}</span>
             </span>
           )}
         </div>
@@ -56,7 +56,8 @@ function SupplierRequestsListItem({ request }) {
         <div className="flex items-center gap-2 text-xs text-gray-500">
           <FontAwesomeIcon icon={faCalendarDay} className="text-primary-400" />
           <span>
-            تاريخ الطلب: {format(new Date(request.createdAt), "d MMM, yyyy")}
+            تاريخ الطلب:{" "}
+            {format(request?.createdAt || new Date(), "d MMM, yyyy")}
           </span>
         </div>
       </div>
@@ -124,7 +125,7 @@ function SupplierRequestsListItem({ request }) {
               القيمة الإجمالية
             </span>
             <span className="font-bold text-primary-600 text-lg">
-              {request.totalPrice.toLocaleString()} ر.س
+              {request?.totalPrice?.toLocaleString()} ر.س
             </span>
           </div>
 
@@ -138,7 +139,7 @@ function SupplierRequestsListItem({ request }) {
               عدد المنتجات
             </span>
             <span className="font-medium">
-              {request.orderItems?.length || 0} منتج
+              {request?.orderItems?.length || 0} منتج
             </span>
           </div>
 
@@ -173,7 +174,7 @@ function SupplierRequestsListItem({ request }) {
 
         {/* Action Button */}
         <div className="w-full lg:w-auto flex justify-end">
-          <Link href={`/supplier/requests/${request.orderId}`}>
+          <Link href={`/supplier/requests/${request?.orderId}`}>
             <Button type="regular" size="md" classes="whitespace-nowrap">
               <FontAwesomeIcon icon={faEye} />
               <span>عرض التفاصيل</span>
@@ -183,7 +184,7 @@ function SupplierRequestsListItem({ request }) {
       </div>
 
       {/* Order Items Preview */}
-      {request.orderItems && request.orderItems.length > 0 && (
+      {request?.orderItems && request?.orderItems?.length > 0 && (
         <div className="mt-4 pt-4 border-t border-gray-100">
           <div className="text-xs text-gray-500 mb-2 flex items-center gap-1">
             <FontAwesomeIcon icon={faBoxOpen} className="text-primary-400" />
@@ -191,14 +192,14 @@ function SupplierRequestsListItem({ request }) {
           </div>
 
           <div className="flex flex-wrap gap-3">
-            {request.orderItems.slice(0, 3).map((item) => (
+            {request?.orderItems?.slice(0, 3)?.map((item) => (
               <div
-                key={item._id}
+                key={item?._id}
                 className="flex items-center gap-2 bg-gray-50 rounded-lg p-2 border border-gray-100 min-w-[160px]"
               >
                 <Image
-                  src={item.image?.secure_url || "/default-image.svg"}
-                  alt={item.title}
+                  src={item?.image || "/default-image.svg"}
+                  alt={item?.title}
                   width={40}
                   height={40}
                   className="rounded border object-cover"
@@ -206,25 +207,25 @@ function SupplierRequestsListItem({ request }) {
 
                 <div className="flex flex-col">
                   <span className="font-medium text-secondary-800 text-sm">
-                    {item.title}
+                    {item?.title}
                   </span>
 
                   <span className="text-xs text-gray-500">
-                    {item.quantity} × {item.price} ر.س
+                    {item?.quantity} × {item?.price} ر.س
                   </span>
 
-                  {item.note && (
+                  {item?.note && (
                     <span className="text-xs text-gray-400">
-                      ملاحظة: {item.note}
+                      ملاحظة: {item?.note}
                     </span>
                   )}
                 </div>
               </div>
             ))}
 
-            {request.orderItems.length > 3 && (
+            {request?.orderItems?.length > 3 && (
               <span className="text-xs text-gray-400 self-center">
-                +{request.orderItems.length - 3} منتج آخر
+                +{request?.orderItems?.length - 3} منتج آخر
               </span>
             )}
           </div>
@@ -239,7 +240,7 @@ function SupplierRequestsListItem({ request }) {
             icon={faClockRotateLeft}
             className="text-primary-400"
           />
-          {format(new Date(orderData.updatedAt), "MMM d, yyyy - HH:mm")}
+          {format(orderData?.updatedAt || new Date(), "MMM d, yyyy - HH:mm")}
         </p>
       </div>
     </li>

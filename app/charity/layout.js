@@ -38,22 +38,22 @@ export default async function Layout({ children }) {
   const charity = await getUser();
   const surplus = await getAllSurplus();
   const addresses = await getAddresses();
-  const surplusOrder = await getOrders(charity.data._id);
+  const surplusOrder = await getOrders(charity?.data?._id);
 
   return (
     <ReduxProvider
       initialState={{
-        surplus: { surplus: surplus.data, error: null },
-        auth: { user: charity.data, error: null },
-        addresses: { addresses: addresses.data, error: null },
-        surplusOrder: { surplusOrder: surplusOrder.data, error: null },
+        surplus: { surplus: surplus?.data, error: null },
+        auth: { user: charity?.data, error: null },
+        addresses: { addresses: addresses?.data, error: null },
+        surplusOrder: { surplusOrder: surplusOrder?.data, error: null },
       }}
     >
       <HydrateCharityData
-        addresses={addresses.data}
+        addresses={addresses?.data}
         charity={charity}
-        surplus={surplus.data}
-        surplusOrder={surplusOrder.data}
+        surplus={surplus?.data}
+        surplusOrder={surplusOrder?.data}
       />
 
       <Sidebar links={links} />
