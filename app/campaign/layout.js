@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export default async function Layout({ children }) {
   const campaign = await getUser();
   const cart = await getCampaignCart();
-  const meals = await getMeals("?size=100");
+  const meals = await getMeals();
   const mealsData = meals.data.filter(
     (meal) => meal.isActive && !meal.isDeleted
   );

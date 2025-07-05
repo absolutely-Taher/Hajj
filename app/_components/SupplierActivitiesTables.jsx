@@ -11,9 +11,9 @@ import { useSelector } from "react-redux";
 import Button from "./Button";
 
 function SupplierActivitiesTables() {
-  const requests = useSelector((state) => state.requests.requests);
+  const requests = useSelector((state) => state.requests?.requests || []);
   const surplusRequests = useSelector(
-    (state) => state.surplusRequests.surplusRequests
+    (state) => state.surplusRequests?.surplusRequests || []
   );
 
   return (
@@ -49,7 +49,7 @@ function SupplierActivitiesTables() {
             <tbody className="bg-white divide-y divide-gray-200">
               {requests
                 ?.slice()
-                .sort((a, b) => a.updatedAt - b.updatedAt)
+                .sort((a, b) => new Date(a.updatedAt) - new Date(b.updatedAt))
                 .slice(0, 5)
                 .map((request, index) => (
                   <tr key={index} className="hover:bg-gray-50">
@@ -59,7 +59,9 @@ function SupplierActivitiesTables() {
                       </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 truncate max-w-20">
-                      <span className="truncate">{request.totalPrice}</span>
+                      <span className="truncate">
+                        {request.totalPrice || 0}
+                      </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span
@@ -79,7 +81,9 @@ function SupplierActivitiesTables() {
                       </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      {format(request.updatedAt, "MMM dd, yyyy")}
+                      {request.updatedAt
+                        ? format(new Date(request.updatedAt), "MMM dd, yyyy")
+                        : "-"}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                       <Link href={`supplier/requests/${request.id}`}>
@@ -140,7 +144,7 @@ function SupplierActivitiesTables() {
             <tbody className="bg-white divide-y divide-gray-200">
               {surplusRequests
                 ?.slice()
-                .sort((a, b) => a.updatedAt - b.updatedAt)
+                .sort((a, b) => new Date(a.updatedAt) - new Date(b.updatedAt))
                 .slice(0, 5)
                 .map((request, index) => (
                   <tr key={index} className="hover:bg-gray-50">
@@ -170,7 +174,9 @@ function SupplierActivitiesTables() {
                       </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      {format(request.updatedAt, "MMM dd, yyyy")}
+                      {request.updatedAt
+                        ? format(new Date(request.updatedAt), "MMM dd, yyyy")
+                        : "-"}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                       <Link href={`supplier/surplus-requests/${request.id}`}>

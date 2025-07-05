@@ -34,13 +34,13 @@ const renderCustomizedLabel = ({
 };
 
 function AdminUsersChart() {
-  const system = useSelector((state) => state.system.system);
+  const system = useSelector((state) => state.system?.system || {});
 
   const data = [
-    { name: "حملة", number: system.allCampaigns },
-    { name: "مركز إعاشة", number: system.allKitchens },
-    { name: "مورد", number: system.allSuppliers },
-    { name: "جمعية خيرية", number: system.allCharities },
+    { name: "حملة", number: system.allCampaigns || 0 },
+    { name: "مركز إعاشة", number: system.allKitchens || 0 },
+    { name: "مورد", number: system.allSuppliers || 0 },
+    { name: "جمعية خيرية", number: system.allCharities || 0 },
   ];
 
   return (
@@ -50,7 +50,7 @@ function AdminUsersChart() {
           <FontAwesomeIcon icon={faUsers} className="text-green-600 ml-2" />{" "}
           إجمالي عدد المستخدمين
         </h3>
-        <span className="">{system.allUsers} مستخدمين</span>
+        <span className="">{system.allUsers || 0} مستخدمين</span>
       </div>
 
       <ResponsiveContainer width="100%" maxHeight={300}>

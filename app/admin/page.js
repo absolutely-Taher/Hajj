@@ -9,12 +9,29 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import dynamic from "next/dynamic";
 import { useSelector } from "react-redux";
 import AdminOrdersChart from "../_components/AdminOrdersChart";
 import AdminRecentUsersRequestsTable from "../_components/AdminRecentUsersRequestsTable";
-import AdminSalesChart from "../_components/AdminSalesChart";
 import AdminUsersChart from "../_components/AdminUsersChart";
 import StatCard from "../_components/StatCard";
+// import AdminSalesChart from "../_components/AdminSalesChart";
+const AdminSalesChart = dynamic(
+  () => import("../_components/AdminSalesChart"),
+  {
+    loading: () => (
+      <section className="bg-white rounded-lg shadow p-6">
+        <div className="flex justify-between gap-4 mb-4 items-center">
+          <h3 className="text-lg font-semibold">مبيعات الطلبات والأرباح</h3>
+        </div>
+        <div className="h-[300px] flex items-center justify-center">
+          <div className="text-gray-500">جاري التحميل...</div>
+        </div>
+      </section>
+    ),
+    ssr: false, // Disable SSR for this component to prevent hydration issues
+  }
+);
 
 export default function Page() {
   const system = useSelector((state) => state.system.system);
@@ -132,7 +149,10 @@ export default function Page() {
         <div className="flex items-center gap-2 text-sm text-gray-600">
           <FontAwesomeIcon icon={faClock} className="text-gray-400" />
           <span>
-            آخر تحديث: {format(system.updatedAt, "MMM dd, yyyy | aa hh:mm")}
+            آخر تحديث:{" "}
+            {system?.updatedAt
+              ? format(new Date(system.updatedAt), "MMM dd, yyyy | aa hh:mm")
+              : "غير متوفر"}
           </span>
         </div>
       </header>

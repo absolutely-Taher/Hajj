@@ -3,6 +3,7 @@
 import { configureStore } from "@reduxjs/toolkit";
 import addressesReducer from "./slices/addressesSlice";
 import authReducer from "./slices/authSlice";
+import campaignFiltersAndSortersReducer from "./slices/campaignFiltersAndSortersSlice";
 import mealsCartReducer from "./slices/mealsCartSlice";
 import mealsOrderReducer from "./slices/mealsOrderSlice";
 import mealsReducer from "./slices/mealsSlice";
@@ -37,6 +38,8 @@ export function makeStore(preloadedState) {
       requests: requestsReducer,
       userRequests: userRequestsReducer,
       users: usersReducer,
+
+      campaignFiltersAndSorters: campaignFiltersAndSortersReducer,
     },
     preloadedState,
   });

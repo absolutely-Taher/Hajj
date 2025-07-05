@@ -7,7 +7,7 @@ import {
   isSameDay,
   subDays,
 } from "date-fns";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import Select from "react-select";
 import {
@@ -22,33 +22,64 @@ import {
 } from "recharts";
 
 function KitchenSalesPurchesesChart() {
+  const [numDays, setNumDays] = useState({ value: 7, label: "خلال أسبوع" });
+  const [data, setData] = useState([]);
+  const [isClient, setIsClient] = useState(false);
+
   const productsOrder = useSelector(
-    (state) => state.productsOrder.productsOrder
+    (state) => state.productsOrder?.productsOrder || []
   );
-  const mealsOrders = useSelector((state) => state.mealsOrder.mealsOrder);
+  const mealsOrders = useSelector(
+    (state) => state.mealsOrder?.mealsOrder || []
+  );
 
-  const [numDays, setNumDays] = useState({ value: 7, label: "خلال أسبوع" }); //
+  // Ensure we're on the client side
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
-  const allDates = eachDayOfInterval({
-    start: subDays(
-      new Date(),
-      numDays.value === "all"
-        ? differenceInDays(new Date(), new Date("2025-05-05"))
-        : numDays.value - 1
-    ),
-    end: new Date(),
-  });
-  const data = allDates.map((date, index) => {
-    return {
-      label: format(date, "MMM dd, yyyy"),
-      sales: mealsOrders
-        .filter((order) => isSameDay(date, order.createdAt))
-        .reduce((acc, cur) => acc + cur.totalPrice, 0),
-      purcheses: productsOrder
-        .filter((order) => isSameDay(date, order.createdAt))
-        .reduce((acc, cur) => acc + cur.totalPrice, 0),
-    };
-  });
+  // Calculate chart data when dependencies change
+  useEffect(() => {
+    if (!isClient) return;
+
+    const allDates = eachDayOfInterval({
+      start: subDays(
+        new Date(),
+        numDays.value === "all"
+          ? differenceInDays(new Date(), new Date("2025-05-05"))
+          : numDays.value - 1
+      ),
+      end: new Date(),
+    });
+
+    const chartData = allDates.map((date) => {
+      return {
+        label: format(date, "MMM dd, yyyy"),
+        sales: mealsOrders
+          .filter((order) => isSameDay(new Date(order.createdAt), date))
+          .reduce((acc, cur) => acc + (cur.totalPrice || 0), 0),
+        purcheses: productsOrder
+          .filter((order) => isSameDay(new Date(order.createdAt), date))
+          .reduce((acc, cur) => acc + (cur.totalPrice || 0), 0),
+      };
+    });
+
+    setData(chartData);
+  }, [isClient, numDays, mealsOrders, productsOrder]);
+
+  // Don't render until client-side
+  if (!isClient) {
+    return (
+      <section className="bg-white rounded-lg shadow p-6">
+        <div className="flex justify-between gap-4 mb-4 items-center">
+          <h3 className="text-lg font-semibold">المبيعات والمشتريات</h3>
+        </div>
+        <div className="h-[300px] flex items-center justify-center">
+          <div className="text-gray-500">جاري التحميل...</div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="bg-white rounded-lg shadow p-6">
@@ -105,8 +136,11 @@ function KitchenSalesPurchesesChart() {
             // label={{ value: 'UV', position: 'insideLeft', angle: -90 }}
           />
           <Tooltip
-            formatter={(value, name) => [`${value.toLocaleString()} ر.س`, name]}
-            labelFormatter={(label) => `الشهر: ${label}`}
+            formatter={(value, name) => [
+              `${Number(value).toLocaleString()} ر.س`,
+              name,
+            ]}
+            labelFormatter={(label) => `التاريخ: ${label}`}
           />
           <Legend />
           <Line

@@ -13,10 +13,8 @@ export const useSocket = () => {
   const [connectionError, setConnectionError] = useState(null);
 
   // Get token from Redux store (adjust selector based on your store structure)
-  const {
-    token,
-    user: { role },
-  } = useSelector((state) => state.auth);
+  const role = useSelector((state) => state?.auth?.user?.role ?? null);
+  const token = useSelector((state) => state?.auth.token ?? null);
 
   const isAuthenticated = Boolean(token);
 

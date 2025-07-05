@@ -13,15 +13,20 @@ import StatCard from "../_components/StatCard";
 
 export default function Page() {
   const productsOrder = useSelector(
-    (state) => state.productsOrder.productsOrder
+    (state) => state.productsOrder?.productsOrder || []
   );
-  const mealsOrders = useSelector((state) => state.mealsOrder.mealsOrder);
-  const meals = useSelector((state) => state.meals.meals);
-  const surplus = useSelector((state) => state.surplus.surplus);
+  const mealsOrders = useSelector(
+    (state) => state.mealsOrder?.mealsOrder || []
+  );
+  const meals = useSelector((state) => state.meals?.meals || []);
+  const surplus = useSelector((state) => state.surplus?.surplus || []);
 
-  const totalSales = mealsOrders.reduce((acc, cur) => acc + cur.totalPrice, 0);
+  const totalSales = mealsOrders.reduce(
+    (acc, cur) => acc + (cur.totalPrice || 0),
+    0
+  );
   const totalPurchases = productsOrder.reduce(
-    (acc, cur) => acc + cur.totalPrice,
+    (acc, cur) => acc + (cur.totalPrice || 0),
     0
   );
 

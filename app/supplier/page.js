@@ -11,11 +11,14 @@ import SupplierActivitiesTables from "../_components/SupplierActivitiesTables";
 import SupplierSalesPurchesesChart from "../_components/SupplierSalesPurchesesChart";
 
 export default function Page() {
-  const requests = useSelector((state) => state.requests.requests);
-  const products = useSelector((state) => state.products.products);
-  const surplus = useSelector((state) => state.surplus.surplus);
+  const requests = useSelector((state) => state.requests?.requests || []);
+  const products = useSelector((state) => state.products?.products || []);
+  const surplus = useSelector((state) => state.surplus?.surplus || []);
 
-  const totalSales = requests.reduce((acc, cur) => acc + cur.totalPrice, 0);
+  const totalSales = requests.reduce(
+    (acc, cur) => acc + (cur.totalPrice || 0),
+    0
+  );
   const totalProducts = products.length;
 
   const statCards = [

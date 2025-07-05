@@ -11,6 +11,7 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
 import Link from "next/link";
+import { useCountryList } from "../_lib/hooks/useCountryList";
 import Button from "./Button";
 import UpdateUserRequestButton from "./UpdateUserRequestButton";
 
@@ -115,7 +116,9 @@ function renderDocs(requestedData, currentData, role) {
   );
 }
 
-function renderFields(data, role, countryList) {
+function renderFields(data, role) {
+  const countryList = role === "Campaign" ? useCountryList() : null;
+
   const country =
     role === "Campaign"
       ? countryList?.find((country) => data?.country === country?.value)?.label

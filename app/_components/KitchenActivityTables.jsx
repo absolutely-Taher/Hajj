@@ -33,12 +33,14 @@ const statusMap = {
 };
 
 function KitchenActivityTables() {
-  const mealsRequests = useSelector((state) => state.mealsOrder.mealsOrder);
+  const mealsRequests = useSelector(
+    (state) => state.mealsOrder?.mealsOrder || []
+  );
   const surplusRequests = useSelector(
-    (state) => state.surplusRequests.surplusRequests
+    (state) => state.surplusRequests?.surplusRequests || []
   );
   const productsOrder = useSelector(
-    (state) => state.productsOrder.productsOrder
+    (state) => state.productsOrder?.productsOrder || []
   );
   console.log(productsOrder);
 
@@ -48,7 +50,7 @@ function KitchenActivityTables() {
         <header className="flex justify-between items-center mb-4">
           <h3 className="text-lg font-semibold">آخر المشتريات</h3>
           <span className="text-sm text-gray-500">
-            {productsOrder?.orderItems?.length || 0} طلب إجمالي
+            {productsOrder?.length || 0} طلب إجمالي
           </span>
         </header>
 
@@ -75,18 +77,20 @@ function KitchenActivityTables() {
             <tbody className="bg-white divide-y divide-gray-200">
               {productsOrder
                 ?.slice()
-                .sort((a, b) => a.updatedAt - b.updatedAt)
+                .sort((a, b) => new Date(a.updatedAt) - new Date(b.updatedAt))
                 .slice(0, 5)
                 .map((order, index) => {
                   let status = "pending";
-                  for (
-                    let event = order.timeline.length - 1;
-                    event >= 0;
-                    event--
-                  ) {
-                    if (order.timeline[event].isComplete) {
-                      status = order.timeline[event].status;
-                      break;
+                  if (order.timeline && order.timeline.length > 0) {
+                    for (
+                      let event = order.timeline.length - 1;
+                      event >= 0;
+                      event--
+                    ) {
+                      if (order.timeline[event].isComplete) {
+                        status = order.timeline[event].status;
+                        break;
+                      }
                     }
                   }
 
@@ -100,7 +104,9 @@ function KitchenActivityTables() {
                         <span className="truncate">{order?.orderCode}</span>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 truncate max-w-20">
-                        <span className="truncate">{order.totalPrice}</span>
+                        <span className="truncate">
+                          {order.totalPrice || 0}
+                        </span>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap flex flex-col gap-1">
                         <span
@@ -117,7 +123,9 @@ function KitchenActivityTables() {
                         </span>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                        {format(order.updatedAt, "MMM dd, yyyy")}
+                        {order.updatedAt
+                          ? format(new Date(order.updatedAt), "MMM dd, yyyy")
+                          : "-"}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                         <Link href={`kitchen/orders/${order.orderCode}`}>
@@ -179,11 +187,13 @@ function KitchenActivityTables() {
             <tbody className="bg-white divide-y divide-gray-200">
               {mealsRequests
                 ?.slice()
-                .sort((a, b) => a.updatedAt - b.updatedAt)
+                .sort((a, b) => new Date(a.updatedAt) - new Date(b.updatedAt))
                 .slice(0, 5)
                 .map((request, index) => {
                   const status =
-                    request.timeline[request.timeline.length - 1].status;
+                    request.timeline && request.timeline.length > 0
+                      ? request.timeline[request.timeline.length - 1].status
+                      : "pending";
 
                   return (
                     <tr key={index} className="hover:bg-gray-50">
@@ -193,7 +203,9 @@ function KitchenActivityTables() {
                         </span>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 truncate max-w-20">
-                        <span className="truncate">{request.totalPrice}</span>
+                        <span className="truncate">
+                          {request.totalPrice || 0}
+                        </span>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <span
@@ -205,7 +217,9 @@ function KitchenActivityTables() {
                         </span>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                        {format(request.updatedAt, "MMM dd, yyyy")}
+                        {request.updatedAt
+                          ? format(new Date(request.updatedAt), "MMM dd, yyyy")
+                          : "-"}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                         <Link href={`kitchen/requests/${request.orderCode}`}>
@@ -267,11 +281,13 @@ function KitchenActivityTables() {
             <tbody className="bg-white divide-y divide-gray-200">
               {surplusRequests
                 ?.slice()
-                .sort((a, b) => a.updatedAt - b.updatedAt)
+                .sort((a, b) => new Date(a.updatedAt) - new Date(b.updatedAt))
                 .slice(0, 5)
                 .map((request, index) => {
                   const status =
-                    request.timeline[request.timeline.length - 1].status;
+                    request.timeline && request.timeline.length > 0
+                      ? request.timeline[request.timeline.length - 1].status
+                      : "pending";
 
                   return (
                     <tr key={index} className="hover:bg-gray-50">
@@ -301,7 +317,9 @@ function KitchenActivityTables() {
                         </span>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                        {format(request.updatedAt, "MMM dd, yyyy")}
+                        {request.updatedAt
+                          ? format(new Date(request.updatedAt), "MMM dd, yyyy")
+                          : "-"}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                         <Link href={`kitchen/surplus-requests/${request.id}`}>

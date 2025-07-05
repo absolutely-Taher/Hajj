@@ -1,26 +1,32 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { Suspense, useMemo } from "react";
 import { useSelector } from "react-redux";
 import CampaignFilterAndSorters from "../_components/CampaignFilterAndSorters";
 import CampaignSearchFilter from "../_components/CampaignSearchFilter";
 import MealsList from "../_components/MealsList";
 import Pagination from "../_components/Pagination";
+import Spinner from "../_components/Spinner";
 
 export default function Page() {
-  const [openFilter, setOpenFilter] = useState(false);
   const MEALS_PER_PAGE = 9;
 
-  const meals = useSelector((state) => state.meals.meals);
+  const meals = useSelector((state) => state.meals?.meals || []);
   const searchParams = useSearchParams();
+
+  const mealTypesSet = new Set();
+
+  meals.forEach((meal) => {
+    meal.tags.forEach((tag) => mealTypesSet.add(tag));
+  });
 
   // Get filter parameters from URL
   const searchTerm = searchParams.get("search") || "";
   const minPriceFilter = searchParams.get("minPrice");
   const maxPriceFilter = searchParams.get("maxPrice");
   const sortBy = searchParams.get("sortBy");
-  const dietType = searchParams.get("dietType");
+  const mealType = searchParams.get("mealType");
 
   const page = searchParams.get("page");
   const currentPage = Number(page) || 1;
@@ -60,10 +66,8 @@ export default function Page() {
       );
     }
     // Apply diet type filter (placeholder - would need meal tags/diet info)
-    if (dietType && dietType !== "all") {
-      // This would filter based on meal tags or diet information
-      // For now, we'll skip this filter as the meal data doesn't include diet info
-      // result = result.filter(meal => meal.tags?.includes(dietType));
+    if (mealType && mealType !== "all") {
+      result = result.filter((meal) => meal.tags?.includes(mealType));
     }
     // Apply sorting
     if (sortBy) {
@@ -100,8 +104,9 @@ export default function Page() {
           break;
       }
     }
+
     return result;
-  }, [meals, searchTerm, minPriceFilter, maxPriceFilter, sortBy, dietType]);
+  }, [meals, searchTerm, minPriceFilter, maxPriceFilter, sortBy, mealType]);
 
   // Calculate pagination
   const totalPages = Math.ceil(filteredMeals.length / MEALS_PER_PAGE);
@@ -109,29 +114,17 @@ export default function Page() {
   const endIndex = startIndex + MEALS_PER_PAGE;
   const currentMeals = filteredMeals.slice(startIndex, endIndex);
 
-  // Reset to first page when filters change (except page param)
-  // useEffect(() => {
-  //   // Don't reset page if only page param changes
-  //   // Only reset if filters/search change
-  //   // This is now handled by the URL, so no need to reset local state
-  // }, [searchTerm, minPriceFilter, maxPriceFilter, sortBy, dietType]);
-
   return (
     <div className="flex flex-col gap-6 md:flex-row">
       {/* Filters */}
       <CampaignFilterAndSorters
-        openFilter={openFilter}
-        setOpenFilter={setOpenFilter}
         priceRange={priceRange}
+        mealTypes={mealTypesSet}
       />
 
+      {/* Search Section */}
       <main className="flex-1">
-        {/* Search Section */}
-        <CampaignSearchFilter
-          openFilter={openFilter}
-          setOpenFilter={setOpenFilter}
-        />
-
+        <CampaignSearchFilter />
         {/* Results Header */}
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-bold text-secondary-800">
@@ -144,18 +137,9 @@ export default function Page() {
         </div>
 
         {/* Meals Grid */}
-        {filteredMeals.length === 0 ? (
-          <div className="col-span-full flex flex-col items-center justify-center py-16">
-            <span className="text-lg text-secondary-800 font-semibold mb-2">
-              لا توجد وجبات مطابقة للبحث أو الفلاتر
-            </span>
-            <span className="text-gray-400">
-              جرّب تغيير معايير البحث أو الفلاتر
-            </span>
-          </div>
-        ) : (
+        <Suspense fallback={<Spinner />}>
           <MealsList meals={currentMeals} />
-        )}
+        </Suspense>
 
         {/* Pagination */}
         <Pagination

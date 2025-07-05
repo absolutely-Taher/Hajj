@@ -34,12 +34,12 @@ const renderCustomizedLabel = ({
 };
 
 function AdminOrdersChart() {
-  const system = useSelector((state) => state.system.system);
+  const system = useSelector((state) => state.system?.system || {});
 
   const data = [
-    { name: "طلبات المنتجات", number: system.allProductOrders },
-    { name: "طلبات الوجبات", number: system.allMealOrders },
-    { name: "طلبات الفائض", number: system.allSurplusOrders },
+    { name: "طلبات المنتجات", number: system.allProductOrders || 0 },
+    { name: "طلبات الوجبات", number: system.allMealOrders || 0 },
+    { name: "طلبات الفائض", number: system.allSurplusOrders || 0 },
   ];
 
   return (
@@ -49,7 +49,7 @@ function AdminOrdersChart() {
           <FontAwesomeIcon icon={faBox} className="text-green-600 ml-2" />{" "}
           إجمالي الطلبات
         </h3>
-        <span className="">{system.allOrders} طلبات</span>
+        <span className="">{system.allOrders || 0} طلبات</span>
       </div>
 
       <ResponsiveContainer width="100%" maxHeight={300}>
