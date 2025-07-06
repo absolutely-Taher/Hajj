@@ -40,7 +40,7 @@ function PayButton({ orderType, orderID }) {
       formState.message = "";
       formState.error = "";
     },
-    [message, error, formState, redirectURL]
+    [message, error, formState, redirectURL, router]
   );
 
   return (

@@ -3,7 +3,13 @@
 import { faPenToSquare } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
-import { useActionState, useCallback, useEffect, useState } from "react";
+import {
+  useActionState,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { updateUserInfoAction } from "../_lib/actions/auth-action";
@@ -11,7 +17,10 @@ import Button from "./Button";
 import Input from "./Input";
 
 export default function UserProfile() {
-  const user = useSelector((state) => state.auth.user) ?? {};
+  const userData = useSelector((state) => state.auth.user);
+
+  // Create a stable user object that only changes when actual data changes
+  const user = useMemo(() => userData ?? {}, [userData]);
 
   const [isClient, setIsClient] = useState(false);
 
@@ -35,38 +44,53 @@ export default function UserProfile() {
 
   const { error, message } = formState;
 
+  // Memoize user data for stable useCallback dependencies
+  const memoizedUser = useMemo(
+    () => ({
+      name: user?.name,
+      phone: user?.phone,
+      address: user?.address,
+      email: user?.email,
+      role: user?.role,
+      status: user?.status,
+      createdAt: user?.createdAt,
+      updatedAt: user?.updatedAt,
+    }),
+    [user]
+  );
+
   useEffect(
     function () {
       setIsClient(true);
 
       setDateJoined(
-        format(new Date(user?.createdAt || Date.now()), "MMM d, yyyy")
+        format(new Date(memoizedUser?.createdAt || Date.now()), "MMM d, yyyy")
       );
       setDateUpdated(
-        format(new Date(user?.updatedAt || Date.now()), "MMM d, yyyy")
+        format(new Date(memoizedUser?.updatedAt || Date.now()), "MMM d, yyyy")
       );
     },
-    [user?.createdAt, user?.updatedAt]
+    [memoizedUser?.createdAt, memoizedUser?.updatedAt]
   );
 
   const handleCancel = useCallback(
     function () {
       setIsEditing(false);
 
-      setName(user?.name);
-      setPhone(user?.phone);
-      setAddress(user?.address);
+      setName(memoizedUser?.name);
+      setPhone(memoizedUser?.phone);
+      setAddress(memoizedUser?.address);
     },
-    [setIsEditing, setPhone, setAddress, user]
+    [setIsEditing, setPhone, setAddress, memoizedUser]
   );
 
   function onSubmit(formData) {
     formData.delete("email");
 
-    formData.append("role", user?.role?.toLowerCase());
+    formData.append("role", memoizedUser?.role?.toLowerCase());
     formData.append("address", address);
 
-    if (user?.status === "pending") {
+    if (memoizedUser?.status === "pending") {
       toast.warn("لم يتم الموافقة علي الحساب بعد!");
       handleCancel();
     } else formAction(formData);
@@ -162,7 +186,7 @@ export default function UserProfile() {
             autoComplete="email"
             label="البريد الإلكتروني"
             placeholder="البريد الإلكتروني"
-            value={user?.email}
+            value={memoizedUser?.email}
             disabledNoStyle
             classes={`font-medium px-[0px] py-[0px] border-[0px] cursor-text rounded-none`}
           />
@@ -185,25 +209,26 @@ export default function UserProfile() {
             }`}
           />
 
-          {user?.role !== "Campaign" && user.role !== "Admin" && (
-            <Input
-              name="address"
-              id="address"
-              label="العنوان"
-              placeholder="العنوان"
-              autoComplete="address"
-              value={address}
-              onChange={(e) => setAddress(e.target.value)}
-              error={error?.address?.errors[0]}
-              disabled={isPending}
-              disabledNoStyle={!isEditing}
-              classes={`font-medium ${
-                isEditing
-                  ? ""
-                  : "px-[0px] py-[0px] border-[0px] cursor-text rounded-none"
-              }`}
-            />
-          )}
+          {memoizedUser?.role !== "Campaign" &&
+            memoizedUser?.role !== "Admin" && (
+              <Input
+                name="address"
+                id="address"
+                label="العنوان"
+                placeholder="العنوان"
+                autoComplete="address"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                error={error?.address?.errors[0]}
+                disabled={isPending}
+                disabledNoStyle={!isEditing}
+                classes={`font-medium ${
+                  isEditing
+                    ? ""
+                    : "px-[0px] py-[0px] border-[0px] cursor-text rounded-none"
+                }`}
+              />
+            )}
         </div>
       </form>
 
@@ -225,18 +250,18 @@ export default function UserProfile() {
             <span
               className={`font-medium py-1 px-2 rounded-full w-fit ${
                 isClient
-                  ? user?.status === "approved"
+                  ? memoizedUser?.status === "approved"
                     ? "bg-green-100 text-green-600"
-                    : user?.status === "pending"
+                    : memoizedUser?.status === "pending"
                     ? "bg-yellow-100 text-yellow-600"
                     : "bg-red-100 text-red-600"
                   : "bg-gray-100 text-gray-600"
               }`}
             >
               {isClient
-                ? user?.status === "approved"
+                ? memoizedUser?.status === "approved"
                   ? "مفعل"
-                  : user?.status === "pending"
+                  : memoizedUser?.status === "pending"
                   ? "جاري المعاينة"
                   : "غير مفعل"
                 : "جاري التحميل ..."}

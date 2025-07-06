@@ -5,7 +5,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useCountryList } from "../_lib/hooks/useCountryList";
 
 export default function DataSection({ title, data, role, highlightData = {} }) {
-  const countryList = role === "Campaign" ? useCountryList() : null;
+  const countryList = useCountryList();
 
   const country =
     role === "Campaign"

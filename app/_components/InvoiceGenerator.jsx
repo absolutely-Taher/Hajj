@@ -130,6 +130,7 @@ function InvoicePDF({ type, requestData }) {
                 marginTop: "-15px",
                 marginLeft: "10px",
               }}
+              alt="سفراء الإعاشة شعار"
             />
             <Text>سفراء الإعاشة</Text>
           </View>

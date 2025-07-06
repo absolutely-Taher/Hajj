@@ -3,8 +3,6 @@
 import {
   faEnvelope,
   faEye,
-  faFilePdf,
-  faImage,
   faPhone,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
@@ -17,15 +15,11 @@ import UpdateUserRequestButton from "./UpdateUserRequestButton";
 
 function UserField({ label, value, icon }) {
   return (
-    <div className="flex items-center gap-2 min-w-0">
-      <span className="flex items-center justify-center h-10 w-10 rounded-full bg-primary-400 text-white">
-        <FontAwesomeIcon icon={icon} />
-      </span>
-      <div className="flex flex-col min-w-0">
-        <span className="text-sm text-gray-500 mb-0.5">{label}</span>
-        <span className="text-base font-medium text-gray-700 truncate">
-          {value || "-"}
-        </span>
+    <div className="flex items-center gap-2 p-3 bg-gray-50 rounded-lg">
+      <FontAwesomeIcon icon={icon} className="text-gray-400" />
+      <div>
+        <div className="text-sm text-gray-500">{label}</div>
+        <div className="font-medium text-gray-800">{value || "-"}</div>
       </div>
     </div>
   );
@@ -35,26 +29,23 @@ function DocLink({ doc, label }) {
   if (!doc) return null;
   const url = doc?.file || doc?.image;
   if (!url) return null;
-  const isPdf = url.endsWith(".pdf");
+
   return (
     <a
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-2 px-3 py-1 rounded bg-gray-100 hover:bg-gray-200 text-sm text-gray-700 border border-gray-200"
+      className="inline-flex items-center gap-2 px-3 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-md text-sm transition-colors"
     >
-      <FontAwesomeIcon
-        icon={isPdf ? faFilePdf : faImage}
-        className="text-primary-400"
-      />
+      <FontAwesomeIcon icon={faUser} className="text-blue-500" />
       <span>{label}</span>
     </a>
   );
 }
 
 function renderDocs(requestedData, currentData, role) {
-  // Show all relevant docs for the user type
   const docs = [];
+
   if (role === "Campaign") {
     docs.push(
       <DocLink
@@ -116,9 +107,7 @@ function renderDocs(requestedData, currentData, role) {
   );
 }
 
-function renderFields(data, role) {
-  const countryList = role === "Campaign" ? useCountryList() : null;
-
+function renderFields(data, role, countryList) {
   const country =
     role === "Campaign"
       ? countryList?.find((country) => data?.country === country?.value)?.label
@@ -151,7 +140,9 @@ function renderFields(data, role) {
   );
 }
 
-function NewUserListItem({ user, countryList }) {
+function NewUserListItem({ user }) {
+  const countryList = useCountryList();
+
   const {
     status,
     type,
@@ -215,7 +206,7 @@ function NewUserListItem({ user, countryList }) {
               <h3 className="text-base font-semibold text-gray-700 mb-2">
                 البيانات الحالية
               </h3>
-              {renderFields(currentData, role)}
+              {renderFields(currentData, role, countryList)}
               {renderDocs(null, currentData, role)}
             </section>
 
@@ -232,7 +223,7 @@ function NewUserListItem({ user, countryList }) {
           </div>
         ) : (
           <section aria-label="بيانات المستخدم الجديد" className="mb-4">
-            {renderFields(requestedData, role)}
+            {renderFields(requestedData, role, countryList)}
             {renderDocs(requestedData, null, role)}
           </section>
         )}

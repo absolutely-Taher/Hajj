@@ -194,7 +194,7 @@ export const useSocket = () => {
 
     // Cleanup on unmount or dependency change
     return cleanup;
-  }, [isAuthenticated, token, cleanup]);
+  }, [isAuthenticated, token, cleanup, role]);
 
   // Socket methods with connection checks
   const emit = useCallback(
