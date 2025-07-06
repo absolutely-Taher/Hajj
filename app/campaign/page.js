@@ -15,12 +15,6 @@ export default function Page() {
   const meals = useSelector((state) => state.meals?.meals || []);
   const searchParams = useSearchParams();
 
-  const mealTypesSet = new Set();
-
-  meals.forEach((meal) => {
-    meal.tags.forEach((tag) => mealTypesSet.add(tag));
-  });
-
   // Get filter parameters from URL
   const searchTerm = searchParams.get("search") || "";
   const minPriceFilter = searchParams.get("minPrice");
@@ -117,10 +111,7 @@ export default function Page() {
   return (
     <div className="flex flex-col gap-6 md:flex-row">
       {/* Filters */}
-      <CampaignFilterAndSorters
-        priceRange={priceRange}
-        mealTypes={mealTypesSet}
-      />
+      <CampaignFilterAndSorters priceRange={priceRange} />
 
       {/* Search Section */}
       <main className="flex-1">

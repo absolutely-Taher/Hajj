@@ -6,7 +6,6 @@ import {
   faCoins,
   faFilter,
   faSearch,
-  faStar,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -194,11 +193,11 @@ function FiltersAndSoretrs({
 
             {openFilterMenu === "category" && (
               <div
-                className="absolute top-full right-0 mt-1 z-30 bg-white shadow-md rounded-lg p-3 min-w-48 border border-gray-200"
+                className="absolute top-full right-0 mt-1 z-30 bg-white shadow-md max-h-60 overflow-y-auto rounded-lg p-3 min-w-48 border border-gray-200"
                 role="menu"
               >
                 {categories.map((cat) => (
-                  <div key={cat.value} className="flex items-center">
+                  <ul key={cat.value} className="flex items-center">
                     <button
                       onClick={() => handleCategoryFilterChange(cat.value)}
                       className={`flex items-center gap-2 cursor-pointer text-sm py-1 px-2 rounded-md w-full text-right ${
@@ -221,7 +220,7 @@ function FiltersAndSoretrs({
                       </span>
                       {cat.value === "all" ? "جميع الفئات" : cat.label}
                     </button>
-                  </div>
+                  </ul>
                 ))}
               </div>
             )}
@@ -287,7 +286,7 @@ function FiltersAndSoretrs({
         )}
 
         {/* Rating Filter */}
-        {ratings && (
+        {/* {ratings && (
           <div className="relative">
             <button
               onClick={() => toggleFilterMenu("rating")}
@@ -340,7 +339,7 @@ function FiltersAndSoretrs({
               </div>
             )}
           </div>
-        )}
+        )} */}
 
         {/* Price Range Filter */}
         {price && (

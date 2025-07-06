@@ -3,10 +3,18 @@
 import Select from "react-select";
 import { useCountryList } from "../_lib/hooks/useCountryList";
 
-export default function CountryDropdownInput({ value, onChange, error }) {
+export default function CountryDropdownInput({
+  disabled,
+  value,
+  onChange,
+  error,
+}) {
   const countryList = useCountryList();
-  const selectedOption = countryList.find((opt) => opt.value === value);
-  console.log(value.label);
+
+  // Handle the value prop correctly - it can be either a country object or null
+  const selectedOption = value
+    ? countryList.find((opt) => opt.value === value.value)
+    : null;
 
   return (
     <div className="w-full my-4">
@@ -16,9 +24,9 @@ export default function CountryDropdownInput({ value, onChange, error }) {
       <Select
         inputId="country"
         name="country"
+        isDisabled={disabled}
         options={countryList}
         value={selectedOption}
-        defaultValue={value}
         onChange={(option) => onChange(option)}
         classNamePrefix="react-select"
         placeholder="برجاء اختيار الدولة"

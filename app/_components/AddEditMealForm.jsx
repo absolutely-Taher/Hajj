@@ -1,14 +1,15 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
+import Select from "react-select";
 import { toast } from "react-toastify";
 import { addMealAction, editMealAction } from "../_lib/actions/meals-action";
+import { MEALS_TAGS } from "../_lib/utils/constants";
 import Button from "./Button";
 import FilePicker from "./FilePicker";
 import ImageThumbnails from "./ImageThumbnails";
 import Input from "./Input";
 import Spinner from "./Spinner";
-import Tag from "./Tag";
 import TextArea from "./TextArea";
 
 function AddEditMealForm({ onSubmit, meal = null }) {
@@ -17,8 +18,17 @@ function AddEditMealForm({ onSubmit, meal = null }) {
   const [deletedImages, setDeletedImages] = useState([]);
   const [newImages, setNewImages] = useState([]);
   const [oldImages, setOldImages] = useState(isEditSession ? meal.images : []);
-  const [tags, setTags] = useState(isEditSession ? meal.tags : []);
-  const [tagInput, setTagInput] = useState("");
+  const [selectedTags, setSelectedTags] = useState(
+    isEditSession
+      ? meal.tags.map(
+          (tag) =>
+            MEALS_TAGS.find((option) => option.value === tag) || {
+              value: tag,
+              label: tag,
+            }
+        )
+      : []
+  );
 
   const images = [...oldImages, ...newImages];
 
@@ -49,17 +59,6 @@ function AddEditMealForm({ onSubmit, meal = null }) {
   }, [message, onSubmit]);
 
   const handleSubmit = (formState) => {
-    const activeEl = document.activeElement;
-
-    if (activeEl?.name === "tag") {
-      if (tagInput === "") return;
-
-      setTags((prev) => [...prev, tagInput]);
-      setTagInput("");
-
-      return;
-    }
-
     formState.delete("images");
 
     newImages.forEach((image) => {
@@ -77,8 +76,10 @@ function AddEditMealForm({ onSubmit, meal = null }) {
 
       formState.append("slug", meal.slug);
     }
-    tags.forEach((tag) => {
-      formState.append("tags", tag);
+
+    // Convert selected tags to string values for form submission
+    selectedTags.forEach((tag) => {
+      formState.append("tags", tag.value);
     });
 
     formAction(formState);
@@ -167,39 +168,94 @@ function AddEditMealForm({ onSubmit, meal = null }) {
           />
         </div>
 
-        <div className="flex items-center  flex-wrap border-1 border-gray-300 rounded-md">
-          <ul className="flex flex-wrap">
-            {tags.map((tag, index) => (
-              <li key={index} className="mr-1">
-                <Tag
-                  className="mt-2"
-                  onDelete={() =>
-                    setTags((pre) => [...pre.filter((tg) => tag !== tg)])
-                  }
-                  label={tag}
-                />
-              </li>
-            ))}
-          </ul>
-          <input
-            name="tag"
-            onKeyDown={(e) => {
-              if (
-                e.key !== "Enter" ||
-                e.target.name !== "tag" ||
-                tagInput === ""
-              )
-                return;
-
-              e.preventDefault();
-              setTags((pre) => [...pre, tagInput]);
-              setTagInput("");
+        {/* Tags Multiple Select */}
+        <div className="w-full">
+          <label htmlFor="tags" className="block mb-1 text-sm text-gray-700">
+            أصناف الوجبة
+          </label>
+          <Select
+            inputId="tags"
+            name="tags"
+            isMulti
+            options={MEALS_TAGS}
+            value={selectedTags}
+            onChange={(selectedOptions) =>
+              setSelectedTags(selectedOptions || [])
+            }
+            classNamePrefix="react-select"
+            placeholder="اختر أصناف الوجبة..."
+            isSearchable
+            isDisabled={isPending}
+            styles={{
+              control: (base, state) => ({
+                ...base,
+                borderColor: error?.tags?.errors?.[0] ? "#f87171" : "#d1d5db",
+                boxShadow: state.isFocused ? "0 0 0 2px #2563eb" : undefined,
+                borderRadius: "0.5rem",
+                minHeight: "48px",
+                fontSize: "1rem",
+                direction: "rtl",
+                backgroundColor: "#fff",
+              }),
+              multiValue: (base) => ({
+                ...base,
+                backgroundColor: "#f3f4f6",
+                borderRadius: "0.375rem",
+                padding: "2px",
+              }),
+              multiValueLabel: (base) => ({
+                ...base,
+                color: "#374151",
+                fontSize: "0.875rem",
+                fontWeight: "500",
+              }),
+              multiValueRemove: (base) => ({
+                ...base,
+                color: "#6b7280",
+                ":hover": {
+                  backgroundColor: "#fef2f2",
+                  color: "#dc2626",
+                },
+              }),
+              option: (base, state) => ({
+                ...base,
+                backgroundColor: state.isSelected
+                  ? "#2563eb"
+                  : state.isFocused
+                  ? "#f3f4f6"
+                  : "#fff",
+                color: state.isSelected ? "#fff" : "#374151",
+                ":active": {
+                  backgroundColor: "#2563eb",
+                },
+              }),
+              menu: (base) => ({
+                ...base,
+                borderRadius: "0.5rem",
+                boxShadow:
+                  "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)",
+              }),
             }}
-            placeholder="أضف صنف للوجبة"
-            value={tagInput}
-            onChange={(e) => setTagInput(e.target.value)}
-            className="basis-full min-w-16 grow p-2 focus:outline-none"
+            theme={(theme) => ({
+              ...theme,
+              borderRadius: 8,
+              colors: {
+                ...theme.colors,
+                primary25: "#f3f4f6",
+                primary: "#2563eb",
+                danger: "#f87171",
+                neutral0: "#fff",
+                neutral20: "#d1d5db",
+                neutral30: "#9ca3af",
+                neutral50: "#6b7280",
+                neutral80: "#374151",
+              },
+            })}
+            aria-invalid={!!error?.tags?.errors?.[0]}
           />
+          {error?.tags?.errors?.[0] && (
+            <p className="text-sm mt-1 text-red-500">{error.tags.errors[0]}</p>
+          )}
         </div>
 
         {/* Images */}

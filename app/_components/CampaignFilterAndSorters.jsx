@@ -12,13 +12,10 @@ import { useQueryState } from "nuqs";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { closeFilters } from "../_lib/_store/slices/campaignFiltersAndSortersSlice";
+import { MEALS_TAGS } from "../_lib/utils/constants";
 import Button from "./Button";
 
-function CampaignFilterAndSorters({
-  priceRange,
-  mealTypes,
-  isFiltering = false,
-}) {
+function CampaignFilterAndSorters({ priceRange }) {
   const [localFilters, setLocalFilters] = useState({
     minPrice: priceRange?.min || 0,
     maxPrice: priceRange?.max || 1000,
@@ -112,8 +109,7 @@ function CampaignFilterAndSorters({
     { value: "date-asc", label: "الأقدم أولاً" },
   ];
 
-  // console.log(mealTypes);
-  const tags = [...mealTypes];
+  const tags = MEALS_TAGS.map((tag) => tag.label);
 
   return (
     <aside
@@ -130,11 +126,6 @@ function CampaignFilterAndSorters({
         >
           <FontAwesomeIcon icon={faFilter} />
           فلترة حسب
-          {isFiltering && (
-            <span className="text-xs text-gray-500 animate-pulse">
-              (جاري التطبيق...)
-            </span>
-          )}
         </h2>
 
         <button
@@ -168,7 +159,6 @@ function CampaignFilterAndSorters({
             aria-valuemax={Math.ceil(priceRange?.max) || 1000}
             aria-valuenow={localFilters.maxPrice}
             aria-label="أقصى سعر"
-            disabled={isFiltering}
           />
 
           <div className="flex mt-3 gap-3">
@@ -184,7 +174,6 @@ function CampaignFilterAndSorters({
                 }
                 className="w-full border border-gray-300 rounded-lg py-2 px-3 text-center disabled:opacity-50"
                 aria-label="السعر الأدنى"
-                disabled={isFiltering}
               />
               <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
                 ر.س
@@ -203,7 +192,6 @@ function CampaignFilterAndSorters({
                 }
                 className="w-full border border-gray-300 rounded-lg py-2 px-3 text-center disabled:opacity-50"
                 aria-label="السعر الأعلى"
-                disabled={isFiltering}
               />
               <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
                 ر.س
@@ -231,9 +219,7 @@ function CampaignFilterAndSorters({
           {sortOptions.map((option) => (
             <label
               key={option.value}
-              className={`flex items-center gap-2 cursor-pointer ${
-                isFiltering ? "opacity-50 pointer-events-none" : ""
-              }`}
+              className={`flex items-center gap-2 cursor-pointer`}
             >
               <input
                 type="radio"
@@ -243,7 +229,6 @@ function CampaignFilterAndSorters({
                 onChange={() => handleSortChange(option.value)}
                 className="text-primary-500 focus:ring-primary-500"
                 aria-checked={localFilters.sortBy === option.value}
-                disabled={isFiltering}
               />
               <span className="text-sm">{option.label}</span>
             </label>
@@ -273,11 +258,10 @@ function CampaignFilterAndSorters({
                 localFilters.mealType === type
                   ? "bg-primary-500 text-white"
                   : "bg-primary-50 text-primary-500 hover:bg-primary-100"
-              } ${isFiltering ? "opacity-50 pointer-events-none" : ""}`}
+              }`}
               aria-pressed={localFilters.mealType === type}
               onClick={() => handleDietChange(type)}
               type="button"
-              disabled={isFiltering}
             >
               {type}
             </button>
@@ -289,33 +273,18 @@ function CampaignFilterAndSorters({
       <div className="space-y-3">
         <Button
           type="custom"
-          classes={`w-full ${
-            isFiltering
-              ? "bg-gray-400 cursor-not-allowed"
-              : "bg-primary-500 hover:bg-primary-600"
-          } text-white`}
+          classes={`w-full bg-primary-500 hover:bg-primary-600 text-white`}
           onClick={applyFilters}
           aria-label="تطبيق الفلاتر"
-          disabled={isFiltering}
         >
-          {isFiltering ? (
-            <span className="flex items-center gap-2">
-              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-              جاري التطبيق...
-            </span>
-          ) : (
-            "تطبيق الفلاتر"
-          )}
+          تطبيق الفلاتر
         </Button>
 
         <Button
           type="custom"
-          classes={`w-full border border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white ${
-            isFiltering ? "opacity-50 cursor-not-allowed" : ""
-          }`}
+          classes={`w-full border border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white`}
           onClick={resetFilters}
           aria-label="إعادة ضبط الفلاتر"
-          disabled={isFiltering}
         >
           إعادة ضبط الفلاتر
         </Button>

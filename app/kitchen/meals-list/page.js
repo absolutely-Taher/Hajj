@@ -5,6 +5,7 @@ import FiltersAndSoretrs from "@/app/_components/FiltersAndSorters";
 import KitchenMealsList from "@/app/_components/KitchenMealsList";
 import Modal from "@/app/_components/Modal";
 import Pagination from "@/app/_components/Pagination";
+import { MEALS_TAGS } from "@/app/_lib/utils/constants";
 import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useSearchParams } from "next/navigation";
@@ -17,24 +18,31 @@ export default function Page() {
   const minPrice = Math.min(...meals.map((m) => m.appliedPrice));
   const maxPrice = Math.max(...meals.map((m) => m.appliedPrice));
 
-  const categories = new Set();
-  meals.forEach((meal) => {
-    if ((meal.tags ?? []).length) categories.add(...meal.tags);
-  });
+  // Use predefined MEALS_TAGS directly for categories
+  const categories = [{ value: "all", label: "جميع الأصناف" }, ...MEALS_TAGS];
 
   const searchParams = useSearchParams();
 
-  const minPriceFilter = searchParams.get("minPrice"); // 1 or 100
-  const maxPriceFilter = searchParams.get("maxPrice"); // 200 or 1000
-  const searchFilter = searchParams.get("search"); // title or description
-  const sortBy = searchParams.get("sortBy"); // title-asc, title-desc, price-asc, price-desc, rating-asc, rating-desc
+  const minPriceFilter = searchParams.get("minPrice");
+  const maxPriceFilter = searchParams.get("maxPrice");
+  const searchFilter = searchParams.get("search");
+  const categoryFilter = searchParams.get("category");
+  const sortBy = searchParams.get("sortBy");
 
   let filteredMeals = meals.filter(
     (meal) =>
-      (minPriceFilter ? meal.appliedPrice >= minPriceFilter : true) &&
-      (maxPriceFilter ? meal.appliedPrice <= maxPriceFilter : true)
+      (minPriceFilter ? meal.appliedPrice >= Number(minPriceFilter) : true) &&
+      (maxPriceFilter ? meal.appliedPrice <= Number(maxPriceFilter) : true)
   );
 
+  // Apply category/tag filtering
+  if (categoryFilter && categoryFilter !== "all") {
+    filteredMeals = filteredMeals.filter((meal) =>
+      (meal.tags ?? []).includes(categoryFilter)
+    );
+  }
+
+  // Apply search filtering
   if (searchFilter) {
     filteredMeals = filteredMeals.filter(
       (meal) =>
@@ -61,7 +69,7 @@ export default function Page() {
           );
   }
 
-  const itemsPerPage = 3;
+  const itemsPerPage = 6;
   const currentPage = searchParams.get("page");
   const page = Number(currentPage) || 1;
   const totalPages = Math.ceil(sortedMeals.length / itemsPerPage);
@@ -76,7 +84,7 @@ export default function Page() {
       <FiltersAndSoretrs
         includeSearch={true}
         price={{ min: minPrice, max: maxPrice }}
-        categories={Array.from(categories)} // ["cat1", "cat2", "cat3","cat4"]
+        categories={categories}
         sorters={[
           { value: "title-asc", label: "الإسم (أ-ي)" },
           { value: "title-desc", label: "الإسم (ي-أ)" },

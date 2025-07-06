@@ -13,3 +13,22 @@ export const SAUDI_STATES = [
   { value: "SA-12", label: "الباحة" },
   { value: "SA-13", label: "الجوف" },
 ];
+
+export const MEALS_TAGS = [
+  { value: "مصري", label: "مصري" },
+  { value: "سعودي", label: "سعودي" },
+  { value: "عراقي", label: "عراقي" },
+  { value: "آسيوة", label: "آسيوة" },
+  { value: "اوربي", label: "اوربي" },
+  { value: "نباتي", label: "نباتي" },
+  { value: "حيواني", label: "حيواني" },
+  { value: "ألبان", label: "ألبان" },
+  { value: "حار", label: "حار" },
+  { value: "أحماض", label: "أحماض" },
+  { value: "دجاج", label: "دجاج" },
+  { value: "لحم بقري", label: "لحم بقري" },
+  { value: "لحم ضان", label: "لحم ضان" },
+  { value: "لحم جمال", label: "لحم جمال" },
+  { value: "كفتة", label: "كفتة" },
+  { value: "لحمة مفرومة", label: "لحمة مفرومة" },
+];

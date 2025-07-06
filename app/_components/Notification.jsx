@@ -114,56 +114,50 @@ function Notification() {
           <div className="max-h-80 overflow-y-auto">
             {notifications.length > 0 ? (
               <ul>
-                {notifications.map((notification) => {
-                  const link = notification.type.includes("new") ? "#" : null;
-
-                  console.log(notification, link);
-
-                  return (
-                    <li
-                      key={notification._id}
-                      className={`p-3 border-b transition-colors hover:bg-gray-50 flex ${
-                        !notification.read ? "bg-gray-50" : ""
+                {notifications.map((notification) => (
+                  <li
+                    key={notification._id}
+                    className={`p-3 border-b transition-colors hover:bg-gray-50 flex ${
+                      !notification.read ? "bg-gray-50" : ""
+                    }`}
+                  >
+                    <span
+                      className={`flex-shrink-0 mt-1 ${
+                        !notification.read
+                          ? "text-primary-500"
+                          : "text-gray-300"
                       }`}
                     >
-                      <span
-                        className={`flex-shrink-0 mt-1 ${
-                          !notification.read
-                            ? "text-primary-500"
-                            : "text-gray-300"
-                        }`}
-                      >
-                        <FontAwesomeIcon icon={faCircle} className="text-xs" />
-                      </span>
+                      <FontAwesomeIcon icon={faCircle} className="text-xs" />
+                    </span>
 
-                      <div
-                        // href={link}
-                        className="block mr-3 flex-1"
-                        onClick={() => markAsRead(notification._id)}
-                      >
-                        <div className="flex justify-between">
-                          <p className="text-sm font-medium text-gray-800">
-                            {notification.title}
-                          </p>
-                          <span className="text-xs text-gray-500">
-                            {formatTime(notification.createdAt)}
-                          </span>
-                        </div>
-                        <p className="text-xs text-gray-600 mt-1">
-                          {notification.message}
+                    <div
+                      // href={link}
+                      className="block mr-3 flex-1"
+                      onClick={() => markAsRead(notification._id)}
+                    >
+                      <div className="flex justify-between">
+                        <p className="text-sm font-medium text-gray-800">
+                          {notification.title}
                         </p>
+                        <span className="text-xs text-gray-500">
+                          {formatTime(notification.createdAt)}
+                        </span>
                       </div>
+                      <p className="text-xs text-gray-600 mt-1">
+                        {notification.message}
+                      </p>
+                    </div>
 
-                      <button
-                        onClick={() => markAsRead(notification._id)}
-                        className="text-gray-400 hover:text-gray-600"
-                        title="تعيين كمقروء"
-                      >
-                        <FontAwesomeIcon icon={faEye} className="text-sm" />
-                      </button>
-                    </li>
-                  );
-                })}
+                    <button
+                      onClick={() => markAsRead(notification._id)}
+                      className="text-gray-400 hover:text-gray-600"
+                      title="تعيين كمقروء"
+                    >
+                      <FontAwesomeIcon icon={faEye} className="text-sm" />
+                    </button>
+                  </li>
+                ))}
               </ul>
             ) : (
               <div className="p-4 text-center text-gray-500">

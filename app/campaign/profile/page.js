@@ -50,20 +50,10 @@ export default function Page() {
     user?.pilgrimsCount || "جاري التحميل ..."
   );
   const [phone, setPhone] = useState(user?.phone || "جاري التحميل ...");
-  const [country, setCountry] = useState(
-    {
-      value: user?.country.trim(),
-      label:
-        countryList?.find((country) => country.value === user?.country.trim())
-          ?.label ?? "السعودية",
-    } || "جاري التحميل ..."
-  );
+  const [country, setCountry] = useState(null);
+
   const [dateJoined, setDateJoined] = useState("");
   const [dateUpdated, setDateUpdated] = useState("");
-
-  console.log(
-    countryList.find((country) => country.value === user?.country)?.label
-  );
 
   // Use reducer for form state management
   const [formState, dispatch] = useReducer(formStateReducer, {
@@ -83,6 +73,25 @@ export default function Page() {
 
   const { error, message } = actionState;
 
+  // Helper function to find country object
+  const findCountryObject = useCallback(
+    (countryCode) => {
+      if (!countryCode || !countryList.length) return null;
+      return (
+        countryList.find((country) => country.value === countryCode) || null
+      );
+    },
+    [countryList]
+  );
+
+  // Sync country state when countryList loads or user changes
+  useEffect(() => {
+    if (user?.country && countryList.length > 0) {
+      const countryObj = findCountryObject(user.country);
+      setCountry(countryObj);
+    }
+  }, [user?.country, countryList, findCountryObject]);
+
   function onOpenModal() {
     setOpenModal(true);
   }
@@ -96,7 +105,7 @@ export default function Page() {
     // For The Actual logic
     if (
       user?.country !== "SA" &&
-      country.value === "SA" &&
+      country?.value === "SA" &&
       commercialRegistery.length === 0
     ) {
       onOpenModal();
@@ -106,12 +115,12 @@ export default function Page() {
     formData.delete("email");
 
     formData.append("pilgrimsCount", pilgrimsCount);
-    formData.append("country", country.value + " ");
+    formData.append("country", country?.value + " ");
     formData.append("name", name);
     formData.append("phone", phone);
     formData.append("pilgrimsCount", pilgrimsCount);
 
-    if (user?.country !== "SA" && country.value === "SA") {
+    if (user?.country !== "SA" && country?.value === "SA") {
       formData.append("isChangingToSaudi", true);
 
       formData.delete("commercialRegistery");
@@ -146,12 +155,7 @@ export default function Page() {
     setName(user?.name || "جاري التحميل ...");
     setPilgrimsCount(user?.pilgrimsCount || "جاري التحميل ...");
     setPhone(user?.phone || "جاري التحميل ...");
-    setCountry(
-      user?.country
-        ? { value: user?.country, label: countryList[user?.country] }
-        : "جاري التحميل ..."
-    );
-  }, [user, countryList]);
+  }, [user]);
 
   const handleCancel = useCallback(
     function () {
@@ -160,9 +164,12 @@ export default function Page() {
       setName(user?.name);
       setPhone(user?.phone);
       setPilgrimsCount(user?.pilgrimsCount);
-      setCountry({ value: user?.country, label: countryList[user?.country] });
+
+      // Find and set the correct country object
+      const countryObj = findCountryObject(user?.country);
+      setCountry(countryObj);
     },
-    [setIsEditing, setCountry, countryList, setPhone, user]
+    [setIsEditing, setCountry, findCountryObject, setPhone, user]
   );
 
   useEffect(() => {
@@ -192,7 +199,10 @@ export default function Page() {
     setName(user?.name);
     setPhone(user?.phone);
     setPilgrimsCount(user?.pilgrimsCount);
-    setCountry({ value: user?.country, label: countryList[user?.country] });
+
+    // Find and set the correct country object
+    const countryObj = findCountryObject(user?.country);
+    setCountry(countryObj);
 
     // Reset local form state
     if (
@@ -201,7 +211,7 @@ export default function Page() {
     ) {
       dispatch({ type: "RESET" });
     }
-  }, [formState.message, formState.error, user, countryList, dispatch]);
+  }, [formState.message, formState.error, user, findCountryObject, dispatch]);
 
   return (
     <div className="bg-white rounded-xl shadow-md p-6 flex-2/3">
@@ -296,12 +306,13 @@ export default function Page() {
           {!isEditing ? (
             <div>
               <span className="block mb-1 text-sm text-gray-700">الدولة</span>
-              <span className="w-full ">{country.label ?? "السعودية"}</span>
+              <span className="w-full ">{country?.label ?? "السعودية"}</span>
             </div>
           ) : (
             <CountryDropdownInput
-              value={{ value: country.value, label: country.label }}
+              value={country || null}
               onChange={setCountry}
+              disabled={isPending}
               error={formState.error?.country?.errors?.[0]}
             />
           )}
@@ -310,11 +321,10 @@ export default function Page() {
             name="email"
             id="email"
             autoComplete="email"
-            disabled={isPending}
             label="البريد الإلكتروني"
             placeholder="البريد الإلكتروني"
             value={user?.email}
-            disabledNoStyle={!isEditing}
+            disabledNoStyle={true}
             classes={`font-medium px-[0px] py-[0px] border-[0px] cursor-text rounded-none`}
           />
 
