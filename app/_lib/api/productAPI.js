@@ -102,11 +102,8 @@ export async function editProduct(newProduct, productID) {
     newProduct.newImages.forEach((image) => {
       formData.append("newImages", image);
     });
-    // newProduct.oldImages.forEach((image) => {
-    //   formData.append("updatedImages", image.public_id);
-    // });
     newProduct.deletedImages.forEach((image) => {
-      formData.append("deletedImagesIds", image.public_id);
+      formData.append("deletedImagesIds", image);
     });
 
     const token = await getCookies("token");

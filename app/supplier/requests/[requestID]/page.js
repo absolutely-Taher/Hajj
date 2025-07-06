@@ -28,6 +28,8 @@ export default async function Page({ params }) {
 
   const request = await getRequest(requestID);
 
+  console.log(request);
+
   const orderData = request?.orderData;
   const kitchenData = orderData?.kitchenData;
   const addressData = orderData?.shippingAddressData;
@@ -391,7 +393,7 @@ export default async function Page({ params }) {
                 <div className="flex justify-between pt-2 border-t border-gray-100">
                   <span className="font-medium">المجموع النهائي</span>
                   <span className="font-medium text-primary-600">
-                    {orderData?.totalPrice || request.totalPrice} ر.س
+                    {orderData?.totalPrice || request?.totalPrice} ر.س
                   </span>
                 </div>
               </div>

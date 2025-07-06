@@ -14,6 +14,36 @@ import { useSelector } from "react-redux";
 import { getStatusInfo } from "../_lib/utils/helpers";
 import Button from "./Button";
 
+function getPaymentStatus(status) {
+  switch (status) {
+    case "pending":
+      return {
+        color: "bg-yellow-100 text-yellow-700",
+        icon: faClock,
+        text: "قيد الانتظار",
+      };
+    case "paid":
+      return {
+        color: "bg-green-100 text-green-700",
+        icon: faCheckCircle,
+        text: "مدفوع",
+      };
+    case "unpaid":
+      return {
+        color: "bg-red-100 text-red-700",
+        icon: faBan,
+        text: "غير مدفوع",
+      };
+
+    default:
+      return {
+        color: "bg-gray-100 text-gray-700",
+        icon: faClock,
+        text: "قيد الانتظار",
+      };
+      break;
+  }
+}
 const statusMap = {
   pending: {
     color: "bg-yellow-100 text-yellow-700",
@@ -42,7 +72,6 @@ function KitchenActivityTables() {
   const productsOrder = useSelector(
     (state) => state.productsOrder?.productsOrder || []
   );
-  console.log(productsOrder);
 
   return (
     <>
@@ -65,7 +94,7 @@ function KitchenActivityTables() {
                   السعر
                 </th>
                 <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  الحالة
+                  الحالة | الدفع
                 </th>
                 <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
                   التاريخ
@@ -108,7 +137,7 @@ function KitchenActivityTables() {
                           {order.totalPrice || 0}
                         </span>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap flex flex-col gap-1">
+                      <td className="px-6 py-4 whitespace-nowrap flex gap-1">
                         <span
                           className={`w-fit px-2 py-1 text-xs font-semibold rounded-full ${
                             getStatusInfo(status).color
@@ -175,7 +204,7 @@ function KitchenActivityTables() {
                   السعر
                 </th>
                 <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  الحالة
+                  الحالة | الدفع
                 </th>
                 <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
                   التاريخ
@@ -191,9 +220,14 @@ function KitchenActivityTables() {
                 .slice(0, 5)
                 .map((request, index) => {
                   const status =
-                    request.timeline && request.timeline.length > 0
-                      ? request.timeline[request.timeline.length - 1].status
+                    request?.timeline && request?.timeline?.length > 0
+                      ? request?.timeline?.[request?.timeline?.length - 1]
+                          ?.status
                       : "pending";
+
+                  const paidStatusInfo = request?.isPaid
+                    ? statusMap.paid
+                    : statusMap.unpaid;
 
                   return (
                     <tr key={index} className="hover:bg-gray-50">
@@ -214,6 +248,11 @@ function KitchenActivityTables() {
                           }`}
                         >
                           {getStatusInfo(status).text}
+                        </span>
+                        <span
+                          className={`w-fit mr-1 px-2 py-1 text-xs font-semibold rounded-full ${paidStatusInfo.color}`}
+                        >
+                          {paidStatusInfo.text}
                         </span>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">

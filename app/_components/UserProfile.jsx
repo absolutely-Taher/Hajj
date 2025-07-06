@@ -53,6 +53,8 @@ export default function UserProfile() {
       email: user?.email,
       role: user?.role,
       status: user?.status,
+      totalBalance: user?.totalBalance ?? 0,
+      currentBalance: user?.currentBalance ?? 0,
       createdAt: user?.createdAt,
       updatedAt: user?.updatedAt,
     }),
@@ -237,14 +239,7 @@ export default function UserProfile() {
           <h3 className="text-lg font-semibold text-primary">معلومات الحساب</h3>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="flex flex-col">
-            <span className="text-sm text-gray-500">تاريخ الانضمام</span>
-            <span className="font-medium">
-              {isClient ? dateJoined : "جاري التحميل ..."}
-            </span>
-          </div>
-
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <div className="flex flex-col">
             <span className="text-sm text-gray-500">حالة الحساب</span>
             <span
@@ -269,11 +264,41 @@ export default function UserProfile() {
           </div>
 
           <div className="flex flex-col">
+            <span className="text-sm text-gray-500">تاريخ الانضمام</span>
+            <span className="font-medium">
+              {isClient ? dateJoined : "جاري التحميل ..."}
+            </span>
+          </div>
+
+          <div className="flex flex-col">
             <span className="text-sm text-gray-500">آخر تعديل</span>
             <span className="font-medium">
               {isClient ? dateUpdated : "جاري التحميل ..."}
             </span>
           </div>
+
+          {memoizedUser?.role !== "Campaign" &&
+            memoizedUser?.role !== "Admin" && (
+              <>
+                <div className="flex flex-col">
+                  <span className="text-sm text-gray-500">الرصيد الكلي</span>
+                  <span className="font-medium">
+                    {isClient
+                      ? (memoizedUser?.totalBalance).toFixed(2) + " ر.س"
+                      : "جاري التحميل ..."}
+                  </span>
+                </div>
+
+                <div className="flex flex-col">
+                  <span className="text-sm text-gray-500">القيمة المستحقة</span>
+                  <span className="font-medium text-green-800 px-2 py-1 rounded-full bg-green-100 w-fit">
+                    {isClient
+                      ? (memoizedUser?.currentBalance).toFixed(2) + " ر.س"
+                      : "جاري التحميل ..."}
+                  </span>
+                </div>
+              </>
+            )}
         </div>
       </div>
     </div>

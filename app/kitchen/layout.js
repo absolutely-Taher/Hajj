@@ -90,15 +90,22 @@ export default async function Layout({ children }) {
   return (
     <ReduxProvider
       initialState={{
-        auth: { user: kitchen.data, token: kitchen.token, error: null },
-        meals: { meals: meals.data, error: null },
-        mealsOrder: { mealsOrder: mealsOrderData, error: null },
-        surplus: { surplus: kitchenSurplus.data, error: null },
-        surplusRequests: { surplusRequests: surplusRequests.data, error: null },
-        products: { products: productsData, error: null },
-        productsOrder: { productsOrder: orders.data, error: null },
-        addresses: { addresses: addresses.data, error: null },
-        productsCart: { cart: cart.success ? cart.data : [], error: null },
+        auth: {
+          user: kitchen?.data ?? [],
+          token: kitchen?.token ?? "",
+          error: null,
+        },
+        meals: { meals: meals?.data ?? [], error: null },
+        mealsOrder: { mealsOrder: mealsOrderData ?? [], error: null },
+        surplus: { surplus: kitchenSurplus?.data ?? [], error: null },
+        surplusRequests: {
+          surplusRequests: surplusRequests?.data ?? [],
+          error: null,
+        },
+        products: { products: productsData ?? [], error: null },
+        productsOrder: { productsOrder: orders?.data ?? [], error: null },
+        addresses: { addresses: addresses?.data ?? [], error: null },
+        productsCart: { cart: cart?.success ? cart?.data : [], error: null },
       }}
     >
       <HydrateKitchenData

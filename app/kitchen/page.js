@@ -20,6 +20,7 @@ export default function Page() {
   );
   const meals = useSelector((state) => state.meals?.meals || []);
   const surplus = useSelector((state) => state.surplus?.surplus || []);
+  const kitchen = useSelector((state) => state.auth?.user || {});
 
   const totalSales = mealsOrders.reduce(
     (acc, cur) => acc + (cur.totalPrice || 0),
@@ -36,7 +37,14 @@ export default function Page() {
       value: totalSales,
       valueLabel: "ر.س",
       icon: faDollar,
-      color: "#7afa59",
+      color: "var(--color-green-800)",
+    },
+    {
+      label: "القيمة المستحقة",
+      value: kitchen?.currentBalance?.toFixed(2),
+      valueLabel: "ر.س",
+      icon: faDollar,
+      color: "var(--color-green-400)",
     },
     {
       label: "إجمالي المشتريات",
@@ -68,7 +76,7 @@ export default function Page() {
       </header> */}
 
       <section className="mt-6">
-        <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
           {statCards.map((card, idx) => (
             <StatCard key={idx} card={card} />
           ))}

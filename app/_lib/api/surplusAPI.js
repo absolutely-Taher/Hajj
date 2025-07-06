@@ -95,7 +95,7 @@ export async function editSurplus(newSurplus, surplusID) {
       formData.append("newImages", image);
     });
     newSurplus.deletedImages.forEach((image) => {
-      formData.append("deletedImagesIds", image.public_id);
+      formData.append("deletedImagesIds", image);
     });
 
     const token = await getCookies("token");

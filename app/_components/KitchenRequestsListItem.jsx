@@ -107,7 +107,13 @@ function KitchenRequestsListItem({ order }) {
               العنوان
             </span>
             <span className="font-medium">
-              {`${order.shippingAddressData.street}, ${order.shippingAddressData.city}`}
+              {`${order.shippingAddressData.first_name} ${order.shippingAddressData.last_name}`}
+            </span>
+            <span className="text-sm text-gray-600">
+              {`${order.shippingAddressData.state}, ${order.shippingAddressData.city}`}
+            </span>
+            <span className="text-sm text-gray-600">
+              {`${order.shippingAddressData.district}, ${order.shippingAddressData.street}`}
             </span>
           </div>
         </div>

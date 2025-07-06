@@ -261,8 +261,8 @@ export default async function Page({ params }) {
                   ?.map((event) => (
                     <div key={event?._id} className="flex items-start gap-4">
                       <div
-                        className={`flex-shrink-0 w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center ${
-                          getStatusInfo(event?.status)?.color
+                        className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center ${
+                          getStatusInfo(event?.status).color
                         }`}
                         aria-label={`حالة: ${
                           getStatusInfo(event?.status)?.text

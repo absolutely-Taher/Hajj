@@ -137,14 +137,13 @@ function KitchenOrdersListItem({ order }) {
             </span>
 
             <span className="font-medium text-secondary-800">
-              {order?.shippingAddressData?.city},{" "}
-              {order?.shippingAddressData?.state}
+              {order?.shippingAddressData?.state},{" "}
+              {order?.shippingAddressData?.city}
             </span>
 
             <span className="text-xs text-gray-500">
-              {order?.shippingAddressData?.street}، مبنى{" "}
-              {order?.shippingAddressData?.building}، شقة{" "}
-              {order?.shippingAddressData?.apartment}
+              {order?.shippingAddressData?.district},{" "}
+              {order?.shippingAddressData?.street}
             </span>
 
             <span className="text-xs text-gray-500">

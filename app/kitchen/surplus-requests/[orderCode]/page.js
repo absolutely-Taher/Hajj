@@ -3,11 +3,11 @@ import { getOrder } from "@/app/_lib/api/charityOrderAPI";
 import { getStatusInfo } from "@/app/_lib/utils/helpers";
 import {
   faBoxesPacking,
-  faBuilding,
   faCalendarAlt,
   faChevronLeft,
   faClock,
   faClockRotateLeft,
+  faHandHoldingHeart,
   faLocationDot,
   faPhone,
   faStore,
@@ -188,24 +188,22 @@ export default async function Page({ params }) {
               <FontAwesomeIcon icon={faUser} className="text-primary-500" />
               معلومات المتبرع
             </h2>
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="flex justify-center items-center h-16 w-16 rounded-full overflow-hidden bg-green-100 border-1 border-primary-300">
-                  <FontAwesomeIcon
-                    icon={faStore}
-                    className="text-2xl text-green-600"
-                  />
-                </div>
+            <div className="flex items-center gap-3 ">
+              <div className="flex justify-center items-center h-16 w-16 rounded-full overflow-hidden bg-gray-100 border-1 border-gray-300">
+                <FontAwesomeIcon
+                  icon={faStore}
+                  className="text-2xl text-gray-600"
+                />
+              </div>
 
-                <div>
-                  <p className="font-medium text-secondary-800">
-                    {order?.userData?.name}
-                  </p>
-                  <span className="px-2 py-1 rounded-full bg-gray-100 text-xs text-gray-600 mt-1">
-                    <FontAwesomeIcon icon={faStore} className="ml-1" />
-                    مركز إعاشة
-                  </span>
-                </div>
+              <div>
+                <p className="font-medium text-secondary-800">
+                  {order?.userData?.name}
+                </p>
+                <span className="px-2 py-1 rounded-full bg-gray-100 text-xs text-gray-600 mt-1">
+                  <FontAwesomeIcon icon={faStore} className="ml-1" />
+                  مركز إعاشة
+                </span>
               </div>
             </div>
           </section>
@@ -213,23 +211,25 @@ export default async function Page({ params }) {
           {/* Charity Information */}
           <section className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-lg font-bold text-secondary-800 mb-4 flex items-center gap-2">
-              <FontAwesomeIcon icon={faBuilding} className="text-primary-500" />
+              <FontAwesomeIcon icon={faUser} className="text-primary-500" />
               معلومات الجمعية
             </h2>
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 ">
+              <div className="flex justify-center items-center h-16 w-16 rounded-full overflow-hidden bg-green-100 border-1 border-primary-300">
                 <FontAwesomeIcon
-                  icon={faBuilding}
-                  className="text-primary-500"
+                  icon={faHandHoldingHeart}
+                  className="text-2xl text-green-600"
                 />
-                <div>
-                  <p className="font-medium text-secondary-800">
-                    {order?.charityData?.name}
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    {order?.charityData?.role}
-                  </p>
-                </div>
+              </div>
+
+              <div>
+                <p className="font-medium text-secondary-800">
+                  {order?.charityData?.name}
+                </p>
+                <span className="px-2 py-1 rounded-full bg-green-100 text-xs text-green-600 mt-1">
+                  <FontAwesomeIcon icon={faHandHoldingHeart} className="ml-1" />
+                  جمعية خيرية
+                </span>
               </div>
             </div>
           </section>
@@ -255,16 +255,12 @@ export default async function Page({ params }) {
                     {order?.shippingAddressData?.last_name}
                   </p>
                   <p className="text-sm text-gray-600">
+                    {order?.shippingAddressData?.district},{" "}
                     {order?.shippingAddressData?.street}
                   </p>
                   <p className="text-sm text-gray-600">
-                    مبنى {order?.shippingAddressData?.building} - طابق{" "}
-                    {order?.shippingAddressData?.floor} - شقة{" "}
-                    {order?.shippingAddressData?.apartment}
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    {order?.shippingAddressData?.city},{" "}
-                    {order?.shippingAddressData?.state}
+                    {order?.shippingAddressData?.state},{" "}
+                    {order?.shippingAddressData?.city}
                   </p>
                   <p className="text-sm text-gray-600">
                     {order?.shippingAddressData?.postal_code}
@@ -282,43 +278,6 @@ export default async function Page({ params }) {
               </div>
             </div>
           </section>
-
-          {/* Order Details */}
-          {/* <section className="bg-white rounded-lg shadow-sm p-6">
-            <h2 className="text-lg font-bold text-secondary-800 mb-4 flex items-center gap-2">
-              <FontAwesomeIcon
-                icon={faCalendarAlt}
-                className="text-primary-500"
-              />
-              تفاصيل إضافية
-            </h2>
-            <div className="space-y-3">
-              <div className="flex items-center gap-3">
-                <FontAwesomeIcon
-                  icon={faCalendarAlt}
-                  className="text-primary-500"
-                />
-                <div>
-                  <p className="font-medium text-secondary-800">تاريخ الطلب</p>
-                  <p className="text-sm text-gray-600">
-                    {format(new Date(order?.createdAt), "MMM d, yyyy")}
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <FontAwesomeIcon
-                  icon={faCalendarAlt}
-                  className="text-primary-500"
-                />
-                <div>
-                  <p className="font-medium text-secondary-800">آخر تحديث</p>
-                  <p className="text-sm text-gray-600">
-                    {format(new Date(order?.updatedAt), "MMM d, yyyy")}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section> */}
         </aside>
       </div>
     </main>

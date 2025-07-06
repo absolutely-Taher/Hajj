@@ -20,13 +20,12 @@ function AddEditMealForm({ onSubmit, meal = null }) {
   const [oldImages, setOldImages] = useState(isEditSession ? meal.images : []);
   const [selectedTags, setSelectedTags] = useState(
     isEditSession
-      ? meal.tags.map(
-          (tag) =>
-            MEALS_TAGS.find((option) => option.value === tag) || {
-              value: tag,
-              label: tag,
-            }
-        )
+      ? meal.tags.map((tag) => {
+          return {
+            value: tag,
+            label: tag,
+          };
+        })
       : []
   );
 
@@ -76,11 +75,6 @@ function AddEditMealForm({ onSubmit, meal = null }) {
 
       formState.append("slug", meal.slug);
     }
-
-    // Convert selected tags to string values for form submission
-    selectedTags.forEach((tag) => {
-      formState.append("tags", tag.value);
-    });
 
     formAction(formState);
   };

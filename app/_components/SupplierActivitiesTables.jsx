@@ -2,13 +2,35 @@
 
 import {
   faArrowUpRightFromSquare,
+  faBan,
   faBox,
+  faCheckCircle,
+  faClock,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
 import Link from "next/link";
 import { useSelector } from "react-redux";
+import { getStatusInfo } from "../_lib/utils/helpers";
 import Button from "./Button";
+
+const statusMap = {
+  pending: {
+    color: "bg-yellow-100 text-yellow-700",
+    icon: faClock,
+    text: "قيد الانتظار",
+  },
+  paid: {
+    color: "bg-green-100 text-green-700",
+    icon: faCheckCircle,
+    text: "مدفوع",
+  },
+  unpaid: {
+    color: "bg-red-100 text-red-700",
+    icon: faBan,
+    text: "غير مدفوع",
+  },
+};
 
 function SupplierActivitiesTables() {
   const requests = useSelector((state) => state.requests?.requests || []);
@@ -37,7 +59,7 @@ function SupplierActivitiesTables() {
                   السعر
                 </th>
                 <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  الحالة
+                  الحالة | الدفع
                 </th>
                 <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
                   التاريخ
@@ -49,55 +71,58 @@ function SupplierActivitiesTables() {
             <tbody className="bg-white divide-y divide-gray-200">
               {requests
                 ?.slice()
-                .sort((a, b) => new Date(a.updatedAt) - new Date(b.updatedAt))
+                .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
                 .slice(0, 5)
-                .map((request, index) => (
-                  <tr key={index} className="hover:bg-gray-50">
-                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 truncate max-w-15">
-                      <span className="truncate">
-                        {request?.orderData?.kitchenData?.name}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 truncate max-w-20">
-                      <span className="truncate">
-                        {request.totalPrice || 0}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <span
-                        className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
-                          request.status === "pending"
-                            ? "bg-yellow-100 text-yellow-800"
-                            : request.status === "shipped"
-                            ? "bg-blue-100 text-blue-800"
-                            : "bg-green-100 text-green-800"
-                        }`}
-                      >
-                        {request.status === "pending"
-                          ? "قيد الإنتظار"
-                          : request.status === "shipped"
-                          ? "خارج للتوصيل"
-                          : "تم التسليم"}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      {request.updatedAt
-                        ? format(new Date(request.updatedAt), "MMM dd, yyyy")
-                        : "-"}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      <Link href={`supplier/requests/${request.id}`}>
-                        <Button size="sm">
-                          تفقد{" "}
-                          <FontAwesomeIcon
-                            icon={faArrowUpRightFromSquare}
-                            className="text-xs"
-                          />
-                        </Button>
-                      </Link>
-                    </td>
-                  </tr>
-                ))}
+                .map((request, index) => {
+                  const paidStatusInfo = request?.orderData?.isPaid
+                    ? statusMap?.paid
+                    : statusMap?.unpaid;
+
+                  return (
+                    <tr key={index} className="hover:bg-gray-50">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 truncate max-w-15">
+                        <span className="truncate">
+                          {request?.orderData?.kitchenData?.name}
+                        </span>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 truncate max-w-20">
+                        <span className="truncate">
+                          {request.totalPrice || 0}
+                        </span>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <span
+                          className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
+                            getStatusInfo(request?.status).color
+                          }`}
+                        >
+                          {getStatusInfo(request?.status).text}
+                        </span>
+                        <span
+                          className={`w-fit mr-1 px-2 py-1 text-xs font-semibold rounded-full ${paidStatusInfo.color}`}
+                        >
+                          {paidStatusInfo.text}
+                        </span>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        {request.updatedAt
+                          ? format(new Date(request.updatedAt), "MMM dd, yyyy")
+                          : "-"}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <Link href={`supplier/requests/${request.orderId}`}>
+                          <Button size="sm">
+                            تفقد{" "}
+                            <FontAwesomeIcon
+                              icon={faArrowUpRightFromSquare}
+                              className="text-xs"
+                            />
+                          </Button>
+                        </Link>
+                      </td>
+                    </tr>
+                  );
+                })}
             </tbody>
           </table>
 

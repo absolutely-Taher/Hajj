@@ -123,10 +123,10 @@ export default async function Page({ params }) {
                   <h4 className="font-medium text-secondary-800 mb-3">
                     صور التبرع:
                   </h4>
-                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                  <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                     {order?.images?.map((image, index) => (
-                      <div
-                        key={image?._id}
+                      <li
+                        key={image}
                         className="relative aspect-square rounded-lg overflow-hidden border border-gray-200"
                       >
                         <Image
@@ -135,9 +135,9 @@ export default async function Page({ params }) {
                           fill
                           className="object-cover hover:scale-105 transition-transform duration-300"
                         />
-                      </div>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               )}
             </div>
@@ -253,16 +253,12 @@ export default async function Page({ params }) {
                     {order?.shippingAddressData?.last_name}
                   </p>
                   <p className="text-sm text-gray-600">
+                    {order?.shippingAddressData?.district},{" "}
                     {order?.shippingAddressData?.street}
                   </p>
                   <p className="text-sm text-gray-600">
-                    مبنى {order?.shippingAddressData?.building} - طابق{" "}
-                    {order?.shippingAddressData?.floor} - شقة{" "}
-                    {order?.shippingAddressData?.apartment}
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    {order?.shippingAddressData?.city},{" "}
-                    {order?.shippingAddressData?.state}
+                    {order?.shippingAddressData?.state},{" "}
+                    {order?.shippingAddressData?.city}
                   </p>
                   <p className="text-sm text-gray-600">
                     {order?.shippingAddressData?.postal_code}
@@ -282,7 +278,7 @@ export default async function Page({ params }) {
           </section>
 
           {/* Order Details */}
-          <section className="bg-white rounded-lg shadow-sm p-6">
+          {/* <section className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-lg font-bold text-secondary-800 mb-4 flex items-center gap-2">
               <FontAwesomeIcon
                 icon={faCalendarAlt}
@@ -316,7 +312,7 @@ export default async function Page({ params }) {
                 </div>
               </div>
             </div>
-          </section>
+          </section> */}
         </aside>
       </div>
     </main>

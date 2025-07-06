@@ -106,7 +106,7 @@ export async function editMeal(newMeal, mealID) {
       formData.append("newImages", image);
     });
     newMeal.deletedImages.forEach((image) => {
-      formData.append("deletedImagesIds", image.public_id);
+      formData.append("deletedImagesIds", image);
     });
     newMeal.tags.forEach((tag) => {
       formData.append("tags", tag);

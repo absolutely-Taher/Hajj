@@ -1,13 +1,12 @@
 "use client";
 
 import {
-  faBuilding,
   faCalendarDay,
   faClock,
   faEye,
+  faHandHoldingHeart,
   faLocationDot,
   faNoteSticky,
-  faTruck,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
@@ -30,19 +29,19 @@ function SurplusRequestsListItem({ order }) {
         <div className="flex items-center gap-3">
           <span className="flex justify-center items-center h-16 w-16 rounded-full overflow-hidden bg-green-100 border-1 border-primary-300">
             <FontAwesomeIcon
-              icon={faTruck}
+              icon={faHandHoldingHeart}
               className="text-2xl text-green-600"
             />
           </span>
 
           <span>
             <h3 className="font-bold text-lg text-secondary-800 lg:max-w-20 truncate">
-              {order?.userData?.name}
+              {order?.charityData?.name}
             </h3>
 
             <span className="px-2 py-1 rounded-full bg-gray-100 text-xs text-gray-600 mt-1">
-              <FontAwesomeIcon icon={faTruck} className="ml-1" />
-              مورد
+              <FontAwesomeIcon icon={faHandHoldingHeart} className="ml-1" />
+              جمعية خيرية
             </span>
           </span>
         </div>
@@ -94,21 +93,17 @@ function SurplusRequestsListItem({ order }) {
               العنوان
             </span>
             <span className="font-medium">
+              {order?.shippingAddressData?.first_name}{" "}
+              {order?.shippingAddressData?.last_name}
+            </span>
+            <span className="text-sm text-gray-600">
               {order?.shippingAddressData?.district},{" "}
               {order?.shippingAddressData?.street}
             </span>
-            <span className="font-medium">
+            <span className="text-sm text-gray-600">
               {order?.shippingAddressData?.state},{" "}
               {order?.shippingAddressData?.city}
             </span>
-          </div>
-
-          <div className="flex flex-col">
-            <span className="text-xs text-gray-500 flex items-center gap-1">
-              <FontAwesomeIcon icon={faBuilding} className="text-primary-400" />
-              الجمعية
-            </span>
-            <span className="font-medium">{order?.charityData?.name}</span>
           </div>
         </div>
 
@@ -143,7 +138,7 @@ function SurplusRequestsListItem({ order }) {
               <ul className="flex gap-1">
                 {order?.images?.slice(0, 3)?.map((image, index) => (
                   <li
-                    key={image?._id}
+                    key={image}
                     className="relative w-25 h-25 rounded overflow-hidden border border-gray-200"
                   >
                     <Image
