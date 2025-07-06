@@ -81,7 +81,7 @@ function AddEditMealForm({ onSubmit, meal = null }) {
 
   return (
     <form
-      className="p-8 pt-4 rtl max-h-[80vh] overflow-y-auto"
+      className="rtl max-h-[80vh] overflow-y-auto"
       action={handleSubmit}
       noValidate
       aria-label="إضافة وجبة جديدة"

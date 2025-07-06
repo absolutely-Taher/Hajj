@@ -28,8 +28,6 @@ export default async function Page({ params }) {
 
   const request = await getRequest(requestID);
 
-  console.log(request);
-
   const orderData = request?.orderData;
   const kitchenData = orderData?.kitchenData;
   const addressData = orderData?.shippingAddressData;
@@ -258,41 +256,30 @@ export default async function Page({ params }) {
                 <FontAwesomeIcon icon={faClock} className="text-primary-500" />
                 سجل حالة الطلب
               </h2>
-              <div className="space-y-3">
-                {/* {orderData?.timeline
-                  ?.filter((event) => event?.isComplete)
-                  ?.map((timeline, index) => ( */}
-                <div
-                  key={request?._id}
-                  className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg"
-                >
-                  <div
-                    className={`w-3 h-3 rounded-full ${
-                      getStatusInfo(request?.status).color
-                    }`}
-                  ></div>
 
-                  <div className="flex-1">
-                    <p
-                      className={`font-medium text-secondary-800 ${
-                        getStatusInfo(request?.status).color
-                      }`}
-                    >
-                      <FontAwesomeIcon
-                        icon={getStatusInfo(request?.status).icon}
-                        className="mr-1"
-                      />
-                      {getStatusInfo(request?.status).text}
-                    </p>
-                    <p className="text-sm text-gray-500">
-                      {format(
-                        request?.updatedAt || new Date(),
-                        "MMM d, yyyy - HH:mm"
-                      )}
-                    </p>
-                  </div>
-                </div>
-                {/* ))} */}
+              <div
+                key={request?._id}
+                className="flex items-center gap-4 p-3 bg-gray-50 rounded-lg"
+              >
+                <span
+                  className={`w-8 h-8 flex justify-center items-center rounded-full ${
+                    getStatusInfo(request?.status).color
+                  }`}
+                >
+                  <FontAwesomeIcon icon={getStatusInfo(request?.status).icon} />
+                </span>
+
+                <span>
+                  <p className="text-sm font-medium w-fit rounded-full">
+                    {getStatusInfo(request?.status).text}
+                  </p>
+                  <p className="text-sm text-gray-500">
+                    {format(
+                      request?.updatedAt || new Date(),
+                      "MMM d, yyyy - HH:mm"
+                    )}
+                  </p>
+                </span>
               </div>
             </section>
           )}

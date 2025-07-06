@@ -60,7 +60,7 @@ function AddAddressButton({ classes = "" }) {
 
       <Modal isOpen={openModal} onClose={() => setOpenModal(false)}>
         <Modal.Header showCloseButton>إضافة عنوان جديد</Modal.Header>
-        <Modal.Body>
+        <Modal.Body className="p-4">
           <AddEditAddressForm
             onSubmit={() => {
               setOpenModal(false);

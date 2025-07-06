@@ -64,7 +64,7 @@ function SurplusOrderButton({ surplusID }) {
 
       <Modal isOpen={openModal} onClose={onCloseModal}>
         <Modal.Header>اختر عنوان للتوصيل</Modal.Header>
-        <Modal.Body>
+        <Modal.Body className="p-4">
           {addresses?.length ? (
             <AddressPicker
               addresses={addresses}
@@ -72,7 +72,7 @@ function SurplusOrderButton({ surplusID }) {
               setAddressID={setAddressID}
             />
           ) : (
-            <div className="flex flex-col items-center justify-center gap-3 p-6">
+            <div className="flex flex-col items-center justify-center gap-3">
               <h2 className="text-xl mb-4 text-center">
                 لا يوجد أي عنوان تم إضافته
               </h2>

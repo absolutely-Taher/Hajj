@@ -20,7 +20,7 @@ function SurplusOrderDetails({ order }) {
   const statusInfo = getStatusInfo(currentStatus);
 
   return (
-    <article className="max-w-6xl mx-auto mt-5 space-y-8">
+    <article className="space-y-8">
       {/* Header Section */}
       <header className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">

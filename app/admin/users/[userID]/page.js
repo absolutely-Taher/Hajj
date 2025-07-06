@@ -34,11 +34,6 @@ const statusMap = {
   rejected: { label: "مرفوض", color: "bg-red-100 text-red-800" },
 };
 
-// const verificationMap = {
-//   true: { label: "موثق", color: "bg-blue-100 text-blue-800" },
-//   false: { label: "غير موثق", color: "bg-gray-100 text-gray-600" },
-// };
-
 function InfoField({ label, value, icon }) {
   return (
     <div className="flex items-center gap-3 py-3 px-4 bg-gray-50 rounded-lg">
@@ -215,7 +210,7 @@ export default async function Page({ params }) {
               معلومات {roleLabel}
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-3">
               {role === "Campaign" && (
                 <>
                   {pilgrimsCount && (
@@ -238,17 +233,10 @@ export default async function Page({ params }) {
 
               {(role === "Kitchen" || role === "Supplier") && (
                 <>
-                  {/* {rating !== undefined && (
-                    <InfoField
-                      label="التقييم"
-                      value={`${rating}/5`}
-                      icon={faStar}
-                    />
-                  )} */}
                   {sales !== undefined && (
                     <InfoField
                       label="المبيعات"
-                      value={sales}
+                      value={String(sales)}
                       icon={faDollarSign}
                     />
                   )}

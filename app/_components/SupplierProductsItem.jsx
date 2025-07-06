@@ -126,7 +126,7 @@ function SupplierProductsItem({ supply }) {
                   التعديل علي منتج
                 </h2>
               </Modal.Header>
-              <Modal.Body>
+              <Modal.Body className="p-4">
                 <AddEditSupplyForm
                   supply={supply}
                   onSubmit={() => setOpenModal(false)}

@@ -46,7 +46,7 @@ function ProductOrderDetails({ order }) {
   const profit = Math.round(order?.totalPrice ?? 0 * profitPercent) / 100;
 
   return (
-    <article className="max-w-6xl mx-auto mt-5 space-y-8">
+    <article className="space-y-8">
       {/* Header Section */}
       <header className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
@@ -172,8 +172,8 @@ function ProductOrderDetails({ order }) {
                                 {item?.title}
                               </h4>
                               <p className="text-sm text-gray-600 mt-1">
-                                الكمية: {item?.quantity} × {item?.price} ر?.س ={" "}
-                                {item?.quantity * item?.price} ر?.س
+                                الكمية: {item?.quantity} × {item?.price} ر.س ={" "}
+                                {item?.quantity * item?.price} ر.س
                               </p>
                               {item?.note && (
                                 <p className="text-sm text-gray-500 mt-1">
@@ -184,8 +184,7 @@ function ProductOrderDetails({ order }) {
 
                             <div className="text-right flex-shrink-0">
                               <p className="font-semibold text-gray-900">
-                                {(item?.quantity * item?.price)?.toFixed(2)}{" "}
-                                ر?.س
+                                {(item?.quantity * item?.price)?.toFixed(2)} ر.س
                               </p>
                             </div>
                           </article>
@@ -282,14 +281,14 @@ function ProductOrderDetails({ order }) {
               <div className="flex justify-between items-center py-2 border-b border-gray-100">
                 <span className="text-gray-600">المجموع الفرعي:</span>
                 <span className="font-medium">
-                  {order?.subtotalPrice?.toFixed(2)} ر?.س
+                  {order?.subtotalPrice?.toFixed(2)} ر.س
                 </span>
               </div>
 
               <div className="flex justify-between items-center py-2 border-b border-gray-100">
                 <span className="text-gray-600">رسوم الشحن:</span>
                 <span className="font-medium">
-                  {order?.shippingPrice?.toFixed(2)} ر?.س
+                  {order?.shippingPrice?.toFixed(2)} ر.س
                 </span>
               </div>
 
@@ -299,10 +298,10 @@ function ProductOrderDetails({ order }) {
                 </span>
                 <p className="flex flex-wrap gap-0?.5 items-center">
                   <span className="text-lg font-bold text-primary-600">
-                    {order?.totalPrice?.toFixed(2)} ر?.س
+                    {order?.totalPrice?.toFixed(2)} ر.س
                   </span>
                   <span className="text-xs font-boldd bg-primary-100 p-1 rounded-full text-primary-500">
-                    ربح: {profit} ر?.س ({profitPercent}%)
+                    ربح: {profit} ر.س ({profitPercent}%)
                   </span>
                 </p>
               </div>

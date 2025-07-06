@@ -95,7 +95,7 @@ function ChangeFiles({ user }) {
       >
         <Modal.Header>تغيير المستندات القانونية</Modal.Header>
         <form action={onSubmit}>
-          <Modal.Body>
+          <Modal.Body className="p-4">
             <div className="space-y-4 p-6">
               {user?.role === "Campaign" && user?.country === "SA" && (
                 <FilePicker

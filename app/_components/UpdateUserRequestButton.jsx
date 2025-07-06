@@ -119,7 +119,7 @@ function RejectButton({ requestID }) {
       <Modal isOpen={openModal} onClose={onCloseModal}>
         <Modal.Header>سبب الرفض</Modal.Header>
         <form action={onSubmit}>
-          <Modal.Body>
+          <Modal.Body className="p-4">
             <TextArea
               name="rejectionReason"
               disabled={isPending}

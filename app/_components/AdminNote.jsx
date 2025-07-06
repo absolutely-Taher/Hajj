@@ -63,7 +63,7 @@ function AdminNote({ itemID, itemType, currentNote }) {
       <Modal isOpen={openModal} onClose={onCloseModal} size="md">
         <Modal.Header>إضافة ملاحظة إدارية</Modal.Header>
         <form action={onSubmit}>
-          <Modal.Body>
+          <Modal.Body className="p-4">
             <TextArea
               label="الملاحظة"
               name="note"

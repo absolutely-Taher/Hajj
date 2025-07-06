@@ -43,13 +43,17 @@ function DocPreview({ doc, label }) {
   const isPdf = url?.endsWith(".pdf");
 
   return (
-    <div className="flex items-center gap-2 px-2 py-1 bg-gray-50 rounded-md">
+    <Link
+      href={url}
+      target="_blank"
+      className="flex items-center gap-2 px-2 py-1 bg-gray-50 rounded-md hover:bg-gray-100 "
+    >
       <FontAwesomeIcon
         icon={isPdf ? faFilePdf : faImage}
         className="text-primary-400 text-sm"
       />
       <span className="text-xs text-gray-600">{label}</span>
-    </div>
+    </Link>
   );
 }
 
@@ -164,7 +168,7 @@ function UserListItem({ user }) {
                 <div className="min-w-0">
                   <div className="text-xs text-gray-500">العنوان</div>
                   <div className="text-sm font-medium text-gray-700 truncate">
-                    {address}
+                    {address || "-"}
                   </div>
                 </div>
               </div>
@@ -250,7 +254,7 @@ function UserListItem({ user }) {
                     <div>
                       <div className="text-xs text-gray-500">الرصيد</div>
                       <div className="text-sm font-medium text-gray-700">
-                        {totalBalance}
+                        {totalBalance?.toFixed(2) || "-"}
                       </div>
                     </div>
                   </div>
@@ -268,7 +272,7 @@ function UserListItem({ user }) {
                         القيمة المستحقة
                       </div>
                       <div className="text-sm font-medium text-gray-700">
-                        {currentBalance}
+                        {currentBalance?.toFixed(2) || "-"}
                       </div>
                     </div>
                   </div>
@@ -287,7 +291,7 @@ function UserListItem({ user }) {
                 <div>
                   <div className="text-xs text-gray-500">التبرعات</div>
                   <div className="text-sm font-medium text-gray-700">
-                    {donations}
+                    {donations || "-"}
                   </div>
                 </div>
               </div>

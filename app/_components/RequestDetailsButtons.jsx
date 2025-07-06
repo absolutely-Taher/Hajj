@@ -47,7 +47,7 @@ function RequestDetailsButtons() {
         <Modal size="xl" isOpen={openModal} onClose={onCloseModal}>
           <Modal.Header>المستندات</Modal.Header>
 
-          <Modal.Body className="">
+          <Modal.Body>
             <h2>PDF Viewer</h2>
             <div>
               <Document

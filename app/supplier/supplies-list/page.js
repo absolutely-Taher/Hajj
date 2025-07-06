@@ -100,7 +100,7 @@ export default function Page() {
               إضافة منتج جديد
             </h2>
           </Modal.Header>
-          <Modal.Body>
+          <Modal.Body className="p-4">
             <AddEditSupplyForm onSubmit={() => setOpenModal(false)} />
           </Modal.Body>
         </Modal>

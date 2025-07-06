@@ -127,7 +127,7 @@ function Optimizer({ children }) {
             إضافة وجبة جديد
           </h2>
         </Modal.Header>
-        <Modal.Body>
+        <Modal.Body className="p-4">
           <AddEditMealForm onSubmit={() => setOpenModal(false)} />
         </Modal.Body>
       </Modal>

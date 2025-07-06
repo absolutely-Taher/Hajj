@@ -97,8 +97,10 @@ Modal.Body = function ModalBody({ children, className = "" }) {
   return <div className={className}>{children}</div>;
 };
 
-Modal.Footer = function ModalFooter({ children }) {
-  return <div className="border-t p-4 bg-gray-50">{children}</div>;
+Modal.Footer = function ModalFooter({ children, className = "" }) {
+  return (
+    <div className={`border-t p-4 bg-gray-50 ${className}`}>{children}</div>
+  );
 };
 
 export default Modal;

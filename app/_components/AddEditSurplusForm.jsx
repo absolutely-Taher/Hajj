@@ -67,12 +67,7 @@ function AddEditSurplusForm({ onSubmit, leftover = null }) {
   };
 
   return (
-    <form
-      className="p-4"
-      action={handleSubmit}
-      noValidate
-      aria-label="إضافة فائض جديد"
-    >
+    <form action={handleSubmit} noValidate aria-label="إضافة فائض جديد">
       <fieldset disabled={isPending} className="space-y-4 border-0">
         <Input
           name="title"

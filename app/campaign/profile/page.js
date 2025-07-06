@@ -399,7 +399,7 @@ export default function Page() {
       >
         <Modal.Header>أدخل السجل التجاري للحملة</Modal.Header>
         <form action={onSubmit}>
-          <Modal.Body>
+          <Modal.Body className="p-4">
             <div className="space-y-4">
               <FilePicker
                 documents={commercialRegistery}

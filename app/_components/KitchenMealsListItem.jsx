@@ -141,7 +141,7 @@ function KitchenMealsListItem({ meal }) {
                   التعديل علي منتج
                 </h2>
               </Modal.Header>
-              <Modal.Body>
+              <Modal.Body className="p-4">
                 <AddEditMealForm
                   meal={meal}
                   onSubmit={() => setOpenModal(false)}

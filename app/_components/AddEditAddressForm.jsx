@@ -56,7 +56,7 @@ function AddEditAddressForm({ onSubmit, address = null }) {
 
   return (
     <form
-      className="p-4 rtl"
+      className="rtl"
       action={handleSubmit}
       noValidate
       aria-label={isEditSession ? "تعديل العنوان" : "إضافة عنوان جديد"}

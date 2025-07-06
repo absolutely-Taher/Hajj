@@ -20,8 +20,8 @@ export default async function Page({ params }) {
     order = (await getSurplusOrderByCode(billCode)).data;
 
   return (
-    <div className="mt-3">
-      <nav className="text-green-600 hover:underline text-sm">
+    <div className="p-4">
+      <nav className="text-green-600 hover:underline text-sm mb-4">
         <Link href="/admin/bills">
           <span className="ml-1">رجوع لقائمة الفواتير</span>
           <FontAwesomeIcon icon={faChevronLeft} />

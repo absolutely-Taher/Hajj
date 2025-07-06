@@ -92,7 +92,7 @@ export default function Page() {
               إضافة فائض جديد
             </h2>
           </Modal.Header>
-          <Modal.Body>
+          <Modal.Body className="p-4">
             <AddEditSurplusForm onSubmit={() => setOpenModal(false)} />
           </Modal.Body>
         </Modal>
