@@ -5,7 +5,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
 import Image from "next/image";
 import Link from "next/link";
-import { useSelector } from "react-redux";
 import { getStatusInfo } from "../_lib/utils/helpers";
 import Button from "./Button";
 import ViewInvoiceButton from "./ViewInvoiceButton";
@@ -36,9 +35,8 @@ function ProductsOrdersListItem({ order }) {
         order?.shippingAddressData?.state || ""
       }، ${order?.shippingAddressData?.street || ""}`
     : "-";
-  const profitPercent = useSelector(
-    (state) => state?.system?.system?.profitPercent
-  );
+
+  const profitPercent = order?.paymentData?.systemProfitPercent ?? 5;
   const profit = Math.round(total * profitPercent) / 100;
 
   return (

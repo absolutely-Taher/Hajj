@@ -1,16 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import Button from "../_components/Button";
-import Input from "../_components/Input";
-import Logo from "../_components/Logo";
+import Button from "../../_components/Button";
+import Input from "../../_components/Input";
+import Logo from "../../_components/Logo";
 
+import { useParams } from "next/navigation";
 import { useActionState, useEffect } from "react";
 import { toast } from "react-toastify";
-import Spinner from "../_components/Spinner";
-import { resetPasswordAction } from "../_lib/actions/auth-action";
+import Spinner from "../../_components/Spinner";
+import { resetPasswordAction } from "../../_lib/actions/auth-action";
 
 export default function ResetPasswordPage() {
+  const { otp } = useParams();
+
   const [formState, formAction, isPending] = useActionState(
     resetPasswordAction,
     {
@@ -36,12 +39,13 @@ export default function ResetPasswordPage() {
   }, [error, message, formState]);
 
   function onSubmit(formData) {
-    // Get OTP from form input instead of URL
-    const otpFromForm = formData.get("otp");
-    if (!otpFromForm) {
-      toast.error("يرجى إدخال رمز التحقق");
+    if (!otp) {
+      toast.warning("يرجى التحقق من رسالة البريد الإلكتروني");
       return;
     }
+
+    formData.append("otp", otp);
+
     formAction(formData);
   }
 
@@ -59,11 +63,11 @@ export default function ResetPasswordPage() {
         </div>
 
         <form
-          className="flex flex-col gap-4"
           autoComplete="on"
           action={onSubmit}
+          className="flex flex-col gap-4"
         >
-          <Input
+          {/* <Input
             name="otp"
             id="otp"
             label="رمز التحقق"
@@ -75,7 +79,7 @@ export default function ResetPasswordPage() {
             required
             maxLength={6}
             pattern="[0-9]{6}"
-          />
+          /> */}
 
           <Input
             type="password"

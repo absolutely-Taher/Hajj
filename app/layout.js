@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cairo, Cairo_Play } from "next/font/google";
 import "./globals.css";
 
 import { config } from "@fortawesome/fontawesome-svg-core";
@@ -7,13 +7,11 @@ import { ToastContainer } from "react-toastify";
 import NuqsWrapper from "./_components/NuqsWrapper";
 config.autoAddCss = false;
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const cairoPlay = Cairo_Play({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const cairo = Cairo({
   subsets: ["latin"],
 });
 
@@ -26,7 +24,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`scroll-auto ${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`scroll-auto ${cairoPlay.className} ${cairo.className} antialiased`}
       >
         <NuqsWrapper>
           <ToastContainer position="top-center" autoClose={4000} stacked rtl />

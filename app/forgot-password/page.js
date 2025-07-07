@@ -58,12 +58,9 @@ export default function ForgotPasswordPage() {
           </div>
 
           <div className="text-center">
-            <Link
-              href="/reset-password"
-              className="inline-block px-6 py-3 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors"
-            >
-              إدخال رمز التحقق
-            </Link>
+            <p className="inline-block px-6 py-3 bg-primary-500 text-white rounded-lg">
+              تحقق من البريد الإلكتروني
+            </p>
           </div>
 
           <div className="text-center text-sm text-gray-600">
