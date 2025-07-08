@@ -12,6 +12,8 @@ export const useSocket = () => {
   const [unreadCount, setUnreadCount] = useState(0);
   const [connectionError, setConnectionError] = useState(null);
 
+  // let toastMessage = "";
+
   // Get token from Redux store (adjust selector based on your store structure)
   const role = useSelector((state) => state?.auth?.user?.role ?? null);
   const token = useSelector((state) => state?.auth.token ?? null);
@@ -151,6 +153,13 @@ export const useSocket = () => {
             // console.log("⚠️ Duplicate notification prevented");
             return prev;
           }
+
+          // if (notification?.message !== toastMessage) {
+          //   toast.info(notification?.message || "Not Correct!");
+
+          //   toastMessage = notification?.message || "";
+          // }
+
           return [notification, ...prev];
         });
 

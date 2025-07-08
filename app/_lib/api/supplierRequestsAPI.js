@@ -6,7 +6,7 @@ export async function getRequests(supplierId, searchParams = "") {
     const token = await getCookies("token");
 
     const response = await axios.get(
-      `/product-suborder?size=100&supplierId=${supplierId}${searchParams}`,
+      `/product-suborder?supplierId=${supplierId}${searchParams}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -16,9 +16,9 @@ export async function getRequests(supplierId, searchParams = "") {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data.message);
+    console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -34,9 +34,9 @@ export async function getRequest(requestId) {
 
     return response.data.data;
   } catch (error) {
-    console.error(error.response.data.message);
+    console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -56,8 +56,8 @@ export async function updateProductRequestStatus(orderId) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data.message);
+    console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }

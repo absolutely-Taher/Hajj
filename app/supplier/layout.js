@@ -59,9 +59,8 @@ export default async function Layout({ children }) {
   const surplus = await getUserSurplus(supplier?.data?._id);
   const surplusRequests = await getDonatorOrders(supplier?.data?._id);
   const requests = await getRequests(supplier?.data?._id);
-  const requestsData = requests?.data?.filter(
-    (request) => request?.orderData?.isPaid
-  );
+  const requestsData =
+    requests?.data?.filter((request) => request?.orderData?.isPaid) || [];
 
   return (
     <ReduxProvider

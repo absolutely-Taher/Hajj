@@ -6,7 +6,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import Button from "./Button";
 import ProductsCartList from "./ProductsCartList";
@@ -16,14 +16,30 @@ function ProductsCart() {
   const [open, setOpen] = useState(false);
   const cart = useSelector((state) => state.productsCart.cart);
 
+  const cartMenuRef = useRef(null);
+
   const products = cart?.products ?? [];
   const productsData = cart?.productsData ?? [];
 
   const toggleOpen = () => setOpen((prev) => !prev);
   const closeCart = () => setOpen(false);
 
+  // Close menu when clicking outside
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (cartMenuRef.current && !cartMenuRef.current.contains(event.target)) {
+        closeCart();
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
   return (
-    <div className="relative">
+    <div className="relative" ref={cartMenuRef}>
       <button
         aria-label="سلة المشتريات"
         onClick={toggleOpen}
@@ -45,67 +61,61 @@ function ProductsCart() {
       </button>
 
       {open && (
-        <>
-          <div
-            className="fixed top-0 left-0 w-screen h-screen z-40"
-            onClick={closeCart}
-          ></div>
-          <aside className="absolute left-0 mt-2 w-96 max-w-xs bg-white rounded-lg shadow-lg z-50 overflow-hidden animate-fadeIn">
-            <header className="flex items-center justify-between p-3 border-b">
-              <h3 className="font-semibold text-gray-700">سلة المشتريات</h3>
-              {products.length > 0 ? (
-                <Button size="sm" onClick={closeCart}>
-                  <Link href="/kitchen/cart" onClick={closeCart}>
-                    <span className="ml-1">عرض السلة</span>
-                    <FontAwesomeIcon icon={faChevronLeft} />
-                  </Link>
-                </Button>
-              ) : (
-                <Button size="sm" onClick={closeCart}>
-                  <Link href="/kitchen/supplies">
-                    <span className="ml-1">تصفح المنتجات</span>
-                    <FontAwesomeIcon icon={faChevronLeft} />
-                  </Link>
-                </Button>
-              )}
-            </header>
-
-            <section className="max-h-80 overflow-y-auto">
-              {productsData.length > 0 ? (
-                <ProductsCartList cart={cart} onClick={closeCart} />
-              ) : (
-                <div className="p-6 text-center text-gray-500 text-sm">
-                  السلة فارغة
-                </div>
-              )}
-            </section>
-
-            {productsData.length > 0 && (
-              <footer className="p-3 border-t flex flex-col gap-2">
-                <div className="flex justify-between items-center text-sm font-medium">
-                  <span>الإجمالي:</span>
-                  <span className="text-primary-500 font-bold">
-                    {products
-                      .reduce(
-                        (sum, item) => sum + item.price * (item.quantity || 1),
-                        0
-                      )
-                      .toFixed(2)}{" "}
-                    ر.س
-                  </span>
-                </div>
-
-                <Link
-                  href="/kitchen/checkout"
-                  className="block w-full text-center bg-primary-500 hover:bg-primary-600 text-white font-bold py-2 rounded transition-colors"
-                  onClick={closeCart}
-                >
-                  إتمام الطلب
+        <aside className="absolute left-0 mt-2 w-96 max-w-xs bg-white rounded-lg shadow-lg z-50 overflow-hidden animate-fadeIn">
+          <header className="flex items-center justify-between p-3 border-b">
+            <h3 className="font-semibold text-gray-700">سلة المشتريات</h3>
+            {products.length > 0 ? (
+              <Button size="sm" onClick={closeCart}>
+                <Link href="/kitchen/cart" onClick={closeCart}>
+                  <span className="ml-1">عرض السلة</span>
+                  <FontAwesomeIcon icon={faChevronLeft} />
                 </Link>
-              </footer>
+              </Button>
+            ) : (
+              <Button size="sm" onClick={closeCart}>
+                <Link href="/kitchen/supplies">
+                  <span className="ml-1">تصفح المنتجات</span>
+                  <FontAwesomeIcon icon={faChevronLeft} />
+                </Link>
+              </Button>
             )}
-          </aside>
-        </>
+          </header>
+
+          <section className="max-h-80 overflow-y-auto">
+            {productsData.length > 0 ? (
+              <ProductsCartList cart={cart} onClick={closeCart} />
+            ) : (
+              <div className="p-6 text-center text-gray-500 text-sm">
+                السلة فارغة
+              </div>
+            )}
+          </section>
+
+          {productsData.length > 0 && (
+            <footer className="p-3 border-t flex flex-col gap-2">
+              <div className="flex justify-between items-center text-sm font-medium">
+                <span>الإجمالي:</span>
+                <span className="text-primary-500 font-bold">
+                  {products
+                    .reduce(
+                      (sum, item) => sum + item.price * (item.quantity || 1),
+                      0
+                    )
+                    .toFixed(2)}{" "}
+                  ر.س
+                </span>
+              </div>
+
+              <Link
+                href="/kitchen/checkout"
+                className="block w-full text-center bg-primary-500 hover:bg-primary-600 text-white font-bold py-2 rounded transition-colors"
+                onClick={closeCart}
+              >
+                إتمام الطلب
+              </Link>
+            </footer>
+          )}
+        </aside>
       )}
     </div>
   );

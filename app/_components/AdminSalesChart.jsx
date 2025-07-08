@@ -179,7 +179,7 @@ function AdminSalesChart() {
           <Line
             type="monotone"
             dataKey="productSales"
-            stroke="#8884d8"
+            stroke="var(--color-blue-500)"
             strokeWidth={3}
             activeDot={{ r: 8 }}
             name="مبيعات المنتجات"
@@ -187,7 +187,7 @@ function AdminSalesChart() {
           <Line
             type="monotone"
             dataKey="profit"
-            stroke="#8324d8"
+            stroke="var(--color-green-500)"
             strokeWidth={3}
             activeDot={{ r: 8 }}
             name="الأرباح"
@@ -195,7 +195,7 @@ function AdminSalesChart() {
           <Line
             type="monotone"
             dataKey="mealSales"
-            stroke="#82ca9d"
+            stroke="var(--color-yellow-500)"
             strokeWidth={3}
             activeDot={{ r: 8 }}
             name="مبيعات الوجبات"

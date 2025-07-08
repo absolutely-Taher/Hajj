@@ -19,6 +19,8 @@ function SurplusOrderDetails({ order }) {
     order?.timeline?.[order?.timeline?.length - 1]?.status || "pending";
   const statusInfo = getStatusInfo(currentStatus);
 
+  console.log(order);
+
   return (
     <article className="space-y-8">
       {/* Header Section */}

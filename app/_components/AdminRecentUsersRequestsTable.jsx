@@ -45,8 +45,6 @@ function AdminRecentUsersRequestsTable() {
       }
   );
 
-  console.log(mealsOrders);
-
   return (
     <>
       <section className="bg-white rounded-lg shadow p-6">
@@ -214,7 +212,7 @@ function AdminRecentUsersRequestsTable() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 truncate max-w-20">
                         <span className="truncate">
-                          {order?.totalPrice || "-"}
+                          {order?.totalPrice?.toFixed(2) || "-"} ر.س
                         </span>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap flex gap-1">
@@ -232,7 +230,7 @@ function AdminRecentUsersRequestsTable() {
                         </ul>
 
                         <span
-                          className={`w-fit px-2 py-1 text-xs font-semibold rounded-full ${paidStatusInfo.color}`}
+                          className={`w-fit h-fit px-2 py-1 text-xs font-semibold rounded-full ${paidStatusInfo.color}`}
                         >
                           {paidStatusInfo.text}
                         </span>
@@ -332,7 +330,9 @@ function AdminRecentUsersRequestsTable() {
                         </span>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 truncate max-w-20">
-                        <span className="truncate">{order?.totalPrice}</span>
+                        <span className="truncate">
+                          {order?.totalPrice?.toFixed(2) || "-"}
+                        </span>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <span
@@ -343,7 +343,7 @@ function AdminRecentUsersRequestsTable() {
                           {getStatusInfo(status).text}
                         </span>
                         <span
-                          className={`w-fit mr-1 px-2 py-1 text-xs font-semibold rounded-full ${paidStatusInfo.color}`}
+                          className={`w-fit h-fit mr-1 px-2 py-1 text-xs font-semibold rounded-full ${paidStatusInfo.color}`}
                         >
                           {paidStatusInfo.text}
                         </span>
@@ -418,7 +418,7 @@ function AdminRecentUsersRequestsTable() {
             <tbody className="bg-white divide-y divide-gray-200">
               {surplusOrders
                 ?.slice()
-                .sort((a, b) => new Date(a.updatedAt) - new Date(b.updatedAt))
+                .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
                 .slice(0, 5)
                 .map((order, index) => {
                   const status =
@@ -459,7 +459,7 @@ function AdminRecentUsersRequestsTable() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                         <Link
-                          href={`admin/bills/surplus-order/${order.orderCOde}`}
+                          href={`admin/bills/surplus-order/${order.orderCode}`}
                         >
                           <Button size="sm">
                             تفقد{" "}

@@ -10,7 +10,7 @@ export default function SaudiStatesDropdownInput({ value, onChange, error }) {
   return (
     <div className="w-full my-4">
       <label htmlFor="state" className="block mb-1 text-sm text-gray-700">
-        الدولة
+        المحافظة
       </label>
       <Select
         inputId="state"

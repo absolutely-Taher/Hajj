@@ -5,7 +5,12 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useSelector } from "react-redux";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
-const COLORS = ["#00C49F", "#FFBB28", "#0088FE", "#FF8042"];
+const COLORS = [
+  "var(--color-amber-600)",
+  "var(--color-blue-500)",
+  "var(--color-yellow-400)",
+  "var(--color-green-500)",
+];
 const RADIAN = Math.PI / 180;
 const renderCustomizedLabel = ({
   cx,
@@ -38,8 +43,8 @@ function AdminUsersChart() {
 
   const data = [
     { name: "حملة", number: system.allCampaigns || 0 },
-    { name: "مركز إعاشة", number: system.allKitchens || 0 },
     { name: "مورد", number: system.allSuppliers || 0 },
+    { name: "مركز إعاشة", number: system.allKitchens || 0 },
     { name: "جمعية خيرية", number: system.allCharities || 0 },
   ];
 

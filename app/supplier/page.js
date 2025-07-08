@@ -25,10 +25,10 @@ export default function Page() {
   const statCards = [
     {
       label: "إجمالي المبيعات",
-      value: totalSales,
+      value: totalSales?.toFixed(2),
       valueLabel: "ر.س",
       icon: faDollar,
-      color: "var(--color-green-800)",
+      color: "var(--color-green-700)",
     },
     {
       label: "القيمة المستحقة",
@@ -42,14 +42,14 @@ export default function Page() {
       value: totalProducts,
       valueLabel: "منتج",
       icon: faBox,
-      color: "#ea3e69",
+      color: "var(--color-blue-500)",
     },
     {
       label: "إجمالي الفائض",
       value: surplus.length,
       valueLabel: "فائض",
       icon: faHandHoldingHeart,
-      color: "#0ea5e9",
+      color: "var(--color-pink-800)",
     },
   ];
 

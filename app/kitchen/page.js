@@ -34,7 +34,7 @@ export default function Page() {
   const statCards = [
     {
       label: "إجمالي المبيعات",
-      value: totalSales,
+      value: totalSales?.toFixed(2),
       valueLabel: "ر.س",
       icon: faDollar,
       color: "var(--color-green-800)",
@@ -48,7 +48,7 @@ export default function Page() {
     },
     {
       label: "إجمالي المشتريات",
-      value: totalPurchases,
+      value: totalPurchases?.toFixed(2),
       valueLabel: "ر.س",
       icon: faSackDollar,
       color: "#fa3419",

@@ -5,7 +5,11 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useSelector } from "react-redux";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
-const COLORS = ["#0088FE", "#00C49F", "#FFBB28"];
+const COLORS = [
+  "var(--color-blue-600)",
+  "var(--color-yellow-500)",
+  "var(--color-green-500)",
+];
 const RADIAN = Math.PI / 180;
 const renderCustomizedLabel = ({
   cx,

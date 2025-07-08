@@ -30,7 +30,7 @@ function SupplierSalesPurchesesChart() {
   // Ensure we're on the client side
   useEffect(() => {
     setIsClient(true);
-  }, []);
+  }, [setIsClient]);
 
   // Calculate chart data when dependencies change
   useEffect(() => {
@@ -56,7 +56,7 @@ function SupplierSalesPurchesesChart() {
     });
 
     setData(chartData);
-  }, [isClient, numDays, requests]);
+  }, [isClient, numDays, requests, setData]);
 
   // Don't render until client-side
   if (!isClient) {
@@ -136,7 +136,7 @@ function SupplierSalesPurchesesChart() {
           <Line
             type="monotone"
             dataKey="sales"
-            stroke="#82ca9d"
+            stroke="var(--color-green-500)"
             strokeWidth={3}
             activeDot={{ r: 8 }}
             name="المبيعات"

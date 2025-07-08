@@ -216,7 +216,7 @@ function KitchenActivityTables() {
             <tbody className="bg-white divide-y divide-gray-200">
               {mealsRequests
                 ?.slice()
-                .sort((a, b) => new Date(a.updatedAt) - new Date(b.updatedAt))
+                .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
                 .slice(0, 5)
                 .map((request, index) => {
                   const status =
@@ -320,7 +320,7 @@ function KitchenActivityTables() {
             <tbody className="bg-white divide-y divide-gray-200">
               {surplusRequests
                 ?.slice()
-                .sort((a, b) => new Date(a.updatedAt) - new Date(b.updatedAt))
+                .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
                 .slice(0, 5)
                 .map((request, index) => {
                   const status =
