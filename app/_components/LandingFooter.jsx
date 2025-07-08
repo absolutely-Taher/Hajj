@@ -16,7 +16,9 @@ export default function LandingFooter() {
         <div className="text-center md:text-right">
           <Logo classes="w-[200px] -mt-8" />
           <p className="text-white flex flex-col gap-2 ">
-            <span className="underline">سياسة الخصوصية - شروط الاستخدام</span>
+            <Link href="/policies" target="_blank" className="hover:underline">
+              سياسة الخصوصية - شروط الاستخدام
+            </Link>
             <span>جميع الحقوق محفوظة &copyright;2025</span>
             <span>من تطوير وتصميم: 1-عبدالرحمن محمد. 2-أحمد رمضان</span>
           </p>

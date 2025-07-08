@@ -21,18 +21,17 @@ function AddEditAddressForm({ onSubmit, address = null }) {
   const [formState, formAction, isPending] = useActionState(
     addEditAddressAction,
     {
-      first_name: address?.first_name || "عبدالرحمن",
-      last_name: address?.last_name || "محمد",
-      phone_number: address?.phone_number || "01020348458",
-      postal_code: address?.postal_code || "12345",
+      first_name: address?.first_name || "",
+      last_name: address?.last_name || "",
+      phone_number: address?.phone_number || "",
+      postal_code: address?.postal_code || "",
 
-      address:
-        address?.address || "مكة المكرمة, حي العزيزية, شارع الملك عبدالعزيز",
+      address: address?.address || "",
 
       state: state.label,
-      city: address?.city || "مكة المكرمة",
-      district: address?.district || "حي العزيزية",
-      street: address?.street || "شارع الملك عبدالعزيز",
+      city: address?.city || "",
+      district: address?.district || "",
+      street: address?.street || "",
 
       error: {},
       message: "",

@@ -14,8 +14,8 @@ import { loginAction } from "../_lib/actions/auth-action";
 export default function Page() {
   const router = useRouter();
   const [formState, formAction, isPending] = useActionState(loginAction, {
-    email: "admin@igatha.com",
-    password: "12345Aa$",
+    email: "",
+    password: "",
     error: null,
     message: "",
     role: "",

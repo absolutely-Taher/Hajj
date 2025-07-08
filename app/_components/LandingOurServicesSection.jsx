@@ -13,17 +13,17 @@ const services = {
   a: {
     icon: faCircleNodes,
     paragraph:
-      "توفير منصة إلكترونية موحدة لربط العاملين في قطاع الإعاشة وتسهيل تواصلهم مع الجهات المعنية.",
+      "منصة موحدة تربط جميع الأطراف نجمع بين الحملات، الموردين، شركات الإعاشة، والمطابخ المركزية في سوق إلكتروني متكامل لتسهيل التواصل والتنسيق",
   },
   b: {
     icon: faFolderTree,
     paragraph:
-      "توفير منصة إلكترونية موحدة لربط العاملين في قطاع الإعاشة وتسهيل تواصلهم مع الجهات المعنية.",
+      "تقليل الهدر وتحقيق الاستدامة عبر تحليل البيانات وتوجيه الموارد بدقة، نُسهم في تقديم خدمات غذائية مستدامة وفعّالة خلال المواسم",
   },
   c: {
     icon: faArrowTrendUp,
     paragraph:
-      "توفير منصة إلكترونية موحدة لربط العاملين في قطاع الإعاشة وتسهيل تواصلهم مع الجهات المعنية.",
+      "نُمكِّن الجهات من متابعة أداء الكوادر بشكل لحظي وتحليل جودة الخدمات المقدمة، مما يساعد في اتخاذ قرارات تطويرية سريعة ورفع كفاءة العمل وتحقيق رضا المستفيدين.",
   },
 };
 
@@ -50,16 +50,14 @@ export default function LandingOurServicesSection() {
             <li>
               <button
                 onClick={() => showArticle("a")}
-                className={`rounded-lg text-sm md:text-xl font-bold py-3 px-5 flex items-center gap-1 md:gap-2 border-1 ${
+                className={`rounded-lg text-sm md:text-xl font-bold py-3 px-5 flex items-center w-full gap-1 md:gap-2 border-1 ${
                   openArticle === "a"
                     ? "text-secondary-500 border-secondary-500 bg-primary-400"
                     : "bg-special-300 text-secondary-700 border-special-300"
                 } hover:text-secondary-500 hover:border-secondary-500 hover:bg-primary-400 cursor-pointer transition max-w-full relative h-full`}
                 aria-label="توفير منصة إلكترونية موحدة"
               >
-                <span className="truncate pl-3">
-                  توفير منصة إلكترونية موحدة
-                </span>
+                <span className="truncate pl-3">توفير منصة موحدة</span>
                 <span className="absolute top-1/2 left-2 -translate-y-1/2">
                   <FontAwesomeIcon icon={faArrowLeft} />
                 </span>
@@ -68,7 +66,7 @@ export default function LandingOurServicesSection() {
             <li>
               <button
                 onClick={() => showArticle("b")}
-                className={`rounded-lg text-sm md:text-xl font-bold py-3 px-5 flex items-center gap-1 md:gap-2 border-1 ${
+                className={`rounded-lg text-sm md:text-xl font-bold py-3 px-5 flex items-center w-full gap-1 md:gap-2 border-1 ${
                   openArticle === "b"
                     ? "text-secondary-500 border-secondary-500 bg-primary-400"
                     : "bg-special-300 text-secondary-700 border-special-300"
@@ -84,7 +82,7 @@ export default function LandingOurServicesSection() {
             <li>
               <button
                 onClick={() => showArticle("c")}
-                className={`rounded-lg text-sm md:text-xl font-bold py-3 px-5 flex items-center gap-1 md:gap-2 border-1 ${
+                className={`rounded-lg text-sm md:text-xl font-bold py-3 px-5 flex items-center w-full gap-1 md:gap-2 border-1 ${
                   openArticle === "c"
                     ? "text-secondary-500 border-secondary-500 bg-primary-400"
                     : "bg-special-300 text-secondary-700 border-special-300"

@@ -34,12 +34,12 @@ function AddEditMealForm({ onSubmit, meal = null }) {
   const [formState, formAction, isPending] = useActionState(
     isEditSession ? editMealAction : addMealAction,
     {
-      title: meal?.title || "وجبة 5",
-      desc: meal?.desc || "وجبة فاخرة من الآخر",
-      discount: meal?.discount || 15,
-      price: meal?.price || 10,
-      stock: meal?.stock || 1050,
-      minimumOrderQuantity: meal?.minimumOrderQuantity || 12,
+      title: meal?.title || "",
+      desc: meal?.desc || "",
+      discount: meal?.discount || 0,
+      price: meal?.price || 0,
+      stock: meal?.stock || 0,
+      minimumOrderQuantity: meal?.minimumOrderQuantity || 0,
       tags: meal?.tags || [],
 
       error: {},

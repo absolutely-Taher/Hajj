@@ -15,20 +15,24 @@ import { useState } from "react";
 
 const aboutClientsArticle = {
   a: {
-    title: "Title",
-    paragraph: "lorem paragraph",
+    title: "من هم الجمعيات الخيرية؟",
+    paragraph:
+      "الجمعيات الخيرية هي جهات غير ربحية تعمل على تقديم المساعدات والدعم للفئات المحتاجة، وقد تشمل خدماتها توزيع الوجبات، توفير السلال الغذائية، تقديم الدعم المالي أو الخدمات الاجتماعية، وتشارك في مواسم الحج أحيانًا عبر تقديم الوجبات المجانية أو الخدمات التطوعية للحجاج المحتاجين أو حملات الحج منخفضة التكلفة.",
   },
   b: {
-    title: "Title",
-    paragraph: "lorem paragraph",
+    title: "من هم الموردين",
+    paragraph:
+      "الموردون هم الجهات أو الشركات التي تقدم الخدمات أو المنتجات لحملات الحج، مثل خدمات النقل، الوجبات الغذائية، تأجير الخيام، التنظيف، أو الرعاية الصحية، حيث يتعاملون مع الحملات لتلبية احتياجات الحجاج خلال فترة الحج",
   },
   c: {
-    title: "Title",
-    paragraph: "lorem paragraph",
+    title: "من هم مراكز الإعاشة",
+    paragraph:
+      "شركات الإعاشة هي الشركات المتخصصة في تجهيز وتقديم الوجبات الغذائية، وتوفير خدمات الطعام والشراب للحملات والحجاج، وتشمل خدماتها إعداد الطعام بكميات كبيرة، توزيعه، وتقديمه وفق معايير الصحة والسلامة، وتعمل غالبًا مع حملات الحج والعمرة أو الجهات المنظمة لتوفير الإعاشة في المشاعر المقدسة ومناطق الإقامة.",
   },
   d: {
-    title: "Title",
-    paragraph: "lorem paragraph",
+    title: "من هم حملات الحج",
+    paragraph:
+      "حملات الحج هي الجهات أو المؤسسات المرخصة التي تتولى تنظيم رحلات الحج، وتشرف على توفير جميع الخدمات اللازمة للحجاج مثل النقل، السكن، الإعاشة، والإرشاد الديني، وتنسق مع مختلف الأطراف لضمان راحة الحجاج وأداء المناسك بيسر وسهولة.",
   },
 };
 
@@ -109,16 +113,16 @@ export default function LandingOurClientsSection() {
                 id={`client-details-${client.key}`}
                 className={`overflow-hidden transition-all duration-300 ${
                   openDetails === client.key
-                    ? "max-h-40 opacity-100 mt-2"
+                    ? "max-h-60 opacity-100 mt-2"
                     : "max-h-0 opacity-0 mt-0"
                 }`}
                 aria-hidden={openDetails !== client.key}
               >
-                <article className="bg-primary-50 rounded-lg p-6 shadow-inner text-center">
-                  <h4 className="text-lg font-semibold mb-2 text-primary-700">
+                <article className="bg-white rounded-lg p-6 shadow-inner text-center">
+                  <h4 className="text-xl font-bold mb-2 text-primary-700">
                     {aboutClientsArticle[client.key].title}
                   </h4>
-                  <p className="text-gray-700 text-base">
+                  <p className="text-gray-700 text-lg">
                     {aboutClientsArticle[client.key].paragraph}
                   </p>
                 </article>

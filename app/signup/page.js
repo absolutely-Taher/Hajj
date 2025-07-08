@@ -87,14 +87,21 @@ export default function Page() {
           </div>
         </div>
 
-        <div className="text-center text-sm text-gray-600">
-          لديك حساب بالفعل؟
-          <Link
-            href="/login"
-            className="text-primary-500 font-bold hover:underline mx-1"
-          >
-            تسجيل الدخول
-          </Link>
+        <div className="text-center flex flex-col gap-1 text-sm text-gray-600">
+          <span>
+            لديك حساب بالفعل؟
+            <Link
+              href="/login"
+              className="text-primary-500 font-bold hover:underline mx-1"
+            >
+              تسجيل الدخول
+            </Link>
+          </span>
+          <span>
+            <Link href="/policies" target="_blank" className="hover:underline">
+              سياسة الخصوصية - شروط الاستخدام
+            </Link>
+          </span>
         </div>
       </section>
     </main>

@@ -120,8 +120,6 @@ function PersonalInfo({ state }) {
   const { name, email, phone, password, confirmPassword, address, error } =
     state;
 
-  console.log(error);
-
   return (
     <>
       <SignupFormMessage>معلومات الحملة</SignupFormMessage>
