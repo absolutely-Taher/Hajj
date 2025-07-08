@@ -21,14 +21,14 @@ export default function CampainSignup({ currentStep, steps, setStep }) {
   const [formState, formAction, isPending] = useActionState(
     campaignSignupAction,
     {
-      name: "Campaign 0",
-      email: "campaign0@igatha.com",
-      password: "12345Aa$",
-      confirmPassword: "12345Aa$",
-      role: "Campaign",
-      phone: "01020304050",
+      name: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+      role: "",
+      phone: "",
       country: country.value,
-      pilgrimsCount: 100,
+      pilgrimsCount: 0,
       hajjReference: hajjReference,
       commercialRegistery: commercialRegistery,
 

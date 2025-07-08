@@ -24,13 +24,13 @@ export default function KitchenSupplierSignup({
   const [formState, formAction, isPending] = useActionState(
     kitchenSupplierSignupAction,
     {
-      name: "Supplier 0",
-      email: "supplier0@igatha.com",
-      password: "12345Aa$",
-      confirmPassword: "12345Aa$",
+      name: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
       role: role,
-      phone: "01020304050",
-      address: "مكة ,السعودية",
+      phone: "",
+      address: "",
       workPermit: workPermit,
       commercialRegistery: commercialRegistery,
 
@@ -120,6 +120,8 @@ function PersonalInfo({ state }) {
   const { name, email, phone, password, confirmPassword, address, error } =
     state;
 
+  console.log(error);
+
   return (
     <>
       <SignupFormMessage>معلومات الحملة</SignupFormMessage>
@@ -136,7 +138,6 @@ function PersonalInfo({ state }) {
             error={error?.name?.errors?.[0]}
             classes="w-full"
             autoComplete="name"
-            required
           />
         </span>
         <span className="grow">
@@ -150,7 +151,6 @@ function PersonalInfo({ state }) {
             error={error?.email?.errors?.[0]}
             classes="w-full"
             autoComplete="email"
-            required
           />
         </span>
       </div>
@@ -165,7 +165,6 @@ function PersonalInfo({ state }) {
         error={error?.address?.errors?.[0]}
         classes="w-full"
         autoComplete="address"
-        required
       />
       <Input
         type="phone"
@@ -177,7 +176,6 @@ function PersonalInfo({ state }) {
         error={error?.phone?.errors?.[0]}
         classes="w-full"
         autoComplete="phone"
-        required
       />
       <Input
         type="password"
@@ -189,7 +187,6 @@ function PersonalInfo({ state }) {
         error={error?.password?.errors?.[0]}
         classes="w-full"
         autoComplete="new-password"
-        required
       />
       <Input
         type="password"
@@ -201,7 +198,6 @@ function PersonalInfo({ state }) {
         error={error?.confirmPassword?.errors?.[0]}
         classes="w-full"
         autoComplete="new-password"
-        required
       />
     </>
   );

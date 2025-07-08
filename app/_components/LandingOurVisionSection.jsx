@@ -11,7 +11,7 @@ export default function LandingOurVisionSection() {
             رؤيتنا
           </h2>
 
-          <p className="text-secondary-200 text-xl">
+          <p className="text-secondary-200 text-3xl">
             أن تكون منصة سفراء الإعاشة المرجع الأول في تطوير وتمكين قطاع الإعاشة
             و جمع الكوادر العاملة بقطاع الإعاشة خلال مواسم الحج والعمرة، في منصة
             موحدة، بما يسهم في تسهيل التواصل والتنسيق بينهم، وتحسين جودة الخدمات

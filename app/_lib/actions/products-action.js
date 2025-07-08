@@ -7,7 +7,8 @@ import { addProduct, deleteProducts, editProduct } from "../api/productAPI";
 const schemaAddProduct = z.object({
   title: z
     .string("هذا الحقل مطلوب")
-    .min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
+    .min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل")
+    .max(16, "يجب ألا يتخطي الاسم 16 حرف"),
   desc: z
     .string("هذا الحقل مطلوب")
     .min(5, "يجب أن يكون الوصف 5 أحرف علي الأقل"),
@@ -121,7 +122,8 @@ export async function deleteProductAction(_, formData) {
 const schemaEditProduct = z.object({
   title: z
     .string("هذا الحقل مطلوب")
-    .min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
+    .min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل")
+    .max(16, "يجب ألا يتخطي الاسم 16 حرف"),
   desc: z
     .string("هذا الحقل مطلوب")
     .min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),

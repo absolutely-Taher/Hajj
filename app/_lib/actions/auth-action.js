@@ -145,13 +145,16 @@ export async function resetPasswordAction(_, formData) {
 }
 
 const saudiCampaignSchemaSignup = z.object({
-  name: z.string().min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
+  name: z
+    .string()
+    .min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل")
+    .max(16, "يجب ألا يتخطي الاسم 16 حرف"),
   email: z.email("أدخل الإميل بشكل صحيح"),
   phone: z
     .string()
     .regex(/^\d+$/, "يجب أن يكون الهاتف مكون من أرقام فقط!")
-    .min(11, "يجب أن يكون الهاتف مكون من 11 رقم علي الأقل")
-    .max(11, "يجب ألا يكون الهاتف أكبر من 11 رقم"),
+    .min(12, "يجب أن يكون الهاتف مكون من 12 رقم علي الأقل")
+    .max(12, "يجب ألا يكون الهاتف أكبر من 12 رقم"),
   password: z.string().min(8, "كلمة المرور يجب أن تكون 8 خانات أو أطول").trim(),
   confirmPassword: z
     .string()
@@ -168,13 +171,16 @@ const saudiCampaignSchemaSignup = z.object({
     .min(1, "برجاء رفع المستندات القانونية المطلوبة"),
 });
 const nonSaudiCampaignSchemaSignup = z.object({
-  name: z.string().min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
+  name: z
+    .string()
+    .min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل")
+    .max(16, "يجب ألا يتخطي الاسم 16 حرف"),
   email: z.email("أدخل الإميل بشكل صحيح"),
   phone: z
     .string()
     .regex(/^\d+$/, "يجب أن يكون الهاتف مكون من أرقام فقط!")
-    .min(11, "يجب أن يكون الهاتف مكون من 11 رقم علي الأقل")
-    .max(11, "يجب ألا يكون الهاتف أكبر من 11 رقم"),
+    .min(12, "يجب أن يكون الهاتف مكون من 12 رقم علي الأقل")
+    .max(12, "يجب ألا يكون الهاتف أكبر من 12 رقم"),
   password: z.string().min(8, "كلمة المرور يجب أن تكون 8 خانات أو أطول").trim(),
   confirmPassword: z
     .string()
@@ -347,20 +353,23 @@ export async function campaignSignupAction(_, formData) {
 }
 
 const kitchenSupplierSchemaSignup = z.object({
-  name: z.string().min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
+  name: z
+    .string()
+    .min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل")
+    .max(16, "يجب ألا يتخطي الاسم 16 حرف"),
   email: z.email("أدخل الإميل بشكل صحيح"),
   phone: z
     .string()
     .regex(/^\d+$/, "يجب أن يكون الهاتف مكون من أرقام فقط!")
-    .min(11, "يجب أن يكون الهاتف مكون من 11 رقم علي الأقل")
-    .max(11, "يجب ألا يكون الهاتف أكبر من 11 رقم"),
+    .min(12, "يجب أن يكون الهاتف مكون من 12 رقم علي الأقل")
+    .max(12, "يجب ألا يكون الهاتف أكبر من 12 رقم"),
   password: z.string().min(8, "كلمة المرور يجب أن تكون 8 خانات أو أطول").trim(),
   confirmPassword: z
     .string()
     .min(8, "كلمة المرور يجب أن تكون 8 خانات أو أطول")
     .trim(),
   role: z.string(),
-  address: z.string(),
+  address: z.string().min(5, "هذا الحقل مطلوب"),
   workPermit: z.array(z.file()).min(1, "برجاء رفع المستندات القانونية"),
   commercialRegistery: z
     .array(z.file())
@@ -478,13 +487,16 @@ export async function kitchenSupplierSignupAction(_, formData) {
 }
 
 const charitySchemaSignup = z.object({
-  name: z.string().min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
+  name: z
+    .string()
+    .min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل")
+    .max(16, "يجب ألا يتخطي الاسم 16 حرف"),
   email: z.email("أدخل الإميل بشكل صحيح"),
   phone: z
     .string()
     .regex(/^\d+$/, "يجب أن يكون الهاتف مكون من أرقام فقط!")
-    .min(11, "يجب أن يكون الهاتف مكون من 11 رقم علي الأقل")
-    .max(11, "يجب ألا يكون الهاتف أكبر من 11 رقم"),
+    .min(12, "يجب أن يكون الهاتف مكون من 12 رقم علي الأقل")
+    .max(12, "يجب ألا يكون الهاتف أكبر من 12 رقم"),
   password: z.string().min(8, "كلمة المرور يجب أن تكون 8 خانات أو أطول").trim(),
   confirmPassword: z
     .string()
@@ -620,29 +632,38 @@ export async function charitySignupAction(_, formData) {
 }
 
 const campaignSchemaUpdate = z.object({
-  name: z.string().min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
+  name: z
+    .string()
+    .min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل")
+    .max(16, "يجب ألا يتخطي الاسم 16 حرف"),
   phone: z
     .string()
     .regex(/^\d+$/, "يجب أن يكون الهاتف مكون من أرقام فقط!")
-    .min(11, "يجب أن يكون الهاتف مكون من 11 رقم علي الأقل")
-    .max(11, "يجب ألا يكون الهاتف أكبر من 11 رقم"),
+    .min(12, "يجب أن يكون الهاتف مكون من 12 رقم علي الأقل")
+    .max(12, "يجب ألا يكون الهاتف أكبر من 12 رقم"),
   pilgrimsCount: z.number().min(1, "يجب ان يكون العدد 1 علي الأقل"),
 });
 const adminSchemaUpdate = z.object({
-  name: z.string().min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
+  name: z
+    .string()
+    .min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل")
+    .max(16, "يجب ألا يتخطي الاسم 16 حرف"),
   phone: z
     .string()
     .regex(/^\d+$/, "يجب أن يكون الهاتف مكون من أرقام فقط!")
-    .min(11, "يجب أن يكون الهاتف مكون من 11 رقم علي الأقل")
-    .max(11, "يجب ألا يكون الهاتف أكبر من 11 رقم"),
+    .min(12, "يجب أن يكون الهاتف مكون من 12 رقم علي الأقل")
+    .max(12, "يجب ألا يكون الهاتف أكبر من 12 رقم"),
 });
 const userSchemaUpdate = z.object({
-  name: z.string().min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
+  name: z
+    .string()
+    .min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل")
+    .max(16, "يجب ألا يتخطي الاسم 16 حرف"),
   phone: z
     .string()
     .regex(/^\d+$/, "يجب أن يكون الهاتف مكون من أرقام فقط!")
-    .min(11, "يجب أن يكون الهاتف مكون من 11 رقم علي الأقل")
-    .max(11, "يجب ألا يكون الهاتف أكبر من 11 رقم"),
+    .min(12, "يجب أن يكون الهاتف مكون من 12 رقم علي الأقل")
+    .max(12, "يجب ألا يكون الهاتف أكبر من 12 رقم"),
   address: z.string().min(1, "هذا الحقل مطلوب"),
 });
 export async function updateUserInfoAction(_, formData) {
@@ -825,12 +846,15 @@ export async function updateUserFilesAction(_, formData) {
 }
 
 const campaignUpdateProfilesSchema = z.object({
-  name: z.string().min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
+  name: z
+    .string()
+    .min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل")
+    .max(16, "يجب ألا يتخطي الاسم 16 حرف"),
   phone: z
     .string()
     .regex(/^\d+$/, "يجب أن يكون الهاتف مكون من أرقام فقط!")
-    .min(11, "يجب أن يكون الهاتف مكون من 11 رقم علي الأقل")
-    .max(11, "يجب ألا يكون الهاتف أكبر من 11 رقم"),
+    .min(12, "يجب أن يكون الهاتف مكون من 12 رقم علي الأقل")
+    .max(12, "يجب ألا يكون الهاتف أكبر من 12 رقم"),
   pilgrimsCount: z.number().min(1, "يجب ان يكون العدد 1 علي الأقل"),
 
   commercialRegistery: z.array(z.file()).min(0),

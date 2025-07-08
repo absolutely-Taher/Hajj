@@ -11,8 +11,6 @@ export async function paymentAction(_, formData) {
   const orderType = formData.get("orderType");
   const orderID = formData.get("orderID");
 
-  console.log(orderType, orderID);
-
   const resData = await paymentAPI(orderType, orderID);
 
   if (!resData.success)

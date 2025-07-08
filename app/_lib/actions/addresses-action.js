@@ -5,8 +5,14 @@ import { z } from "zod/v4";
 import { addEditAddress, deleteAddress } from "../api/addressAPI";
 
 const schemaAddress = z.object({
-  first_name: z.string().min(1, "هذا الحقل مطلوب"),
-  last_name: z.string().min(1, "هذا الحقل مطلوب"),
+  first_name: z
+    .string()
+    .min(1, "هذا الحقل مطلوب")
+    .max(16, "يجب ألا يتخطي الاسم 16 حرف"),
+  last_name: z
+    .string()
+    .min(1, "هذا الحقل مطلوب")
+    .max(16, "يجب ألا يتخطي الاسم 16 حرف"),
   phone_number: z
     .string()
     .min(11, "رقم الهاتف غير صحيح")

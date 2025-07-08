@@ -18,13 +18,13 @@ export default function CampainSignup({ currentStep, steps, setStep }) {
   const [formState, formAction, isPending] = useActionState(
     charitySignupAction,
     {
-      name: "Charity $1",
-      email: "Charity1@gatha.com",
-      password: "12345Aa$",
-      confirmPassword: "12345Aa$",
-      role: "charity",
-      phone: "01000000000",
-      address: "مكة ,السعودية",
+      name: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+      role: "",
+      phone: "",
+      address: "",
       workPermit: workPermit,
 
       error: {},

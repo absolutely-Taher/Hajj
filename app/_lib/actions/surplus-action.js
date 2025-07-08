@@ -10,7 +10,10 @@ import {
 } from "../api/surplusAPI";
 
 const schemaAddSurplus = z.object({
-  title: z.string().min(1, "هذا الحقل مطلوب"),
+  title: z
+    .string()
+    .min(1, "هذا الحقل مطلوب")
+    .max(16, "يجب ألا يتخطي الاسم 16 حرف"),
   description: z.string().min(1, "هذا الحقل مطلوب"),
 
   images: z
@@ -91,7 +94,10 @@ export async function deleteSurplusAction(_, formData) {
 }
 
 const schemaEditSurplus = z.object({
-  title: z.string().min(1, "هذا الحقل مطلوب"),
+  title: z
+    .string()
+    .min(1, "هذا الحقل مطلوب")
+    .max(16, "يجب ألا يتخطي الاسم 16 حرف"),
   description: z.string().min(1, "هذا الحقل مطلوب"),
 
   images: z.array(

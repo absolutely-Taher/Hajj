@@ -7,7 +7,8 @@ import { addMeal, deleteMeal, editMeal } from "../api/mealsAPI";
 const schemaAddMeal = z.object({
   title: z
     .string("هذا الحقل مطلوب")
-    .min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
+    .min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل")
+    .max(16, "يجب ألا يتخطي الاسم 16 حرف"),
   desc: z
     .string("هذا الحقل مطلوب")
     .min(5, "يجب أن يكون الإسم 5 أحرف علي الأقل"),
@@ -126,7 +127,10 @@ export async function deleteMealAction(_, formData) {
 }
 
 const schemaEditMeal = z.object({
-  title: z.string().min(1, "هذا الحقل مطلوب"),
+  title: z
+    .string()
+    .min(1, "هذا الحقل مطلوب")
+    .max(16, "يجب ألا يتخطي الاسم 16 حرف"),
   desc: z.string().min(1, "هذا الحقل مطلوب"),
   discount: z.number().max(100, "يجب ألا يكون الخصم أكبر من 100%"),
   minimumOrderQuantity: z
