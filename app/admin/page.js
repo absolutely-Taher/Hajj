@@ -12,7 +12,7 @@ import { format } from "date-fns";
 import dynamic from "next/dynamic";
 import { useSelector } from "react-redux";
 import AdminOrdersChart from "../_components/AdminOrdersChart";
-import AdminRecentUsersRequestsTable from "../_components/AdminRecentUsersRequestsTable";
+import AdminRecentRequestsTable from "../_components/AdminRecentRequestsTable";
 import AdminUsersChart from "../_components/AdminUsersChart";
 import StatCard from "../_components/StatCard";
 // import AdminSalesChart from "../_components/AdminSalesChart";
@@ -40,30 +40,35 @@ export default function Page() {
     {
       label: "إجمالي الوجبات",
       value: system?.allMeals || 0,
+      valueLabel: "وجبة",
       icon: faUtensils,
       color: "var(--color-yellow-500)",
     },
     {
       label: "إجمالي المنتجات",
       value: system?.allProducts || 0,
+      valueLabel: "منتج",
       icon: faBox,
       color: "var(--color-blue-600)",
     },
     {
       label: "الرصيد الحالي",
       value: system?.currentBalance?.toFixed(2) || 0,
+      valueLabel: "ر.س",
       icon: faDollar,
       color: "var(--color-green-700)",
     },
     {
       label: "إجمالي الأرباح",
       value: system?.totalProfit?.toFixed(2) || 0,
+      valueLabel: "ر.س",
       icon: faChartLine,
       color: "var(--color-green-400)",
     },
     {
       label: "إجمالي المبيعات",
       value: system?.totalSales?.toFixed(2) || 0,
+      valueLabel: "ر.س",
       icon: faChartLine,
       color: "var(--color-red-600)",
     },
@@ -106,7 +111,7 @@ export default function Page() {
       <AdminSalesChart />
 
       {/* Recent User Requests Table */}
-      <AdminRecentUsersRequestsTable />
+      <AdminRecentRequestsTable />
     </div>
   );
 }

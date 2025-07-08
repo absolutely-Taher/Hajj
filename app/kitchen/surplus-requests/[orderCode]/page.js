@@ -9,7 +9,6 @@ import {
   faClockRotateLeft,
   faHandHoldingHeart,
   faLocationDot,
-  faPhone,
   faStore,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
@@ -42,7 +41,7 @@ export default async function Page({ params }) {
           href="/kitchen/surplusRequests"
           className="text-primary-500 flex items-center hover:underline"
         >
-          العودة إلى قائمة طلبات التبرعات
+          العودة إلى قائمة طلبات الفائض
           <FontAwesomeIcon icon={faChevronLeft} className="mr-2" />
         </Link>
       </nav>
@@ -125,8 +124,8 @@ export default async function Page({ params }) {
                   </h4>
                   <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                     {order?.images?.map((image, index) => (
-                      <div
-                        key={image?._id}
+                      <figure
+                        key={image}
                         className="relative aspect-square rounded-lg overflow-hidden border border-gray-200"
                       >
                         <Image
@@ -135,7 +134,7 @@ export default async function Page({ params }) {
                           fill
                           className="object-cover hover:scale-105 transition-transform duration-300"
                         />
-                      </div>
+                      </figure>
                     ))}
                   </div>
                 </div>
@@ -189,10 +188,10 @@ export default async function Page({ params }) {
               معلومات المتبرع
             </h2>
             <div className="flex items-center gap-3 ">
-              <div className="flex justify-center items-center h-16 w-16 rounded-full overflow-hidden bg-gray-100 border-1 border-gray-300">
+              <div className="flex justify-center items-center h-16 w-16 rounded-full overflow-hidden bg-green-100 border-1 border-green-300">
                 <FontAwesomeIcon
                   icon={faStore}
-                  className="text-2xl text-gray-600"
+                  className="text-2xl text-green-600"
                 />
               </div>
 
@@ -200,7 +199,7 @@ export default async function Page({ params }) {
                 <p className="font-medium text-secondary-800">
                   {order?.userData?.name}
                 </p>
-                <span className="px-2 py-1 rounded-full bg-gray-100 text-xs text-gray-600 mt-1">
+                <span className="px-2 py-1 rounded-full bg-green-100 text-xs text-green-600 mt-1">
                   <FontAwesomeIcon icon={faStore} className="ml-1" />
                   مركز إعاشة
                 </span>
@@ -243,39 +242,15 @@ export default async function Page({ params }) {
               />
               عنوان التوصيل
             </h2>
-            <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <FontAwesomeIcon
-                  icon={faLocationDot}
-                  className="text-primary-500 mt-1"
-                />
-                <div>
-                  <p className="font-medium text-secondary-800">
-                    {order?.shippingAddressData?.first_name}{" "}
-                    {order?.shippingAddressData?.last_name}
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    {order?.shippingAddressData?.district},{" "}
-                    {order?.shippingAddressData?.street}
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    {order?.shippingAddressData?.state},{" "}
-                    {order?.shippingAddressData?.city}
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    {order?.shippingAddressData?.postal_code}
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <FontAwesomeIcon icon={faPhone} className="text-primary-500" />
-                <div>
-                  <p className="font-medium text-secondary-800">
-                    {order?.shippingAddressData?.phone_number}
-                  </p>
-                  <p className="text-sm text-gray-600">رقم الهاتف</p>
-                </div>
-              </div>
+            <div className="flex items-start gap-3">
+              <FontAwesomeIcon
+                icon={faLocationDot}
+                className="text-primary-500 mt-1"
+              />
+
+              <p className="text-sm text-gray-600">
+                {order?.userData?.address || "-"}
+              </p>
             </div>
           </section>
         </aside>

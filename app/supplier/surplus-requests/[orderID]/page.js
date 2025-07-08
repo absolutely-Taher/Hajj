@@ -3,18 +3,18 @@ import { getOrder } from "@/app/_lib/api/charityOrderAPI";
 import { getStatusInfo } from "@/app/_lib/utils/helpers";
 import {
   faBoxesPacking,
-  faBuilding,
   faCalendarAlt,
   faChevronLeft,
   faClock,
   faClockRotateLeft,
+  faHandHoldingDollar,
   faLocationDot,
-  faPhone,
   faTruck,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -42,7 +42,7 @@ export default async function Page({ params }) {
           href="/supplier/surplus-requests"
           className="text-primary-500 flex items-center gap-1 hover:underline"
         >
-          العودة إلى قائمة طلبات التبرعات
+          العودة إلى قائمة طلبات الفائض
           <FontAwesomeIcon icon={faChevronLeft} className="mr-2" />
         </Link>
       </nav>
@@ -71,7 +71,9 @@ export default async function Page({ params }) {
                 />
                 <span>
                   تاريخ الطلب:{" "}
-                  {format(order?.createdAt || new Date(), "MMM d, yyyy")}
+                  {format(order?.createdAt || new Date(), "d MMM, yyyy", {
+                    locale: ar,
+                  })}
                 </span>
               </div>
 
@@ -79,18 +81,22 @@ export default async function Page({ params }) {
                 <FontAwesomeIcon icon={faClock} className="text-primary-500" />
                 <span>
                   آخر تحديث:{" "}
-                  {format(order?.updatedAt || new Date(), "MMM d, yyyy")}
+                  {format(order?.updatedAt || new Date(), "d MMM, yyyy", {
+                    locale: ar,
+                  })}
                 </span>
               </div>
             </div>
           </div>
 
           <div className="flex gap-2 mt-4 md:mt-0">
-            <RequestStatusButton
-              orderType="surplus"
-              orderID={order?.id}
-              status={order?.timeline?.[order?.timeline?.length - 1]?.status}
-            />
+            {latestStatus?.status !== "delivered" && (
+              <RequestStatusButton
+                orderType="surplus"
+                orderID={order?.id}
+                status={latestStatus.status}
+              />
+            )}
           </div>
         </div>
       </header>
@@ -169,7 +175,10 @@ export default async function Page({ params }) {
                       <p className="text-sm text-gray-600">
                         {format(
                           event?.occuredAt || new Date(),
-                          "MMM d, yyyy 'at' h:mm a"
+                          "d MMM, yyyy 'at' h:mm a",
+                          {
+                            locale: ar,
+                          }
                         )}
                       </p>
                     </div>
@@ -210,25 +219,29 @@ export default async function Page({ params }) {
 
           {/* Charity Information */}
           <section className="bg-white rounded-lg shadow-sm p-6">
-            <h2 className="text-lg font-bold text-secondary-800 mb-4 flex items-center gap-2">
-              <FontAwesomeIcon icon={faBuilding} className="text-primary-500" />
+            <h2 className="text-xl font-semibold text-secondary-800 mb-4 flex items-center gap-2">
+              <FontAwesomeIcon icon={faUser} className="text-primary-500" />
               معلومات الجمعية
             </h2>
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3">
+              <span className="flex justify-center items-center h-16 w-16 rounded-full overflow-hidden bg-green-100 border-1 border-primary-300">
                 <FontAwesomeIcon
-                  icon={faBuilding}
-                  className="text-primary-500"
+                  icon={faHandHoldingDollar}
+                  className="text-2xl text-green-600"
                 />
-                <div>
-                  <p className="font-medium text-secondary-800">
-                    {order?.charityData?.name}
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    {order?.charityData?.role}
-                  </p>
-                </div>
-              </div>
+              </span>
+              <span>
+                <p className="font-medium text-secondary-800">
+                  {order?.charityData?.name}
+                </p>
+                <p className="px-2 py-1 rounded-full bg-gray-100 text-xs text-gray-600 mt-1">
+                  <FontAwesomeIcon
+                    icon={faHandHoldingDollar}
+                    className="ml-1"
+                  />
+                  دمعية خيرية
+                </p>
+              </span>
             </div>
           </section>
 
@@ -241,78 +254,17 @@ export default async function Page({ params }) {
               />
               عنوان التوصيل
             </h2>
-            <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <FontAwesomeIcon
-                  icon={faLocationDot}
-                  className="text-primary-500 mt-1"
-                />
-                <div>
-                  <p className="font-medium text-secondary-800">
-                    {order?.shippingAddressData?.first_name}{" "}
-                    {order?.shippingAddressData?.last_name}
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    {order?.shippingAddressData?.district},{" "}
-                    {order?.shippingAddressData?.street}
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    {order?.shippingAddressData?.state},{" "}
-                    {order?.shippingAddressData?.city}
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    {order?.shippingAddressData?.postal_code}
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <FontAwesomeIcon icon={faPhone} className="text-primary-500" />
-                <div>
-                  <p className="font-medium text-secondary-800">
-                    {order?.shippingAddressData?.phone_number}
-                  </p>
-                  <p className="text-sm text-gray-600">رقم الهاتف</p>
-                </div>
-              </div>
+            <div className="flex items-start gap-3">
+              <FontAwesomeIcon
+                icon={faLocationDot}
+                className="text-primary-500 mt-1"
+              />
+
+              <p className="text-sm text-gray-600">
+                {order?.userData?.address || "-"}
+              </p>
             </div>
           </section>
-
-          {/* Order Details */}
-          {/* <section className="bg-white rounded-lg shadow-sm p-6">
-            <h2 className="text-lg font-bold text-secondary-800 mb-4 flex items-center gap-2">
-              <FontAwesomeIcon
-                icon={faCalendarAlt}
-                className="text-primary-500"
-              />
-              تفاصيل إضافية
-            </h2>
-            <div className="space-y-3">
-              <div className="flex items-center gap-3">
-                <FontAwesomeIcon
-                  icon={faCalendarAlt}
-                  className="text-primary-500"
-                />
-                <div>
-                  <p className="font-medium text-secondary-800">تاريخ الطلب</p>
-                  <p className="text-sm text-gray-600">
-                    {format(order?.createdAt || new Date(), "MMM d, yyyy")}
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <FontAwesomeIcon
-                  icon={faCalendarAlt}
-                  className="text-primary-500"
-                />
-                <div>
-                  <p className="font-medium text-secondary-800">آخر تحديث</p>
-                  <p className="text-sm text-gray-600">
-                    {format(order?.updatedAt || new Date(), "MMM d, yyyy")}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section> */}
         </aside>
       </div>
     </main>

@@ -130,6 +130,9 @@ export default async function Page({ params }) {
                 </span>
               </div>
             </div>
+            <p className="text-gray-700 leading-relaxed">
+              العنوان: {surplus?.userData?.address}
+            </p>
 
             <div className="mt-6 pt-6 border-t">
               <SurplusOrderButton surplusID={surplusID} />

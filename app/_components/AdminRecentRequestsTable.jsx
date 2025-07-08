@@ -32,7 +32,7 @@ const statusMap = {
   },
 };
 
-function AdminRecentUsersRequestsTable() {
+function AdminRecentRequestsTable() {
   const userRequests = useSelector(
     (state) => state?.userRequests?.userRequests || []
   );
@@ -50,8 +50,14 @@ function AdminRecentUsersRequestsTable() {
       <section className="bg-white rounded-lg shadow p-6">
         <header className="flex justify-between items-center mb-4">
           <h3 className="text-lg font-semibold">آخر طلبات المستخدمين</h3>
-          <span className="text-sm text-gray-500">
+          <span className="text-sm text-gray-500 flex gap-1 items-center">
             {userRequests?.length || 0} طلب إجمالي
+            <Link href="/admin/new-users">
+              <Button>
+                تفقد جميع الطلبات
+                <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+              </Button>
+            </Link>
           </span>
         </header>
 
@@ -156,8 +162,14 @@ function AdminRecentUsersRequestsTable() {
       <section className="bg-white rounded-lg shadow p-6">
         <header className="flex justify-between items-center mb-4">
           <h3 className="text-lg font-semibold">آخر طلبات الموارد</h3>
-          <span className="text-sm text-gray-500">
+          <span className="text-sm text-gray-500 flex gap-1 items-center">
             {productsOrders?.length || 0} طلب إجمالي
+            <Link href="/admin/bills?category=products&page=1">
+              <Button>
+                تفقد جميع الطلبات
+                <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+              </Button>
+            </Link>
           </span>
         </header>
 
@@ -274,8 +286,14 @@ function AdminRecentUsersRequestsTable() {
       <section className="bg-white rounded-lg shadow p-6">
         <header className="flex justify-between items-center mb-4">
           <h3 className="text-lg font-semibold">آخر طلبات الوجبات</h3>
-          <span className="text-sm text-gray-500">
+          <span className="text-sm text-gray-500 flex gap-1 items-center">
             {mealsOrders?.length || 0} طلب إجمالي
+            <Link href="/admin/bills?category=meals&page=1">
+              <Button>
+                تفقد جميع الطلبات
+                <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+              </Button>
+            </Link>
           </span>
         </header>
 
@@ -387,8 +405,14 @@ function AdminRecentUsersRequestsTable() {
       <section className="bg-white rounded-lg shadow p-6">
         <header className="flex justify-between items-center mb-4">
           <h3 className="text-lg font-semibold">آخر طلبات الفائض</h3>
-          <span className="text-sm text-gray-500">
+          <span className="text-sm text-gray-500 flex gap-1 items-center">
             {surplusOrders?.length || 0} طلب إجمالي
+            <Link href="/admin/bills?category=surplus&page=1">
+              <Button>
+                تفقد جميع الطلبات
+                <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+              </Button>
+            </Link>
           </span>
         </header>
 
@@ -491,4 +515,4 @@ function AdminRecentUsersRequestsTable() {
   );
 }
 
-export default AdminRecentUsersRequestsTable;
+export default AdminRecentRequestsTable;

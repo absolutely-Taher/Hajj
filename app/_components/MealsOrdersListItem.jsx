@@ -7,6 +7,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Image from "next/image";
 import Link from "next/link";
 import { getStatusInfo } from "../_lib/utils/helpers";
@@ -17,7 +18,9 @@ function MealsOrdersListItem({ order }) {
   // Order summary
   const orderCode = order?.orderCode || order?._id || order?.id;
   const date = order?.createdAt
-    ? format(order?.createdAt || new Date(), "MMM dd, yyyy")
+    ? format(order?.createdAt || new Date(), "MMM dd, yyyy", {
+        locale: ar,
+      })
     : "-";
   const total = order?.totalPrice || order?.subtotalPrice || 0;
   const status =
@@ -26,7 +29,9 @@ function MealsOrdersListItem({ order }) {
     "-";
   const items = order?.orderItems || [];
   const lastUpdated = order?.updatedAt
-    ? format(order?.updatedAt || new Date(), "MMM dd, yyyy")
+    ? format(order?.updatedAt || new Date(), "MMM dd, yyyy", {
+        locale: ar,
+      })
     : "-";
   const isPaid = order?.isPaid;
   const shippingAddress = order?.shippingAddressData
@@ -85,9 +90,9 @@ function MealsOrdersListItem({ order }) {
               المبلغ الإجمالي
             </p>
             <p className="font-bold text-gray-800 text-lg flex items-center gap-2">
-              {total} ر.س
+              {total?.toFixed(2) || "-"} ر.س
               <span className="text-xs font-normal text-green-600 bg-green-50 px-2 py-1 rounded-full ml-2">
-                ربح: {profit} ر.س ({profitPercent}%)
+                ربح: {profit?.toFixed(2) || "-"} ر.س ({profitPercent}%)
               </span>
             </p>
           </div>
@@ -202,14 +207,14 @@ function MealsOrdersListItem({ order }) {
                       <div className="flex items-center justify-between flex-wrap text-xs text-gray-600">
                         <div className="flex items-center gap-2">
                           <span className="bg-blue-50 text-blue-700 px-2 py-1 rounded-full font-medium">
-                            {item.price} ر.س
+                            {item.price?.toFixed(2)} ر.س
                           </span>
                           <span className="text-gray-500">للوجبة</span>
                         </div>
 
                         <div className="text-right">
                           <div className="font-semibold text-gray-800">
-                            {(item.price * item.quantity).toFixed(2)} ر.س
+                            {(item?.price * item?.quantity)?.toFixed(2)} ر.س
                           </div>
                           <div className="text-gray-500">إجمالي</div>
                         </div>

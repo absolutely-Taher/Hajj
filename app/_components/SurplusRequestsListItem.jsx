@@ -17,7 +17,7 @@ import { getStatusInfo } from "../_lib/utils/helpers";
 import Button from "./Button";
 
 function SurplusRequestsListItem({ order }) {
-  const user = useSelector((state) => state.auth.user);
+  const user = useSelector((state) => state?.auth?.user || {});
 
   return (
     <li
@@ -93,16 +93,7 @@ function SurplusRequestsListItem({ order }) {
               العنوان
             </span>
             <span className="font-medium">
-              {order?.shippingAddressData?.first_name}{" "}
-              {order?.shippingAddressData?.last_name}
-            </span>
-            <span className="text-sm text-gray-600">
-              {order?.shippingAddressData?.district},{" "}
-              {order?.shippingAddressData?.street}
-            </span>
-            <span className="text-sm text-gray-600">
-              {order?.shippingAddressData?.state},{" "}
-              {order?.shippingAddressData?.city}
+              {order?.userData?.address || "-"}
             </span>
           </div>
         </div>

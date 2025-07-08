@@ -14,6 +14,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Link from "next/link";
 import { getStatusInfo } from "../_lib/utils/helpers";
 
@@ -43,7 +44,9 @@ function DonationsOrderListItem({ order }) {
           <FontAwesomeIcon icon={faCalendarDay} className="text-primary-400" />
           <span>
             تاريخ الطلب:{" "}
-            {format(new Date(order?.createdAt || new Date()), "d MMM, yyyy")}
+            {format(new Date(order?.createdAt || new Date()), "d MMM, yyyy", {
+              locale: ar,
+            })}
           </span>
         </div>
       </div>
@@ -97,14 +100,7 @@ function DonationsOrderListItem({ order }) {
               العنوان
             </span>
 
-            <span className="font-medium">
-              {addressData?.state}, {addressData?.city}
-            </span>
-
-            <span className="text-xs text-gray-500 line-clamp-1">
-              {addressData?.city}، مبنى {addressData?.district}، شقة{" "}
-              {addressData?.street}
-            </span>
+            <span className="font-medium">{order?.userData?.address}</span>
           </div>
 
           {/* Description */}
@@ -141,18 +137,6 @@ function DonationsOrderListItem({ order }) {
                 : "غير محدد"}
             </span>
           </div>
-
-          {/* Phone Number */}
-          <div className="flex flex-col">
-            <span className="text-xs text-gray-500 flex items-center gap-1">
-              <FontAwesomeIcon icon={faUser} className="text-primary-400" />
-              رقم الهاتف
-            </span>
-
-            <span className="font-medium">
-              {addressData?.phone_number || "غير محدد"}
-            </span>
-          </div>
         </div>
 
         {/* Action Button */}
@@ -165,44 +149,6 @@ function DonationsOrderListItem({ order }) {
           </Link>
         </div>
       </div>
-
-      {/* Order Image Preview */}
-      <>
-        {/* {order.images && order.images.length > 0 && (
-          <div className="mt-4 pt-4 border-t border-gray-100">
-            <div className="text-xs text-gray-500 mb-2 flex items-center gap-1">
-              <FontAwesomeIcon
-                icon={faBoxesPacking}
-                className="text-primary-400"
-              />
-              صورة التبرع:
-            </div>
-
-            <div className="flex gap-3">
-              {order.images.slice(0, 3).map((image, index) => (
-                <div
-                  key={image._id}
-                  className="relative w-16 h-16 rounded-lg overflow-hidden border border-gray-200"
-                >
-                  <Image
-                    src={image}
-                    alt={`صورة ${index + 1}`}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-              ))}
-              {order.images.length > 3 && (
-                <div className="w-16 h-16 rounded-lg border border-gray-200 flex items-center justify-center bg-gray-50">
-                  <span className="text-xs text-gray-500">
-                    +{order.images.length - 3}
-                  </span>
-                </div>
-              )}
-            </div>
-          </div>
-        )} */}
-      </>
 
       {/* Timeline Information */}
       {order?.timeline && order?.timeline?.length > 0 && (
@@ -219,7 +165,9 @@ function DonationsOrderListItem({ order }) {
                   icon={statusInfo?.icon}
                   className={statusInfo?.color}
                 />
-                {format(new Date(event?.occuredAt), "MMM d, yyyy - HH:mm")}
+                {format(new Date(event?.occuredAt), "MMM d, yyyy - HH:mm", {
+                  locale: ar,
+                })}
               </span>
             ))}
           </p>

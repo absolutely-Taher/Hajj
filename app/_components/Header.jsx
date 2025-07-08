@@ -35,6 +35,7 @@ const pages = {
   "kitchen/meals-list": "قائمة العروض",
   "kitchen/orders": "عمليات الشراء",
   "kitchen/leftovers": "الفائض",
+  "kitchen/surplus-requests": "طلبات الفائض",
   "kitchen/profile": "معلومات الحساب",
   "kitchen/cart": "سلة المشتريات",
   "kitchen/checkout": "إتمام العملية",
@@ -43,6 +44,7 @@ const pages = {
   "supplier/supplies-list": "قائمة العروض",
   "supplier/deals": "المعاملات",
   "supplier/leftovers": "الفائض",
+  "supplier/surplus-requests": "طلبات الفائض",
   "supplier/profile": "معلومات الحساب",
 };
 

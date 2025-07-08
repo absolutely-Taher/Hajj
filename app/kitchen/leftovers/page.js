@@ -101,7 +101,5 @@ export default function Page() {
 }
 
 function Optimizer({ children }) {
-  const [openModal, setOpenModal] = useState(false);
-
   return <>{children}</>;
 }

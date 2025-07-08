@@ -7,9 +7,9 @@ export async function getAllSurplus(searchParams = "") {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data.message);
+    console.error(error?.response?.data?.message || error?.message);
 
-    return { message: error.response.data.message };
+    return { message: error?.response?.data?.message || error?.message };
   }
 }
 
@@ -23,9 +23,9 @@ export async function getUserSurplus(userID, searchParams = "") {
 
     return { ...response.data, data: prods };
   } catch (error) {
-    console.error(error.response.data.message);
+    console.error(error?.response?.data?.message || error?.message);
 
-    return { message: error.response.data.message };
+    return { message: error?.response?.data?.message || error?.message };
   }
 }
 
@@ -35,9 +35,9 @@ export async function getSurplus(id) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data.message);
+    console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -61,9 +61,9 @@ export async function addSurplus(surplus) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response);
+    console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -79,9 +79,9 @@ export async function deleteSurplus(surplusID) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data);
+    console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -131,8 +131,8 @@ export async function updateSurplusRequestStatus(orderId) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data.message);
+    console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }

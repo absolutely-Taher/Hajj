@@ -43,8 +43,14 @@ function SupplierActivitiesTables() {
       <section className="bg-white rounded-lg shadow p-6">
         <header className="flex justify-between items-center mb-4">
           <h3 className="text-lg font-semibold">آخر طلبات المنتجات</h3>
-          <span className="text-sm text-gray-500">
+          <span className="text-sm text-gray-500 flex gap-1 items-center">
             {requests?.length || 0} طلب إجمالي
+            <Link href="/supplier/requests">
+              <Button>
+                تفقد جميع الطلبات
+                <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+              </Button>
+            </Link>
           </span>
         </header>
 
@@ -141,8 +147,14 @@ function SupplierActivitiesTables() {
       <section className="bg-white rounded-lg shadow p-6">
         <header className="flex justify-between items-center mb-4">
           <h3 className="text-lg font-semibold">آخر طلبات الفائض</h3>
-          <span className="text-sm text-gray-500">
+          <span className="text-sm text-gray-500 flex gap-1 items-center">
             {surplusRequests?.length || 0} طلب إجمالي
+            <Link href="/supplier/surplus-requests">
+              <Button>
+                تفقد جميع الطلبات
+                <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+              </Button>
+            </Link>
           </span>
         </header>
 

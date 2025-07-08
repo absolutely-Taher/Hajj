@@ -172,8 +172,9 @@ function ProductOrderDetails({ order }) {
                                 {item?.title}
                               </h4>
                               <p className="text-sm text-gray-600 mt-1">
-                                الكمية: {item?.quantity} × {item?.price} ر.س ={" "}
-                                {item?.quantity * item?.price} ر.س
+                                الكمية: {item?.quantity} ×{" "}
+                                {item?.price?.toFixed(2)} ر.س ={" "}
+                                {(item?.quantity * item?.price)?.toFixed(2)} ر.س
                               </p>
                               {item?.note && (
                                 <p className="text-sm text-gray-500 mt-1">
@@ -301,7 +302,7 @@ function ProductOrderDetails({ order }) {
                     {order?.totalPrice?.toFixed(2)} ر.س
                   </span>
                   <span className="text-xs font-boldd bg-primary-100 p-1 rounded-full text-primary-500">
-                    ربح: {profit} ر.س ({profitPercent}%)
+                    ربح: {profit?.toFixed(2)} ر.س ({profitPercent}%)
                   </span>
                 </p>
               </div>
@@ -464,10 +465,8 @@ function ProductOrderDetails({ order }) {
               </div>
 
               <div className="text-gray-700">
-                <p>المبنى: {order?.shippingAddressData?.building}</p>
-                <p>الطابق: {order?.shippingAddressData?.floor}</p>
-                <p>الشقة: {order?.shippingAddressData?.apartment}</p>
                 <p>الشارع: {order?.shippingAddressData?.street}</p>
+                <p>الحي: {order?.shippingAddressData?.district}</p>
                 <p>المدينة: {order?.shippingAddressData?.city}</p>
                 <p>المنطقة: {order?.shippingAddressData?.state}</p>
                 <p>الرمز البريدي: {order?.shippingAddressData?.postal_code}</p>

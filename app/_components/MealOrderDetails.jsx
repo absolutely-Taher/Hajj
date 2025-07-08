@@ -111,8 +111,8 @@ function MealOrderDetails({ order }) {
                       {item?.title}
                     </h3>
                     <p className="text-sm text-gray-600 mt-1">
-                      الكمية: {item?.quantity} × {item?.price} ر.س ={" "}
-                      {item?.quantity * item?.price} ر.س
+                      الكمية: {item?.quantity} × {item?.price?.toFixed(2)} ر.س ={" "}
+                      {(item?.quantity * item?.price)?.toFixed(2)} ر.س
                     </p>
                     {item?.note && (
                       <p className="text-sm text-gray-500 mt-1">
@@ -141,13 +141,13 @@ function MealOrderDetails({ order }) {
             <div className="relative">
               <div className="absolute right-4 top-0 bottom-0 w-0.5 bg-gray-200"></div>
 
-              <div className="space-y-4">
+              <ul className="space-y-4">
                 {order?.timeline?.map((event, index) => {
                   const eventStatusInfo = getStatusInfo(event.status);
                   const isLast = index === order?.timeline.length - 1;
 
                   return (
-                    <div
+                    <li
                       key={event._id}
                       className="relative flex items-start gap-4"
                     >
@@ -184,10 +184,10 @@ function MealOrderDetails({ order }) {
                           )}
                         </p>
                       </div>
-                    </div>
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
             </div>
           </section>
         </div>
@@ -228,7 +228,7 @@ function MealOrderDetails({ order }) {
                     {order?.totalPrice?.toFixed(2)} ر.س
                   </span>
                   <span className="text-xs font-boldd bg-primary-100 p-1 rounded-full text-primary-500">
-                    ربح: {profit} ر.س ({profitPercent}%)
+                    ربح: {profit?.toFixed(2)} ر.س ({profitPercent}%)
                   </span>
                 </p>
               </div>
@@ -268,9 +268,6 @@ function MealOrderDetails({ order }) {
                   المطبخ
                 </h3>
                 <p className="text-gray-700">{order?.kitchenData?.name}</p>
-                {/* <p className="text-sm text-gray-600 mt-1">
-                  التقييم: {order?.kitchenData?.rating}/5
-                </p> */}
               </div>
 
               {/* Campaign */}
@@ -321,10 +318,8 @@ function MealOrderDetails({ order }) {
               </div>
 
               <div className="text-gray-700">
-                <p>المبنى: {order?.shippingAddressData?.building}</p>
-                <p>الطابق: {order?.shippingAddressData?.floor}</p>
-                <p>الشقة: {order?.shippingAddressData?.apartment}</p>
                 <p>الشارع: {order?.shippingAddressData?.street}</p>
+                <p>الحي: {order?.shippingAddressData?.district}</p>
                 <p>المدينة: {order?.shippingAddressData?.city}</p>
                 <p>المنطقة: {order?.shippingAddressData?.state}</p>
                 <p>الرمز البريدي: {order?.shippingAddressData?.postal_code}</p>

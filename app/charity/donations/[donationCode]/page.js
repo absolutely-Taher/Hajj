@@ -1,21 +1,19 @@
-import OrderProgressTimeline from "@/app/_components/OrderProgressTimeline";
 import { getOrderByCode } from "@/app/_lib/api/charityOrderAPI";
 import { getStatusInfo } from "@/app/_lib/utils/helpers";
 import {
   faBoxesPacking,
-  faBuilding,
   faChevronLeft,
   faClockRotateLeft,
   faComment,
+  faHandHoldingDollar,
   faLocationDot,
-  faMailBulk,
-  faPhone,
   faStore,
   faTruck,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -60,8 +58,6 @@ export default async function Page({ params }) {
           </span>
         </div>
       </header>
-
-      <OrderProgressTimeline currentStatus={status} />
 
       {/* Main Content Grid */}
       <main className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -136,7 +132,9 @@ export default async function Page({ params }) {
                       {getStatusInfo(event?.status)?.text}
                     </p>
                     <p className="text-sm text-gray-600">
-                      {format(event?.occuredAt || new Date(), "MMM d, yyyy")}
+                      {format(event?.occuredAt || new Date(), "MMM d, yyyy", {
+                        locale: ar,
+                      })}
                     </p>
                   </div>
                 </div>
@@ -153,33 +151,29 @@ export default async function Page({ params }) {
               <FontAwesomeIcon icon={faUser} className="text-primary-500" />
               معلومات المتبرع
             </h2>
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="flex justify-center items-center h-16 w-16 rounded-full overflow-hidden bg-green-100 border-1 border-primary-300">
+            <div className="flex items-center gap-3">
+              <div className="flex justify-center items-center h-16 w-16 rounded-full overflow-hidden bg-green-100 border-1 border-primary-300">
+                <FontAwesomeIcon
+                  icon={
+                    order?.userData?.role === "Supplier" ? faTruck : faStore
+                  }
+                  className="text-2xl text-green-600"
+                />
+              </div>
+
+              <div>
+                <p className="font-medium text-secondary-800">
+                  {order?.userData?.name}
+                </p>
+                <span className="px-2 py-1 rounded-full bg-gray-100 text-xs text-gray-600 mt-1">
                   <FontAwesomeIcon
                     icon={
                       order?.userData?.role === "Supplier" ? faTruck : faStore
                     }
-                    className="text-2xl text-green-600"
+                    className="ml-1"
                   />
-                </div>
-
-                <div>
-                  <p className="font-medium text-secondary-800">
-                    {order?.userData?.name}
-                  </p>
-                  <span className="px-2 py-1 rounded-full bg-gray-100 text-xs text-gray-600 mt-1">
-                    <FontAwesomeIcon
-                      icon={
-                        order?.userData?.role === "Supplier" ? faTruck : faStore
-                      }
-                      className="ml-1"
-                    />
-                    {order?.userData?.role === "Supplier"
-                      ? "مورد"
-                      : "مركز إعاشة"}
-                  </span>
-                </div>
+                  {order?.userData?.role === "Supplier" ? "مورد" : "مركز إعاشة"}
+                </span>
               </div>
             </div>
           </section>
@@ -187,24 +181,28 @@ export default async function Page({ params }) {
           {/* Charity Information */}
           <section className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-xl font-semibold text-secondary-800 mb-4 flex items-center gap-2">
-              <FontAwesomeIcon icon={faBuilding} className="text-primary-500" />
+              <FontAwesomeIcon icon={faUser} className="text-primary-500" />
               معلومات الجمعية
             </h2>
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3">
+              <span className="flex justify-center items-center h-16 w-16 rounded-full overflow-hidden bg-green-100 border-1 border-primary-300">
                 <FontAwesomeIcon
-                  icon={faBuilding}
-                  className="text-primary-500"
+                  icon={faHandHoldingDollar}
+                  className="text-2xl text-green-600"
                 />
-                <div>
-                  <p className="font-medium text-secondary-800">
-                    {order?.charityData?.name}
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    {order?.charityData?.role}
-                  </p>
-                </div>
-              </div>
+              </span>
+              <span>
+                <p className="font-medium text-secondary-800">
+                  {order?.charityData?.name}
+                </p>
+                <p className="px-2 py-1 rounded-full bg-gray-100 text-xs text-gray-600 mt-1">
+                  <FontAwesomeIcon
+                    icon={faHandHoldingDollar}
+                    className="ml-1"
+                  />
+                  دمعية خيرية
+                </p>
+              </span>
             </div>
           </section>
 
@@ -218,52 +216,14 @@ export default async function Page({ params }) {
               عنوان التوصيل
             </h2>
 
-            <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <FontAwesomeIcon
-                  icon={faLocationDot}
-                  className="text-primary-500 mt-1"
-                />
-                <span>
-                  <p className="font-medium text-secondary-800">
-                    {order?.shippingAddressData?.first_name}{" "}
-                    {order?.shippingAddressData?.last_name}
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    {order?.shippingAddressData?.street}
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    {order?.shippingAddressData?.district}
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    {order?.shippingAddressData?.state},{" "}
-                    {order?.shippingAddressData?.city}
-                  </p>
-                </span>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <FontAwesomeIcon icon={faPhone} className="text-primary-500" />
-                <span>
-                  <p className="font-medium text-secondary-800">
-                    {order?.shippingAddressData?.phone_number}
-                  </p>
-                  <p className="text-sm text-gray-600">رقم الهاتف</p>
-                </span>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <FontAwesomeIcon
-                  icon={faMailBulk}
-                  className="text-primary-500"
-                />
-                <span>
-                  <p className="font-medium text-secondary-800">
-                    {order?.shippingAddressData?.postal_code}
-                  </p>
-                  <p className="text-sm text-gray-600">الرمز البريدي</p>
-                </span>
-              </div>
+            <div className="flex items-start gap-3">
+              <FontAwesomeIcon
+                icon={faLocationDot}
+                className="text-primary-500 mt-1"
+              />
+              <p className="font-medium text-secondary-800">
+                عنوان: {order?.userData?.address || "-"}
+              </p>
             </div>
           </section>
         </div>

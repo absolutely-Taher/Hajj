@@ -78,8 +78,14 @@ function KitchenActivityTables() {
       <section className="bg-white rounded-lg shadow p-6">
         <header className="flex justify-between items-center mb-4">
           <h3 className="text-lg font-semibold">آخر المشتريات</h3>
-          <span className="text-sm text-gray-500">
+          <span className="text-sm text-gray-500 flex gap-1 items-center">
             {productsOrder?.length || 0} طلب إجمالي
+            <Link href="/kitchen/orders">
+              <Button>
+                تفقد جميع المشتريات
+                <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+              </Button>
+            </Link>
           </span>
         </header>
 
@@ -188,8 +194,14 @@ function KitchenActivityTables() {
       <section className="bg-white rounded-lg shadow p-6">
         <header className="flex justify-between items-center mb-4">
           <h3 className="text-lg font-semibold">آخر طلبات الوجبات</h3>
-          <span className="text-sm text-gray-500">
+          <span className="text-sm text-gray-500 flex gap-1 items-center">
             {mealsRequests?.length || 0} طلب إجمالي
+            <Link href="/kitchen/requests">
+              <Button>
+                تفقد جميع الطلبات
+                <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+              </Button>
+            </Link>
           </span>
         </header>
 
@@ -292,8 +304,14 @@ function KitchenActivityTables() {
       <section className="bg-white rounded-lg shadow p-6">
         <header className="flex justify-between items-center mb-4">
           <h3 className="text-lg font-semibold">آخر طلبات الفائض</h3>
-          <span className="text-sm text-gray-500">
+          <span className="text-sm text-gray-500 flex gap-1 items-center">
             {surplusRequests?.length || 0} طلب إجمالي
+            <Link href="/kitchen/surplus-requests">
+              <Button>
+                تفقد جميع الطلبات
+                <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+              </Button>
+            </Link>
           </span>
         </header>
 

@@ -4,8 +4,8 @@ import {
   faGift,
   faHandHoldingHeart,
   faMapMarkerAlt,
-  faPhone,
   faStore,
+  faTruck,
   faUsers,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -227,17 +227,20 @@ function SurplusOrderDetails({ order }) {
             <div className="space-y-4">
               {/* Supplier */}
               <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
-                <h3 className="font-medium text-gray-900 mb-2 flex items-center gap-2">
+                <h3 className="font-medium text-lg text-gray-900 mb-2 flex items-center gap-2">
                   <FontAwesomeIcon
-                    icon={faStore}
+                    icon={
+                      order?.userData?.role === "Supplier"
+                        ? faTruck
+                        : order?.userData?.role === "Kitchen"
+                        ? faStore
+                        : "-"
+                    }
                     className="text-primary-500 text-sm"
                   />
                   المورد
                 </h3>
                 <p className="text-gray-700">{order?.userData?.name}</p>
-                {/* <p className="text-sm text-gray-600 mt-1">
-                  التقييم: {order?.userData?.rating}/5
-                </p> */}
               </div>
 
               {/* Charity */}
@@ -267,33 +270,31 @@ function SurplusOrderDetails({ order }) {
               عنوان التوصيل
             </h2>
 
-            <div className="space-y-3">
-              <div className="flex items-center gap-2 text-gray-700">
+            <div className="flex items-center gap-1">
+              <span className="w-14 h-14 flex items-center justify-center rounded-full bg-green-100 text-green-600 border-1 border-green-600 text-2xl">
                 <FontAwesomeIcon
-                  icon={faUsers}
-                  className="text-gray-400 text-sm"
+                  icon={
+                    order?.userData?.role === "Supplier"
+                      ? faTruck
+                      : order?.userData?.role === "Kitchen"
+                      ? faStore
+                      : "-"
+                  }
                 />
-                <span className="font-medium">
-                  {order?.shippingAddressData?.first_name}{" "}
-                  {order?.shippingAddressData?.last_name}
-                </span>
-              </div>
+              </span>
 
-              <div className="flex items-center gap-2 text-gray-700">
-                <FontAwesomeIcon
-                  icon={faPhone}
-                  className="text-gray-400 text-sm"
-                />
-                <span>{order?.shippingAddressData?.phone_number}</span>
-              </div>
-
-              <div className="text-gray-700">
-                <p>الشارع: {order?.shippingAddressData?.street}</p>
-                <p>الحي: {order?.shippingAddressData?.district}</p>
-                <p>المدينة: {order?.shippingAddressData?.city}</p>
-                <p>المنطقة: {order?.shippingAddressData?.state}</p>
-                <p>الرمز البريدي: {order?.shippingAddressData?.postal_code}</p>
-              </div>
+              <span className="flex flex-col">
+                <p className="font-medium text-gray-600 text-lg">
+                  {order?.userData?.address || "-"}
+                </p>
+                <p className="px-2 py-1 rounded-full w-fit bg-green-100 text-green-600 text-sm">
+                  {order?.userData?.role === "Supplier"
+                    ? "مورد"
+                    : order?.userData?.role === "Kitchen"
+                    ? "مركز إعاشة"
+                    : "-"}
+                </p>
+              </span>
             </div>
           </section>
 
@@ -310,7 +311,7 @@ function SurplusOrderDetails({ order }) {
             <div className="space-y-3 text-sm">
               <div className="flex justify-between">
                 <span className="text-gray-600">رقم الطلب:</span>
-                <span className="font-medium">{order?.orderCode}</span>
+                <span className="font-medium">{order?.orderCode || "-"}</span>
               </div>
 
               <div className="flex justify-between">

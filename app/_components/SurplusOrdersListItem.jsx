@@ -152,9 +152,16 @@ function SurplusOrdersListItem({ order }) {
 
           <div>
             <p className="text-gray-500 text-xs uppercase tracking-wider mb-1">
-              العنوان
+              عنوان{" "}
+              {order?.userData?.role === "Supplier"
+                ? "المورد"
+                : order?.userData?.role === "Kitchen"
+                ? "المركز"
+                : "-"}
             </p>
-            <p className="font-bold text-gray-800">{shippingAddress}</p>
+            <p className="font-bold text-gray-800">
+              {order?.userData?.address || "-"}
+            </p>
           </div>
         </div>
 

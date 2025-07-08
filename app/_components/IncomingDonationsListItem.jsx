@@ -7,6 +7,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Link from "next/link";
 import ImageSlider from "./ImageSlider";
 import SurplusOrderButton from "./SurplusOrderButton";
@@ -69,7 +70,9 @@ function IncomingDonationsListItem({ donation }) {
             <div className="flex items-center gap-2 text-xs text-gray-500 ">
               <FontAwesomeIcon icon={faCalendarDays} />
               <span>
-                {format(donation?.createdAt || new Date(), "d MMM, yyyy")}
+                {format(donation?.createdAt || new Date(), "d MMM, yyyy", {
+                  locale: ar,
+                })}
               </span>
             </div>
 
@@ -85,9 +88,13 @@ function IncomingDonationsListItem({ donation }) {
 
         {/* Donation content */}
         <div className="p-4 pt-3 grow flex flex-col">
-          <h4 className="font-semibold text-secondary-800 mb-2">
-            {donation?.title}
+          <h4 className="font-semibold text-secondary-800">
+            الإسم: {donation?.title}
           </h4>
+
+          <p className="mt-1 mb-2 text-lg text-gray-600">
+            العنوان: {donation?.userData?.address || "-"}
+          </p>
 
           <div className="mb-3">
             <div className="flex items-center gap-2 text-primary-500 font-semibold mb-2 text-sm">

@@ -184,7 +184,6 @@ export async function updateSurplusRequestStatusAction(_, formData) {
   }
 
   revalidatePath(`/kitchen/requests/${orderID}`, "page");
-  revalidatePath(`/supplier/requests/${orderID}`, "page");
 
   return {
     error: "",

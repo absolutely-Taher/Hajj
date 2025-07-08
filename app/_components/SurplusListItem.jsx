@@ -9,6 +9,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import { useActionState, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { deleteSurplusAction } from "../_lib/actions/surplus-action";
@@ -27,14 +28,16 @@ function SurplusListItem({ leftover }) {
 
       {/* Leftover Info */}
       <div className="p-4 space-y-2">
-        <div className="flex flex-wrap gap-2 justify-between items-center">
-          <h3 className="font-bold text-lg text-secondary-800">
-            {leftover?.title ?? "Title"}
-          </h3>
-        </div>
+        <h3 className="font-bold text-lg text-secondary-800">
+          {leftover?.title ?? "-"}
+        </h3>
 
         <p className="text-sm text-gray-600 line-clamp-2">
-          {leftover?.description}
+          {leftover?.description || "-"}
+        </p>
+
+        <p className="text-sm text-gray-600 line-clamp-2">
+          عنوانك: {leftover?.userData?.address || "-"}
         </p>
 
         <div className="flex flex-wrap justify-between mb-4">
@@ -45,7 +48,9 @@ function SurplusListItem({ leftover }) {
             />
             <span className="text-sm text-gray-700">
               تاريخ الإضافة:{" "}
-              {format(leftover?.createdAt || new Date(), "MMM d, yyyy")}
+              {format(leftover?.createdAt || new Date(), "MMM d, yyyy", {
+                locale: ar,
+              })}
             </span>
           </div>
 
@@ -56,7 +61,9 @@ function SurplusListItem({ leftover }) {
             />
             <span className="text-sm text-gray-700">
               تاريخ التعديل:{" "}
-              {format(leftover?.updatedAt || new Date(), "MMM d, yyyy")}
+              {format(leftover?.updatedAt || new Date(), "MMM d, yyyy", {
+                locale: ar,
+              })}
             </span>
           </div>
         </div>

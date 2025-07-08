@@ -51,33 +51,6 @@ export default function Page() {
           </p>
         </div>
 
-        <p className="flex flex-wrap justify-end gap-1 text-left text-[10px]">
-          <span className="flex  flex-col border-1 p-4 flex-1">
-            Supplyer <span className="ml-10">supplier0@igatha.com</span>
-            <span className="ml-10">12345Aa$</span>
-          </span>
-
-          <span className="flex  flex-col border-1 p-4 flex-1">
-            Kitchen <span className="ml-10">kitchen0@igatha.com</span>
-            <span className="ml-10">12345Aa$</span>
-          </span>
-
-          <span className="flex  flex-col border-1 p-4 flex-1">
-            Charity <span className="ml-10">charity0@igatha.com</span>
-            <span className="ml-10">12345Aa$</span>
-          </span>
-
-          <span className="flex  flex-col border-1 p-4 flex-1">
-            Campaign <span className="ml-10">campaign0@igatha.com</span>
-            <span className="ml-10">12345Aa$</span>
-          </span>
-
-          <span className="flex  flex-col border-1 p-4 flex-1">
-            Admin <span className="ml-10">admin@igatha.com</span>
-            <span className="ml-10">12345Aa$</span>
-          </span>
-        </p>
-
         <form
           className="flex flex-col gap-4"
           autoComplete="on"
