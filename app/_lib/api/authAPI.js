@@ -167,6 +167,8 @@ export async function getUser() {
 }
 
 export async function updateUserData(newData, role) {
+  console.log(newData, role);
+
   try {
     const formData = new FormData();
     formData.append("name", newData.name);
@@ -192,7 +194,7 @@ export async function updateUserData(newData, role) {
 
     return response.data;
   } catch (error) {
-    // console.error(error?.response?.data?.message || error?.message);
+    console.error(error?.response?.data || error?.message);
 
     return error?.response?.data || error;
   }
@@ -283,12 +285,7 @@ export async function updateUserFiles(newData, role, country) {
 
     return response.data;
   } catch (error) {
-    // console.error(
-    //   error?.response?.data?.message ||
-    //     error?.response?.data ||
-    //     error?.response ||
-    //     error?.message
-    // );
+    console.error(error?.response?.data || error?.message);
 
     return error?.response?.data || error;
   }

@@ -43,6 +43,7 @@ export default function UserProfile() {
   );
 
   const { error, message } = formState;
+  console.log(error);
 
   // Memoize user data for stable useCallback dependencies
   const memoizedUser = useMemo(
@@ -90,7 +91,6 @@ export default function UserProfile() {
     formData.delete("email");
 
     formData.append("role", memoizedUser?.role?.toLowerCase());
-    formData.append("address", address);
 
     if (memoizedUser?.status === "pending") {
       toast.warn("لم يتم الموافقة علي الحساب بعد!");
@@ -103,7 +103,11 @@ export default function UserProfile() {
       toast.success(message);
     } else if (error && Object.keys(error).length) {
       toast.error(
-        typeof error?.message === "string" ? error?.message : "حدث خطأ ما"
+        error?.phone?.errors?.[0] ||
+          error?.address?.errors?.[0] ||
+          error?.name?.errors?.[0] ||
+          error?.message ||
+          "حدث خطأ ما"
       );
     }
 
