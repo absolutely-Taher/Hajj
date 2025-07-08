@@ -4,7 +4,6 @@ import { revalidatePath } from "next/cache";
 import { createOrder } from "../api/charityOrderAPI";
 
 export async function createOrderAction(_, formData) {
-  const addressID = formData.get("addressID");
   const surplusID = formData.get("surplusID");
   const status = formData.get("status");
 
@@ -14,7 +13,7 @@ export async function createOrderAction(_, formData) {
       error: "لم يتم الموافقة علي حسابك بعد",
     };
 
-  const resData = await createOrder(addressID, surplusID);
+  const resData = await createOrder(surplusID);
 
   if (!resData.success) {
     return {

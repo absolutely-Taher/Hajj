@@ -19,6 +19,8 @@ import Button from "./Button";
 function SurplusRequestsListItem({ order }) {
   const user = useSelector((state) => state?.auth?.user || {});
 
+  console.log(order);
+
   return (
     <li
       key={order?.id}

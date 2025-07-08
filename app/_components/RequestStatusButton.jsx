@@ -62,7 +62,11 @@ function RequestStatusButton({ status, orderID, orderType }) {
         ) : status === "pending" ? (
           <>
             <FontAwesomeIcon icon={faThumbsUp} className="ml-2" />
-            <span>جاهز للتوصيل</span>
+            {orderType !== "surplus" ? (
+              <span>جاهز للتوصيل</span>
+            ) : (
+              <span>تأكيد التسليم</span>
+            )}
           </>
         ) : (
           <>

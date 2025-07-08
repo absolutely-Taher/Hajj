@@ -5,6 +5,8 @@ import { useSelector } from "react-redux";
 import { io } from "socket.io-client";
 import { revalidate } from "../actions/general-actions";
 
+const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL;
+
 export const useSocket = () => {
   const socketRef = useRef(null);
   const [isConnected, setIsConnected] = useState(false);
@@ -40,7 +42,7 @@ export const useSocket = () => {
     }
 
     // Initialize socket connection
-    const socket = io("http://localhost:8000", {
+    const socket = io(SOCKET_URL, {
       auth: {
         token: token,
       },

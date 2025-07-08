@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  faGear,
-  faIdCard,
-  faMapLocationDot,
-  faUser,
-} from "@fortawesome/free-solid-svg-icons";
+import { faGear, faIdCard, faUser } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -43,7 +38,7 @@ export default function Layout({ children }) {
             </Link>
           </li>
 
-          <li className="flex-1 border-l border-gray-500 ">
+          {/* <li className="flex-1 border-l border-gray-500 ">
             <Link
               href="/charity/profile/addresses"
               className={`flex items-center gap-3 p-2.5 aspect-square md:aspect-auto justify-center lg:p-5 transition-all hover:bg-green-50 ${
@@ -63,7 +58,7 @@ export default function Layout({ children }) {
               </span>
               <span className="hidden md:block">العناوين</span>
             </Link>
-          </li>
+          </li> */}
 
           <li className="flex-1 border-l border-gray-500 ">
             <Link

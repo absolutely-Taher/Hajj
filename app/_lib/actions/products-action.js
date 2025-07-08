@@ -4,6 +4,10 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod/v4";
 import { addProduct, deleteProducts, editProduct } from "../api/productAPI";
 
+/**
+ * Zod schema for validating product addition form data.
+ * Ensures all required fields are present and valid for adding a new product.
+ */
 const schemaAddProduct = z.object({
   title: z
     .string("هذا الحقل مطلوب")
@@ -33,6 +37,14 @@ const schemaAddProduct = z.object({
     .min(1, "برجاء رفع صورة واحدة علي الأقل")
     .max(5, "الحد الأقصي للصور 5"),
 });
+
+/**
+ * Handles the addition of a new product by validating form data, calling the API, and returning the result.
+ * @async
+ * @param {any} _ - Unused parameter (for compatibility with form actions).
+ * @param {FormData} formData - The form data containing product details and images.
+ * @returns {Promise<Object>} An object containing the form values, error messages (if any), and a status message.
+ */
 export async function addProductAction(_, formData) {
   const title = formData.get("title");
   const desc = formData.get("desc");
@@ -107,6 +119,13 @@ export async function addProductAction(_, formData) {
   };
 }
 
+/**
+ * Handles the deletion of a product by product ID, calls the API, and returns the result.
+ * @async
+ * @param {any} _ - Unused parameter (for compatibility with form actions).
+ * @param {FormData} formData - The form data containing the product ID to delete.
+ * @returns {Promise<Object>} An object containing a status message from the API.
+ */
 export async function deleteProductAction(_, formData) {
   const productID = formData.get("productID");
 
@@ -119,6 +138,10 @@ export async function deleteProductAction(_, formData) {
   };
 }
 
+/**
+ * Zod schema for validating product edit form data.
+ * Ensures all required fields are present and valid for editing an existing product.
+ */
 const schemaEditProduct = z.object({
   title: z
     .string("هذا الحقل مطلوب")
@@ -145,6 +168,14 @@ const schemaEditProduct = z.object({
       .mime(["image/jpg", "image/jpeg"], "يجب أن تكون الصورة بامتداد jpg")
   ),
 });
+
+/**
+ * Handles editing an existing product by validating form data, managing images, calling the API, and returning the result.
+ * @async
+ * @param {any} _ - Unused parameter (for compatibility with form actions).
+ * @param {FormData} formData - The form data containing updated product details, images, and product ID.
+ * @returns {Promise<Object>} An object containing the form values, error messages (if any), and a status message.
+ */
 export async function editProductAction(_, formData) {
   const title = formData.get("title");
   const desc = formData.get("desc");

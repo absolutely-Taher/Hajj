@@ -146,7 +146,7 @@ function Header() {
                   <span>الملف الشخصي</span>
                 </Link>
 
-                {(user?.role === "Kitchen" || user?.role === "Charity") && (
+                {user?.role === "Kitchen" && (
                   <>
                     <hr className="my-1 border-gray-200" />
                     <Link

@@ -4,6 +4,10 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod/v4";
 import { addMeal, deleteMeal, editMeal } from "../api/mealsAPI";
 
+/**
+ * Zod schema for validating meal addition form data.
+ * Ensures all required fields are present and valid for adding a new meal.
+ */
 const schemaAddMeal = z.object({
   title: z
     .string("هذا الحقل مطلوب")
@@ -33,6 +37,13 @@ const schemaAddMeal = z.object({
     .min(1, "برجاء رفع صورة واحدة علي الأقل")
     .max(5, "الحد الأقصي للصور 5"),
 });
+/**
+ * Handles the addition of a new meal by validating form data, calling the API, and returning the result.
+ * @async
+ * @param {any} _ - Unused parameter (for compatibility with form actions).
+ * @param {FormData} formData - The form data containing meal details, images, and tags.
+ * @returns {Promise<Object>} An object containing the form values, error messages (if any), and a status message.
+ */
 export async function addMealAction(_, formData) {
   const title = formData.get("title");
   const desc = formData.get("desc");
@@ -112,6 +123,13 @@ export async function addMealAction(_, formData) {
   };
 }
 
+/**
+ * Handles the deletion of a meal by meal ID, calls the API, and returns the result.
+ * @async
+ * @param {any} _ - Unused parameter (for compatibility with form actions).
+ * @param {FormData} formData - The form data containing the meal ID to delete.
+ * @returns {Promise<Object>} An object containing a status message or error from the API.
+ */
 export async function deleteMealAction(_, formData) {
   const mealID = formData.get("mealID");
 
@@ -126,6 +144,10 @@ export async function deleteMealAction(_, formData) {
   };
 }
 
+/**
+ * Zod schema for validating meal edit form data.
+ * Ensures all required fields are present and valid for editing an existing meal.
+ */
 const schemaEditMeal = z.object({
   title: z
     .string()
@@ -146,6 +168,13 @@ const schemaEditMeal = z.object({
       .mime(["image/jpg", "image/jpeg"], "يجب أن تكون الصورة بامتداد jpg")
   ),
 });
+/**
+ * Handles editing an existing meal by validating form data, managing images and tags, calling the API, and returning the result.
+ * @async
+ * @param {any} _ - Unused parameter (for compatibility with form actions).
+ * @param {FormData} formData - The form data containing updated meal details, images, tags, and meal ID.
+ * @returns {Promise<Object>} An object containing the form values, error messages (if any), and a status message.
+ */
 export async function editMealAction(_, formData) {
   const title = formData.get("title");
   const desc = formData.get("desc");

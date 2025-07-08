@@ -100,13 +100,13 @@ export async function getOrderByCode(orderCode) {
   }
 }
 
-export async function createOrder(shippingAddressId, surplusId) {
+export async function createOrder(surplusId) {
   try {
     const token = await getCookies("token");
 
     const response = await axios.post(
       "surplus-order",
-      { shippingAddressId: shippingAddressId, surplusId: surplusId },
+      { surplusId: surplusId },
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -116,7 +116,7 @@ export async function createOrder(shippingAddressId, surplusId) {
 
     return response.data;
   } catch (error) {
-    // console.error(error?.response?.data?.message || error?.message); //
+    // console.error(error?.response?.data?.message || error?.message);
 
     return error?.response?.data || error;
   }

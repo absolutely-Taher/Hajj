@@ -73,10 +73,17 @@ function InvoicePDF({ type, requestData }) {
   const street = address?.street || "-";
   const postalCode = address?.postal_code || "-";
 
+  console.log(requestData);
+
   const clientData =
     type === "product"
-      ? requestData?.kitchenData || {}
+      ? requestData?.orderData.kitchenData || {}
       : requestData?.campaignData || {};
+
+  const senderData =
+    type === "product"
+      ? requestData?.supplierData || {}
+      : requestData?.kitchenData || {};
 
   return (
     <Document>
@@ -145,7 +152,23 @@ function InvoicePDF({ type, requestData }) {
             gap: "2px",
           }}
         >
-          <Text style={{ marginBottom: 10 }}>:العميل</Text>
+          <Text style={{ marginBottom: 10 }}>:المرسل</Text>
+          <Text style={{ paddingLeft: 20 }}>
+            {senderData?.name || "-"} :اسم{" "}
+            {type === "product" ? "المورد" : "مركز الإعاشة"} -
+          </Text>
+        </View>
+
+        <View
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-end",
+            marginBottom: 30,
+            gap: "2px",
+          }}
+        >
+          <Text style={{ marginBottom: 10 }}>:المستلم</Text>
           <Text style={{ paddingLeft: 20 }}>
             {clientData?.name || "-"} :اسم{" "}
             {type === "product" ? "مركز الإعاشة" : "الحملة"} -

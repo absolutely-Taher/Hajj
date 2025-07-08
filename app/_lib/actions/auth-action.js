@@ -14,10 +14,22 @@ import {
 } from "../api/authAPI";
 import { deleteCookies } from "../utils/cookies";
 
+/**
+ * Zod schema for validating login form data.
+ * Ensures email and password are present and valid for login.
+ */
 const schemaLogin = z.object({
   email: z.email("أدخل الإميل بشكل صحيح"),
   password: z.string().min(8, "كلمة المرور يجب أن تكون 8 خانات أو أطول"),
 });
+
+/**
+ * Handles user login by validating credentials, calling the API, and returning the result.
+ * @async
+ * @param {any} _ - Unused parameter (for compatibility with form actions).
+ * @param {FormData} formData - The form data containing email and password.
+ * @returns {Promise<Object>} An object containing the form values, error messages (if any), and a status message.
+ */
 export async function loginAction(_, formData) {
   const email = formData.get("email");
   const password = formData.get("password");
@@ -57,6 +69,11 @@ export async function loginAction(_, formData) {
   };
 }
 
+/**
+ * Logs out the user by deleting the authentication cookie.
+ * @async
+ * @returns {Promise<Object>} An object containing a logout success message.
+ */
 export async function logoutAction() {
   await deleteCookies("token");
 
@@ -65,10 +82,21 @@ export async function logoutAction() {
   };
 }
 
-// Forgot Password Action
+/**
+ * Zod schema for validating forgot password form data.
+ * Ensures email is present and valid for password reset.
+ */
 const schemaForgotPassword = z.object({
   email: z.email("أدخل الإميل بشكل صحيح"),
 });
+
+/**
+ * Handles forgot password by validating email, calling the API, and returning the result.
+ * @async
+ * @param {any} _ - Unused parameter (for compatibility with form actions).
+ * @param {FormData} formData - The form data containing the user's email.
+ * @returns {Promise<Object>} An object containing the form values, error messages (if any), and a status message.
+ */
 export async function forgotPasswordAction(_, formData) {
   const email = formData.get("email");
 
@@ -95,7 +123,10 @@ export async function forgotPasswordAction(_, formData) {
   };
 }
 
-// Reset Password Action
+/**
+ * Zod schema for validating reset password form data.
+ * Ensures OTP, password, and confirmPassword are present and valid for password reset.
+ */
 const schemaResetPassword = z.object({
   otp: z.string().length(6, "رمز التحقق يجب أن يكون 6 أرقام"),
   password: z.string().min(8, "كلمة المرور يجب أن تكون 8 خانات أو أطول"),
@@ -103,6 +134,14 @@ const schemaResetPassword = z.object({
     .string()
     .min(8, "تأكيد كلمة المرور يجب أن يكون 8 خانات أو أطول"),
 });
+
+/**
+ * Handles password reset by validating OTP and new passwords, calling the API, and returning the result.
+ * @async
+ * @param {any} _ - Unused parameter (for compatibility with form actions).
+ * @param {FormData} formData - The form data containing OTP, new password, and confirmation.
+ * @returns {Promise<Object>} An object containing error messages (if any) and a status message.
+ */
 export async function resetPasswordAction(_, formData) {
   const otp = formData.get("otp");
   const password = formData.get("password");
@@ -144,6 +183,10 @@ export async function resetPasswordAction(_, formData) {
   };
 }
 
+/**
+ * Zod schema for validating Saudi campaign signup form data.
+ * Ensures all required fields are present and valid for Saudi campaign registration.
+ */
 const saudiCampaignSchemaSignup = z.object({
   name: z
     .string()
@@ -170,6 +213,10 @@ const saudiCampaignSchemaSignup = z.object({
     .array(z.file())
     .min(1, "برجاء رفع المستندات القانونية المطلوبة"),
 });
+/**
+ * Zod schema for validating non-Saudi campaign signup form data.
+ * Ensures all required fields are present and valid for non-Saudi campaign registration.
+ */
 const nonSaudiCampaignSchemaSignup = z.object({
   name: z
     .string()
@@ -193,6 +240,14 @@ const nonSaudiCampaignSchemaSignup = z.object({
     .array(z.file())
     .min(1, "برجاء رفع المستندات القانونية المطلوبة"),
 });
+
+/**
+ * Handles campaign signup by validating form data, calling the API, and returning the result.
+ * @async
+ * @param {any} _ - Unused parameter (for compatibility with form actions).
+ * @param {FormData} formData - The form data containing campaign registration details and files.
+ * @returns {Promise<Object>} An object containing the form values, error messages (if any), and a status message.
+ */
 export async function campaignSignupAction(_, formData) {
   const name = formData.get("name");
   const email = formData.get("email");
