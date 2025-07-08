@@ -83,9 +83,6 @@ function UserListItem({ user }) {
   } = user;
 
   const countryLabel = countryList?.find((opt) => opt?.value === country);
-  // console.log(countryList);
-  // console.log(country);
-  // console.log(countryLabel);
 
   const roleLabel = roleMap[role] || role;
   const statusInfo = statusMap[status] || {

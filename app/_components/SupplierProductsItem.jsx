@@ -196,7 +196,7 @@ function DeleteButon({ productID }) {
         </Modal.Body>
         <Modal.Footer>
           <form action={onSubmit} className="flex gap-2">
-            <Button onClick={() => console.log("TEST")} disabled={isPending}>
+            <Button disabled={isPending}>
               <FontAwesomeIcon icon={faCheck} className="ml-2" />
               تأكيد
             </Button>

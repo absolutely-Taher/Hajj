@@ -13,9 +13,9 @@ export async function getCampaignCart() {
 
     return response.data;
   } catch (error) {
-    // console.error(error.response.data);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -31,9 +31,9 @@ export async function deleteCampaignCart() {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return { message: error.response.data.message };
+    return { message: error?.response?.data?.message || error?.message };
   }
 }
 
@@ -54,9 +54,9 @@ export async function deleteMealFromCampaignCart(mealID) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -73,8 +73,8 @@ export async function addEditCampaignCart(newMeal) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }

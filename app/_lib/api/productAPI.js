@@ -7,9 +7,9 @@ export async function getProducts(searchParams = "") {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data.message);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return { message: error.response.data.message };
+    return { message: error?.response?.data?.message || error?.message };
   }
 }
 
@@ -23,9 +23,9 @@ export async function getSupplierProducts(supplierID, searchParams = "") {
 
     return { ...response.data, data: prods };
   } catch (error) {
-    console.error(error.response.data.message);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return { message: error.response.data.message };
+    return { message: error?.response?.data?.message || error?.message };
   }
 }
 
@@ -35,9 +35,9 @@ export async function getProduct(id) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data.message);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return { message: error.response.data.message };
+    return { message: error?.response?.data?.message || error?.message };
   }
 }
 
@@ -65,9 +65,9 @@ export async function addProduct(product) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -83,9 +83,9 @@ export async function deleteProducts(productID) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return { message: error.response.data.message };
+    return { message: error?.response?.data?.message || error?.message };
   }
 }
 
@@ -117,8 +117,8 @@ export async function editProduct(newProduct, productID) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }

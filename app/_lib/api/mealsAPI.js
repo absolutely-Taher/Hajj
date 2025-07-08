@@ -7,9 +7,9 @@ export async function getMeals(searchParams = "") {
 
     return response.data;
   } catch (error) {
-    console.error(error?.response?.data?.message);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error?.response?.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -23,9 +23,9 @@ export async function getKitchenMeals(kitchenID, searchParams = "") {
 
     return { ...response.data, data: prods };
   } catch (error) {
-    console.error(error?.response?.data?.message || error?.message);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error?.response?.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -35,9 +35,9 @@ export async function getMeal(id) {
 
     return response.data;
   } catch (error) {
-    console.error(error?.response?.data?.message || error?.message);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -68,9 +68,9 @@ export async function addMeal(meal) {
 
     return response.data;
   } catch (error) {
-    console.error(error?.response?.data?.message || error?.message);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -86,9 +86,9 @@ export async function deleteMeal(mealID) {
 
     return response.data;
   } catch (error) {
-    console.error(error?.response?.data?.message || error?.message);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -123,9 +123,9 @@ export async function editMeal(newMeal, mealID) {
 
     return response.data;
   } catch (error) {
-    console.error(error?.response?.data?.message || error?.message);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -141,9 +141,9 @@ export async function getMealsOrders() {
 
     return response.data;
   } catch (error) {
-    console.error(error?.response?.data?.message || error?.message);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -159,9 +159,9 @@ export async function getMealsOrder(orderCode) {
 
     return response.data.data;
   } catch (error) {
-    console.error(error?.response?.data?.message || error?.message);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -177,9 +177,9 @@ export async function getMealsOrdersByKitchenId(kitchenId) {
 
     return response.data;
   } catch (error) {
-    console.error(error?.response?.data?.message || error?.message);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -195,8 +195,8 @@ export async function getMealsOrdersByCampaignId(campaignId) {
 
     return response.data;
   } catch (error) {
-    console.error(error?.response?.data?.message || error?.message);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }

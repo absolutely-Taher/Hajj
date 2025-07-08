@@ -28,9 +28,6 @@ export async function approveUserRequestsAction(_, formData) {
   }
 
   revalidatePath(`/admin/new-users`);
-  revalidatePath(`/admin/new-users/**`);
-
-  console.log(resData);
 
   return {
     error: "",

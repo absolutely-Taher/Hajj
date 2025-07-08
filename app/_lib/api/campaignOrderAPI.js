@@ -13,9 +13,9 @@ export async function getAllOrders(searchParams = "") {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data.message);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -34,9 +34,9 @@ export async function getOrders(campaignId, searchParams = "") {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data.message);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -52,9 +52,9 @@ export async function getOrderByCode(code) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data.message);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -74,8 +74,8 @@ export async function createOrder(shippingAddressId, kitchenId) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data.message); //
+    // console.error(error?.response?.data?.message || error?.message); //
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }

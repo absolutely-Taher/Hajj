@@ -160,7 +160,6 @@ export async function editProductAction(_, formData) {
   const deletedImages = formData
     .getAll("deletedImages")
     .map((img) => JSON.parse(img));
-  console.log(oldImages + newImages);
 
   const validInputs = schemaEditProduct.safeParse({
     title,

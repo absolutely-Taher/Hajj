@@ -200,11 +200,6 @@ export async function editMealAction(_, formData) {
       error: { images: { errors: ["برجاء رفع صورة واحدة علي الأقل"] } },
     };
 
-  console.log(mealID);
-  console.log("New Images: ", newImages);
-  console.log("Old Images: ", oldImages);
-  console.log("Deleted Images: ", deletedImages);
-
   const resData = await editMeal(
     {
       title: validInputs.data.title,

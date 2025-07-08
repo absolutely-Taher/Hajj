@@ -23,7 +23,6 @@ export const useSocket = () => {
   // Cleanup function
   const cleanup = useCallback(() => {
     if (socketRef.current) {
-      // console.log("🧹 Cleaning up socket connection");
       socketRef.current.removeAllListeners();
       socketRef.current.disconnect();
       socketRef.current = null;
@@ -37,16 +36,8 @@ export const useSocket = () => {
     cleanup();
 
     if (!isAuthenticated || !token) {
-      // console.log(
-      //   "❌ Not authenticated or no token, skipping socket connection"
-      // );
       return;
     }
-
-    // console.log(
-    //   "🔌 Initializing socket connection with token:",
-    //   token.substring(0, 20) + "..."
-    // );
 
     // Initialize socket connection
     const socket = io("http://localhost:8000", {
@@ -66,12 +57,10 @@ export const useSocket = () => {
       rememberUpgrade: false,
     });
 
-    // console.log("✅ Socket instance created");
     socketRef.current = socket;
 
     // Connection events
     socket.on("connect", () => {
-      // console.log("🎉 Socket connected successfully with ID:", socket.id);
       setIsConnected(true);
       setConnectionError(null);
 
@@ -80,15 +69,10 @@ export const useSocket = () => {
     });
 
     socket.on("disconnect", (reason) => {
-      // console.log("💔 Socket disconnected:", reason);
       setIsConnected(false);
 
       // Handle different disconnect reasons
       if (reason === "io server disconnect") {
-        // Server disconnected the client, manual reconnection needed
-        // console.log(
-        //   "🔄 Server disconnected client, attempting manual reconnection..."
-        // );
         setTimeout(() => {
           if (socketRef.current) {
             socketRef.current.connect();
@@ -98,21 +82,17 @@ export const useSocket = () => {
     });
 
     socket.on("connect_error", (error) => {
-      // console.error("❌ Socket connection error:", error.message);
-      // console.error("Error details:", error);
       setIsConnected(false);
       setConnectionError(error.message);
 
       // Handle authentication errors
-      if (error.message.includes("Authentication error")) {
-        // console.error("🔐 Authentication failed, token might be invalid");
-        // You might want to trigger a token refresh or logout here
-        // dispatch(logout()); // Uncomment if you have a logout action
-      }
+      // if (error.message.includes("Authentication error")) {
+      //   // You might want to trigger a token refresh or logout here
+      //   // logoutAction();
+      // }
     });
 
     socket.on("reconnect", (attemptNumber) => {
-      // console.log("🔄 Socket reconnected after", attemptNumber, "attempts");
       setIsConnected(true);
       setConnectionError(null);
 
@@ -121,44 +101,32 @@ export const useSocket = () => {
     });
 
     socket.on("reconnect_error", (error) => {
-      // console.error("🔄❌ Socket reconnection error:", error);
       setConnectionError(`Reconnection failed: ${error.message}`);
     });
 
     socket.on("reconnect_failed", () => {
-      // console.error("🔄💀 Socket reconnection failed after all attempts");
       setConnectionError("Failed to reconnect after multiple attempts");
     });
 
     // Notification events
     socket.on("userNotifications", (userNotifications) => {
-      // console.log("📋 Received user notifications:", userNotifications.length);
       if (Array.isArray(userNotifications)) {
         setNotifications(userNotifications);
         setUnreadCount(userNotifications.filter((n) => !n.read).length);
       } else {
-        // console.error("❌ Invalid notifications format received");
         setNotifications([]);
         setUnreadCount(0);
       }
     });
 
     socket.on("newNotification", (notification) => {
-      // console.log("🔔 New notification received:", notification.title);
       if (notification && notification._id) {
         setNotifications((prev) => {
           // Check if notification already exists to avoid duplicates
           const exists = prev.some((n) => n._id === notification._id);
           if (exists) {
-            // console.log("⚠️ Duplicate notification prevented");
             return prev;
           }
-
-          // if (notification?.message !== toastMessage) {
-          //   toast.info(notification?.message || "Not Correct!");
-
-          //   toastMessage = notification?.message || "";
-          // }
 
           return [notification, ...prev];
         });
@@ -176,7 +144,6 @@ export const useSocket = () => {
     });
 
     socket.on("notificationDeleted", (notificationId) => {
-      // console.log("🗑️ Notification deleted:", notificationId);
       setNotifications((prev) => {
         const deletedNotification = prev.find((n) => n._id === notificationId);
         const filtered = prev.filter((n) => n._id !== notificationId);
@@ -191,13 +158,11 @@ export const useSocket = () => {
     });
 
     socket.on("notificationsCleared", () => {
-      // console.log("🧹 All notifications cleared");
       setNotifications([]);
       setUnreadCount(0);
     });
 
     socket.on("error", (error) => {
-      // console.error("⚠️ Socket error:", error);
       setConnectionError(`Socket error: ${error}`);
     });
 
@@ -209,14 +174,9 @@ export const useSocket = () => {
   const emit = useCallback(
     (event, data) => {
       if (socketRef.current && isConnected) {
-        // console.log(
-        //   `📤 Emitting event: ${event}`,
-        //   data ? "with data" : "without data"
-        // );
         socketRef.current.emit(event, data);
         return true;
       } else {
-        // console.warn(`⚠️ Cannot emit ${event}: socket not connected`);
         return false;
       }
     },
@@ -224,13 +184,11 @@ export const useSocket = () => {
   );
 
   const getUserNotifications = useCallback(() => {
-    // console.log("📋 Requesting user notifications");
     return emit("getUserNotifications");
   }, [emit]);
 
   const addNotification = useCallback(
     (notificationData) => {
-      // console.log("➕ Adding notification:", notificationData.title);
       return emit("addNotification", notificationData);
     },
     [emit]
@@ -238,21 +196,18 @@ export const useSocket = () => {
 
   const deleteNotification = useCallback(
     (notificationId) => {
-      // console.log("🗑️ Deleting notification:", notificationId);
       return emit("deleteNotification", notificationId);
     },
     [emit]
   );
 
   const clearAllNotifications = useCallback(() => {
-    // console.log("🧹 Clearing all notifications");
     return emit("clearAllNotifications");
   }, [emit]);
 
   // Method to manually reconnect
   const reconnect = useCallback(() => {
     if (socketRef.current) {
-      // console.log("🔄 Manual reconnection attempt");
       socketRef.current.connect();
     }
   }, []);

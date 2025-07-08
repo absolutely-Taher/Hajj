@@ -12,10 +12,9 @@ export async function login(email, password) {
 
     return response.data;
   } catch (error) {
-    console.error(
-      "From Error login: ",
-      error?.response?.data || error?.message || error
-    );
+    // console.error(
+    //   error?.response?.data || error?.message || error
+    // );
 
     return {
       error: {
@@ -120,8 +119,6 @@ export async function signup(user) {
       });
     }
 
-    console.log("Form Data Prepared: ", formData);
-
     const url =
       user.role === "kitchen"
         ? "Kitchen"
@@ -137,10 +134,9 @@ export async function signup(user) {
 
     return response.data;
   } catch (error) {
-    console.error(
-      "From Error Signup: ",
-      error?.response?.data ?? error.message
-    );
+    // console.error(
+    //   error?.response?.data ?? error.message
+    // );
 
     return error?.response?.data ?? error.message;
   }
@@ -164,9 +160,9 @@ export async function getUser() {
 
     return { data: response.data.data, token: token };
   } catch (error) {
-    console.error(error?.response?.data?.message);
+    // console.error(error?.response?.data?.message);
 
-    return error?.response?.data?.message;
+    return error?.response?.data?.message || error?.message;
   }
 }
 
@@ -196,9 +192,9 @@ export async function updateUserData(newData, role) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error;
+    return error?.response?.data || error;
   }
 }
 
@@ -276,8 +272,6 @@ export async function updateUserFiles(newData, role, country) {
       });
     }
 
-    console.log(formData);
-
     const token = await getCookies("token");
 
     const response = await axios.patch(`/${role}`, formData, {
@@ -289,15 +283,14 @@ export async function updateUserFiles(newData, role, country) {
 
     return response.data;
   } catch (error) {
-    console.error(
-      error?.response?.data?.message ||
-        error?.response?.data ||
-        error?.response ||
-        error?.message ||
-        "AAAAAAAAAAAAAAH"
-    );
+    // console.error(
+    //   error?.response?.data?.message ||
+    //     error?.response?.data ||
+    //     error?.response ||
+    //     error?.message
+    // );
 
-    return error?.response?.data || error || "AAAAAAAAAAAAAAH";
+    return error?.response?.data || error;
   }
 }
 
@@ -336,11 +329,11 @@ export async function updateCampaignProfile(newData, isChangingToSaudi) {
 
     return response.data;
   } catch (error) {
-    console.error(
-      error?.response?.data || error?.response?.data || error?.response || error
-    );
+    // console.error(
+    //   error?.response?.data || error?.response?.data || error?.response || error
+    // );
 
-    return error;
+    return error?.response?.data || error;
   }
 }
 
@@ -363,9 +356,9 @@ export async function updateUserPassword(oldPassword, newPassword) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.errors);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -382,13 +375,11 @@ export async function forgotPassword(email) {
 
     return response.data;
   } catch (error) {
-    console.error("Forgot password error:", error.response?.data);
+    // console.error(error?.response?.data?.message || error?.message);
 
     return {
       error: {
-        message:
-          error.response?.data?.message ||
-          "حدث خطأ في إرسال طلب إعادة تعيين كلمة المرور",
+        message: error?.response?.data?.message || error?.message,
       },
     };
   }
@@ -409,12 +400,11 @@ export async function resetPassword(otp, password) {
 
     return response.data;
   } catch (error) {
-    console.error("Reset password error:", error.response?.data);
+    // console.error(error?.response?.data?.message || error?.message);
 
     return {
       error: {
-        message:
-          error.response?.data?.message || "حدث خطأ في إعادة تعيين كلمة المرور",
+        message: error?.response?.data?.message || error?.message,
       },
     };
   }

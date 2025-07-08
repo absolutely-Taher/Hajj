@@ -26,7 +26,6 @@ export default async function Page({ params }) {
     item = (await getSurplus(itemID)).data;
     itemType = "surplus";
   }
-  console.log(item);
 
   if (!item) {
     return (

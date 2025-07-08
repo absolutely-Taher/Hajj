@@ -47,7 +47,6 @@ function ApproveButton({ requestID }) {
 
   function onSubmit(formData) {
     formData.append("requestID", requestID);
-    console.log("Submitting user request approval:", formData, requestID);
 
     formAction(formData);
   }

@@ -13,9 +13,9 @@ export async function getKitchenCart() {
 
     return response.data;
   } catch (error) {
-    // console.error(error.response.data);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -31,14 +31,13 @@ export async function deleteKitchenCart() {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return { message: error.response.data.message };
+    return { message: error?.response?.data?.message || error?.message };
   }
 }
 
 export async function deleteProductFromKitchenCart(productID) {
-  console.log(productID);
   try {
     const token = await getCookies("token");
 
@@ -55,9 +54,9 @@ export async function deleteProductFromKitchenCart(productID) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -74,8 +73,8 @@ export async function addEditKitchenCart(newProduct) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }

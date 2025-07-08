@@ -205,12 +205,9 @@ export async function campaignSignupAction(_, formData) {
 
   const hajjReference = formData.getAll("hajjReference");
   const commercialRegistery = formData.getAll("commercialRegistery");
-  // console.log(formData);
 
   let validInputs;
-  // if (country === "SA")
-  // ONLY FOR TESTING
-  if (country === "SA ")
+  if (country === "SA")
     validInputs = saudiCampaignSchemaSignup.safeParse({
       name,
       email,

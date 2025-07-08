@@ -18,9 +18,9 @@ export async function paymentAPI(orderType, orderID) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -40,9 +40,9 @@ export async function paymentToUserAPI(userID, amount) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -63,8 +63,8 @@ export async function profitPercentAPI(profitPercent) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }

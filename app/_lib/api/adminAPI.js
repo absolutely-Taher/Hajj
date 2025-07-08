@@ -13,9 +13,9 @@ export async function getSystemInfo() {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data.message);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -31,9 +31,9 @@ export async function getUserRequests(searchParams = "") {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data.message);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -49,9 +49,9 @@ export async function getUserRequest(requestID) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data.message);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -71,9 +71,9 @@ export async function approveUserRequests(requestID) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -93,9 +93,9 @@ export async function rejectUserRequests(requestID, rejectionReason) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data.message);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -111,9 +111,9 @@ export async function getUsers(searchParams = "") {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data.message);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -129,9 +129,9 @@ export async function getUser(userID) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data.message);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
 
@@ -151,8 +151,8 @@ export async function addNote(itemID, itemType, note) {
 
     return response.data;
   } catch (error) {
-    console.error(error.response.data);
+    // console.error(error?.response?.data?.message || error?.message);
 
-    return error.response.data;
+    return error?.response?.data || error;
   }
 }
