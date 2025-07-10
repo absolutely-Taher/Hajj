@@ -19,8 +19,7 @@ export default function LandingFooter() {
             <Link href="/policies" target="_blank" className="hover:underline">
               سياسة الخصوصية - شروط الاستخدام
             </Link>
-            <span>جميع الحقوق محفوظة &copyright;2025</span>
-            <span>من تطوير وتصميم: 1-عبدالرحمن محمد. 2-أحمد رمضان</span>
+            <span>جميع الحقوق محفوظة &copy;2025</span>
           </p>
         </div>
 
