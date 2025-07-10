@@ -25,7 +25,7 @@ export default function CampainSignup({ currentStep, steps, setStep }) {
       email: "",
       password: "",
       confirmPassword: "",
-      role: "",
+      role: "campaign",
       phone: "",
       country: country.value,
       pilgrimsCount: 0,

@@ -38,14 +38,14 @@ export async function signup(user) {
     formData.append("phone", user.phone);
     formData.append("role", user.role);
 
-    if (user.role === "Campaign") {
+    if (user.role === "Campaign" || user.role === "campaign") {
       formData.append("country", user.country);
       formData.append("pilgrimsCount", user.pilgrimsCount);
     } else {
       formData.append("address", user.address);
     }
 
-    if (user.role === "Campaign") {
+    if (user.role === "Campaign" || user.role === "campaign") {
       const hajjReferenceFile = user.hajjReference.filter((file) =>
         file.type.includes("application")
       );
@@ -66,6 +66,22 @@ export async function signup(user) {
         );
         const commercialRegisterImage = user.commercialRegistery.filter(
           (file) => file.type.includes("image")
+        );
+
+        commercialRegisterFile.forEach((file) => {
+          formData.append("commercialRegisterFile", file);
+        });
+        commercialRegisterImage.forEach((file) => {
+          formData.append("commercialRegisterImage", file);
+        });
+      }
+      // Just until the backend is fixed
+      else {
+        const commercialRegisterFile = user.hajjReference.filter((file) =>
+          file.type.includes("application")
+        );
+        const commercialRegisterImage = user.hajjReference.filter((file) =>
+          file.type.includes("image")
         );
 
         commercialRegisterFile.forEach((file) => {
@@ -117,12 +133,9 @@ export async function signup(user) {
       });
     }
 
-    const url =
-      user.role === "kitchen"
-        ? "Kitchen"
-        : user.role[0].toUpperCase() + user.role.slice(1);
+    const url = user.role.toLowerCase();
 
-    const response = await axios.post(`/${url}`, formData, {
+    const response = await axios.post(`/${url.toLowerCase()}`, formData, {
       headers: {
         "Content-Type": "multipart/form-data",
       },
