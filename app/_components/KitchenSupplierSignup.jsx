@@ -117,12 +117,22 @@ export default function KitchenSupplierSignup({
 }
 
 function PersonalInfo({ state }) {
-  const { name, email, phone, password, confirmPassword, address, error } =
-    state;
+  const {
+    name,
+    email,
+    phone,
+    password,
+    confirmPassword,
+    address,
+    error,
+    role,
+  } = state;
 
   return (
     <>
-      <SignupFormMessage>معلومات الحملة</SignupFormMessage>
+      <SignupFormMessage>
+        معلومات {role.toLowerCase() === "supplier" ? "المورد" : "مركز الإعاشة"}
+      </SignupFormMessage>
 
       <div className="flex flex-col md:flex-row gap-4">
         <span className="grow">

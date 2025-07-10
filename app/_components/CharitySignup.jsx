@@ -110,7 +110,7 @@ function PersonalInfo({ state }) {
 
   return (
     <>
-      <SignupFormMessage>معلومات الحملة</SignupFormMessage>
+      <SignupFormMessage>معلومات الجمعية الخيرية</SignupFormMessage>
 
       <div className="flex flex-col md:flex-row gap-4">
         <Input
