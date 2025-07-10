@@ -9,7 +9,7 @@ function MealsCartList({ cart, onClick }) {
     if (!groups[kitchenId]) {
       groups[kitchenId] = {
         kitchenId,
-        kitchenName: meal.kitchenData?.name || "مطبخ غير محدد",
+        kitchenName: meal.kitchenData?.name || "غير محدد",
         meals: [],
         subtotal: 0,
       };

@@ -181,7 +181,9 @@ export default async function Page({ params }) {
             )}
             {itemType === "meal" && item?.kitchenData && (
               <div className="flex justify-between">
-                <dt className="font-semibold text-gray-700">اسم المطبخ:</dt>
+                <dt className="font-semibold text-gray-700">
+                  اسم مركز الإعاشة:
+                </dt>
                 <dd>{item?.kitchenData?.name}</dd>
               </div>
             )}

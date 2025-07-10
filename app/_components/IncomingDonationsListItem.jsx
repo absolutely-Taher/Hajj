@@ -47,7 +47,7 @@ function IncomingDonationsListItem({ donation }) {
   };
 
   const user = donation?.userData;
-  const donorType = user?.role === "Supplier" ? "مورد" : "مطبخ";
+  const donorType = user?.role === "Supplier" ? "مورد" : "مركز إعاشة";
 
   return (
     <li className="bg-white rounded-lg overflow-hidden transition-all duration-300 border border-gray-100 hover:bg-gray-200 hover:border-primary-300 group flex flex-col">

@@ -102,7 +102,7 @@ function AdminRecentRequestsTable() {
                         : request.role === "Supplier"
                         ? "مورد"
                         : request.role === "Kitchen"
-                        ? "مطبخ"
+                        ? "مؤكز إعاشة"
                         : request.role}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">

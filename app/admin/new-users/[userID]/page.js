@@ -9,7 +9,7 @@ import { redirect } from "next/navigation";
 
 const roleMap = {
   Campaign: "حملة",
-  Kitchen: "مطبخ",
+  Kitchen: "مركز إعاشة",
   Supplier: "مورد",
   Charity: "جمعية خيرية",
 };

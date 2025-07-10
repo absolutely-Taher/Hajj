@@ -265,7 +265,7 @@ function MealOrderDetails({ order }) {
                     icon={faStore}
                     className="text-primary-500 text-sm"
                   />
-                  المطبخ
+                  مركز الإعاشة
                 </h3>
                 <p className="text-gray-700">{order?.kitchenData?.name}</p>
               </div>

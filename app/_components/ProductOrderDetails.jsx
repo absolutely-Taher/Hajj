@@ -401,7 +401,7 @@ function ProductOrderDetails({ order }) {
                     icon={faStore}
                     className="text-primary-500 text-sm"
                   />
-                  المطبخ
+                  مركز الإعاشة
                 </h3>
                 <p className="text-gray-700">{order?.kitchenData?.name}</p>
                 <p className="text-sm text-gray-600 mt-1">

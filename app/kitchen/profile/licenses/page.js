@@ -111,7 +111,7 @@ export default function Page() {
             </span>
 
             <span>
-              <h3 className="font-medium text-gray-800">المطبخ</h3>
+              <h3 className="font-medium text-gray-800">مركز الإعاشة</h3>
               <p className="text-sm text-gray-600">{user?.name}</p>
             </span>
           </div>

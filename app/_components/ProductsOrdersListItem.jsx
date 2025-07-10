@@ -234,7 +234,7 @@ function ProductsOrdersListItem({ order }) {
                         <div className="mt-2 p-2 bg-yellow-50 border border-yellow-200 rounded-md">
                           <p className="text-xs text-yellow-800">
                             <span className="font-medium">
-                              ملاحظة من المطبخ:
+                              ملاحظة من مركز الإعاشة:
                             </span>{" "}
                             {item?.note}
                           </p>

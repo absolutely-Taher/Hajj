@@ -288,7 +288,7 @@ export default async function Page({ params }) {
             {/* Kitchen Information */}
             <section className="bg-white rounded-lg shadow-sm p-6">
               <h2 className="text-xl font-semibold text-secondary-800 mb-4">
-                معلومات المطبخ
+                معلومات مركز الإعاشة
               </h2>
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
@@ -300,7 +300,7 @@ export default async function Page({ params }) {
                     <p className="font-medium text-secondary-800">
                       {order?.kitchenData?.name}
                     </p>
-                    <p className="text-sm text-gray-600">المطبخ المقدم</p>
+                    <p className="text-sm text-gray-600">مركز الإعاشة المقدم</p>
                   </div>
                 </div>
 

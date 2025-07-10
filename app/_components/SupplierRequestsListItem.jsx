@@ -74,7 +74,7 @@ function SupplierRequestsListItem({ request }) {
 
           <div>
             <h3 className="font-bold text-lg text-secondary-800">
-              {kitchenData?.name || "مطبخ غير محدد"}
+              {kitchenData?.name || "غير محدد"}
             </h3>
             <span className="px-2 py-1 rounded-full bg-gray-100 text-xs text-gray-600 mt-1">
               <FontAwesomeIcon icon={faStore} className="ml-1" />
@@ -91,7 +91,7 @@ function SupplierRequestsListItem({ request }) {
           <div className="flex flex-col">
             <span className="text-xs text-gray-500 flex items-center gap-1">
               <FontAwesomeIcon icon={faUser} className="text-primary-400" />
-              المطبخ
+              مركز الإعاشة
             </span>
             <span className="font-medium">
               {kitchenData?.name || "غير محدد"}

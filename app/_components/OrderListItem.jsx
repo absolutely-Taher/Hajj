@@ -109,7 +109,7 @@ function OrderListItem({ order }) {
         <div className="flex flex-wrap gap-4 mt-3 text-sm text-gray-600">
           <div className="flex items-center gap-1">
             <FontAwesomeIcon icon={faUtensils} className="text-primary-400" />
-            <span>{order?.kitchenData?.name || "مطبخ غير محدد"}</span>
+            <span>{order?.kitchenData?.name || "غير محدد"}</span>
           </div>
 
           <div className="flex items-center gap-1">

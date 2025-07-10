@@ -439,7 +439,7 @@ export default async function Page({ params }) {
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="font-medium text-secondary-800">المطبخ</p>
+                  <p className="font-medium text-secondary-800">مركز الإعاشة</p>
                   <p className="text-sm text-gray-600">
                     {order?.kitchenData?.name || "-"}
                   </p>

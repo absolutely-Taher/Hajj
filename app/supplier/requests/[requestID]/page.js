@@ -291,7 +291,7 @@ export default async function Page({ params }) {
           <section className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-xl font-semibold text-secondary-800 mb-4 flex items-center gap-2">
               <FontAwesomeIcon icon={faUser} className="text-primary-500" />
-              معلومات المطبخ
+              معلومات مركز الإعاشة
             </h2>
 
             <div className="space-y-4">
@@ -305,7 +305,7 @@ export default async function Page({ params }) {
 
                 <div>
                   <h3 className="font-bold text-lg text-secondary-800">
-                    {kitchenData?.name || "مطبخ غير محدد"}
+                    {kitchenData?.name || "غير محدد"}
                   </h3>
                   <span className="px-2 py-1 rounded-full bg-gray-100 text-xs text-gray-600 mt-1">
                     <FontAwesomeIcon icon={faStore} className="ml-1" />
@@ -315,7 +315,7 @@ export default async function Page({ params }) {
               </div>
 
               {/* <div>
-                <label className="text-sm text-gray-500">معرف المطبخ</label>
+                <label className="text-sm text-gray-500">معرف مركز الإعاشة</label>
                 <p className="font-medium text-sm text-gray-600">
                   {kitchenData?._id}
                 </p>
@@ -323,7 +323,7 @@ export default async function Page({ params }) {
 
               {/* <div>
                 <label className="text-sm text-gray-500">الدور</label>
-                <p className="font-medium">{kitchenData?.role || "مطبخ"}</p>
+                <p className="font-medium">{kitchenData?.role || "مركز إعاشة"}</p>
               </div> */}
 
               <div>
