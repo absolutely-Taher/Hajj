@@ -75,22 +75,6 @@ export async function signup(user) {
           formData.append("commercialRegisterImage", file);
         });
       }
-      // Just until the backend is fixed
-      else {
-        const commercialRegisterFile = user.hajjReference.filter((file) =>
-          file.type.includes("application")
-        );
-        const commercialRegisterImage = user.hajjReference.filter((file) =>
-          file.type.includes("image")
-        );
-
-        commercialRegisterFile.forEach((file) => {
-          formData.append("commercialRegisterFile", file);
-        });
-        commercialRegisterImage.forEach((file) => {
-          formData.append("commercialRegisterImage", file);
-        });
-      }
     } else if (user.role === "kitchen" || user.role === "supplier") {
       const workPermitFiles = user.workPermit.filter((file) =>
         file.type.includes("application")
@@ -135,7 +119,7 @@ export async function signup(user) {
 
     const url = user.role.toLowerCase();
 
-    const response = await axios.post(`/${url.toLowerCase()}`, formData, {
+    const response = await axios.post(`/${url}`, formData, {
       headers: {
         "Content-Type": "multipart/form-data",
       },
