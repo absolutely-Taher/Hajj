@@ -60,9 +60,7 @@ export async function signup(user) {
         formData.append("hajjReferenceImage", file);
       });
 
-      // if(user.country === "SA")
-      // ONLY FOR TESTING
-      if (user.country === "SA ") {
+      if (user.country === "SA") {
         const commercialRegisterFile = user.commercialRegistery.filter((file) =>
           file.type.includes("application")
         );
@@ -134,9 +132,7 @@ export async function signup(user) {
 
     return response.data;
   } catch (error) {
-    // console.error(
-    //   error?.response?.data ?? error.message
-    // );
+    // console.error(error?.response?.data ?? error.message);
 
     return error?.response?.data ?? error.message;
   }
@@ -167,8 +163,6 @@ export async function getUser() {
 }
 
 export async function updateUserData(newData, role) {
-  console.log(newData, role);
-
   try {
     const formData = new FormData();
     formData.append("name", newData.name);
@@ -194,7 +188,7 @@ export async function updateUserData(newData, role) {
 
     return response.data;
   } catch (error) {
-    console.error(error?.response?.data || error?.message);
+    // console.error(error?.response?.data || error?.message);
 
     return error?.response?.data || error;
   }
@@ -285,7 +279,7 @@ export async function updateUserFiles(newData, role, country) {
 
     return response.data;
   } catch (error) {
-    console.error(error?.response?.data || error?.message);
+    // console.error(error?.response?.data || error?.message);
 
     return error?.response?.data || error;
   }

@@ -379,7 +379,7 @@ export async function campaignSignupAction(_, formData) {
       hajjReference,
       commercialRegistery,
 
-      error: resData.error,
+      error: { message: resData.message },
       message: "",
     };
   }

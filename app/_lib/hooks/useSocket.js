@@ -42,25 +42,22 @@ export const useSocket = () => {
     }
 
     // Initialize socket connection
-    const socket = io(
-      SOCKET_URL || "https://igatha-production.up.railway.app",
-      {
-        auth: {
-          token: token,
-        },
-        transports: ["polling", "websocket"], // Try polling first, then websocket
-        path: "/socket.io/",
-        timeout: 20000,
-        forceNew: true,
-        reconnection: true,
-        reconnectionAttempts: 5,
-        reconnectionDelay: 1000,
-        reconnectionDelayMax: 5000,
-        autoConnect: true,
-        upgrade: true,
-        rememberUpgrade: false,
-      }
-    );
+    const socket = io(SOCKET_URL, {
+      auth: {
+        token: token,
+      },
+      transports: ["polling", "websocket"], // Try polling first, then websocket
+      path: "/socket.io/",
+      timeout: 20000,
+      forceNew: true,
+      reconnection: true,
+      reconnectionAttempts: 5,
+      reconnectionDelay: 1000,
+      reconnectionDelayMax: 5000,
+      autoConnect: true,
+      upgrade: true,
+      rememberUpgrade: false,
+    });
 
     socketRef.current = socket;
 

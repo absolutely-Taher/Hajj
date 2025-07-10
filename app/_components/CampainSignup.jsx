@@ -45,7 +45,7 @@ export default function CampainSignup({ currentStep, steps, setStep }) {
 
     // ONLY FOR TESTING
     formData.delete("country");
-    formData.append("country", country.value + " ");
+    formData.append("country", country.value);
 
     hajjReference.forEach((file) => {
       formData.append("hajjReference", file);

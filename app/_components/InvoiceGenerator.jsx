@@ -73,8 +73,6 @@ function InvoicePDF({ type, requestData }) {
   const street = address?.street || "-";
   const postalCode = address?.postal_code || "-";
 
-  console.log(requestData);
-
   const clientData =
     type === "product"
       ? requestData?.orderData.kitchenData || {}

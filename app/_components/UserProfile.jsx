@@ -43,7 +43,6 @@ export default function UserProfile() {
   );
 
   const { error, message } = formState;
-  console.log(error);
 
   // Memoize user data for stable useCallback dependencies
   const memoizedUser = useMemo(
