@@ -32,6 +32,11 @@ const links = [
   },
 ];
 
+export const metadata = {
+  description:
+    "Charity dashboard for Hajj: manage surplus donations, track donation orders, and update charity profiles. Simplify food and supply distribution to those in need with real-time tools and reporting.",
+};
+
 export const dynamic = "force-dynamic";
 
 export default async function Layout({ children }) {

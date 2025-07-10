@@ -9,6 +9,11 @@ import { getMeals } from "../_lib/api/mealsAPI";
 
 export const dynamic = "force-dynamic";
 
+export const metadata = {
+  description:
+    "Manage Hajj campaign operations, meals, orders, and addresses. Streamline logistics, food distribution, and real-time order tracking for campaign organizers. B2B platform for efficient campaign management.",
+};
+
 export default async function Layout({ children }) {
   const campaign = await getUser();
   const cart = await getCampaignCart();

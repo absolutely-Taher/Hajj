@@ -23,6 +23,11 @@ import { getAllSurplus } from "../_lib/api/surplusAPI";
 export const dynamic = "force-dynamic";
 // export const revalidate = 5; // 5 * 60; // 5 minutes
 
+export const metadata = {
+  description:
+    "Admin dashboard for Hajj Assistant: oversee users, requests, orders, products, meals, surplus, and system analytics. Centralized control for platform administrators to manage all operations.",
+};
+
 const links = [
   {
     href: "/admin",

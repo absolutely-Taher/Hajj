@@ -68,6 +68,11 @@ const links = [
   },
 ];
 
+export const metadata = {
+  description:
+    "Kitchen/Food centers management for Hajj: oversee meals, supplies, surplus, and orders. Optimize food preparation, inventory, and logistics for kitchens and food centers serving campaigns and charities.",
+};
+
 export const dynamic = "force-dynamic";
 
 export default async function Layout({ children }) {

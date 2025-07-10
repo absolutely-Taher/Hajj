@@ -19,6 +19,11 @@ import { getUserSurplus } from "../_lib/api/surplusAPI";
 
 export const dynamic = "force-dynamic";
 
+export const metadata = {
+  description:
+    "Supplier portal for Hajj: manage products, supply requests, surplus, and orders. Connect with campaigns, kitchens/food centers, and charities to streamline supply chain and logistics operations.",
+};
+
 const links = [
   {
     href: "/supplier",
