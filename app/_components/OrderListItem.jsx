@@ -11,6 +11,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -63,7 +64,8 @@ function OrderListItem({ order }) {
                   تاريخ الطلب:{" "}
                   {format(
                     new Date(order?.createdAt) || new Date(),
-                    "MMM d, yyyy"
+                    "dd MMM, yyyy",
+                    { locale: ar }
                   )}
                 </span>
               </div>
@@ -72,7 +74,9 @@ function OrderListItem({ order }) {
                 <FontAwesomeIcon icon={faClock} className="text-primary-400" />
                 <span>
                   الوقت:{" "}
-                  {format(new Date(order?.createdAt) || new Date(), "HH:mm")}
+                  {format(new Date(order?.createdAt) || new Date(), "HH:mm", {
+                    locale: ar,
+                  })}
                 </span>
               </div>
 
@@ -245,7 +249,8 @@ function OrderListItem({ order }) {
                   <div className="text-xs text-gray-500">
                     {format(
                       new Date(event?.occuredAt) || new Date(),
-                      "MMM d, yyyy 'في' HH:mm"
+                      "dd MMM, yyyy 'في' HH:mm",
+                      { locale: ar }
                     )}
                   </div>
                 </div>

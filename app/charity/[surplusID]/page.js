@@ -12,6 +12,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -78,7 +79,8 @@ export default async function Page({ params }) {
                 <span className="font-medium">
                   {format(
                     new Date(surplus?.createdAt ?? new Date()),
-                    "d MMM, yyyy"
+                    "dd MMM, yyyy",
+                    { locale: ar }
                   )}
                 </span>
               </div>
@@ -88,7 +90,8 @@ export default async function Page({ params }) {
                 <span className="font-medium">
                   {format(
                     new Date(surplus?.updatedAt ?? new Date()),
-                    "d MMM, yyyy"
+                    "dd MMM, yyyy",
+                    { locale: ar }
                   )}
                 </span>
               </div>

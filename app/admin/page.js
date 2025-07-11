@@ -9,6 +9,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import dynamic from "next/dynamic";
 import { useSelector } from "react-redux";
 import AdminOrdersChart from "../_components/AdminOrdersChart";
@@ -84,7 +85,13 @@ export default function Page() {
           <span>
             آخر تحديث:{" "}
             {system?.updatedAt
-              ? format(new Date(system.updatedAt), "MMM dd, yyyy | aa hh:mm")
+              ? format(
+                  new Date(system.updatedAt) || new Date(),
+                  "dd MMM, yyyy | aa hh:mm",
+                  {
+                    locale: ar,
+                  }
+                )
               : "غير متوفر"}
           </span>
         </div>

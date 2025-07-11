@@ -11,6 +11,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Link from "next/link";
 
 export default async function Page({ params }) {
@@ -98,7 +99,9 @@ export default async function Page({ params }) {
               <div>
                 <div className="text-xs text-gray-500">تاريخ الإضافة</div>
                 <div className="font-medium">
-                  {format(meal?.createdAt || new Date(), "MMM d, yyyy")}
+                  {format(meal?.createdAt || new Date(), "dd MMM, yyyy", {
+                    locale: ar,
+                  })}
                 </div>
               </div>
             </div>
@@ -119,7 +122,9 @@ export default async function Page({ params }) {
               <div>
                 <div className="text-xs text-gray-500">تاريخ التعديل</div>
                 <div className="font-medium">
-                  {format(meal?.updatedAt || new Date(), "MMM d, yyyy")}
+                  {format(meal?.updatedAt || new Date(), "dd MMM, yyyy", {
+                    locale: ar,
+                  })}
                 </div>
               </div>
             </div>

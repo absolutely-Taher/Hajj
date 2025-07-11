@@ -19,6 +19,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -77,9 +78,13 @@ export default async function Page({ params }) {
 
           <p className="text-gray-600">
             تاريخ الطلب:{" "}
-            {format(request?.createdAt || new Date(), "MMM d, yyyy - HH:mm")} |
-            آخر تحديث:{" "}
-            {format(request?.updatedAt || new Date(), "MMM d, yyyy - HH:mm")}
+            {format(request?.createdAt || new Date(), "dd MMM, yyyy - HH:mm", {
+              locale: ar,
+            })}{" "}
+            | آخر تحديث:{" "}
+            {format(request?.updatedAt || new Date(), "dd MMM, yyyy - HH:mm", {
+              locale: ar,
+            })}
           </p>
         </div>
 
@@ -230,7 +235,9 @@ export default async function Page({ params }) {
                   تاريخ الطلب
                 </label>
                 <p className="font-medium">
-                  {format(request?.createdAt || new Date(), "MMM d, yyyy")}
+                  {format(request?.createdAt || new Date(), "dd MMM, yyyy", {
+                    locale: ar,
+                  })}
                 </p>
               </div>
 
@@ -243,7 +250,9 @@ export default async function Page({ params }) {
                   وقت الطلب
                 </label>
                 <p className="font-medium">
-                  {format(request?.createdAt || new Date(), "HH:mm")}
+                  {format(request?.createdAt || new Date(), "HH:mm", {
+                    locale: ar,
+                  })}
                 </p>
               </div>
             </div>
@@ -276,7 +285,8 @@ export default async function Page({ params }) {
                   <p className="text-sm text-gray-500">
                     {format(
                       request?.updatedAt || new Date(),
-                      "MMM d, yyyy - HH:mm"
+                      "dd MMM, yyyy - HH:mm",
+                      { locale: ar }
                     )}
                   </p>
                 </span>
@@ -431,14 +441,18 @@ export default async function Page({ params }) {
               <div>
                 <label className="text-sm text-gray-500">تاريخ الإنشاء</label>
                 <p className="font-medium">
-                  {format(request?.createdAt || new Date(), "MMM d, yyyy")}
+                  {format(request?.createdAt || new Date(), "dd MMM, yyyy", {
+                    locale: ar,
+                  })}
                 </p>
               </div>
 
               <div>
                 <label className="text-sm text-gray-500">آخر تحديث</label>
                 <p className="font-medium">
-                  {format(request?.updatedAt || new Date(), "MMM d, yyyy")}
+                  {format(request?.updatedAt || new Date(), "dd MMM, yyyy", {
+                    locale: ar,
+                  })}
                 </p>
               </div>
             </div>

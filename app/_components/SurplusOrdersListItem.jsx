@@ -8,6 +8,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Image from "next/image";
 import Link from "next/link";
 import { getStatusInfo } from "../_lib/utils/helpers";
@@ -17,7 +18,7 @@ function SurplusOrdersListItem({ order }) {
   // Order summary
   const orderCode = order?.orderCode || order?._id || order?.id;
   const date = order?.createdAt
-    ? format(order?.createdAt || new Date(), "MMM dd, yyyy")
+    ? format(order?.createdAt || new Date(), "dd MMM, yyyy", { locale: ar })
     : "-";
   const total = order?.totalPrice || order?.subtotalPrice || 0;
   const status =
@@ -26,7 +27,7 @@ function SurplusOrdersListItem({ order }) {
     "-";
   const images = order?.images || [];
   const lastUpdated = order?.updatedAt
-    ? format(order?.updatedAt || new Date(), "MMM dd, yyyy")
+    ? format(order?.updatedAt || new Date(), "dd MMM, yyyy", { locale: ar })
     : "-";
   const isPaid = order?.isPaid;
   const shippingAddress = order?.shippingAddressData

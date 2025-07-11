@@ -18,7 +18,7 @@ function MealsOrdersListItem({ order }) {
   // Order summary
   const orderCode = order?.orderCode || order?._id || order?.id;
   const date = order?.createdAt
-    ? format(order?.createdAt || new Date(), "MMM dd, yyyy", {
+    ? format(order?.createdAt || new Date(), "dd MMM, yyyy", {
         locale: ar,
       })
     : "-";
@@ -29,7 +29,7 @@ function MealsOrdersListItem({ order }) {
     "-";
   const items = order?.orderItems || [];
   const lastUpdated = order?.updatedAt
-    ? format(order?.updatedAt || new Date(), "MMM dd, yyyy", {
+    ? format(order?.updatedAt || new Date(), "dd MMM, yyyy", {
         locale: ar,
       })
     : "-";

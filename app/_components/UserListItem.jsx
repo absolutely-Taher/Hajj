@@ -14,6 +14,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Link from "next/link";
 import { useCountryList } from "../_lib/hooks/useCountryList";
 import Button from "./Button";
@@ -115,11 +116,11 @@ function UserListItem({ user }) {
             <div className="flex flex-wrap gap-4">
               <time className="text-xs text-gray-500" dateTime={createdAt}>
                 <span>تاريخ الإنشاء: </span>
-                {format(createdAt, "MMM dd, yyyy")}
+                {format(createdAt, "dd MMM, yyyy", { locale: ar })}
               </time>
               <time className="text-xs text-gray-500" dateTime={updatedAt}>
                 <span>تاريخ التحديث: </span>
-                {format(updatedAt, "MMM dd, yyyy")}
+                {format(updatedAt, "dd MMM, yyyy", { locale: ar })}
               </time>
             </div>
           </header>

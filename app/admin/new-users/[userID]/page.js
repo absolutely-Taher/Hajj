@@ -4,6 +4,7 @@ import { getUserRequest } from "@/app/_lib/api/adminAPI";
 import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -78,8 +79,11 @@ export default async function Page({ params }) {
             {isUpdate ? "طلب تحديث بيانات" : "طلب تسجيل جديد"} - {roleMap[role]}
           </h1>
           <p className="mt-1 text-sm text-gray-500">
-            تاريخ الطلب: {format(createdAt || new Date(), "MMM dd, yyyy")} | رقم
-            الطلب: <span className="font-mono">{user?._id}</span>
+            تاريخ الطلب:{" "}
+            {format(new Date(createdAt) || new Date(), "dd MMM, yyyy", {
+              locale: ar,
+            })}{" "}
+            | رقم الطلب: <span className="font-mono">{user?._id}</span>
           </p>
         </div>
 

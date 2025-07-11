@@ -3,6 +3,7 @@
 import { faPenToSquare } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import {
   useActionState,
   useCallback,
@@ -85,10 +86,14 @@ export default function ProfileDetails() {
     function () {
       setIsClient(true);
       setDateJoined(
-        format(new Date(user?.createdAt || Date.now()), "MMM d, yyyy")
+        format(new Date(user?.createdAt || Date.now()), "dd MMM, yyyy", {
+          locale: ar,
+        })
       );
       setDateUpdated(
-        format(new Date(user?.updatedAt || Date.now()), "MMM d, yyyy")
+        format(new Date(user?.updatedAt || Date.now()), "dd MMM, yyyy", {
+          locale: ar,
+        })
       );
     },
     [user?.createdAt, user?.updatedAt]

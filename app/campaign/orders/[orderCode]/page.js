@@ -16,6 +16,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -81,7 +82,8 @@ export default async function Page({ params }) {
               تم الطلب في{" "}
               {format(
                 order.createdAt || new Date(),
-                "EEEE, d MMMM yyyy 'في' HH:mm"
+                "EEEE, dd MMMM yyyy 'في' HH:mm",
+                { locale: ar }
               )}
             </p>
           </div>
@@ -237,7 +239,8 @@ export default async function Page({ params }) {
                         <p className="text-sm text-gray-600">
                           {format(
                             event?.occuredAt || new Date(),
-                            "EEEE, d MMMM yyyy 'في' HH:mm"
+                            "EEEE, dd MMMM yyyy 'في' HH:mm",
+                            { locale: ar }
                           )}
                         </p>
                       </div>
@@ -377,42 +380,6 @@ export default async function Page({ params }) {
                 </div>
               </div>
             </section>
-
-            {/* Order Details */}
-            {/* <section className="bg-white rounded-lg shadow-sm p-6">
-              <h2 className="text-xl font-semibold text-secondary-800 mb-4">
-                تفاصيل إضافية
-              </h2>
-              <div className="space-y-3">
-                <div className="flex items-center gap-3">
-                  <FontAwesomeIcon
-                    icon={faCalendarAlt}
-                    className="text-primary-500"
-                  />
-                  <div>
-                    <p className="font-medium text-secondary-800">
-                      تاريخ الطلب
-                    </p>
-                    <p className="text-sm text-gray-600">
-                      {format(new Date(order?.createdAt), "d MMM, yyyy")}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <FontAwesomeIcon
-                    icon={faClock}
-                    className="text-primary-500"
-                  />
-                  <div>
-                    <p className="font-medium text-secondary-800">وقت الطلب</p>
-                    <p className="text-sm text-gray-600">
-                      {format(new Date(order?.createdAt), "HH:mm")}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </section> */}
           </div>
         </main>
       </div>

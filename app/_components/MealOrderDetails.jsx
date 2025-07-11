@@ -45,7 +45,7 @@ function MealOrderDetails({ order }) {
                 تم إنشاؤه في{" "}
                 {format(
                   new Date(order?.createdAt) || new Date(),
-                  "EEEE، d MMMM yyyy",
+                  "EEEE، dd MMMM yyyy",
                   {
                     locale: ar,
                   }
@@ -179,7 +179,7 @@ function MealOrderDetails({ order }) {
                         <p className="text-sm text-gray-600 mt-1">
                           {format(
                             new Date(event.occuredAt),
-                            "EEEE، d MMMM yyyy 'في' h:mm a",
+                            "EEEE، dd MMMM yyyy 'في' h:mm a",
                             { locale: ar }
                           )}
                         </p>

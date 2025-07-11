@@ -14,6 +14,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -38,7 +39,7 @@ export default async function Page({ params }) {
       {/* Breadcrumb and back button */}
       <nav className="flex items-center mb-6 text-sm">
         <Link
-          href="/kitchen/surplusRequests"
+          href="/kitchen/surplus-requests"
           className="text-primary-500 flex items-center hover:underline"
         >
           العودة إلى قائمة طلبات الفائض
@@ -70,7 +71,9 @@ export default async function Page({ params }) {
                 />
                 <span>
                   تاريخ الطلب:{" "}
-                  {format(order?.createdAt || new Date(), "MMM d, yyyy")}
+                  {format(order?.createdAt || new Date(), "dd MMM, yyyy", {
+                    locale: ar,
+                  })}
                 </span>
               </div>
 
@@ -78,18 +81,22 @@ export default async function Page({ params }) {
                 <FontAwesomeIcon icon={faClock} className="text-primary-500" />
                 <span>
                   آخر تحديث:{" "}
-                  {format(order?.updatedAt || new Date(), "MMM d, yyyy")}
+                  {format(order?.updatedAt || new Date(), "dd MMM, yyyy", {
+                    locale: ar,
+                  })}
                 </span>
               </div>
             </div>
           </div>
 
           <div className="flex gap-2 mt-4 md:mt-0">
-            <RequestStatusButton
-              orderType="surplus"
-              orderID={order?.id}
-              status={order?.timeline?.[order?.timeline?.length - 1]?.status}
-            />
+            {latestStatus?.status !== "delivered" && (
+              <RequestStatusButton
+                orderType="surplus"
+                orderID={order?.id}
+                status={latestStatus?.status}
+              />
+            )}
           </div>
         </div>
       </header>
@@ -168,7 +175,8 @@ export default async function Page({ params }) {
                       <p className="text-sm text-gray-600">
                         {format(
                           event?.occuredAt || new Date(),
-                          "MMM d, yyyy 'at' h:mm a"
+                          "dd MMM, yyyy - h:mm a",
+                          { locale: ar }
                         )}
                       </p>
                     </div>

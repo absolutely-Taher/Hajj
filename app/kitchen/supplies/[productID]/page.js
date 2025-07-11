@@ -12,6 +12,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Link from "next/link";
 
 export default async function Page({ params }) {
@@ -115,7 +116,9 @@ export default async function Page({ params }) {
               <FontAwesomeIcon icon={faCalendar} />
               <span>
                 تاريخ الإضافة:{" "}
-                {format(product?.createdAt || new Date(), "MMM dd, yyyy")}
+                {format(product?.createdAt || new Date(), "dd MMM, yyyy", {
+                  locale: ar,
+                })}
               </span>
             </div>
           </header>

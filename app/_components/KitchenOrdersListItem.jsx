@@ -12,6 +12,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Image from "next/image";
 import Link from "next/link";
 import { getStatusInfo } from "../_lib/utils/helpers";
@@ -84,7 +85,9 @@ function KitchenOrdersListItem({ order }) {
             />
             <span>
               تاريخ الإنشاء:{" "}
-              {format(order?.createdAt || new Date(), "MMM dd, yyyy")}
+              {format(order?.createdAt || new Date(), "dd MMM, yyyy", {
+                locale: ar,
+              })}
             </span>
           </div>
         </div>

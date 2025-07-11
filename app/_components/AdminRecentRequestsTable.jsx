@@ -9,6 +9,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Link from "next/link";
 import { useSelector } from "react-redux";
 import { getStatusInfo } from "../_lib/utils/helpers";
@@ -128,7 +129,11 @@ function AdminRecentRequestsTable() {
                       {request.type === "new" ? "جديد" : "تحديث"}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      {format(request?.createdAt || new Date(), "MMM dd, yyyy")}
+                      {format(
+                        request?.createdAt || new Date(),
+                        "dd MMM, yyyy",
+                        { locale: ar }
+                      )}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                       <Link
@@ -249,7 +254,9 @@ function AdminRecentRequestsTable() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                         {order?.updatedAt
-                          ? format(order?.updatedAt, "MMM dd, yyyy")
+                          ? format(order?.updatedAt, "dd MMM, yyyy", {
+                              locale: ar,
+                            })
                           : "-"}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
@@ -368,7 +375,9 @@ function AdminRecentRequestsTable() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                         {order?.updatedAt
-                          ? format(order?.updatedAt, "MMM dd, yyyy")
+                          ? format(order?.updatedAt, "dd MMM, yyyy", {
+                              locale: ar,
+                            })
                           : "-"}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
@@ -478,7 +487,9 @@ function AdminRecentRequestsTable() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                         {order.updatedAt
-                          ? format(new Date(order.updatedAt), "MMM dd, yyyy")
+                          ? format(new Date(order.updatedAt), "dd MMM, yyyy", {
+                              locale: ar,
+                            })
                           : "-"}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">

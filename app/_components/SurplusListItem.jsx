@@ -48,7 +48,7 @@ function SurplusListItem({ leftover }) {
             />
             <span className="text-sm text-gray-700">
               تاريخ الإضافة:{" "}
-              {format(leftover?.createdAt || new Date(), "MMM d, yyyy", {
+              {format(leftover?.createdAt || new Date(), "dd MMM, yyyy", {
                 locale: ar,
               })}
             </span>
@@ -61,7 +61,7 @@ function SurplusListItem({ leftover }) {
             />
             <span className="text-sm text-gray-700">
               تاريخ التعديل:{" "}
-              {format(leftover?.updatedAt || new Date(), "MMM d, yyyy", {
+              {format(leftover?.updatedAt || new Date(), "dd MMM, yyyy", {
                 locale: ar,
               })}
             </span>

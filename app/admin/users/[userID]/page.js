@@ -18,6 +18,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -160,7 +161,13 @@ export default async function Page({ params }) {
           </h1>
           <p className="mt-1 text-sm text-gray-500">
             نوع العضوية: {roleLabel} | تاريخ التسجيل:{" "}
-            {format(createdAt || new Date(), "MMM dd, yyyy")}
+            {format(
+              new Date(createdAt) || new Date(),
+              "dd MMM, yyyy | aa hh:mm",
+              {
+                locale: ar,
+              }
+            )}
           </p>
         </div>
 
@@ -236,21 +243,21 @@ export default async function Page({ params }) {
                   {sales !== undefined && (
                     <InfoField
                       label="المبيعات"
-                      value={String(sales)}
+                      value={String(sales?.toFixed(2))}
                       icon={faDollarSign}
                     />
                   )}
                   {totalBalance !== undefined && (
                     <InfoField
                       label="الرصيد"
-                      value={totalBalance}
+                      value={totalBalance?.toFixed(2)}
                       icon={faDollarSign}
                     />
                   )}
                   {currentBalance !== undefined && (
                     <InfoField
                       label="القيمة المستحقة"
-                      value={currentBalance}
+                      value={currentBalance?.toFixed(2)}
                       icon={faDollarSign}
                     />
                   )}
@@ -309,7 +316,13 @@ export default async function Page({ params }) {
                   className="text-sm font-medium text-gray-800"
                   dateTime={createdAt}
                 >
-                  {format(createdAt || new Date(), "MMM dd, yyyy")}
+                  {format(
+                    new Date(createdAt) || new Date(),
+                    "dd MMM, yyyy | aa hh:mm",
+                    {
+                      locale: ar,
+                    }
+                  )}
                 </time>
               </div>
 
@@ -319,7 +332,13 @@ export default async function Page({ params }) {
                   className="text-sm font-medium text-gray-800"
                   dateTime={updatedAt}
                 >
-                  {format(updatedAt || new Date(), "MMM dd, yyyy")}
+                  {format(
+                    new Date(updatedAt) || new Date(),
+                    "dd MMM, yyyy | aa hh:mm",
+                    {
+                      locale: ar,
+                    }
+                  )}
                 </time>
               </div>
 
@@ -536,8 +555,11 @@ export default async function Page({ params }) {
                           <span className="text-xs text-gray-400 ml-auto">
                             {item?.createdAt
                               ? `تاريخ: ${format(
-                                  item?.createdAt || new Date(),
-                                  "MMM d, yyyy"
+                                  new Date(item?.createdAt) || new Date(),
+                                  "dd MMM, yyyy",
+                                  {
+                                    locale: ar,
+                                  }
                                 )}`
                               : ""}
                           </span>

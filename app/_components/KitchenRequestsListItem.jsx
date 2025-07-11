@@ -8,6 +8,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Link from "next/link";
 import { getStatusInfo } from "../_lib/utils/helpers";
 import Button from "./Button";
@@ -84,7 +85,7 @@ function KitchenRequestsListItem({ order }) {
               تاريخ الطلب
             </span>
             <span className="font-medium">
-              {format(order.createdAt, "MMM d, yyyy")}
+              {format(order.createdAt, "dd MMM, yyyy", { locale: ar })}
             </span>
           </div>
 
@@ -94,7 +95,7 @@ function KitchenRequestsListItem({ order }) {
               وقت الطلب
             </span>
             <span className="font-medium">
-              {format(order.createdAt, "a h:mm:ss")}
+              {format(order.createdAt, "a hh:mm:ss", { locale: ar })}
             </span>
           </div>
 

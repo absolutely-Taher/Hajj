@@ -23,7 +23,6 @@ function DonationsOrderListItem({ order }) {
     order?.timeline?.[order?.timeline?.length - 1]?.status || "pending"
   );
   const userData = order?.userData;
-  const addressData = order?.shippingAddressData;
 
   return (
     <li className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 p-4 transition-all duration-300 border border-gray-100">
@@ -44,7 +43,7 @@ function DonationsOrderListItem({ order }) {
           <FontAwesomeIcon icon={faCalendarDay} className="text-primary-400" />
           <span>
             تاريخ الطلب:{" "}
-            {format(new Date(order?.createdAt || new Date()), "d MMM, yyyy", {
+            {format(new Date(order?.createdAt || new Date()), "dd MMM, yyyy", {
               locale: ar,
             })}
           </span>
@@ -156,16 +155,18 @@ function DonationsOrderListItem({ order }) {
           <span className="text-xs text-gray-500 mb-1 block">آخر تحديث:</span>
 
           <p className="flex flex-row-reverse justify-end flex-wrap gap-2">
-            {order.timeline.map((event) => (
+            {order?.timeline?.map((event) => (
               <span
                 key={event?.id}
-                className={`text-sm text-secondary-800 bg-gray-50 p-2 rounded-lg flex items-center gap-2 ${statusInfo?.color}`}
+                className={`text-sm text-secondary-800 bg-gray-50 p-2 rounded-lg flex items-center gap-2 ${
+                  getStatusInfo(event?.status)?.color
+                }`}
               >
                 <FontAwesomeIcon
-                  icon={statusInfo?.icon}
-                  className={statusInfo?.color}
+                  icon={getStatusInfo(event?.status)?.icon}
+                  className={getStatusInfo(event?.status)?.color}
                 />
-                {format(new Date(event?.occuredAt), "MMM d, yyyy - HH:mm", {
+                {format(new Date(event?.occuredAt), "dd MMM, yyyy - HH:mm", {
                   locale: ar,
                 })}
               </span>

@@ -13,6 +13,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import { useSelector } from "react-redux";
 
 export default function Page() {
@@ -128,7 +129,9 @@ export default function Page() {
               <h3 className="font-medium text-gray-800">تاريخ التسجيل</h3>
               <p className="text-sm text-gray-600">
                 {user?.createdAt &&
-                  format(user.createdAt || new Date(), "MMM dd, yyyy")}
+                  format(user.createdAt || new Date(), "dd MMM, yyyy", {
+                    locale: ar,
+                  })}
               </p>
             </span>
           </div>
@@ -144,7 +147,8 @@ export default function Page() {
             <span>
               <h3 className="font-medium text-gray-800">تاريخ التعديل</h3>
               <p className="text-sm text-gray-600">
-                {user?.updatedAt && format(user.updatedAt, "MMM d, yyyy")}
+                {user?.updatedAt &&
+                  format(user.updatedAt, "dd MMM, yyyy", { locale: ar })}
               </p>
             </span>
           </div>

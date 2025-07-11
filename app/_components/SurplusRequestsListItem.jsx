@@ -10,6 +10,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Image from "next/image";
 import Link from "next/link";
 import { useSelector } from "react-redux";
@@ -70,7 +71,9 @@ function SurplusRequestsListItem({ order }) {
               تاريخ الطلب
             </span>
             <span className="font-medium">
-              {format(order?.createdAt || new Date(), "MMM d, yyyy")}
+              {format(order?.createdAt || new Date(), "dd MMM, yyyy", {
+                locale: ar,
+              })}
             </span>
           </div>
 
@@ -80,7 +83,9 @@ function SurplusRequestsListItem({ order }) {
               وقت الطلب
             </span>
             <span className="font-medium">
-              {format(order?.createdAt || new Date(), "a h:mm:ss")}
+              {format(order?.createdAt || new Date(), "a hh:mm:ss", {
+                locale: ar,
+              })}
             </span>
           </div>
 

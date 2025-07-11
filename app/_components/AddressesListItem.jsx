@@ -7,6 +7,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import { useState } from "react";
 import { useFormStatus } from "react-dom";
 import AddEditAddressForm from "./AddEditAddressForm";
@@ -72,12 +73,14 @@ function AddressesListItem({ address }) {
 
         <div className="flex justify-between flex-wrap text-xs text-gray-400 mt-2">
           <span>
-            تاريخ الإضافة: {format(address.createdAt, "d MMM, yyyy")}
+            تاريخ الإضافة:{" "}
+            {format(address.createdAt, "dd MMM, yyyy", { locale: ar })}
             {/* {new Date(address.createdAt).toLocaleDateString("ar-SA")} */}
           </span>
 
           <span>
-            تاريخ التعديل: {format(address.updatedAt, "d MMM, yyyy")}
+            تاريخ التعديل:{" "}
+            {format(address.updatedAt, "dd MMM, yyyy", { locale: ar })}
             {/* {new Date(address.updatedAt).toLocaleDateString("ar-SA")} */}
           </span>
         </div>

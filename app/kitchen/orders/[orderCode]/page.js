@@ -14,6 +14,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -280,7 +281,8 @@ export default async function Page({ params }) {
                           {event?.occuredAt
                             ? format(
                                 event?.occuredAt || new Date(),
-                                "MMM d, yyyy"
+                                "dd MMM, yyyy",
+                                { locale: ar }
                               )
                             : "-"}
                         </p>
@@ -404,49 +406,6 @@ export default async function Page({ params }) {
               </div>
             </div>
           </section>
-
-          {/* Order Details */}
-          {/* <section
-            className="bg-white rounded-lg shadow-sm p-6"
-            aria-labelledby="details-heading"
-          >
-            <h2
-              id="details-heading"
-              className="text-xl font-semibold text-secondary-800 mb-4"
-            >
-              تفاصيل إضافية
-            </h2>
-            <div className="space-y-3">
-              <div className="flex items-center gap-3">
-                <FontAwesomeIcon
-                  icon={faCalendarAlt}
-                  className="text-primary-500"
-                  aria-hidden="true"
-                />
-                <div>
-                  <p className="font-medium text-secondary-800">تاريخ الطلب</p>
-                  <p className="text-sm text-gray-600">
-                    {order?.createdAt
-                      ? format(order?.createdAt, "d MMM, yyyy")
-                      : "-"}
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <FontAwesomeIcon
-                  icon={faBuilding}
-                  className="text-primary-500"
-                  aria-hidden="true"
-                />
-                <div>
-                  <p className="font-medium text-secondary-800">مركز الإعاشة</p>
-                  <p className="text-sm text-gray-600">
-                    {order?.kitchenData?.name || "-"}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section> */}
         </aside>
       </main>
     </div>

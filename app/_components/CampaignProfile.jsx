@@ -3,6 +3,7 @@
 import { faPenToSquare } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import Button from "./Button";
@@ -25,8 +26,12 @@ export default function CampaignProfile() {
     function () {
       setIsClient(true);
 
-      setDateJoined(format(new Date(user.createdAt), "MMM d, yyyy"));
-      setDateUpdated(format(new Date(user.updatedAt), "MMM d, yyyy"));
+      setDateJoined(
+        format(new Date(user.createdAt), "dd MMM, yyyy", { locale: ar })
+      );
+      setDateUpdated(
+        format(new Date(user.updatedAt), "dd MMM, yyyy", { locale: ar })
+      );
     },
     [user]
   );

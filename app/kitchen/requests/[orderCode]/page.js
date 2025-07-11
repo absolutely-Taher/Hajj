@@ -12,6 +12,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -60,13 +61,18 @@ export default async function Page({ params }) {
               />
               <span>
                 تاريخ الطلب:{" "}
-                {format(order?.createdAt || new Date(), "MMM dd, yyyy")}
+                {format(order?.createdAt || new Date(), "dd MMM, yyyy", {
+                  locale: ar,
+                })}
               </span>
             </div>
 
             <div className="flex items-center gap-1">
               <FontAwesomeIcon icon={faClock} className="text-primary-500" />
-              <span>آخر تحديث: {format(order?.updatedAt, "MMM d, yyyy")}</span>
+              <span>
+                آخر تحديث:{" "}
+                {format(order?.updatedAt, "dd MMM, yyyy", { locale: ar })}
+              </span>
             </div>
           </div>
         </div>
@@ -263,7 +269,8 @@ export default async function Page({ params }) {
                       <p className="text-sm text-gray-600">
                         {format(
                           event?.occuredAt || new Date(),
-                          "MMM d, yyyy 'at' h:mm a"
+                          "dd MMM, yyyy - hh:mm a",
+                          { locale: ar }
                         )}
                       </p>
                     </div>

@@ -132,7 +132,7 @@ export default async function Page({ params }) {
                       {getStatusInfo(event?.status)?.text}
                     </p>
                     <p className="text-sm text-gray-600">
-                      {format(event?.occuredAt || new Date(), "MMM d, yyyy", {
+                      {format(event?.occuredAt || new Date(), "dd MMM, yyyy", {
                         locale: ar,
                       })}
                     </p>
@@ -200,7 +200,7 @@ export default async function Page({ params }) {
                     icon={faHandHoldingDollar}
                     className="ml-1"
                   />
-                  دمعية خيرية
+                  جمعية خيرية
                 </p>
               </span>
             </div>

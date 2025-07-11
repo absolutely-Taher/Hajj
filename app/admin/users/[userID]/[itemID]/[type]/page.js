@@ -6,6 +6,7 @@ import { getSurplus } from "@/app/_lib/api/surplusAPI";
 import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Link from "next/link";
 
 export default async function Page({ params }) {
@@ -102,12 +103,17 @@ export default async function Page({ params }) {
           {item?.createdAt && (
             <span>
               تاريخ الإضافة:{" "}
-              {format(item?.createdAt || new Date(), "MMM dd, yyyy")}
+              {format(item?.createdAt || new Date(), "dd MMM, yyyy", {
+                locale: ar,
+              })}
             </span>
           )}
           {item.updatedAt && (
             <span>
-              آخر تحديث: {format(item?.updatedAt || new Date(), "MMM dd, yyyy")}
+              آخر تحديث:{" "}
+              {format(item?.updatedAt || new Date(), "dd MMM, yyyy", {
+                locale: ar,
+              })}
             </span>
           )}
         </div>

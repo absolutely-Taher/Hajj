@@ -9,6 +9,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Link from "next/link";
 import { useSelector } from "react-redux";
 import { getStatusInfo } from "../_lib/utils/helpers";
@@ -112,7 +113,11 @@ function SupplierActivitiesTables() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                         {request.updatedAt
-                          ? format(new Date(request.updatedAt), "MMM dd, yyyy")
+                          ? format(
+                              new Date(request.updatedAt),
+                              "dd MMM, yyyy",
+                              { locale: ar }
+                            )
                           : "-"}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
@@ -212,7 +217,9 @@ function SupplierActivitiesTables() {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                       {request.updatedAt
-                        ? format(new Date(request.updatedAt), "MMM dd, yyyy")
+                        ? format(new Date(request.updatedAt), "dd MMM, yyyy", {
+                            locale: ar,
+                          })
                         : "-"}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">

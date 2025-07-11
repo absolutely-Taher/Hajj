@@ -71,7 +71,7 @@ export default async function Page({ params }) {
                 />
                 <span>
                   تاريخ الطلب:{" "}
-                  {format(order?.createdAt || new Date(), "d MMM, yyyy", {
+                  {format(order?.createdAt || new Date(), "dd MMM, yyyy", {
                     locale: ar,
                   })}
                 </span>
@@ -81,7 +81,7 @@ export default async function Page({ params }) {
                 <FontAwesomeIcon icon={faClock} className="text-primary-500" />
                 <span>
                   آخر تحديث:{" "}
-                  {format(order?.updatedAt || new Date(), "d MMM, yyyy", {
+                  {format(order?.updatedAt || new Date(), "dd MMM, yyyy", {
                     locale: ar,
                   })}
                 </span>
@@ -175,7 +175,7 @@ export default async function Page({ params }) {
                       <p className="text-sm text-gray-600">
                         {format(
                           event?.occuredAt || new Date(),
-                          "d MMM, yyyy 'at' h:mm a",
+                          "dd MMM, yyyy - hh:mm a",
                           {
                             locale: ar,
                           }

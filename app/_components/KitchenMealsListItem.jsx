@@ -9,6 +9,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 import Link from "next/link";
 import { useActionState, useEffect, useState } from "react";
 import { toast } from "react-toastify";
@@ -83,7 +84,9 @@ function KitchenMealsListItem({ meal }) {
             />
             <span className="text-sm text-gray-700">تاريخ الإضافة:</span>
             <span className="text-sm text-gray-700">
-              {format(meal?.createdAt || new Date(), "MMM d, yyyy")}
+              {format(meal?.createdAt || new Date(), "dd MMM, yyyy", {
+                locale: ar,
+              })}
             </span>
           </div>
 
@@ -94,7 +97,9 @@ function KitchenMealsListItem({ meal }) {
             />
             <span className="text-sm text-gray-700">تاريخ التعديل:</span>
             <span className="text-sm text-gray-700">
-              {format(meal?.updatedAt || new Date(), "MMM d, yyyy")}
+              {format(meal?.updatedAt || new Date(), "dd MMM, yyyy", {
+                locale: ar,
+              })}
             </span>
           </div>
         </div>

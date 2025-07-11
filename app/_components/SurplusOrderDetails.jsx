@@ -34,7 +34,7 @@ function SurplusOrderDetails({ order }) {
               </h1>
               <p className="text-gray-600 mt-1">
                 تم إنشاؤه في{" "}
-                {format(order?.createdAt || new Date(), "EEEE، d MMMM yyyy", {
+                {format(order?.createdAt || new Date(), "EEEE، dd MMMM yyyy", {
                   locale: ar,
                 })}
               </p>
@@ -152,7 +152,7 @@ function SurplusOrderDetails({ order }) {
                         <p className="text-sm text-gray-600 mt-1">
                           {format(
                             event?.occuredAt || new Date(),
-                            "EEEE، d MMMM yyyy 'في' h:mm a",
+                            "EEEE، dd MMMM yyyy 'في' h:mm a",
                             { locale: ar }
                           )}
                         </p>

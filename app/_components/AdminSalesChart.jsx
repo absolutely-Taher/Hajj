@@ -7,6 +7,7 @@ import {
   isSameDay,
   subDays,
 } from "date-fns";
+import { ar } from "date-fns/locale";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import Select from "react-select";
@@ -57,7 +58,7 @@ function AdminSalesChart() {
 
     const chartData = allDates.map((date) => {
       return {
-        label: format(date, "MMM dd, yyyy"),
+        label: format(date, "dd MMM, yyyy", { locale: ar }),
         mealSales: mealsOrders
           .filter((order) => isSameDay(new Date(order.createdAt), date))
           .reduce((acc, cur) => acc + (cur.totalPrice || 0), 0),

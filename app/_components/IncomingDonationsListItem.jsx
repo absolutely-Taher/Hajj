@@ -70,7 +70,7 @@ function IncomingDonationsListItem({ donation }) {
             <div className="flex items-center gap-2 text-xs text-gray-500 ">
               <FontAwesomeIcon icon={faCalendarDays} />
               <span>
-                {format(donation?.createdAt || new Date(), "d MMM, yyyy", {
+                {format(donation?.createdAt || new Date(), "dd MMM, yyyy", {
                   locale: ar,
                 })}
               </span>
