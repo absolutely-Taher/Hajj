@@ -1,4 +1,5 @@
-# Hajj & Umrah Assistant
+# Hajj  
+My Next.js App
 
 **Author:** Abdelrahman Mohamad
 
